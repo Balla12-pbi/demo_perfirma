@@ -121,9 +121,27 @@ export function CentreMap ({ cfg }: { cfg: MapConfig }) {
               <span className="mn-orb"><Ic d={x.icon} /></span><span className="mn-name">{x.name}</span><span className="mn-grp">{x.group}</span></button> })}
           {pills.map((p, i) => <span key={i} className="mn-pill" style={{ left: p.x, top: p.y }}><b>{p.head}</b> {p.text}</span>)}
         </div>
+          {ar && <div className="two dc-sel" aria-live="polite">
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span style={{ width: 44, height: 5, borderRadius: 4, background: ar.color }} /><span className="lbl mono">{ar.group}</span></div>
+              <h2 className="h2">{ar.name}</h2>
+              <p className="ptxt">{ar.desc}</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                <button type="button" className="cta" style={{ background: ar.color }} onClick={() => open(ar.href, ar.name)}>Open {ar.name} →</button>
+                <button type="button" className="ghost" onClick={() => setSel(null)}>Close</button>
+              </div>
+            </div>
+            <div>
+              <h3 className="lbl mono">Highlights</h3>
+              <div className="hl" style={{ ['--g' as any]: ar.color }}>{ar.items.map(m => <span key={m} className="hli"><span className="hlc"><Ic d={hlIcon(m)} /></span>{m}</span>)}</div>
+              {conns.length > 0 && <h3 className="lbl mono">Connects to</h3>}
+              <div className="fl2">{conns.map(c => <button key={c.o + c.how} type="button" className="flowrow" onClick={() => pick(c.o)}>
+                <span className="arr" style={{ color: AR[c.o].color }}>{c.arrow}</span><span><strong style={{ fontWeight: 600 }}>{AR[c.o].name}</strong> <span className="w">{c.how}</span></span></button>)}</div>
+            </div>
+          </div>}
       </div>
 
-      <aside className={'panel' + (ar ? ' wide' : '')} aria-live="polite">
+      {!ar && <aside className="panel" aria-live="polite">
         {!ar && <>
           <span className="lbl">Areas</span>
           {cfg.order.map(a => <button key={a} type="button" className="mbtn" onClick={() => pick(a)}>
@@ -131,25 +149,7 @@ export function CentreMap ({ cfg }: { cfg: MapConfig }) {
               <span><strong style={{ fontWeight: 600 }}>{AR[a].name}</strong><span style={{ display: 'block', fontSize: 12, color: '#66726F', marginTop: 2 }}>{AR[a].group}{AR[a].figure ? ` · ${AR[a].figure}` : ''}</span></span></span>
             <span aria-hidden="true" style={{ color: '#8A9592' }}>→</span></button>)}
         </>}
-        {ar && <div className="two">
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span style={{ width: 44, height: 5, borderRadius: 4, background: ar.color }} /><span className="lbl mono">{ar.group}</span></div>
-            <h2 className="h2">{ar.name}</h2>
-            <p className="ptxt">{ar.desc}</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              <button type="button" className="cta" style={{ background: ar.color }} onClick={() => open(ar.href, ar.name)}>Open {ar.name} →</button>
-              <button type="button" className="ghost" onClick={() => setSel(null)}>Close</button>
-            </div>
-          </div>
-          <div>
-            <h3 className="lbl mono">Highlights</h3>
-            <div className="hl" style={{ ['--g' as any]: ar.color }}>{ar.items.map(m => <span key={m} className="hli"><span className="hlc"><Ic d={hlIcon(m)} /></span>{m}</span>)}</div>
-            {conns.length > 0 && <h3 className="lbl mono">Connects to</h3>}
-            <div className="fl2">{conns.map(c => <button key={c.o + c.how} type="button" className="flowrow" onClick={() => pick(c.o)}>
-              <span className="arr" style={{ color: AR[c.o].color }}>{c.arrow}</span><span><strong style={{ fontWeight: 600 }}>{AR[c.o].name}</strong> <span className="w">{c.how}</span></span></button>)}</div>
-          </div>
-        </div>}
-      </aside>
+      </aside>}
     </section>
   </div>
 }
