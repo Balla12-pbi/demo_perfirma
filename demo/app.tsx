@@ -17,6 +17,7 @@ import { layout } from '@/lib/domain/systemRecord'
 import { EX_AI_RECORD } from '@/lib/domain/exampleAi'
 import { EX_EXEC, EX_EXEC_STEPPED, EX_EXEC_TODAY } from '@/lib/domain/exampleExecution'
 import { PAGES, type Page } from './routes'
+import { FIRST_LINE, SECOND_LINE, type Design } from './designs'
 
 const O = 'demo'
 const read = (): Page => { const h = location.hash.slice(1); return (PAGES.some(p => p.hash === h) ? h : 'start') as Page }
@@ -27,6 +28,16 @@ function Start () {
       <p className="lead">One control, AR-REC-01 (receivables reconciled to the general ledger), followed through everything Perfirma keeps about it: its record, where it sits in the process, how to perform it, the system and AI it relies on, and each period it was done and signed off.</p></div></div>
     <div className="notice small">Everything here is an example, with made-up people, companies and figures. Nothing is saved: buttons that would change a real record do nothing in the demo.</div>
     <ExampleLinks orgId={O} here={'none' as any} />
+    <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}><a className="btn" href="#first-line">1st line designs →</a><a className="btn" href="#second-line">2nd line designs →</a></div>
+  </div>
+}
+
+function Designs ({ line, list }: { line: string, list: Design[] }) {
+  return <div className="stack">
+    <div className="top"><div><h1>{line} designs</h1>
+      <p className="lead">{line === '1st line' ? 'The screens for the people who own and perform controls.' : 'The screens for the second line: the team that oversees the controls programme.'} Each one opens as its own page.</p></div></div>
+    <div className="notice small">These designs open at their claude.ai links, for people they are shared with.</div>
+    <div className="demo-designs">{list.map(d => <a key={d.url} className="demo-design" href={d.url} target="_blank" rel="noopener noreferrer"><b>{d.title}</b><small>{d.what}</small><span>Open the design ↗</span></a>)}</div>
   </div>
 }
 
@@ -43,6 +54,8 @@ function View ({ page }: { page: Page }) {
     case 'ai': return <div className="stack"><ExampleLinks orgId={O} here="ai" /><KeyRecord orgId={O} type="ai-uses" d={EX_AI_RECORD} backHref="#start" backLabel="Start" example /></div>
     case 'periods': return <div className="stack"><ExecutionView orgId={O} example={{ data: EX_EXEC, today: EX_EXEC_TODAY, stepped: EX_EXEC_STEPPED } as any} /></div>
     case 'run': return <div className="fl"><ExampleRun orgId={O} /></div>
+    case 'first-line': return <Designs line="1st line" list={FIRST_LINE} />
+    case 'second-line': return <Designs line="2nd line" list={SECOND_LINE} />
     default: return <Start />
   }
 }
@@ -60,7 +73,9 @@ function App () {
     <aside className="side" aria-label="Demo pages">
       <a className="brand" href="#start"><Mark /> perfirma</a>
       <div className="small muted" style={{ padding: '0 10px 6px' }}>Demo · made-up data</div>
-      <nav style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>{PAGES.map(p => <a key={p.hash} href={'#' + p.hash} aria-current={p.hash === page ? 'page' : undefined} className={p.hash === page ? 'on' : ''}>{p.title}</a>)}</nav>
+      <nav style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>{PAGES.filter(p => !p.hash.endsWith('line')).map(p => <a key={p.hash} href={'#' + p.hash} aria-current={p.hash === page ? 'page' : undefined} className={p.hash === page ? 'on' : ''}>{p.title}</a>)}</nav>
+      <div className="small muted" style={{ padding: '14px 10px 4px' }}>Designs</div>
+      <nav style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>{PAGES.filter(p => p.hash.endsWith('line')).map(p => <a key={p.hash} href={'#' + p.hash} aria-current={p.hash === page ? 'page' : undefined} className={p.hash === page ? 'on' : ''}>{p.title}</a>)}</nav>
     </aside>
     <main className="main"><View key={page} page={page} /></main>
     {miss && <div role="status" className="demo-toast">That page isn’t part of the demo.</div>}

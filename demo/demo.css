@@ -1,1 +1,6 @@
 .demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink,#17202b);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:50}
+.demo-designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.demo-design{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.demo-design:hover{border-color:var(--brand);text-decoration:none}
+.demo-design small{color:var(--ink-2);font-size:13px;line-height:1.4}
+.demo-design span{margin-top:auto;padding-top:8px;color:var(--brand);font-weight:600;font-size:13px}

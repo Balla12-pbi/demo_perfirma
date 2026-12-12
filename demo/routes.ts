@@ -8,7 +8,9 @@ export const PAGES = [
   { hash: 'erp', title: 'The ERP record', path: /\/it-systems\/example\/erp$/ },
   { hash: 'ai', title: 'Its AI', path: /\/ai-in-controls\/example$/ },
   { hash: 'periods', title: 'Each period', path: /\/controls\/runs\/example$/ },
-  { hash: 'run', title: 'One period in full', path: /\/my\/execution\/example$/ }
+  { hash: 'run', title: 'One period in full', path: /\/my\/execution\/example$/ },
+  { hash: 'first-line', title: '1st line designs', path: null },
+  { hash: 'second-line', title: '2nd line designs', path: null }
 ] as const
 export type Page = typeof PAGES[number]['hash']
 export function routeFor (href: string): { hash: Page, anchor?: string } | null {
