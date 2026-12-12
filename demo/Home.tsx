@@ -101,7 +101,7 @@ export function Home ({ children }: { children?: React.ReactNode }) {
         </button>
         {NODES.map(n => { const on = n.k === 'exe' ? (sel === 'exe' || rep) : sel === n.k && !rep
           return <button key={n.k} type="button" className={'node' + (on ? ' on' : '')} onClick={() => pick(n.k)} style={{ left: n.left, top: '62.2%', ['--g' as any]: n.g, ['--gt' as any]: n.gt, ['--gk' as any]: n.gk }}>
-            <span className="orb"><span className="core"><Ic s={38} d={n.icon} /></span></span>
+            <span className="orb"><span className="core"><Ic s={30} d={n.icon} /></span></span>
             <span className="nname">{C[n.k].name}</span><span className="nsub mono">{n.sub}</span></button> })}
         {NODES.map(n => <button key={'a' + n.k} type="button" className="act" onClick={() => pick(n.k)} style={{ left: n.left, top: '93%', ['--g' as any]: n.g, ['--gt' as any]: n.gt, ['--gk' as any]: n.gk }}>{n.act}</button>)}
       </div>
