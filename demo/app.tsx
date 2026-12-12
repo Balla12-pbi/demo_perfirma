@@ -25,15 +25,7 @@ const O = 'demo'
 const read = (): Page => { const h = location.hash.slice(1); return (PAGES.some(p => p.hash === h) ? h : 'start') as Page }
 
 function Start () {
-  return <Home>
-    <section className="stack">
-      <div><h2 style={{ margin: 0 }}>Follow one control through Perfirma</h2>
-        <p className="lead" style={{ margin: '6px 0 0' }}>AR-REC-01, receivables reconciled to the general ledger: its record, where it sits in the process, how to perform it, the system and AI it relies on, and each period it was done and signed off.</p></div>
-      <div className="notice small">Everything here is an example, with made-up people, companies and figures. Nothing is saved.</div>
-      <ExampleLinks orgId={O} here={'none' as any} />
-      <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}><a className="btn" href="#first-line">1st line designs →</a><a className="btn" href="#second-line">2nd line designs →</a></div>
-    </section>
-  </Home>
+  return <Home />
 }
 
 function Designs ({ line, list }: { line: string, list: Design[] }) {
