@@ -7,7 +7,7 @@ npx esbuild demo/app.tsx --bundle --minify --format=iife --outfile=demo/dist/app
 {
   printf '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Perfirma demo</title>\n<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">\n'
   printf '<meta name="claude:search" content="A clickable demo of Perfirma, a governance and controls platform. Follow one example control through its record, process flowchart, step-by-step workflow, IT system, AI use and each signed-off period. All data is made up.">\n<style>'
-  cat src/app/globals.css demo/demo.css demo/home.css demo/doc.css demo/exec.css
+  cat src/app/globals.css demo/demo.css demo/home.css demo/doc.css demo/exec.css demo/flow.css
   printf '</style></head><body><div id="root"></div><script src="app.js"></script></body></html>\n'
 } > demo/dist/index.html
 cp demo/workflow.html demo/dist/workflow.html

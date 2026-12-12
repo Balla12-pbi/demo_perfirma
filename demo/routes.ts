@@ -6,6 +6,9 @@ export const PAGES = [
   { hash: 'governance', title: 'Governance Centre', first: '', second: '/governance' },
   { hash: 'documentation', title: 'Documentation Centre', first: '/my/controls', second: '/documentation' },
   { hash: 'control', title: 'The control', first: '/my/controls', second: '/controls' },
+  { hash: 'flowcharts', title: 'Flowchart inventory', first: '/my/flowcharts', second: '/flowcharts' },
+  { hash: 'flowchart-guide', title: 'How to create a flowchart', first: '/my/flowcharts', second: '/flowcharts' },
+  { hash: 'flowchart-builder', title: 'Flowchart builder', first: '/my/assistant', second: '/flowcharts' },
   { hash: 'flowchart', title: 'Its flowchart', first: '/my/flowcharts', second: '/flowcharts' },
   { hash: 'workflow', title: 'Its workflow', first: '/my/controls', second: '/controls' },
   { hash: 'landscape', title: 'Its system', first: '/my/it', second: '/it-systems' },
@@ -29,6 +32,7 @@ const MAP: [RegExp, Page][] = [
   [/^\/my\/execution\/example$/, 'run'],
   [/^\/my\/execution$/, 'periods'], [/^\/controls\/runs(\/.*)?$/, 'confirm'], [/^\/due$/, 'periods'], [/^\/execution$/, 'execution'],
   [/^\/workflow\/.+$/, 'workflow'],
+  [/^\/(my\/)?flowcharts$/, 'flowcharts'], [/^\/my\/assistant$/, 'flowchart-builder'],
   [/^\/(my\/)?flowcharts(\/.*)?$/, 'flowchart'],
   [/^\/my\/controls$/, 'control'], [/^\/controls(\/example|\/inventory)?$/, 'control'], [/^\/control\/.+$/, 'control'], [/^\/documentation(\/dashboard)?$/, 'documentation']
 ]

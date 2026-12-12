@@ -22,6 +22,7 @@ import { DocumentationHome } from './Documentation'
 import { GovernanceHome } from './Governance'
 import { ExecutionHome } from './Execution'
 import { ExecutionCentre } from './ExecutionCentre'
+import { FlowchartInventory, FlowchartGuide, FlowchartBuilder } from './Flowcharts'
 import { FIRST_LINE, SECOND_LINE, type Design } from './designs'
 
 const O = 'demo'
@@ -53,6 +54,9 @@ function View ({ page }: { page: Page }) {
     case 'ai': return <div className="stack"><ExampleLinks orgId={O} here="ai" /><KeyRecord orgId={O} type="ai-uses" d={EX_AI_RECORD} backHref="#start" backLabel="Start" example /></div>
     case 'periods': return <div className="stack"><ExecutionView orgId={O} example={{ data: EX_EXEC, today: EX_EXEC_TODAY, stepped: EX_EXEC_STEPPED } as any} /></div>
     case 'run': return <div className="fl"><ExampleRun orgId={O} /></div>
+    case 'flowcharts': return <FlowchartInventory />
+    case 'flowchart-guide': return <FlowchartGuide />
+    case 'flowchart-builder': return <FlowchartBuilder />
     case 'documentation': return <DocumentationHome />
     case 'governance': return <GovernanceHome />
     case 'execution': return <ExecutionCentre />
