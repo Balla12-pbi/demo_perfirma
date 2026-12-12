@@ -35,7 +35,7 @@ export const EX_LANES: ExLane[] = [
 export const EX_TALK: { by: string, team: string, at: string, text: string, done?: string }[] = [
   { by: 'Sam Ortiz', team: 'General ledger', at: '5 Oct', text: 'We post the correcting journal, not AR. Can that step move to our lane?', done: 'Alex Patel moved it, in version 2' },
   { by: 'Tom Hale', team: 'Financial control', at: '6 Oct', text: 'Please show the 1,000 threshold on the decision.', done: 'Alex Patel added it, in version 2' }]
-export const EX_FLOW = { ref: 'FC-014', title: 'Receivables reconciliation', status: 'draft', version: 2, process_id: 'ex', graph: EX_GRAPH }
+export const EX_FLOW = { ref: 'FC-019', title: 'Receivables reconciliation', status: 'draft', version: 2, process_id: 'ex', graph: EX_GRAPH }
 
 /** The control's record, complete, as its page shows it. */
 export const EX_RECORD = {
