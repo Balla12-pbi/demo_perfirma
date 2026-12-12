@@ -69,6 +69,22 @@ function layout (cfg: MapConfig) {
   return { pt, links }
 }
 
+// An icon for each highlight of an area, from what it names; a tick when nothing fits.
+const HL: [RegExp, string][] = [
+  [/matrix|inventory|dictionary|register/i, '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>'],
+  [/owner|people|user|who|preparer|reviewer|contact|team/i, '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8"/>'],
+  [/time|date|due|period|deadline|schedule|review cycle|history|version/i, '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'],
+  [/evidence|link|interface|connect/i, '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'],
+  [/chart|figure|dashboard|trend|kpi|number|effort|insight|stand/i, '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
+  [/ai\b|agent|model|assistant|bot/i, '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'],
+  [/data|dictionary|source|master/i, '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>'],
+  [/system|it\b|ipe|report|automated/i, '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],
+  [/flow|process|risk|point|workflow|step/i, '<rect x="3" y="3" width="8" height="5" rx="1"/><rect x="13" y="16" width="8" height="5" rx="1"/><path d="M7 8v4.5h10V16"/>'],
+  [/sign|approv|confirm/i, '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 20h6"/>'],
+  [/message|talk|consult|question|training|guide|communicat|email|notice/i, '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'],
+  [/log|record|inventory|matrix|list|document|kept|setting/i, '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>']]
+const hlIcon = (t: string) => HL.find(([r]) => r.test(t))?.[1] ?? '<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16 10"/>'
+
 export function CentreMap ({ cfg }: { cfg: MapConfig }) {
   const { pt, links } = layout(cfg)
   const AR = cfg.areas
@@ -81,7 +97,7 @@ export function CentreMap ({ cfg }: { cfg: MapConfig }) {
   const pick = (a: string) => { setHov(null); setSel(sel === a ? null : a) }
   const pills = hov === null ? [] : [links[hov]].map(l => ({ x: Math.min(91, Math.max(9, l.px)) + '%', y: l.py + '%', text: l.how, head: `${AR[l.from].name} ↔ ${AR[l.to].name}:` }))
   const ar = sel ? AR[sel] : null
-  const conns = sel ? links.filter(l => l.from === sel || l.to === sel).map(l => ({ o: l.from === sel ? l.to : l.from, how: l.how })) : []
+  const conns = sel ? links.filter(l => l.from === sel || l.to === sel).map(l => ({ o: l.from === sel ? l.to : l.from, how: l.how, arrow: l.from === sel ? '→' : '←' })) : []
   return <div className="dc">
     <section className="dc-head">
       <div className="dc-title"><span style={{ background: cfg.coreColor, boxShadow: `0 0 0 8px ${cfg.coreRing}` }}><Ic s={30} d={cfg.headIcon} /></span>
@@ -107,7 +123,7 @@ export function CentreMap ({ cfg }: { cfg: MapConfig }) {
         </div>
       </div>
 
-      <aside className="panel" aria-live="polite">
+      <aside className={'panel' + (ar ? ' wide' : '')} aria-live="polite">
         {!ar && <>
           <span className="lbl">Areas</span>
           {cfg.order.map(a => <button key={a} type="button" className="mbtn" onClick={() => pick(a)}>
@@ -115,21 +131,24 @@ export function CentreMap ({ cfg }: { cfg: MapConfig }) {
               <span><strong style={{ fontWeight: 600 }}>{AR[a].name}</strong><span style={{ display: 'block', fontSize: 12, color: '#66726F', marginTop: 2 }}>{AR[a].group}{AR[a].figure ? ` · ${AR[a].figure}` : ''}</span></span></span>
             <span aria-hidden="true" style={{ color: '#8A9592' }}>→</span></button>)}
         </>}
-        {ar && <>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span style={{ width: 44, height: 7, borderRadius: 4, background: ar.color }} /><span className="lbl" style={{ color: '#4F5B58' }}>{ar.group}</span></span>
-            <button type="button" className="ghost" onClick={() => setSel(null)}>All areas</button></div>
-          <h2 style={{ margin: 0, fontSize: 28, fontWeight: 600, lineHeight: 1.15, letterSpacing: '-.01em' }}>{ar.name}</h2>
-          <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.6, color: '#2A3634' }}>{ar.desc}</p>
-          <h3 className="lbl">{cfg.insideLabel}</h3>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>{ar.items.map(m => <span key={m} className="item">{m}</span>)}</div>
-          {conns.length > 0 && <h3 className="lbl">Linked areas</h3>}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>{conns.map(c => <button key={c.o + c.how} type="button" className="mbtn" onClick={() => pick(c.o)}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span className="dot" style={{ background: AR[c.o].color }} />
-              <span><strong style={{ fontWeight: 600 }}>{AR[c.o].name}</strong><span style={{ display: 'block', fontSize: 13, color: '#4F5B58', marginTop: 2 }}>{c.how}</span></span></span>
-            <span aria-hidden="true" style={{ color: '#8A9592' }}>→</span></button>)}</div>
-          <button type="button" className="cta" style={{ background: ar.color }} onClick={() => open(ar.href, ar.name)}>Open {ar.name} →</button>
-        </>}
+        {ar && <div className="two">
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span style={{ width: 44, height: 5, borderRadius: 4, background: ar.color }} /><span className="lbl mono">{ar.group}</span></div>
+            <h2 className="h2">{ar.name}</h2>
+            <p className="ptxt">{ar.desc}</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <button type="button" className="cta" style={{ background: ar.color }} onClick={() => open(ar.href, ar.name)}>Open {ar.name} →</button>
+              <button type="button" className="ghost" onClick={() => setSel(null)}>Close</button>
+            </div>
+          </div>
+          <div>
+            <h3 className="lbl mono">Highlights</h3>
+            <div className="hl" style={{ ['--g' as any]: ar.color }}>{ar.items.map(m => <span key={m} className="hli"><span className="hlc"><Ic d={hlIcon(m)} /></span>{m}</span>)}</div>
+            {conns.length > 0 && <h3 className="lbl mono">Connects to</h3>}
+            {conns.map(c => <button key={c.o + c.how} type="button" className="flowrow" onClick={() => pick(c.o)}>
+              <span className="arr" style={{ color: AR[c.o].color }}>{c.arrow}</span><span><strong style={{ fontWeight: 600 }}>{AR[c.o].name}</strong> <span className="w">{c.how}</span></span></button>)}
+          </div>
+        </div>}
       </aside>
     </section>
   </div>
