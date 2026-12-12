@@ -2,6 +2,7 @@
 // memory, behind a client that answers the same calls as Supabase's. The platform's own pages and loaders run on it
 // unchanged. Nothing leaves the browser, and a reload starts again from the example.
 import org from '../fixture/org.json'
+import { here } from '../routes'
 import { EX_RUNS } from '../exampleRuns'
 const arNov = EX_RUNS.find(r => r.id === 'ex-AR-REC-01-2026-11')
 import { EX_STEPS } from '@/lib/domain/example'
@@ -24,6 +25,9 @@ const people: any[] = o.people.map((p: any) => ({ ...p, manager_employee_id: p.m
 const users = people.map(p => ({ user_id: p.id, email: p.email, full_name: p.full_name }))
 const who = (first: string) => users.find(u => u.full_name.startsWith(first + ' '))!.user_id
 export const ME = { id: who('Lee'), email: 'lee.carter@retail.example' }
+/** Who is signed in: Lee, or in the 1st line the person picked under "See it as" (Alex Patel to begin with), so the
+ * pages let you act as them: confirm a period, sign a lane, answer a question. */
+const signedIn = () => { const u = here.view === 'first' && here.as ? users.find(x => x.full_name === here.as) : null; return u ? { id: u.user_id, email: u.email } : ME }
 const role = (e: string) => e.startsWith('lee.') ? 'admin' : e.startsWith('maya.') || e.startsWith('tom.') ? 'second_line' : 'preparer'
 
 const threads = [
@@ -125,10 +129,67 @@ class Query {
   then (ok: (v: any) => any, bad?: (e: any) => any) { try { return Promise.resolve(this.run()).then(ok, bad) } catch (e) { return Promise.reject(e).then(ok, bad) } }
 }
 
+// The database functions the pages call to prepare and review a period, as the migrations define them (0012, 0023):
+// a preparer or reviewer named on the control, or compliance. The rest answer nothing.
+const fail = (message: string) => ({ data: null, error: { message, code: 'P0001' } })
+const steward = () => ['admin', 'second_line'].includes(T.memberships.find(m => m.user_id === signedIn().id)?.role)
+const named = (control: string, role: string) => T.control_people.some(p => p.control_id === control && p.role === role && p.person_id === signedIn().id)
+const mayPrepare = (control: string) => { const c = T.rcm_controls.find(x => x.id === control); if (!c) return false
+  const preparers = T.control_people.filter(p => p.control_id === control && p.role === 'preparer' && p.person_id)
+  return steward() || c.owner_person_id === signedIn().id || named(control, 'preparer') || (!c.owner_person_id && !preparers.length) }
+const mayReview = (control: string) => steward() || named(control, 'reviewer')
+async function rpc (fn: string, a: any) {
+  const now = new Date().toISOString(), uid = signedIn().id
+  const run = a.p_run ? T.control_runs.find(r => r.id === a.p_run) : null
+  if (fn === 'may_prepare') return { data: mayPrepare(a.p_control), error: null }
+  if (fn === 'may_review') return { data: mayReview(a.p_control), error: null }
+  if (fn === 'save_run_details' || fn === 'save_review_checklist') {
+    if (!run) return fail('No such run.')
+    if (fn === 'save_review_checklist') { run.review_checklist = a.p_items; return { data: null, error: null } }
+    if (!mayPrepare(run.control_id)) return fail('Only the preparer, or compliance, can work on this run.')
+    if (run.status !== 'open') return fail('This run has been signed. Send it back to change it.')
+    const url = (a.p_evidence_url ?? '').trim(); if (url && !/^https?:\/\//i.test(url)) return fail('The link to the evidence starts with https://.')
+    Object.assign(run, { checklist: a.p_checklist ?? [], preparer_note: (a.p_note ?? '').trim() || null, evidence_url: url || null, no_change: a.p_no_change, took: a.p_took, took_minutes: a.p_took_minutes, task_times: a.p_task_times ?? [] })
+    return { data: null, error: null }
+  }
+  if (fn === 'sign_run') {
+    if (!run) return fail('No such run.')
+    const note = (a.p_note ?? '').trim()
+    if (a.p_action === 'prepare') {
+      if (!mayPrepare(run.control_id)) return fail('Only the preparer, or compliance, can sign this run.')
+      if (run.status !== 'open') return fail('This run is already signed.')
+      if (!run.evidence_url && !note && !(run.preparer_note ?? '').trim()) return fail('Add the link to the evidence, or a note saying why there is none this period.')
+      Object.assign(run, { status: 'prepared', prepared_by: uid, prepared_at: now, preparer_note: note || run.preparer_note, review_note: null })
+    } else if (a.p_action === 'review' || a.p_action === 'send_back') {
+      if (!mayReview(run.control_id)) return fail('Only a named reviewer, or compliance, can review this run.')
+      if (run.status !== 'prepared') return fail('The preparer signs first.')
+      if (a.p_action === 'send_back') { if (!note) return fail('Say why it is being sent back.'); Object.assign(run, { status: 'open', prepared_by: null, prepared_at: null, review_note: note }) }
+      else if (run.prepared_by === uid) return fail('You prepared this, so somebody else must review it.')
+      else Object.assign(run, { status: 'reviewed', reviewed_by: uid, reviewed_at: now, review_note: note || null, sod_waived: false })
+    } else return fail('Unknown action.')
+    noteWrite(); return { data: null, error: null }
+  }
+  if (fn === 'confirm_control' || fn === 'dispute_control_owner') {
+    const c = T.rcm_controls.find(x => x.id === a.p_control); if (!c) return fail('No such record.')
+    if (c.owner_person_id && c.owner_person_id !== uid && !steward()) return fail('Only the control owner, or compliance on their behalf, can do this.')
+    if (fn === 'dispute_control_owner') Object.assign(c, { ownership_disputed_at: now, confirmed_at: null, confirmed_by: null })
+    else Object.assign(c, { ...(a.p_values ?? {}), ownership_disputed_at: null, confirmed_at: now, confirmed_by: uid })
+    noteWrite(); return { data: null, error: null }
+  }
+  if (fn === 'open_thread' || fn === 'open_consultation') {
+    const id = crypto.randomUUID(), ref = 'MSG-' + String(T.threads.length + 1).padStart(4, '0')
+    T.threads.push({ id, org_id: ORG_ID, ref, kind: fn === 'open_consultation' ? 'consultation' : 'question', about_kind: a.p_about_kind ?? a.p_kind, topic: a.p_topic ?? null, about_id: a.p_about ?? null, control_id: a.p_kind === 'control' ? a.p_about : null,
+      subject: a.p_subject, asked_person_id: a.p_asked ?? null, status: 'open', urgent: !!a.p_urgent, created_by: uid, created_at: now, closed_at: null })
+    T.thread_posts.push({ id: crypto.randomUUID(), org_id: ORG_ID, thread_id: id, body: a.p_body ?? '', author_id: uid, created_at: now })
+    noteWrite(); return { data: id, error: null }
+  }
+  return { data: null, error: null }
+}
+
 export const client = {
   from: (t: string) => new Query(t),
-  rpc: async (_fn: string, _args?: any) => ({ data: null, error: null }),
-  auth: { getUser: async () => ({ data: { user: ME }, error: null }), getSession: async () => ({ data: { session: null }, error: null }), signOut: async () => ({ error: null }) },
+  rpc: async (fn: string, args?: any) => rpc(fn, args ?? {}),
+  auth: { getUser: async () => ({ data: { user: signedIn() }, error: null }), getSession: async () => ({ data: { session: null }, error: null }), signOut: async () => ({ error: null }) },
   storage: { from: () => ({ createSignedUrl: async () => ({ data: null, error: { message: 'No files in the demo.' } }), upload: async () => ({ data: null, error: { message: 'No files in the demo.' } }), remove: async () => ({ data: null, error: null }) }) }
 }
 export async function createClient () { return client as any }

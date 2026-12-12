@@ -16,3 +16,9 @@ Pages the demo has not drawn itself (the Governance Centre's areas, Analytics & 
 - `real.tsx` maps app paths (`#/monitoring`) to the pages, awaits them, and resolves any async components inside, as the server would.
 
 Anything a person changes is kept until the page reloads, and a note says nothing is saved.
+
+## The 1st line view
+
+Switching the View to "1st line · Control owner" signs you in as Alex Patel, who prepares AR-REC-01; "See it as" signs you in as anyone else in the example, and "Back to my view" returns to Lee Carter. The 1st line's pages are the platform's own: the home dashboard, My controls, Flowcharts, Build with the assistant, Confirm controls, IT systems, reports and AI agents, Tasks and GuideMate. AR-REC-01, FC-019, the ERP and AI-003 open the demo's worked example pages; every other record opens its own page.
+
+`backend/db.ts` answers the database functions these pages call to act: who may prepare or review a control, saving and signing a period (prepare, review, send back), confirming a control and asking a question. So Alex can confirm December's AR-REC-01 and Tom Hale can then sign it off, for the visit.

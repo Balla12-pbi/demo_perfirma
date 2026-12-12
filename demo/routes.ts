@@ -1,5 +1,6 @@
 // The demo's pages, as plain #names; which app paths lead to each; and, so the platform's own navigation
 // can show where you are, the app path each page stands for in the 1st line and the 2nd line view.
+import org from './fixture/org.json'
 export type View = 'first' | 'second'
 export const PAGES = [
   { hash: 'start', title: 'Start here', first: '', second: '' },
@@ -24,24 +25,29 @@ export const PAGES = [
 ] as const
 export type Page = typeof PAGES[number]['hash']
 
+// The example's worked records (AR-REC-01, its flowchart, the ERP, AI-003) open the demo's own pages for them.
+const ID: Record<string, string> = (org as any).uid
 // Most specific first. A path with no page here shows "That page isn't part of the demo".
 const MAP: [RegExp, Page][] = [
   [/^$/, 'start'], [/^\/governance$/, 'governance'],
-  [/^\/it-systems\/example\/erp$/, 'erp'], [/^\/my\/it\/reports$/, 'erp'],
-  [/^\/my\/it\/ai$/, 'ai'], [/^\/ai-in-controls(\/.*)?$/, 'ai'],
-  [/^\/my\/it$/, 'landscape'], [/^\/it-systems(\/example|\/systems)?$/, 'landscape'],
+  [/^\/it-systems\/example\/erp$/, 'erp'], [new RegExp('^/it-systems/' + ID['SYS-ERP'] + '$'), 'erp'],
+  [/^\/ai-in-controls(\/example)?$/, 'ai'], [new RegExp('^/ai-in-controls/' + ID['AI-003'] + '$'), 'ai'],
+  [/^\/it-systems(\/example|\/systems)?$/, 'landscape'],
   [/^\/my\/execution\/example$/, 'run'],
-  [/^\/my\/execution$/, 'periods'], [/^\/controls\/runs(\/.*)?$/, 'confirm'], [/^\/due$/, 'periods'], [/^\/execution$/, 'execution'], [/^\/execution\/dashboard$/, 'exec-dashboard'],
-  [/^\/workflow\/.+$/, 'workflow'],
-  [/^\/(my\/)?flowcharts$/, 'flowcharts'], [/^\/my\/assistant$/, 'flowchart-builder'],
-  [/^\/(my\/)?flowcharts(\/.*)?$/, 'flowchart'],
-  [/^\/my\/controls$/, 'control'], [/^\/controls(\/example|\/inventory)?$/, 'control'], [/^\/control\/.+$/, 'control'], [/^\/documentation(\/dashboard)?$/, 'documentation']
+  [/^\/controls\/runs(\/(?![0-9a-f-]{36}$)[^/]+)?$/, 'confirm'], [/^\/due$/, 'periods'], [/^\/execution$/, 'execution'], [/^\/execution\/dashboard$/, 'exec-dashboard'],
+  [/^\/workflow\/(?![0-9a-f-]{36}$)[^/]+$/, 'workflow'], [new RegExp('^/workflow/' + ID['AR-REC-01'] + '$'), 'workflow'],
+  [/^\/flowcharts$/, 'flowcharts'],
+  [/^\/flowcharts(\/.*)?$/, 'flowchart'], [new RegExp('^/chart/' + ID['FC-019'] + '$'), 'flowchart'],
+  [/^\/controls(\/example|\/inventory)?$/, 'control'], [new RegExp('^/control/' + ID['AR-REC-01'] + '$'), 'control'], [/^\/control\/(?![0-9a-f-]{36}$)[^/]+$/, 'control'],
+  [/^\/documentation(\/dashboard)?$/, 'documentation']
 ]
 /** The platform's own pages the demo runs as they are, on the example company (real.tsx). Checked after MAP, so a
  * page drawn for the demo wins. Their hash is the app path itself: #/monitoring. */
 export const REAL: RegExp[] = [/^\/governance\/dashboard$/, /^\/monitoring$/, /^\/master_data$/, /^\/access$/, /^\/communication$/, /^\/consultation$/,
   /^\/guide(\/.*)?$/, /^\/logs$/, /^\/settings$/, /^\/analytics(\/[a-z]+)?$/, /^\/data$/, /^\/it-dependencies(\/[a-z-]+)?$/, /^\/my\/tasks$/, /^\/tasks$/, /^\/setup$/,
-  /^\/execution\/dashboard\/mine$/]
+  /^\/execution\/dashboard\/mine$/,
+  /^\/my\/(controls|flowcharts|assistant|execution|it)$/, /^\/my\/it\/[a-z-]+$/, /^\/control\/[0-9a-f-]{36}(\/confirm)?$/, /^\/workflow\/[0-9a-f-]{36}$/,
+  /^\/chart\/[0-9a-f-]{36}$/, /^\/it-systems\/[0-9a-f-]{36}$/, /^\/ai-in-controls\/[0-9a-f-]{36}$/, /^\/it-dependencies\/[a-z-]+\/[0-9a-f-]{36}$/, /^\/controls\/runs\/[0-9a-f-]{36}$/]
 export function routeFor (href: string): { hash: string } | null {
   if (href.startsWith('#/')) return { hash: href.slice(1) }
   if (href.startsWith('#')) return PAGES.some(p => p.hash === href.slice(1)) ? { hash: href.slice(1) as Page } : null

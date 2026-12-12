@@ -14,7 +14,7 @@ import { EX_ERP, EX_ERP_RECORD, EX_INTERFACES, EX_SYSTEMS } from '@/lib/domain/e
 import { layout } from '@/lib/domain/systemRecord'
 import { EX_AI_RECORD } from '@/lib/domain/exampleAi'
 import { EX_EXEC, EX_EXEC_STEPPED, EX_EXEC_TODAY } from '@/lib/domain/exampleExecution'
-import { PAGES, here, type Page, type View } from './routes'
+import { PAGES, here, routeFor, type Page, type View } from './routes'
 import { Nav } from '@/components/Nav'
 import { Home } from './Home'
 import { DocumentationHome } from './Documentation'
@@ -27,6 +27,9 @@ import { RealPage } from './real'
 import { apiFetch } from './backend/api'
 
 const O = 'demo'
+/** An app path typed or linked as #/due opens the page the demo draws for it, as the menu's links do. */
+const settle = () => { const h = location.hash; if (!h.startsWith('#/')) return; const r = routeFor('/app/demo' + decodeURIComponent(h.slice(1))); if (r && !r.hash.startsWith('/')) history.replaceState(null, '', '#' + r.hash) }
+settle()
 const read = (): Page => { const h = location.hash.slice(1); return (PAGES.some(p => p.hash === h) ? h : 'start') as Page }
 /** An app path in the hash (#/monitoring) runs the platform's own page. */
 const readPath = () => location.hash.startsWith('#/') ? decodeURIComponent(location.hash.slice(1)) : null
@@ -87,13 +90,14 @@ function App () {
   here.view = view; here.page = page; here.path = path ? path.split('?')[0] : null
   here.as = PEOPLE.find(p => p.id === as)?.name ?? null
   useEffect(() => {
-    const on = () => { setPage(read()); setPath(readPath()); scrollTo(0, 0) }
+    const on = () => { settle(); setPage(read()); setPath(readPath()); scrollTo(0, 0) }
     const m = (e: any) => { setMiss(e.detail ?? 'That page isn’t part of the demo.'); setTimeout(() => setMiss(''), 2600) }
     addEventListener('hashchange', on); addEventListener('demo-miss', m)
     return () => { removeEventListener('hashchange', on); removeEventListener('demo-miss', m) }
   }, [])
   const home = () => { if (location.hash === '#start') setPage('start'); else location.hash = 'start' }
-  const pickView = (v: View) => { setView(v); store('view', v); if (v === 'second') { setAs(''); store('as', '') } home() }
+  // The 1st line opens as Alex Patel, who prepares AR-REC-01; "See it as" picks anyone else, or yourself.
+  const pickView = (v: View) => { setView(v); store('view', v); const to = v === 'second' ? '' : as || 'ap'; setAs(to); store('as', to); home() }
   const pickAs = (id: string) => { setAs(id); store('as', id); if (id) { setView('first'); store('view', 'first') } home() }
   const person = PEOPLE.find(p => p.id === as)
   const designs = PAGES.find(p => p.hash === (view === 'first' ? 'first-line' : 'second-line'))!
@@ -115,9 +119,11 @@ function App () {
       <div style={{ marginTop: 'auto', padding: '8px 10px' }}><button type="button" className="btn sm" onClick={() => dispatchEvent(new CustomEvent('demo-miss', { detail: 'There’s nothing to sign out of in the demo.' }))}>Sign out</button></div>
     </aside>
     <main className="main">
-      {person && view === 'first' && <div className="viewas-banner" role="status"><span>You are seeing what <b>{person.name}</b> sees. Anything you do still uses your own access.</span>
+      {person && view === 'first' && <div className="viewas-banner" role="status"><span>You are signed in as <b>{person.name}</b>, {person.team}. Anything you do lasts until the page reloads.</span>
         <button type="button" className="btn sm" onClick={() => pickAs('')}>Back to my view</button></div>}
-      {path ? <RealPage key={path + view + as} path={path} /> : <View key={page} page={page} />}
+      {path ? <RealPage key={path + view + as} path={path} />
+        // The 1st line's home is the platform's own: their controls, their week and what is waiting on them.
+        : view === 'first' && page === 'start' ? <RealPage key={'home' + as} path='' /> : <View key={page} page={page} />}
     </main>
     {miss && <div role="status" className="demo-toast">{miss}</div>}
   </div>

@@ -34,9 +34,26 @@ import MyTasks from '@/app/app/[orgId]/my/tasks/page'
 import Tasks from '@/app/app/[orgId]/tasks/page'
 import Setup from '@/app/app/[orgId]/setup/page'
 import ExecDashboard from '@/app/app/[orgId]/execution/dashboard/page'
+// The first line's own pages, and the records they open.
+import MyControls from '@/app/app/[orgId]/my/controls/page'
+import MyFlowcharts from '@/app/app/[orgId]/my/flowcharts/page'
+import MyAssistant from '@/app/app/[orgId]/my/assistant/page'
+import MyExecution from '@/app/app/[orgId]/my/execution/page'
+import MyIt from '@/app/app/[orgId]/my/it/page'
+import MyItTab from '@/app/app/[orgId]/my/it/[tab]/page'
+import ControlPage from '@/app/app/[orgId]/control/[controlId]/page'
+import ConfirmControl from '@/app/app/[orgId]/control/[controlId]/confirm/page'
+import WorkflowPage from '@/app/app/[orgId]/workflow/[controlId]/page'
+import ChartPage from '@/app/app/[orgId]/chart/[id]/page'
+import SystemPage from '@/app/app/[orgId]/it-systems/[id]/page'
+import AiUsePage from '@/app/app/[orgId]/ai-in-controls/[id]/page'
+import HomePage from '@/app/app/[orgId]/page'
+import RunPage from '@/app/app/[orgId]/controls/runs/[runId]/page'
+import DependencyPage from '@/app/app/[orgId]/it-dependencies/[type]/[id]/page'
 
 type Page = (p: { params: Promise<any>, searchParams: Promise<any> }) => Promise<ReactNode> | ReactNode
 const PAGES: [RegExp, Page, (m: RegExpMatchArray) => Record<string, string>, Record<string, string>?][] = [
+  [/^$/, HomePage as Page, () => ({})],
   [/^\/governance\/dashboard$/, GovDashboard as Page, () => ({})], [/^\/monitoring$/, Monitoring as Page, () => ({})],
   [/^\/master_data$/, MasterData as Page, () => ({})], [/^\/access$/, Access as Page, () => ({})], [/^\/communication$/, Communication as Page, () => ({})],
   [/^\/consultation$/, Consultation as Page, () => ({})], [/^\/guide$/, GuideHome as Page, () => ({})], [/^\/guide\/manage$/, GuideManage as Page, () => ({})],
@@ -49,7 +66,14 @@ const PAGES: [RegExp, Page, (m: RegExpMatchArray) => Record<string, string>, Rec
   [/^\/analytics\/performance$/, AnPerformance as Page, () => ({})], [/^\/data$/, DataPage as Page, () => ({})],
   [/^\/it-dependencies$/, Dependencies as Page, () => ({})], [/^\/it-dependencies\/([a-z-]+)$/, DependencyType as Page, m => ({ type: m[1] })],
   [/^\/my\/tasks$/, MyTasks as Page, () => ({})], [/^\/tasks$/, Tasks as Page, () => ({})], [/^\/setup$/, Setup as Page, () => ({})],
-  [/^\/execution\/dashboard\/mine$/, ExecDashboard as Page, () => ({}), { mine: '1' }]
+  [/^\/execution\/dashboard\/mine$/, ExecDashboard as Page, () => ({}), { mine: '1' }],
+  [/^\/my\/controls$/, MyControls as Page, () => ({})], [/^\/my\/flowcharts$/, MyFlowcharts as Page, () => ({})], [/^\/my\/assistant$/, MyAssistant as Page, () => ({})],
+  [/^\/my\/execution$/, MyExecution as Page, () => ({})], [/^\/my\/it$/, MyIt as Page, () => ({})], [/^\/my\/it\/([a-z-]+)$/, MyItTab as Page, m => ({ tab: m[1] })],
+  [/^\/control\/([0-9a-f-]{36})$/, ControlPage as Page, m => ({ controlId: m[1] })], [/^\/control\/([0-9a-f-]{36})\/confirm$/, ConfirmControl as Page, m => ({ controlId: m[1] })],
+  [/^\/workflow\/([0-9a-f-]{36})$/, WorkflowPage as Page, m => ({ controlId: m[1] })], [/^\/chart\/([0-9a-f-]{36})$/, ChartPage as Page, m => ({ id: m[1] })],
+  [/^\/it-systems\/([0-9a-f-]{36})$/, SystemPage as Page, m => ({ id: m[1] })], [/^\/ai-in-controls\/([0-9a-f-]{36})$/, AiUsePage as Page, m => ({ id: m[1] })],
+  [/^\/it-dependencies\/([a-z-]+)\/([0-9a-f-]{36})$/, DependencyPage as Page, m => ({ type: m[1], id: m[2] })],
+  [/^\/controls\/runs\/([0-9a-f-]{36})$/, RunPage as Page, m => ({ runId: m[1] })]
 ]
 
 /** What the server does before the page reaches the browser: every async component in the tree is awaited and
