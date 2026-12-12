@@ -1,5 +1,6 @@
 // The three flowchart pages, from their designs: the flowchart inventory, the guide to creating a flowchart, and
-// the builder (an example of creating one with the review assistant). Illustrative data; nothing is saved or sent.
+// the builder (an example of creating one with the review assistant). All on the example company: FC-019, the
+// flowchart of AR-REC-01, and the records it links to. Nothing is saved or sent.
 import { useState, type FormEvent, type ReactNode } from 'react'
 
 const Spark = ({ s = 16 }: { s?: number }) => <svg className="ic" width={s} height={s} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /></svg>
@@ -10,7 +11,7 @@ const Badge = ({ children, size = 58 }: { children: ReactNode, size?: number }) 
 
 /* ---------------- Flowchart inventory ---------------- */
 const R = [
-  ['FC-019', 'Receivables reconciliation', 'Corporate', 'Group Functions', 'Group', 'Global', 'Multiple', 'Order to cash', 'Trade receivables', 'Accounts receivable', 'Alex Patel', 'v0.2', 'Draft']
+  ['FC-019', 'Receivables reconciliation', 'Group', 'Group functions', 'Example Retail Group plc', 'Europe', 'Multiple', 'Order to cash', 'Trade receivables', 'Accounts receivable', 'Alex Patel', 'v0.2', 'Draft']
 ]
 const KEYS = ['seg', 'bu', 'ent', 'reg', 'cty', 'proc', 'fsli', 'team', 'owner'] as const
 type K = typeof KEYS[number]
@@ -85,12 +86,12 @@ export function FlowchartInventory () {
         <form className="ask" onSubmit={ask} aria-label="Ask the inventory">
           <span style={{ color: '#2E7A6E', flex: 'none', display: 'flex' }}><Spark s={20} /></span>
           <label htmlFor="fq" style={hide}>What flowchart are you looking for?</label>
-          <input id="fq" name="q" className="askin" type="text" placeholder="What are you looking for? e.g. payroll flowcharts in the US" />
+          <input id="fq" name="q" className="askin" type="text" placeholder="What are you looking for? e.g. order to cash flowcharts" />
           <button type="submit" className="askbtn">Ask <svg className="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
         </form>
         {reply && <div className="reply" aria-live="polite"><span className="rbot"><Spark /></span><span>{reply}</span></div>}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {['Payroll flowcharts in the US', 'P2P in France', 'Flowcharts owned by Claire Martin', 'Everything for the SSC team'].map(t => <button key={t} type="button" className="sugg" onClick={() => run(t)}>{t}</button>)}
+          {['Order to cash flowcharts', 'Flowcharts owned by Alex Patel', 'Trade receivables', 'Everything for Accounts receivable'].map(t => <button key={t} type="button" className="sugg" onClick={() => run(t)}>{t}</button>)}
         </div>
       </div>
     </section>
@@ -178,9 +179,9 @@ const SUBS = [
   { l: 'b', t: 'Teams', d: 'Map each step to the team that performs it, such as Controllership, SSC, HR or Legal.', c: '#4F5B58', tint: '#EEF2F1', k: '#2A3634', creates: '' },
   { l: 'c', t: 'Risks', d: 'Identify the risks at each step and map them to the risks in the RCM.', c: '#9B3B2E', tint: '#FBEAE7', k: '#9B3B2E', creates: '' },
   { l: 'd', t: 'Controls', d: 'Identify each control and map it to a control in the RCM.', c: '#2D5F8A', tint: '#E1EAF3', k: '#2D5F8A', creates: '' },
-  { l: 'e', t: 'IT dependencies', d: 'In each control, identify the IT dependencies (reports, automated controls, BOTs) and map them to the control.', c: '#4E6683', tint: '#E4E9EF', k: '#3C5270', creates: 'Creates a draft in the IT dependencies inventory · e.g. ITD-0123' },
-  { l: 'f', t: 'AI use', d: 'Identify any use of AI in the process and its controls: prompts, LLMs, agents and similar.', c: '#6F5A9E', tint: '#ECE8F4', k: '#5B4887', creates: 'Creates a draft in the AI in controls inventory · e.g. AI-0045' },
-  { l: 'g', t: 'IT systems', d: 'Identify the IT systems behind the IT dependencies and AI uses. Each system must be mapped to at least one of them.', c: '#3F6C9E', tint: '#E4ECF6', k: '#335A85', creates: 'Creates a draft in the IT systems inventory · e.g. SYS-0078' }
+  { l: 'e', t: 'IT dependencies', d: 'In each control, identify the IT dependencies (reports, automated controls, BOTs) and map them to the control.', c: '#4E6683', tint: '#E4E9EF', k: '#3C5270', creates: 'Creates a draft in the IT dependencies inventory · e.g. RPT-014' },
+  { l: 'f', t: 'AI use', d: 'Identify any use of AI in the process and its controls: prompts, LLMs, agents and similar.', c: '#6F5A9E', tint: '#ECE8F4', k: '#5B4887', creates: 'Creates a draft in the AI in controls inventory · e.g. AI-003' },
+  { l: 'g', t: 'IT systems', d: 'Identify the IT systems behind the IT dependencies and AI uses. Each system must be mapped to at least one of them.', c: '#3F6C9E', tint: '#E4ECF6', k: '#335A85', creates: 'Creates a draft in the IT systems inventory · e.g. SYS-REC' }
 ]
 const CHECKS = [
   'All sensitive data has been removed from the sources.',
@@ -283,41 +284,43 @@ export function FlowchartGuide () {
 type Opt = { l: string, r: string, f?: Record<string, any> }
 type Q = { grp: string, focus: string, park: string, short: string, text: string, src: string, skipIf?: string, opts: Opt[] }
 const GC: Record<string, string> = { Understanding: '#22604F', Anomaly: '#B5501A', 'Inventory record': '#5B4887' }
+// The review of FC-019, the flowchart of AR-REC-01, drafted from the example company's documents: its teams, people
+// and records are the example's (fixture/org.json), and every record the draft needs is already in an inventory.
 const RV: Record<string, { name: string, scope: string }> = {
-  sales: { name: 'Sales operations lead', scope: 'Order entry steps and the overall flow' },
-  credit: { name: 'Credit control manager', scope: 'Credit decision, OTC-02, R-OTC-02' },
-  fin: { name: 'Finance lead', scope: 'Invoicing, OTC-01, R-OTC-01' },
-  it: { name: 'IT system owner', scope: 'IT dependencies, interfaces and systems' },
-  ai: { name: 'AI owner', scope: 'AI use in the credit review' },
-  gov: { name: 'Governance', scope: 'Final sign-off' }
+  gl: { name: 'General ledger lead', scope: 'Sam Ortiz · the GL balance and the correcting journal' },
+  ar: { name: 'AR lead', scope: 'Alex Patel · the comparison, AR-REC-01 and R-AR-01' },
+  fc: { name: 'Financial control manager', scope: 'Tom Hale · the review and approval' },
+  it: { name: 'ERP application owner', scope: 'Dana Brooks · reports, interfaces and systems' },
+  ai: { name: 'AI owner', scope: 'Alex Patel · AI-003 in the comparison' },
+  gov: { name: 'Governance', scope: 'Lee Carter · final sign-off' }
 }
 const QS: Q[] = [
-  { grp: 'Understanding', focus: 'all', park: 'sales', short: 'Do the 5 steps and 3 teams match how the process runs?', text: 'I found 5 steps across 3 teams: Sales operations, Credit control and Finance. Does this match how the process runs today?', src: 'All 3 documents',
+  { grp: 'Understanding', focus: 'all', park: 'ar', short: 'Do the steps and 3 teams match how the reconciliation runs?', text: 'I found the steps across 3 teams: General ledger, Accounts receivable and Financial control. Does this match how the reconciliation runs today?', src: 'All 3 documents',
     opts: [{ l: 'Yes, that’s right', r: 'Great, let’s look at the details.' }, { l: 'A step is missing', r: 'Noted. You can add it on the chart; I’ll flag it for the reviewers.' }] },
-  { grp: 'Understanding', focus: 'inv', park: 'fin', short: 'Who raises the invoice: Finance or the SSC?', text: 'Who raises the invoice? The 2024 flowchart says Finance, but the narrative says the shared service centre (SSC).', src: 'OTC_flowchart_2024.vsdx p.1 · OTC_narrative_UK_2025.docx p.4',
-    opts: [{ l: 'Finance', r: 'Kept in the Finance lane.', f: { lane3: 'Finance' } }, { l: 'SSC', r: 'Moved to an SSC lane.', f: { lane3: 'SSC' } }] },
-  { grp: 'Anomaly', focus: 'otc01', park: 'fin', short: 'Which risk does OTC-01 address? (R-OTC-01 suggested)', text: 'Control OTC-01 isn’t linked to any risk, and every control must address at least one. The RCM suggests R-OTC-01 · Revenue recorded in the wrong period. Shall I map it?', src: 'RCM · Order to cash · UK',
-    opts: [{ l: 'Map R-OTC-01', r: 'Done. R-OTC-01 is now on the chart.', f: { risk: true } }, { l: 'I’ll choose another risk', r: 'OK. OTC-01 stays flagged until a risk is linked.' }] },
-  { grp: 'Anomaly', focus: 'dia', park: 'credit', short: 'Do orders over the credit limit need a No path (blocked for review)?', text: '“Within the credit limit?” only continues on Yes. The SOP says orders over the limit are blocked for credit review. Shall I add the No path?', src: 'Credit_control_SOP_v4.pdf p.3',
-    opts: [{ l: 'Add the No path', r: 'Added “Order blocked for credit review”.', f: { no: true } }, { l: 'Not needed', r: 'OK, I’ve recorded why for the reviewers.', f: { noSkip: true } }] },
-  { grp: 'Anomaly', focus: 'intf', park: 'it', short: 'Does OTC-01 rely on the ERP to bank receipts feed?', text: 'The “ERP to bank receipts feed” interface isn’t linked to a control. Does OTC-01 rely on it?', src: 'OTC_narrative_UK_2025.docx p.5',
-    opts: [{ l: 'Yes, link to OTC-01', r: 'Linked to OTC-01.', f: { link: true } }, { l: 'No, remove it', r: 'Removed from the flowchart.', f: { rmIntf: true } }] },
-  { grp: 'Inventory record', focus: 'rep', park: 'it', short: 'Is the credit limit report the existing ITD-0087?', text: 'OTC-02 relies on the credit limit report (REP-CREDIT). It is already in the IT dependencies inventory as ITD-0087 · Report (IPE) · SAP S/4HANA, so nothing new needs to be created. Shall I link OTC-02 to it?', src: 'Matched: IT dependencies inventory · ITD-0087',
-    opts: [{ l: 'Link to ITD-0087', r: 'OTC-02 linked to the existing ITD-0087. No new record created.', f: { itd87: true } }, { l: 'It’s a different report', r: 'Noted. I’ve flagged it so a new record can be created after review.', f: { repNew: true } }] },
-  { grp: 'Inventory record', focus: 'otc02', park: 'credit', short: 'Is the automatic credit block an automated control (ITD-0125)?', text: 'SAP blocks orders over the limit automatically. That’s an automated control OTC-02 relies on. Create it as ITD-0125 · Automated control?', src: 'OTC_narrative_UK_2025.docx p.3',
-    opts: [{ l: 'Create ITD-0125', r: 'Draft ITD-0125 created and linked to OTC-02.', f: { itd125: true } }, { l: 'Skip', r: 'Skipped.' }] },
-  { grp: 'Inventory record', focus: 'ai', park: 'ai', short: 'Is the LLM prompt still used in OTC-02 (AI-0046)?', text: 'Credit analysts use an LLM prompt to summarise customer financials before deciding. That’s AI used in OTC-02. Record it as AI-0046?', src: 'Credit_control_SOP_v4.pdf p.5',
-    opts: [{ l: 'Create AI-0046', r: 'Draft AI-0046 created.', f: { ai46: true } }, { l: 'It’s no longer used', r: 'Removed from the flowchart.', f: { noAi: true } }] },
-  { grp: 'Inventory record', focus: 'ai', park: 'it', short: 'Should the Enterprise LLM assistant be recorded as SYS-0079?', text: 'The prompt runs on the Enterprise LLM assistant, which isn’t in the IT systems inventory. Create it as SYS-0079 and link it to AI-0046?', src: 'Credit_control_SOP_v4.pdf p.5', skipIf: 'noAi',
-    opts: [{ l: 'Create SYS-0079', r: 'Draft SYS-0079 created and linked to AI-0046.', f: { sys79: true } }, { l: 'Skip', r: 'Skipped.' }] }
+  { grp: 'Understanding', focus: 'inv', park: 'fc', short: 'Who reviews and approves: Tom Hale or Maya Reed?', text: 'Who reviews and approves the reconciliation? The 2024 flowchart says the Finance Controller, Maya Reed, but the narrative says the Financial control manager, Tom Hale.', src: 'AR_reconciliation_flowchart_2024.vsdx p.1 · AR_reconciliation_narrative_2025.docx p.3',
+    opts: [{ l: 'Tom Hale', r: 'Kept with Tom Hale in Financial control.' }, { l: 'Maya Reed', r: 'The review is now Maya Reed’s.', f: { maya: true } }] },
+  { grp: 'Anomaly', focus: 'ctl', park: 'ar', short: 'Which risk does AR-REC-01 address? (R-AR-01 suggested)', text: 'Control AR-REC-01 isn’t linked to any risk, and every control must address at least one. The RCM suggests R-AR-01 · Receivables misstated. Shall I map it?', src: 'RCM · Order to cash · Example Retail Group',
+    opts: [{ l: 'Map R-AR-01', r: 'Done. R-AR-01 is now on the chart.', f: { risk: true } }, { l: 'I’ll choose another risk', r: 'OK. AR-REC-01 stays flagged until a risk is linked.' }] },
+  { grp: 'Anomaly', focus: 'dia', park: 'ar', short: 'Do differences over 1,000 need a No path (find the cause)?', text: '“Agree within 1,000?” only continues on Yes. The narrative says any difference over 1,000 is investigated and corrected. Shall I add the No path?', src: 'AR_reconciliation_narrative_2025.docx p.2',
+    opts: [{ l: 'Add the No path', r: 'Added “Find the cause of the difference”.', f: { no: true } }, { l: 'Not needed', r: 'OK, I’ve recorded why for the reviewers.', f: { noSkip: true } }] },
+  { grp: 'Anomaly', focus: 'intf', park: 'it', short: 'Does AR-REC-01 rely on IF-010, balances to the reconciliation tool?', text: 'The interface IF-010 · Balances to the reconciliation tool isn’t linked to a control. Does AR-REC-01 rely on it?', src: 'AR_reconciliation_narrative_2025.docx p.4',
+    opts: [{ l: 'Yes, link to AR-REC-01', r: 'Linked to AR-REC-01.', f: { link: true } }, { l: 'No, remove it', r: 'Removed from the flowchart.', f: { rmIntf: true } }] },
+  { grp: 'Inventory record', focus: 'rep', park: 'ar', short: 'Is the aged debtors report the existing RPT-014?', text: 'AR-REC-01 relies on the aged debtors report. It is already in the IT dependencies inventory as RPT-014 · Key report (IPE) · ERP, so nothing new needs to be created. Shall I link AR-REC-01 to it?', src: 'Matched: IT dependencies inventory · RPT-014',
+    opts: [{ l: 'Link to RPT-014', r: 'AR-REC-01 linked to the existing RPT-014. No new record created.', f: { rpt14: true } }, { l: 'It’s a different report', r: 'Noted. I’ve flagged it so a new record can be created after review.', f: { rep14New: true } }] },
+  { grp: 'Inventory record', focus: 'gl', park: 'gl', short: 'Is the GL balance taken from the existing RPT-015?', text: 'General ledger provides the balance from the GL balance display. It is already in the inventory as RPT-015 · Key report · ERP. Shall I link AR-REC-01 to it?', src: 'Matched: IT dependencies inventory · RPT-015',
+    opts: [{ l: 'Link to RPT-015', r: 'AR-REC-01 linked to the existing RPT-015.', f: { rpt15: true } }, { l: 'It’s a different report', r: 'Noted. I’ve flagged it so a new record can be created after review.', f: { rep15New: true } }] },
+  { grp: 'Inventory record', focus: 'ai', park: 'ai', short: 'Is the difference explainer still used (AI-003)?', text: 'When the balances differ, the AR lead uses the difference explainer to suggest the likely cause, and checks it. It is already in the AI in controls inventory as AI-003. Shall I link it to AR-REC-01?', src: 'Matched: AI in controls inventory · AI-003',
+    opts: [{ l: 'Link AI-003', r: 'AI-003 linked to AR-REC-01.', f: { ai3: true } }, { l: 'It’s no longer used', r: 'Removed from the flowchart.', f: { noAi: true } }] },
+  { grp: 'Inventory record', focus: 'rec', park: 'it', short: 'Is the reconciliation kept in SYS-REC?', text: 'The reconciliation is prepared and reviewed in the reconciliation tool. It is already in the IT systems inventory as SYS-REC. Shall I link it to AR-REC-01?', src: 'Matched: IT systems inventory · SYS-REC',
+    opts: [{ l: 'Link SYS-REC', r: 'SYS-REC linked to AR-REC-01.', f: { rec: true } }, { l: 'Skip', r: 'Skipped.' }] }
 ]
-const LOOK: Record<string, [string, string]> = { inv: ['290px', '438px'], otc01: ['190px', '520px'], dia: ['330px', '196px'], intf: ['560px', '524px'], rep: ['440px', '322px'], otc02: ['190px', '322px'], ai: ['560px', '322px'] }
-const PM: Record<string, [string, string]> = { all: ['220px', '168px'], inv: ['290px', '438px'], otc01: ['190px', '520px'], dia: ['250px', '196px'], intf: ['560px', '524px'], rep: ['440px', '322px'], otc02: ['150px', '322px'], ai: ['560px', '322px'] }
+const LOOK: Record<string, [string, string]> = { inv: ['290px', '438px'], gl: ['670px', '38px'], dia: ['330px', '196px'], intf: ['560px', '524px'], rep: ['440px', '322px'], ctl: ['190px', '322px'], ai: ['560px', '322px'], rec: ['190px', '520px'] }
+const PM: Record<string, [string, string]> = { all: ['220px', '168px'], inv: ['290px', '438px'], gl: ['670px', '38px'], dia: ['250px', '196px'], intf: ['560px', '524px'], rep: ['440px', '322px'], ctl: ['150px', '322px'], ai: ['560px', '322px'], rec: ['190px', '520px'] }
 const REC = [
-  { qi: 5, existing: true, id: 'ITD-0087', name: 'Credit limit report (REP-CREDIT)', inv: 'IT dependencies', type: 'Report (IPE) · existing record', link: 'OTC-02 · SAP S/4HANA' },
-  { qi: 6, existing: false, id: 'ITD-0125', name: 'Automatic credit block', inv: 'IT dependencies', type: 'Automated control', link: 'OTC-02 · SAP S/4HANA' },
-  { qi: 7, existing: false, id: 'AI-0046', name: 'LLM prompt summarising customer financials', inv: 'AI in controls', type: 'Prompt (LLM)', link: 'OTC-02 · SYS-0079' },
-  { qi: 8, existing: false, id: 'SYS-0079', name: 'Enterprise LLM assistant', inv: 'IT systems', type: 'IT system', link: 'AI-0046' }
+  { qi: 5, flag: 'rpt14', id: 'RPT-014', name: 'Aged debtors (customer open items)', inv: 'IT dependencies', type: 'Key report (IPE) · existing record', link: 'AR-REC-01 · ERP' },
+  { qi: 6, flag: 'rpt15', id: 'RPT-015', name: 'GL balance display', inv: 'IT dependencies', type: 'Key report · existing record', link: 'AR-REC-01 · ERP' },
+  { qi: 7, flag: 'ai3', id: 'AI-003', name: 'Difference explainer', inv: 'AI in controls', type: 'Assisted step · existing record', link: 'AR-REC-01 · ERP' },
+  { qi: 8, flag: 'rec', id: 'SYS-REC', name: 'Reconciliation tool', inv: 'IT systems', type: 'IT system · existing record', link: 'AR-REC-01 · IF-010' }
 ]
 const Check = () => <svg className="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 const Bot = ({ children }: { children: ReactNode }) => <div className="bot"><span className="bav"><Spark /></span><div className="bub">{children}</div></div>
@@ -354,7 +357,7 @@ export function FlowchartBuilder () {
   const answer = (k: number | 'p') => () => { const n = ans.slice(); while (n.length < qi) n.push(-1); n.push(k); setAns(n) }
   const focus = (stage === 1 && cur) ? cur.focus : ''
   const hl = (base: string, key: string) => base + ' fxel' + (focus === key ? ' hl' : '')
-  const created = ['itd125', 'ai46', 'sys79'].filter(k => f[k]).length
+  const linked = REC.filter(r => f[r.flag]).length
   const key: Record<string, 'u' | 'a' | 'i'> = { Understanding: 'u', Anomaly: 'a', 'Inventory record': 'i' }
   const counts = { u: 0, a: 0, i: 0 }, totals = { u: 0, a: 0, i: 0 }
   QS.forEach((qq, i) => { const kk = key[qq.grp]; totals[kk]++; if (i < qi) counts[kk]++ })
@@ -366,35 +369,34 @@ export function FlowchartBuilder () {
   const invSum = REC.map(r => {
     const a = ans[r.qi]
     let s = 'Not decided', c = 'st grey'
-    if (a === 0) { s = r.existing ? 'Existing · linked' : 'Draft created'; c = 'st ok' } else if (a === 1 && r.existing) { s = 'Different report · new record to create'; c = 'st warn' } else if (a === 1) { s = r.qi === 7 ? 'Removed (no longer used)' : 'Not created'; c = 'st grey' } else if (a === 'p') { s = 'Pending: ' + RV[QS[r.qi].park].name; c = 'st info' } else if (r.qi === 8 && f.noAi) { s = 'Not needed'; c = 'st grey' }
+    if (a === 0) { s = 'Existing · linked'; c = 'st ok' } else if (a === 1 && r.qi < 7) { s = 'Different report · new record to create'; c = 'st warn' } else if (a === 1) { s = r.qi === 7 ? 'Removed (no longer used)' : 'Not linked'; c = 'st grey' } else if (a === 'p') { s = 'Pending: ' + RV[QS[r.qi].park].name; c = 'st info' }
     return { ...r, status: s, scls: c }
   })
   const changes: string[] = []
-  if (f.lane3 === 'SSC') changes.push('Invoicing moved to an SSC lane')
-  if (f.risk) changes.push('R-OTC-01 mapped to OTC-01')
-  if (f.no) changes.push('No path added: “Order blocked for credit review”')
+  if (f.maya) changes.push('Review and approval moved to Maya Reed')
+  if (f.risk) changes.push('R-AR-01 mapped to AR-REC-01')
+  if (f.no) changes.push('No path added: “Find the cause of the difference”')
   if (f.noSkip) changes.push('No path not needed: reason recorded for reviewers')
-  if (f.link) changes.push('ERP to bank receipts feed linked to OTC-01')
-  if (f.itd87) changes.push('OTC-02 linked to existing report ITD-0087')
-  if (f.rmIntf) changes.push('ERP to bank receipts feed removed')
-  if (f.noAi) changes.push('AI use removed from OTC-02')
+  if (f.link) changes.push('IF-010 linked to AR-REC-01')
+  if (f.rmIntf) changes.push('IF-010 removed')
+  if (f.noAi) changes.push('AI-003 removed from AR-REC-01')
   if (free) changes.push('Comment added for reviewers')
   const reviewers = Object.keys(RV).map(k => {
     const qs = parked.filter(p => p.key === k).map(p => p.short)
-    const name = k === 'fin' ? (f.lane3 === 'SSC' ? 'SSC lead' : 'Finance lead') : RV[k].name
-    return { k, name, scope: RV[k].scope, qs,
+    const scope = k === 'fc' && f.maya ? 'Maya Reed · the review and approval' : RV[k].scope
+    return { k, name: RV[k].name, scope, qs,
       status: k === 'gov' ? 'After all others' : (qs.length ? qs.length + ' question' + (qs.length === 1 ? '' : 's') + ' to answer before signing off' : 'Awaiting sign-off'),
       scls: 'st ' + (k === 'gov' ? 'grey' : (qs.length ? 'info' : 'warn')), bc: qs.length ? '#9DB0C6' : '#E8EDEB' }
   })
   const ver = f.no || f.risk || f.link ? 'v0.2' : 'v0.1'
   const show = { no: !!f.no, ghost: !f.no && !f.noSkip, r01: !!f.risk, intf: !f.rmIntf, ai: !f.noAi }
   const lbl = {
-    otc02: f.itd125 ? 'Key · ITD-0125' : 'Key',
-    rep: f.itd87 ? 'ITD-0087 · linked' : (f.repNew ? 'New record needed' : 'ITD-0087 · in inventory'),
-    aiId: f.ai46 ? 'AI-0046' : 'AI use',
-    ai: f.sys79 ? 'Draft · SYS-0079' : (f.ai46 ? 'Draft' : 'Not in inventory')
+    rep: f.rpt14 ? 'RPT-014 · linked' : (f.rep14New ? 'New record needed' : 'RPT-014 · in inventory'),
+    gl: f.rpt15 ? 'RPT-015 · linked' : (f.rep15New ? 'New record needed' : 'RPT-015 · in inventory'),
+    ai: f.ai3 ? 'AI-003 · linked' : 'AI-003 · in inventory',
+    rec: f.rec ? 'SYS-REC · linked' : 'SYS-REC · in inventory'
   }
-  const doneText = 'Thanks. The draft is updated: ' + (f.risk ? 'R-OTC-01 mapped, ' : '') + (f.no ? 'No path added, ' : '') + created + ' draft inventory record' + (created === 1 ? '' : 's') + ' created' + (parked.length ? ', and ' + parked.length + ' question' + (parked.length === 1 ? '' : 's') + ' parked for the relevant reviewers to answer before they sign off' : '') + '. It’s ready to send for sign-off.'
+  const doneText = 'Thanks. The draft is updated: ' + (f.risk ? 'R-AR-01 mapped, ' : '') + (f.no ? 'No path added, ' : '') + linked + ' existing inventory record' + (linked === 1 ? '' : 's') + ' linked, none new needed' + (parked.length ? ', and ' + parked.length + ' question' + (parked.length === 1 ? '' : 's') + ' parked for the relevant reviewers to answer before they sign off' : '') + '. It’s ready to send for sign-off.'
   const lname = (on: boolean) => 'lname' + (on ? ' hl' : '')
   const askFree = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); const t = ((e.currentTarget.elements as any).free as HTMLInputElement).value; if (t) setFree(t) }
 
@@ -403,7 +405,7 @@ export function FlowchartBuilder () {
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
         <Badge><Spark s={26} /></Badge>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-          <span className="mono" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', color: '#22604F' }}>NEW FLOWCHART · ORDER TO CASH · UK TRADING LTD</span>
+          <span className="mono" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', color: '#22604F' }}>NEW FLOWCHART · FC-019 · RECEIVABLES RECONCILIATION · EXAMPLE RETAIL GROUP</span>
           <h1 className="sg" style={{ margin: 0, fontSize: 'clamp(28px, 3.4vw, 40px)', lineHeight: 1.1, letterSpacing: '-0.02em', fontWeight: 600 }}>Flowchart builder</h1>
         </div>
       </div>
@@ -421,15 +423,15 @@ export function FlowchartBuilder () {
         <h2 className="sg" style={{ margin: 0, fontSize: 22, fontWeight: 600 }}>Upload your documents</h2>
         <div className="drop"><span className="fico" style={{ width: 52, height: 52 }}><svg className="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5" /><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg></span><strong style={{ fontSize: 16 }}>Drop narratives, SOPs and existing flowcharts here</strong><span style={{ fontSize: 13.5, color: '#4F5B58' }}>Word, PDF, Visio, PowerPoint or images · several files at once</span><button type="button" className="ghost">Browse files</button></div>
         <span className="lbl">3 files uploaded</span>
-        <div className="file"><span className="fico"><FileIcon /></span><span style={{ flex: 1, minWidth: 0 }}><strong style={{ fontSize: 14.5 }}>OTC_narrative_UK_2025.docx</strong><br /><span style={{ fontSize: 12.5, color: '#66726F' }}>Process narrative · 6 pages</span></span><span className="st ok">Cleared</span></div>
-        <div className="file"><span className="fico"><FileIcon /></span><span style={{ flex: 1, minWidth: 0 }}><strong style={{ fontSize: 14.5 }}>Credit_control_SOP_v4.pdf</strong><br /><span style={{ fontSize: 12.5, color: '#66726F' }}>Standard operating procedure · 9 pages</span></span><span className="st ok">Cleared</span></div>
-        <div className="file"><span className="fico"><FlowIcon s={18} /></span><span style={{ flex: 1, minWidth: 0 }}><strong style={{ fontSize: 14.5 }}>OTC_flowchart_2024.vsdx</strong><br /><span style={{ fontSize: 12.5, color: '#66726F' }}>Previous flowchart · 2 pages</span></span><span className="st ok">Cleared</span></div>
+        <div className="file"><span className="fico"><FileIcon /></span><span style={{ flex: 1, minWidth: 0 }}><strong style={{ fontSize: 14.5 }}>AR_reconciliation_narrative_2025.docx</strong><br /><span style={{ fontSize: 12.5, color: '#66726F' }}>Process narrative · 5 pages</span></span><span className="st ok">Cleared</span></div>
+        <div className="file"><span className="fico"><FileIcon /></span><span style={{ flex: 1, minWidth: 0 }}><strong style={{ fontSize: 14.5 }}>Month-end_close_SOP_v3.pdf</strong><br /><span style={{ fontSize: 12.5, color: '#66726F' }}>Standard operating procedure · 8 pages</span></span><span className="st ok">Cleared</span></div>
+        <div className="file"><span className="fico"><FlowIcon s={18} /></span><span style={{ flex: 1, minWidth: 0 }}><strong style={{ fontSize: 14.5 }}>AR_reconciliation_flowchart_2024.vsdx</strong><br /><span style={{ fontSize: 12.5, color: '#66726F' }}>Previous flowchart · 2 pages</span></span><span className="st ok">Cleared</span></div>
       </div>
       <div className="card" style={{ flex: '1 1 360px', minWidth: 0, padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
         <h2 className="sg" style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>Sensitive data check</h2>
         <p style={{ margin: 0, fontSize: 14, color: '#4F5B58', lineHeight: 1.5 }}>Each file is scanned before it is read. Findings are removed or masked before the draft is built.</p>
-        <div className="an"><span className="ano">✓</span><span style={{ fontSize: 14, lineHeight: 1.45 }}><strong>3 customer bank account numbers</strong><br /><span style={{ color: '#4F5B58' }}>Credit_control_SOP_v4.pdf · page 4 · masked</span></span></div>
-        <div className="an"><span className="ano">✓</span><span style={{ fontSize: 14, lineHeight: 1.45 }}><strong>Employee name with salary</strong><br /><span style={{ color: '#4F5B58' }}>OTC_narrative_UK_2025.docx · page 2 · replaced by role</span></span></div>
+        <div className="an"><span className="ano">✓</span><span style={{ fontSize: 14, lineHeight: 1.45 }}><strong>3 customer bank account numbers</strong><br /><span style={{ color: '#4F5B58' }}>Month-end_close_SOP_v3.pdf · page 4 · masked</span></span></div>
+        <div className="an"><span className="ano">✓</span><span style={{ fontSize: 14, lineHeight: 1.45 }}><strong>Employee name with salary</strong><br /><span style={{ color: '#4F5B58' }}>AR_reconciliation_narrative_2025.docx · page 2 · replaced by role</span></span></div>
         <div className="an"><span className="ano">✓</span><span style={{ fontSize: 14, lineHeight: 1.45 }}><strong>No credentials or personal IDs found</strong><br /><span style={{ color: '#4F5B58' }}>All 3 files</span></span></div>
         <button type="button" className="cta" onClick={() => setStage(1)}>Build the draft <span aria-hidden="true">→</span></button>
         <span style={{ fontSize: 12.5, color: '#66726F' }}>The assistant finds the steps, maps them to master data and creates the draft for you to review.</span>
@@ -447,9 +449,9 @@ export function FlowchartBuilder () {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, padding: '0 4px' }}><div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><h2 className="sg" style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>Draft flowchart</h2><span className="st grey mono">{ver} · Draft</span></div><span style={{ fontSize: 13, color: '#66726F' }}>Highlighted: where the current question applies</span></div>
           <div className="dwrap"><div className={'dg' + (focus && focus !== 'all' ? ' focus' : '')}>
             <div className="lane" style={{ top: 0 }} /><div className="lane alt" style={{ top: 200 }} /><div className="lane" style={{ top: 400 }} />
-            <div className={lname(focus === 'all')} style={{ top: 0 }}><strong>Sales operations</strong><span>Draft</span></div>
-            <div className={lname(focus === 'all')} style={{ top: 200, background: '#F6F8F7' }}><strong>Credit control</strong><span>Draft</span></div>
-            <div className={lname(focus === 'all' || focus === 'inv')} style={{ top: 400 }}><strong>{f.lane3 || 'Finance'}</strong><span>Draft</span></div>
+            <div className={lname(focus === 'all')} style={{ top: 0 }}><strong>General ledger</strong><span>Draft</span></div>
+            <div className={lname(focus === 'all')} style={{ top: 200, background: '#F6F8F7' }}><strong>Accounts receivable</strong><span>Draft</span></div>
+            <div className={lname(focus === 'all' || focus === 'inv')} style={{ top: 400 }}><strong>Financial control</strong><span>Draft</span></div>
             <svg className="dsvg fxel" viewBox="0 0 1000 600" aria-hidden="true">
               <defs><marker id="ah" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 L0 8 Z" fill="#7C8B88" /></marker></defs>
               <g fill="none" stroke="#7C8B88" strokeWidth="1.6">
@@ -467,26 +469,26 @@ export function FlowchartBuilder () {
             {focus === 'dia' && <span className="diahl" />}
             {show.no && <>
               <svg className="dsvg fxel" viewBox="0 0 1000 600" aria-hidden="true"><defs><marker id="ah2" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 L0 8 Z" fill="#7C8B88" /></marker></defs><path d="M520 285 H636" fill="none" stroke="#7C8B88" strokeWidth="1.6" markerEnd="url(#ah2)" /></svg>
-              <div className="task fxel" style={{ left: 640, top: 255, borderColor: '#2E7A6E' }}>Order blocked for credit review</div>
+              <div className="task fxel" style={{ left: 640, top: 255, borderColor: '#2E7A6E' }}>Find the cause of the difference</div>
               <span className="dl fxel" style={{ left: 562, top: 262 }}>No</span>
             </>}
             {show.ghost && <div className={hl('ghostbox', 'dia')}>Missing “No” path?</div>}
             <span className="evt fxel" style={{ left: 362, top: 62, border: '3px solid #2E7A6E', background: '#E9F5F0' }}><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="#1E6B4F" /></svg></span>
-            <span className="evl fxel" style={{ left: 290, top: 146 }}>Customer order received</span>
-            <span className="pill fxel" style={{ left: 690, top: 22 }}><svg className="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" /></svg>SAP S/4HANA</span>
-            <div className={hl('task', 'none')} style={{ left: 640, top: 70 }}>Enter the order in the ERP</div>
-            <div className={'dia fxel' + (focus === 'dia' || focus === 'otc02' ? ' hl' : '')}><i>Within the credit limit?</i></div>
-            <span className={hl('bdg', 'otc02')} style={{ left: 225, top: 352 }}><CtlIcon /><b>OTC-02</b><small>{lbl.otc02}</small></span>
-            <span className="bdg risk fxel" style={{ left: 305, top: 352 }}><RiskIcon /><b>R-OTC-02</b><small>Credit limit risk</small></span>
-            <span className={hl('bdg', 'rep')} style={{ left: 455, top: 352 }}><span className="bi rep"><svg className="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" /><path d="M10 17v-3M13 17v-5M16 17v-2" /></svg></span><b style={{ color: '#6B7A8C' }}>REP-CREDIT</b><small>{lbl.rep}</small></span>
-            {show.ai && <span className={hl('bdg new', 'ai')} style={{ left: 545, top: 352 }}><span className="bi aib"><Spark s={14} /></span><b>{lbl.aiId}</b><small>{lbl.ai}</small></span>}
+            <span className="evl fxel" style={{ left: 290, top: 146 }}>Ledgers closed, working day 2</span>
+            <span className="pill fxel" style={{ left: 690, top: 22 }}><svg className="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" /></svg>SYS-ERP · ERP</span>
+            <div className={hl('task', 'gl')} style={{ left: 640, top: 70 }}>Provide the GL balance</div>
+            <span className={hl('bdg', 'gl')} style={{ left: 660, top: 142 }}><span className="bi rep"><svg className="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" /><path d="M10 17v-3M13 17v-5M16 17v-2" /></svg></span><b style={{ color: '#6B7A8C' }}>RPT-015</b><small>{lbl.gl}</small></span>
+            <div className={'dia fxel' + (focus === 'dia' || focus === 'ctl' ? ' hl' : '')}><i>Agree within 1,000?</i></div>
+            <span className={hl('bdg', 'ctl')} style={{ left: 225, top: 352 }}><CtlIcon /><b>AR-REC-01</b><small>Key</small></span>
+            {show.r01 && <span className="bdg risk fxel" style={{ left: 305, top: 352 }}><RiskIcon /><b>R-AR-01</b><small>Receivables misstated</small></span>}
+            <span className={hl('bdg', 'rep')} style={{ left: 455, top: 352 }}><span className="bi rep"><svg className="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" /><path d="M10 17v-3M13 17v-5M16 17v-2" /></svg></span><b style={{ color: '#6B7A8C' }}>RPT-014</b><small>{lbl.rep}</small></span>
+            {show.ai && <span className={hl('bdg', 'ai')} style={{ left: 545, top: 352 }}><span className="bi aib"><Spark s={14} /></span><b>AI-003</b><small>{lbl.ai}</small></span>}
             <span className="dl fxel" style={{ left: 440, top: 410 }}>Yes</span>
-            <div className={hl('task', 'inv')} style={{ left: 260, top: 470 }}>Invoice raised and revenue recorded</div>
-            <span className={hl('bdg', 'otc01')} style={{ left: 255, top: 548 }}><CtlIcon /><b>OTC-01</b><small>Key</small></span>
-            {show.r01 && <span className="bdg risk fxel" style={{ left: 335, top: 548 }}><RiskIcon /><b>R-OTC-01</b><small>Revenue cut-off</small></span>}
-            {show.intf && <span className={hl('pill', 'intf')} style={{ left: 470, top: 556 }}><svg className="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3" /></svg>ERP to bank receipts feed</span>}
+            <div className={hl('task', 'inv')} style={{ left: 260, top: 470 }}>{f.maya ? 'Maya Reed reviews and approves' : 'Review and approve'}</div>
+            <span className={hl('pill', 'rec')} style={{ left: 255, top: 548 }}><svg className="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" /></svg>{lbl.rec}</span>
+            {show.intf && <span className={hl('pill', 'intf')} style={{ left: 470, top: 556 }}><svg className="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3" /></svg>IF-010 · Balances to the reconciliation tool</span>}
             <span className="evt fxel" style={{ left: 760, top: 462, border: '4px solid #4F5B58', background: '#FFFFFF' }}><span style={{ width: 22, height: 22, borderRadius: 4, background: '#4F5B58' }} /></span>
-            <span className="evl fxel" style={{ left: 690, top: 546 }}>Cash received and matched</span>
+            <span className="evl fxel" style={{ left: 690, top: 546 }}>Signed off by working day 5</span>
             {parkMarks.map((pm, i) => <span key={i} className="pmark" style={{ left: pm.x, top: pm.y }}>? {pm.team}</span>)}
             {lk && <span className="look" style={{ left: lk[0], top: lk[1] }}>LOOK HERE</span>}
           </div></div>
@@ -495,7 +497,7 @@ export function FlowchartBuilder () {
         <aside className="card chat" style={{ flex: '1 1 380px', minWidth: 0, padding: 18, gap: 10 }} aria-label="Review assistant">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, paddingBottom: 8, borderBottom: '1px solid #EEF2F1' }}><span className="bav"><Spark /></span><div style={{ flex: 1 }}><strong style={{ fontSize: 15 }}>Review assistant</strong><br /><span style={{ fontSize: 12.5, color: '#66726F' }}>{hasQ ? ('Question ' + (qi + 1) + ' of ' + QS.length + ' · ' + cur!.grp) : 'Review complete'}</span></div><button type="button" className="ghost" onClick={() => { setAns([]); setFree('') }}>Start again</button></div>
           <div className="msgs" aria-live="polite">
-            <Bot>I've built a first draft from your 3 documents and mapped it to the RCM and the inventories. I have a few questions to check it with you, one at a time. I'll highlight the part of the flowchart each one is about.</Bot>
+            <Bot>I've built a first draft of FC-019 for AR-REC-01 from your 3 documents and mapped it to the RCM and the inventories. I have a few questions to check it with you, one at a time. I'll highlight the part of the flowchart each one is about.</Bot>
             {history.map((m, i) => <div key={i} style={{ display: 'contents' }}>
               <Bot><span className="grp" style={{ color: m.gc }}>{m.grp}</span>{m.text}</Bot>
               <span className={m.meCls}>{m.answer}</span>
@@ -520,9 +522,9 @@ export function FlowchartBuilder () {
 
     {stage === 2 && <section className="card" style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 16 }}>
       {!hasQ && <>
-        <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}><span className="ano" style={{ width: 52, height: 52, fontSize: 22 }}>✓</span><div><h2 className="sg" style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Sent for sign-off</h2><p style={{ margin: '4px 0 0', fontSize: 14.5, color: '#4F5B58' }}>Draft {ver} has been sent. {created} draft inventory records were created and are linked to the flowchart.</p></div></div>
+        <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}><span className="ano" style={{ width: 52, height: 52, fontSize: 22 }}>✓</span><div><h2 className="sg" style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Sent for sign-off</h2><p style={{ margin: '4px 0 0', fontSize: 14.5, color: '#4F5B58' }}>Draft {ver} has been sent. {linked} existing inventory record{linked === 1 ? '' : 's'} {linked === 1 ? 'is' : 'are'} linked to the flowchart; none new was needed.</p></div></div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 14 }}>
-          <div className="sumc"><span className="sumo" style={{ ['--c' as any]: '#5B4887' }}>{created}</span><span>Inventory records created</span></div>
+          <div className="sumc"><span className="sumo" style={{ ['--c' as any]: '#5B4887' }}>{linked}</span><span>Inventory records linked</span></div>
           <div className="sumc"><span className="sumo" style={{ ['--c' as any]: '#C2571A' }}>{changes.length}</span><span>Changes to the draft</span></div>
           <div className="sumc"><span className="sumo" style={{ ['--c' as any]: '#2E7A6E' }}>{Object.keys(RV).length}</span><span>Sign-off requests sent</span></div>
           <div className="sumc"><span className="sumo" style={{ ['--c' as any]: '#2D5F8A' }}>{parked.length}</span><span>Questions parked</span></div>
@@ -540,7 +542,7 @@ export function FlowchartBuilder () {
             {changes.length === 0 && <span style={{ fontSize: 13.5, color: '#66726F' }}>No changes; the draft was sent as built.</span>}
           </div>
         </div>
-        <span className="lbl">Sign-off requests sent · 1 Dec 2026</span>
+        <span className="lbl">Sign-off requests sent · 2 Oct 2026</span>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
           {reviewers.map(r => <div key={r.k} className="rec" style={{ borderColor: r.bc }}><strong>{r.name}</strong><span style={{ fontSize: 13, color: '#4F5B58' }}>{r.scope}</span><span className={r.scls} style={{ alignSelf: 'flex-start' }}>{r.status}</span>
             {r.qs.length > 0 && <ul className="qlist">{r.qs.map(x => <li key={x}>{x}</li>)}</ul>}</div>)}

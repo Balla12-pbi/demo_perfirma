@@ -2,7 +2,8 @@
 // memory, behind a client that answers the same calls as Supabase's. The platform's own pages and loaders run on it
 // unchanged. Nothing leaves the browser, and a reload starts again from the example.
 import org from '../fixture/org.json'
-import { EX_EXEC } from '@/lib/domain/exampleExecution'
+import { EX_RUNS } from '../exampleRuns'
+const arNov = EX_RUNS.find(r => r.id === 'ex-AR-REC-01-2026-11')
 import { EX_STEPS } from '@/lib/domain/example'
 
 const o: any = org
@@ -13,13 +14,10 @@ const at = (d: string) => d + 'T09:00:00Z'
 /** An id for the demo's own made-up rows (questions, messages, log entries), in the database's UUID form. */
 const fid = (kind: number, n: number) => `00000000-0000-4000-8${kind}00-${String(n).padStart(12, '0')}`
 
-// Each control's periods from June to November, as the example confirms them, under the fixture's control ids.
+// Each control's periods, June to December, as the example confirms them (exampleRuns), under the fixture's control ids.
 const runId = (ref: string, period: string) => { const h = (uid(ref).replace(/-/g, '') + period.replace('-', '')).slice(-12); return uid(ref).slice(0, 24) + h }
-const runs = EX_EXEC.runs.map((r: any) => ({ ...r, id: runId(r.control_id.replace(/^ex-/, ''), r.period), control_id: uid(r.control_id.replace(/^ex-/, '')),
+const runs = EX_RUNS.map((r: any) => ({ ...r, id: runId(r.control_id.replace(/^ex-/, ''), r.period), control_id: uid(r.control_id.replace(/^ex-/, '')),
   prepared_by: null, reviewed_by: null, created_at: at(r.period + '-01') }))
-// December's periods: open, as on the dashboard's "today".
-const decRuns = o.controls.filter((c: any) => c.frequency !== 'quarterly').map((c: any) => ({ id: runId(c.control_ref, '2026-12'), control_id: c.id, period: '2026-12',
-  due_on: c.frequency === 'weekly' ? '2026-12-11' : '2027-01-08', status: 'open', prepared_at: null, reviewed_at: null, review_note: null, created_at: at('2026-12-01') }))
 
 const people: any[] = o.people.map((p: any) => ({ ...p, manager_employee_id: p.manager_id }))
 // Everyone in the directory can sign in; their user id is their person id. You are Lee Carter, the SOX lead.
@@ -40,8 +38,8 @@ const messages = ['2026-07-03', '2026-08-04', '2026-09-02', '2026-09-29', '2026-
 // A few entries of the audit log, as the database's triggers write them: who, which record, and what it was before and after.
 const ref = (r: string) => o.controls.find((c: any) => c.control_ref === r) ?? o.systems.find((c: any) => c.ref === r) ?? o.reports.find((c: any) => c.ref === r) ?? o.flowcharts.find((c: any) => c.ref === r)
 const audit = ([
-  ['2026-12-09T11:05', 'Tom', 'control_runs', runId('AR-REC-01', '2026-11'), 'UPDATE', { status: 'prepared' }, { status: 'reviewed', period: '2026-11' }],
-  ['2026-12-08T16:42', 'Alex', 'control_runs', runId('AR-REC-01', '2026-11'), 'UPDATE', { status: 'open' }, { status: 'prepared', period: '2026-11' }],
+  [arNov.reviewed_at.slice(0, 16), 'Tom', 'control_runs', runId('AR-REC-01', '2026-11'), 'UPDATE', { status: 'prepared' }, { status: 'reviewed', period: '2026-11' }],
+  [arNov.prepared_at.slice(0, 16), 'Alex', 'control_runs', runId('AR-REC-01', '2026-11'), 'UPDATE', { status: 'open' }, { status: 'prepared', period: '2026-11' }],
   ['2026-12-03T10:12', 'Lee', 'it_systems', uid('SYS-ERP'), 'UPDATE', { ...ref('SYS-ERP'), status: 'in_review' }, ref('SYS-ERP')],
   ['2026-11-28T09:30', 'Maya', 'rcm_controls', uid('AR-REC-01'), 'UPDATE', { ...ref('AR-REC-01'), confirmed_at: null }, ref('AR-REC-01')],
   ['2026-11-20T14:02', 'Dana', 'reports', uid('RPT-014'), 'UPDATE', { ...ref('RPT-014'), ca_procedure: null }, ref('RPT-014')],
@@ -63,7 +61,7 @@ export const T: Record<string, any[]> = {
   // AR-REC-01's workflow is the example's own six steps, each with who does it and how long it takes.
   control_workflows: o.workflows.map((w: any) => ({ ...w, version: 2, content: { steps: EX_STEPS.map(s => ({ title: s.title, role: s.role, minutes: s.minutes, system: s.system })) } })), it_systems: o.systems, reports: o.reports, interfaces: o.interfaces, service_orgs: o.serviceOrgs, cuecs: o.cuecs,
   ai_uses: o.aiUses, input_datasets: [], filed_fslis: o.filedFslis, control_people: o.controlPeople, automated_controls: o.automatedControls, bots: [],
-  control_runs: [...runs, ...decRuns], threads, thread_posts: [], messages, message_reads: [], audit_log: audit, regulations: [], control_regulations: [],
+  control_runs: runs, threads, thread_posts: [], messages, message_reads: [], audit_log: audit, regulations: [], control_regulations: [],
   taxonomy_terms: [], guide_topics: [], integrity_exceptions: [], imports: [], evidence: [], run_evidence: [], control_documents: [], it_reviews: [],
   year_archives: [], org_integrations: [], operator_views: [], dashboards: [], saved_dashboards: []
 }

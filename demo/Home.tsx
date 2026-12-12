@@ -1,6 +1,7 @@
 // The demo's home page, from the "Home Page" design: ask a question, then the control framework, four centres
 // joined by what passes between them. Choosing a centre explains it; Control Execution can confirm a control.
 import { useState, type FormEvent } from 'react'
+import { EX_CTLS, EX_RUNS } from './exampleRuns'
 
 type Key = 'gov' | 'exe' | 'doc' | 'ana'
 type Flow = { arrow: string, color: string, with: string, what: string }
@@ -38,9 +39,11 @@ const NODES: { k: Exclude<Key, 'gov'>, left: string, g: string, gt: string, gk: 
   { k: 'exe', left: '21%', g: '#2D5F8A', gt: '#E1EAF3', gk: '#2D5F8A', sub: 'CONFIRM · ON TIME · EVIDENCE', act: 'See control confirmations', icon: '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 9h16"/><path d="M9 15l2 2 4-4"/>' },
   { k: 'doc', left: '50%', g: '#4E6683', gt: '#E4E9EF', gk: '#4E6683', sub: 'SOURCE OF TRUTH · CONNECTED AREAS', act: 'See connected areas', icon: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>' },
   { k: 'ana', left: '79%', g: '#9C7A2A', gt: '#F6EDD6', gk: '#7E5F17', sub: 'TRENDS · EFFORT · INSIGHTS', act: 'See insights', icon: '<path d="M3 20h18"/><path d="M6 20v-6M11 20V9M16 20v-8M21 20V5"/>' }]
-const CONTROLS: [string, string, string][] = [
-  ['AR-REC-01 · Monthly AR sub-ledger to GL reconciliation', '2026-12-07', '7 Dec'], ['UK-R2R-01 · Balance sheet reconciliations review', '2026-12-05', '5 Dec'],
-  ['DE-P2P-03 · Payment run approval', '2026-12-07', '7 Dec'], ['US-O2C-02 · Revenue cut-off review', '2026-12-10', '10 Dec'], ['GRP-ELC-01 · Management review of financial statements', '2026-12-12', '12 Dec']]
+// The example company's periods still to confirm, AR-REC-01 first.
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const CONTROLS: [string, string, string][] = EX_RUNS.filter(r => r.status === 'open')
+  .sort((a, b) => Number(b.control_id === 'ex-AR-REC-01') - Number(a.control_id === 'ex-AR-REC-01'))
+  .map(r => { const c = EX_CTLS.find(x => x.id === r.control_id); return [`${c.control_ref} · ${c.name}`, r.due_on, `${+r.due_on.slice(8)} ${MON[+r.due_on.slice(5, 7) - 1]}`] })
 const Ic = ({ d, s = 24 }: { d: string, s?: number }) => <svg className="ic" width={s} height={s} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: d }} />
 const miss = (detail: string) => dispatchEvent(new CustomEvent('demo-miss', { detail }))
 const go = (href: string | null, name: string) => { if (href) location.hash = href.slice(1); else miss(`The ${name} isn’t part of the demo.`) }

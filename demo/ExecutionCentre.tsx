@@ -1,5 +1,5 @@
 // Control Execution's home, drawn like the other centres': its areas round "Each period", each line what two
-// areas share. The areas and links are the platform's own (centreWheels); the figures are the demo's illustrative ones.
+// areas share. The areas and links are the platform's own (centreWheels); the figures are the example company's periods (exampleRuns).
 import { CentreMap, type MapArea } from './Documentation'
 import { EXE_FIG, EXE_DASH } from './Execution'
 import { ExecutionDashboard } from '@/components/ExecutionDashboard'
@@ -22,6 +22,6 @@ export const ExecutionCentre = () => <CentreMap cfg={{
   coreColor: '#2D5F8A', coreRing: '#E1EAF3', groups: EXE_GROUPS.map(g => g[1]), insideLabel: 'What you do here',
   order: EXE_AREAS.map(a => a.id), areas, links: EXE_CONNECTIONS.map(c => [c.from, c.to, c.how]) }} />
 
-/** Control Execution's dashboard: the platform's own page, on the demo's illustrative periods. */
+/** Control Execution's dashboard: the platform's own page, on the example company's periods. */
 export const ExecutionDash = () => <ExecutionDashboard orgId="demo" d={EXE_DASH}
   tabs={<nav className="db-tabs" aria-label="Dashboard view"><a href="#exec-dashboard" className="on" aria-current="page">Standard</a><a href="#/execution/dashboard/mine">Build your own</a></nav>} />

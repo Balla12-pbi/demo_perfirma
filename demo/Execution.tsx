@@ -1,50 +1,44 @@
 // The Control Execution home, from the design: this year's submissions in four figures, the controls (search and
 // filter by frequency), and for the one chosen its periods on a line, the chosen submission and all of them.
-// Illustrative data; AR-REC-01 is the control the rest of the demo follows, and its October period opens in full.
+// The example company's eight controls and their periods (exampleRuns); AR-REC-01's October period opens in full.
 import { useState } from 'react'
 import { executionDashboard } from '@/lib/domain/executionDashboard'
+import { runState, type RunState } from '@/lib/domain/execution'
+import org from './fixture/org.json'
+import { EX_CTLS, EX_RUNS, TODAY as TODAY_ISO } from './exampleRuns'
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const D = (s: string) => { const p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])) }
-const add = (d: Date, n: number) => new Date(d.getTime() + n * 86400000)
+const D = (s: string) => { const p = s.slice(0, 10).split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])) }
 const fmt = (d: Date) => `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`
-const TODAY = D('2026-12-01')
-type Freq = 'Monthly' | 'Quarterly' | 'Annual'
-const PER: Record<Freq, [string, string, string][]> = {
-  Quarterly: [['Q1 2026', 'Q1', '2026-04-15'], ['Q2 2026', 'Q2', '2026-07-15'], ['Q3 2026', 'Q3', '2026-10-15'], ['Q4 2026', 'Q4', '2027-01-15']],
-  Monthly: [['Jun 2026', 'Jun', '2026-07-10'], ['Jul 2026', 'Jul', '2026-08-10'], ['Aug 2026', 'Aug', '2026-09-10'], ['Sep 2026', 'Sep', '2026-10-10'], ['Oct 2026', 'Oct', '2026-11-06'], ['Nov 2026', 'Nov', '2026-12-07']],
-  Annual: [['FY 2025', 'FY25', '2026-02-15'], ['FY 2026', 'FY26', '2027-02-15']]
-}
-type Ct = { id: string, name: string, freq: Freq, owner: string, role: string, reviewer: string, entity: string, process: string, evReq: string, pat: string, late: Record<number, number>, chg: Record<number, string> }
-const CT: Ct[] = [
-  { id: 'AR-REC-01', name: 'Monthly AR sub-ledger to GL reconciliation', freq: 'Monthly', owner: 'Alex Patel', role: 'Accounts receivable', reviewer: 'Maya Reed', entity: 'Group', process: 'Order to cash', evReq: 'Reconciliation and support', pat: 'oolood', late: { 2: 2 }, chg: { 4: 'The aged-debt report changed; the report check was repeated before use.' } },
-  { id: 'GRP-ELC-01', name: 'Management review of financial statements', freq: 'Quarterly', owner: 'Claire Martin', role: 'Group Financial Controller', reviewer: 'Daniel Moreau', entity: 'Group', process: 'Financial close & reporting', evReq: 'Signed review pack', pat: 'olou', late: { 1: 3 }, chg: { 2: 'Review threshold changed from 5% to 3% of net income.' } },
-  { id: 'US-O2C-02', name: 'Revenue cut-off review', freq: 'Quarterly', owner: 'Michael Chen', role: 'US Controller', reviewer: 'Sarah Johnson', entity: 'United States', process: 'Order to cash', evReq: 'Cut-off testing file', pat: 'oolu', late: { 2: 6 }, chg: {} },
-  { id: 'GRP-TAX-02', name: 'Tax provision review', freq: 'Quarterly', owner: 'Priya Shah', role: 'Head of Tax', reviewer: 'Claire Martin', entity: 'Group', process: 'Tax', evReq: 'Provision workbook', pat: 'ooou', late: {}, chg: {} },
-  { id: 'FR-P2P-05', name: 'Vendor master data changes review', freq: 'Quarterly', owner: 'Julien Bernard', role: 'France Controller', reviewer: 'Marie Laurent', entity: 'France', process: 'Procure to pay', evReq: 'Change log review', pat: 'olxu', late: { 1: 9 }, chg: {} },
-  { id: 'GRP-ITGC-04', name: 'User access review', freq: 'Quarterly', owner: 'Tom Wilson', role: 'IT Compliance Lead', reviewer: 'Anna Kowalski', entity: 'Group', process: 'IT general controls', evReq: 'Access listing sign-off', pat: 'ooou', late: {}, chg: { 1: 'New ERP roles added to the review scope.' } },
-  { id: 'UK-R2R-01', name: 'Balance sheet reconciliations review', freq: 'Monthly', owner: 'Sophie Turner', role: 'UK Controller', reviewer: 'James Hall', entity: 'United Kingdom', process: 'Record to report', evReq: 'Reconciliation pack', pat: 'ooolod', late: { 3: 2 }, chg: {} },
-  { id: 'DE-P2P-03', name: 'Payment run approval', freq: 'Monthly', owner: 'Lena Fischer', role: 'Germany AP Lead', reviewer: 'Markus Weber', entity: 'Germany', process: 'Procure to pay', evReq: 'Approved payment proposal', pat: 'oooood', late: {}, chg: {} },
-  { id: 'US-HR-01', name: 'Payroll reconciliation', freq: 'Monthly', owner: 'Emily Davis', role: 'US Payroll Manager', reviewer: 'Michael Chen', entity: 'United States', process: 'Hire to retire', evReq: 'Payroll to GL reconciliation', pat: 'oloood', late: { 1: 4 }, chg: { 3: 'Payroll provider changed; new report used for the reconciliation.' } },
-  { id: 'UK-O2C-04', name: 'Credit note approval', freq: 'Monthly', owner: 'Oliver Brown', role: 'UK AR Lead', reviewer: 'Sophie Turner', entity: 'United Kingdom', process: 'Order to cash', evReq: 'Approved credit note log', pat: 'ooooxd', late: {}, chg: {} },
-  { id: 'GRP-R2R-07', name: 'Goodwill impairment assessment', freq: 'Annual', owner: 'Claire Martin', role: 'Group Financial Controller', reviewer: 'Daniel Moreau', entity: 'Group', process: 'Financial close & reporting', evReq: 'Impairment memo', pat: 'ou', late: {}, chg: {} }
-]
+const TODAY = D(TODAY_ISO)
+type Freq = 'Weekly' | 'Monthly' | 'Quarterly'
+const o: any = org
+const ent = (code: string) => o.entities.find((e: any) => e.code === code || e.ref === code)?.name ?? code
+const person = (n: string) => o.people.find((p: any) => p.full_name === n)
+type Ct = { id: string, name: string, freq: Freq, owner: string, role: string, reviewer: string, entity: string, process: string, evReq: string }
+const CT: Ct[] = EX_CTLS.map((c: any) => { const r = EX_RUNS.find(x => x.control_id === c.id && x.preparer)
+  const prep = r?.preparer ?? c.owner
+  return { id: c.control_ref, name: c.name, freq: (c.frequency[0].toUpperCase() + c.frequency.slice(1)) as Freq, owner: prep, role: person(prep)?.team ?? '',
+    reviewer: r?.reviewer ?? c.reviewers[0], entity: c.entities.map(ent).join(', '), process: c.process, evReq: c.evidence } })
 type K = 'o' | 'l' | 'x' | 'd' | 'u'
 const STL: Record<K, [string, string]> = { o: ['On time', 'ok'], l: ['Late', 'late'], x: ['Overdue', 'over'], d: ['Due soon', 'due'], u: ['Not yet due', 'up'] }
+const KOF: Record<RunState, K> = { on_time: 'o', in_review: 'o', late: 'l', overdue: 'x', due_soon: 'd', not_due: 'u' }
+const label = (p: string, f: Freq) => { const m = +p.slice(5) - 1
+  return f === 'Quarterly' ? [`Q${Math.floor(m / 3) + 1} ${p.slice(0, 4)}`, `Q${Math.floor(m / 3) + 1}`] : [`${MON[m]} ${p.slice(0, 4)}`, MON[m]] }
+const days = (a: string, b: string) => Math.round((+D(a) - +D(b)) / 86400000)
 
 function build (c: Ct) {
-  return PER[c.freq].map((P, i) => {
-    const ch = (c.pat.charAt(i) || 'u') as K, due = D(P[2])
-    const sub = ch === 'o' ? add(due, -(2 + (i % 3))) : ch === 'l' ? add(due, c.late[i] || 3) : null
+  const ctl = EX_CTLS.find((x: any) => x.control_ref === c.id)
+  return EX_RUNS.filter(r => r.control_id === ctl.id).sort((a, b) => a.period.localeCompare(b.period)).map(r => {
+    const st = runState(r, TODAY_ISO), ch = KOF[st], [period, short] = label(r.period, c.freq)
     let status = STL[ch][0]
-    if (ch === 'l') status = `Late · ${c.late[i] || 3} days`
-    if (ch === 'x') status = `Overdue · ${Math.round((+TODAY - +due) / 86400000)} days`
-    let signoff = '—'
-    if (sub) signoff = (+TODAY - +sub) / 86400000 < 30 ? `Awaiting ${c.reviewer}` : `Signed off by ${c.reviewer} on ${fmt(add(sub, 2))}`
-    else if (ch === 'x' || ch === 'd') signoff = 'Not yet confirmed'
-    return { ch, period: P[0], short: P[1], due: fmt(due), submitted: sub ? fmt(sub) : '—', by: sub ? c.owner : '—', status, key: STL[ch][1], signoff,
-      evName: `${c.id}_${P[0].replace(' ', '_')}.pdf`, full: c.id === 'AR-REC-01' && P[0] === 'Oct 2026',
-      noEv: ch === 'x' ? 'Missing: the control has not been confirmed.' : ch === 'd' ? 'Not yet provided.' : 'Not due yet.', chg: c.chg[i] || '' }
+    if (ch === 'l') status = `Late · ${days(r.prepared_at, r.due_on)} day${days(r.prepared_at, r.due_on) === 1 ? '' : 's'}`
+    if (ch === 'x') status = `Overdue · ${days(TODAY_ISO, r.due_on)} days`
+    const signoff = r.status === 'reviewed' ? `Signed off by ${r.reviewer} on ${fmt(D(r.reviewed_at))}` : r.status === 'prepared' ? `Awaiting ${r.reviewer}` : r.status === 'open' && ch !== 'u' ? 'Not yet confirmed' : '—'
+    const chg = r.no_change === false ? (ctl.changes[0]?.subject ?? 'A change was reported with this period.') : ''
+    return { ch, period, short, due: fmt(D(r.due_on)), submitted: r.prepared_at ? fmt(D(r.prepared_at)) : '—', by: r.preparer ?? '—', status, key: STL[ch][1], signoff,
+      evName: r.evidence_name ?? '', full: r.id === 'ex-AR-REC-01-2026-10',
+      noEv: ch === 'x' ? 'Missing: the control has not been confirmed.' : ch === 'd' ? 'Not yet provided.' : 'Not due yet.', chg }
   })
 }
 const ALL = Object.fromEntries(CT.map(c => [c.id, build(c)]))
@@ -52,16 +46,10 @@ const KPI = { ok: 0, late: 0, over: 0, due: 0 } as Record<string, number>
 Object.values(ALL).flat().forEach(p => { if (p.key in KPI) KPI[p.key]++ })
 const subs = Object.values(ALL).flat()
 const done = subs.filter(p => p.ch === 'o' || p.ch === 'l').length
-const iso = (d: Date) => d.toISOString().slice(0, 10)
-/** The same periods as the platform's own runs, for the dashboard: confirmed ones prepared (waiting for the reviewer) or
- * reviewed, the rest open. The owner's role stands in for their team. */
+/** The same periods as the platform's own runs, for the dashboard. The preparer's team stands in for their team. */
 export const EXE_DASH = executionDashboard(
-  CT.map(c => ({ id: c.id, ref: c.id, name: c.name, owner: c.owner, team: c.role })),
-  CT.flatMap(c => build(c).map((p, i) => {
-    const due = PER[c.freq][i][2], sub = p.submitted === '—' ? null : iso(p.ch === 'o' ? add(D(due), -(2 + (i % 3))) : add(D(due), c.late[i] || 3))
-    return { id: c.id + '-' + p.short, control_id: c.id, period: p.period, due_on: due, prepared_at: sub && sub + 'T16:30:00Z',
-      status: !sub ? 'open' : p.signoff.startsWith('Awaiting') ? 'prepared' : 'reviewed' }
-  })), iso(TODAY))
+  CT.map(c => ({ id: EX_CTLS.find((x: any) => x.control_ref === c.id).id, ref: c.id, name: c.name, owner: c.owner, team: c.role })),
+  EX_RUNS.map(r => ({ id: r.id, control_id: r.control_id, period: r.period, due_on: r.due_on, prepared_at: r.prepared_at, status: r.status })), TODAY_ISO)
 
 /** Where confirming the controls stands, for the centre's home. */
 export const EXE_FIG = {
@@ -87,7 +75,7 @@ export function ExecutionHome () {
     <section className="cx-head">
       <div className="cx-title"><span><Ic s={28} d='<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 9h16"/><path d="M9 15l2 2 4-4"/>' /></span>
         <div><small className="mono">CONFIRM · ON TIME · EVIDENCE</small><h1>Control Execution</h1></div></div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span className="illu">ILLUSTRATIVE DATA</span><span style={{ fontSize: 13, color: '#66726F' }}>Status as of 1 Dec 2026</span></div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span className="illu">ILLUSTRATIVE DATA</span><span style={{ fontSize: 13, color: '#66726F' }}>Status as of {fmt(TODAY)}</span></div>
     </section>
 
     <section className="cx-kpis" aria-label="Submissions this year">
@@ -99,7 +87,7 @@ export function ExecutionHome () {
       <div className="card cx-list">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><span className="lbl">Controls</span><span style={{ fontSize: 13, color: '#66726F' }}>{list.length} shown</span></div>
         <input className="search" type="search" aria-label="Search controls" placeholder="Search by ID, name or owner" value={q} onChange={e => setQ(e.target.value)} />
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{['All', 'Monthly', 'Quarterly', 'Annual'].map(f =>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{['All', 'Weekly', 'Monthly', 'Quarterly'].map(f =>
           <button key={f} type="button" className={'fchip' + (fq === f ? ' on' : '')} aria-pressed={fq === f} onClick={() => setFq(f)}>{f}</button>)}</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {list.map(c => { const l = ALL[c.id][lastOf(c.id)]
@@ -118,7 +106,7 @@ export function ExecutionHome () {
               <h2 style={{ margin: 0, fontSize: 26, fontWeight: 600, letterSpacing: '-.01em', lineHeight: 1.2 }}>{ct.name}</h2></div>
             <span className="st due" style={{ fontSize: 13 }}>{ct.freq} control</span></div>
           <div className="meta">
-            <div className="mi"><span>Owner</span><strong>{ct.owner}</strong><em>{ct.role}</em></div>
+            <div className="mi"><span>Preparer</span><strong>{ct.owner}</strong><em>{ct.role}</em></div>
             <div className="mi"><span>Reviewer</span><strong>{ct.reviewer}</strong></div>
             <div className="mi"><span>Entity</span><strong>{ct.entity}</strong></div>
             <div className="mi"><span>Evidence required</span><strong>{ct.evReq}</strong></div></div>
