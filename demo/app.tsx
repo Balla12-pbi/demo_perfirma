@@ -115,7 +115,6 @@ function App () {
   const pickView = (v: View) => { setView(v); store('view', v); const cur = PEOPLE.find(x => x.id === as), to = cur && cur.line !== v && v === 'second' ? '' : as || (v === 'first' ? 'ap' : ''); setAs(to); store('as', to); home() }
   const pickAs = (id: string) => { setAs(id); store('as', id); const line: View = PEOPLE.find(x => x.id === id)?.line ?? 'second'; setView(line); store('view', line); home() }
   const person = PEOPLE.find(p => p.id === as)
-  const designs = PAGES.find(p => p.hash === (view === 'first' ? 'first-line' : 'second-line'))!
   return <div className="shell">
     <aside className="side" aria-label="Navigation">
       <a className="brand" href="#start"><Mark /> perfirma</a>
@@ -129,8 +128,6 @@ function App () {
           {([['second', '2nd line'], ['first', '1st line']] as const).map(([k, g]) => <optgroup key={k} label={g}>{PEOPLE.filter(p => p.line === k).map(p => <option key={p.id} value={p.id}>{p.name} · {p.team}</option>)}</optgroup>)}
         </select></label>
       <Nav key={view + page + path} orgId={O} addOns={[]} showTasks view={view} oversight />
-      <div className="group" style={{ fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ink-3)', padding: '12px 8px 4px' }}>Designs</div>
-      <a href={'#' + designs.hash} className={page === designs.hash ? 'on' : ''}>{designs.title}</a>
       <div style={{ marginTop: 'auto', padding: '8px 10px' }}><button type="button" className="btn sm" onClick={() => dispatchEvent(new CustomEvent('demo-miss', { detail: 'There’s nothing to sign out of in the demo.' }))}>Sign out</button></div>
     </aside>
     <main className="main">
