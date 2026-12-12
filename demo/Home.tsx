@@ -5,7 +5,7 @@ import { useState, type FormEvent } from 'react'
 type Key = 'gov' | 'exe' | 'doc' | 'ana'
 type Flow = { arrow: string, color: string, with: string, what: string }
 const C: Record<Key, { name: string, color: string, btn: string, href: string | null, tag: string, desc: string, flows: Flow[] }> = {
-  gov: { name: 'Governance Centre', color: '#2D5F5B', btn: '#2D5F5B', href: null, tag: 'Orbits and oversees all centres',
+  gov: { name: 'Governance Centre', color: '#2D5F5B', btn: '#2D5F5B', href: '#governance', tag: 'Orbits and oversees all centres',
     desc: 'Sets the framework, owns accountability and signs off. Its orbit takes in Control Execution, Documentation and Analytics: it oversees execution, approves the documentation and acts on the insights.',
     flows: [{ arrow: '↓', color: '#2D5F5B', with: 'Control Execution', what: 'oversight of late and missed controls' }, { arrow: '↓', color: '#2D5F5B', with: 'Documentation', what: 'approval of the documentation' },
       { arrow: '↑', color: '#9C7A2A', with: 'Analytics & Strategy', what: 'KPIs, trends and risk signals for decisions' }] },

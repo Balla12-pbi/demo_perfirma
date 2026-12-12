@@ -3,6 +3,7 @@
 export type View = 'first' | 'second'
 export const PAGES = [
   { hash: 'start', title: 'Start here', first: '', second: '' },
+  { hash: 'governance', title: 'Governance Centre', first: '', second: '/governance' },
   { hash: 'documentation', title: 'Documentation Centre', first: '/my/controls', second: '/documentation' },
   { hash: 'control', title: 'The control', first: '/my/controls', second: '/controls' },
   { hash: 'flowchart', title: 'Its flowchart', first: '/my/flowcharts', second: '/flowcharts' },
@@ -19,7 +20,7 @@ export type Page = typeof PAGES[number]['hash']
 
 // Most specific first. A path with no page here shows "That page isn't part of the demo".
 const MAP: [RegExp, Page][] = [
-  [/^$/, 'start'],
+  [/^$/, 'start'], [/^\/governance$/, 'governance'],
   [/^\/it-systems\/example\/erp$/, 'erp'], [/^\/my\/it\/reports$/, 'erp'],
   [/^\/my\/it\/ai$/, 'ai'], [/^\/ai-in-controls(\/.*)?$/, 'ai'],
   [/^\/my\/it$/, 'landscape'], [/^\/it-systems(\/example|\/systems)?$/, 'landscape'],
