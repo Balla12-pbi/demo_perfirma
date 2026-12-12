@@ -120,7 +120,7 @@ export function ControlOverview ({ orgId, d, editing = false, onEdit = () => {},
         <div className="co-col">
           <div className="co-colhead"><b>Completed by the control owner</b><span>Usually not in the matrix: who does it, how, with which IT and AI, and where the evidence goes.</span></div>
           <section className="co-card"><h3>Who does it</h3>
-            <dl className="co-grid one"><F k="Owner" v={c.owner ? people([c.owner]) : null} /><F k="Preparers" v={people(d.preparers)} /><F k="Reviewers" v={people(d.reviewers)} /></dl></section>
+            <dl className="co-grid co-who"><F k="Owner" v={c.owner ? people([c.owner]) : null} /><F k="Preparers" v={people(d.preparers)} /><F k="Reviewers" v={people(d.reviewers)} /></dl></section>
           <section className="co-card"><h3>Control workflow and evidence</h3>
             {<Link className="co-tile" href={at(example ? '/workflow/example' : `/workflow/${c.id}`)}><span className="co-ti" aria-hidden="true">📋</span><span><b>How to do the control</b><small>{d.workflow ? `Workflow ${nice(d.workflow.status)?.toString().toLowerCase()}` : 'Not written yet'}</small></span><span aria-hidden="true">→</span></Link>}
             <div className="co-tile"><span className="co-ti" aria-hidden="true">📁</span><span><b>Where evidence is stored</b><small>{c.evidence_retained || 'Not recorded'}</small></span></div>

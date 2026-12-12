@@ -2410,3 +2410,9 @@ a.stat.card { color: var(--ink) } a.stat.card:hover { border-color: var(--brand)
 /* Fill the workflow from a document: one row per part found */
 .wf-fill { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer }
 .wf-fill input { margin-top: 3px } .wf-fill ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-2) } .wf-fill li { overflow-wrap: anywhere }
+/* Who does it: owner, preparers and reviewers side by side, each name filling its column. */
+.co-grid.co-who { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.co-who .co-people { flex-direction: column; flex-wrap: nowrap }
+.co-who .co-chip { display: flex; width: 100%; box-sizing: border-box; padding: 5px 14px 5px 5px; font-size: 14px }
+.co-who .co-chip span { flex: none; width: 30px; height: 30px; font-size: 11.5px }
+@media (max-width: 760px) { .co-grid.co-who { grid-template-columns: minmax(0, 1fr) } }
