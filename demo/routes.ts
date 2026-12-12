@@ -3,6 +3,7 @@
 export type View = 'first' | 'second'
 export const PAGES = [
   { hash: 'start', title: 'Start here', first: '', second: '' },
+  { hash: 'documentation', title: 'Documentation Centre', first: '/my/controls', second: '/documentation' },
   { hash: 'control', title: 'The control', first: '/my/controls', second: '/controls' },
   { hash: 'flowchart', title: 'Its flowchart', first: '/my/flowcharts', second: '/flowcharts' },
   { hash: 'workflow', title: 'Its workflow', first: '/my/controls', second: '/controls' },
@@ -26,7 +27,7 @@ const MAP: [RegExp, Page][] = [
   [/^\/my\/execution$/, 'periods'], [/^\/controls\/runs(\/.*)?$/, 'periods'], [/^\/due$/, 'periods'], [/^\/execution(\/dashboard)?$/, 'periods'],
   [/^\/workflow\/.+$/, 'workflow'],
   [/^\/(my\/)?flowcharts(\/.*)?$/, 'flowchart'],
-  [/^\/my\/controls$/, 'control'], [/^\/controls(\/example|\/inventory)?$/, 'control'], [/^\/control\/.+$/, 'control'], [/^\/documentation(\/dashboard)?$/, 'control']
+  [/^\/my\/controls$/, 'control'], [/^\/controls(\/example|\/inventory)?$/, 'control'], [/^\/control\/.+$/, 'control'], [/^\/documentation(\/dashboard)?$/, 'documentation']
 ]
 export function routeFor (href: string): { hash: Page } | null {
   if (href.startsWith('#')) return PAGES.some(p => p.hash === href.slice(1)) ? { hash: href.slice(1) as Page } : null

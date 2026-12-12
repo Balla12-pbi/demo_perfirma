@@ -13,7 +13,7 @@ const C: Record<Key, { name: string, color: string, btn: string, href: string | 
     desc: 'Confirms every control was performed by its owner, on time, with a link to the evidence. As part of confirming, the owner can flag anything that has changed so the Documentation Centre can update it.',
     flows: [{ arrow: '←', color: '#4E6683', with: 'Documentation', what: 'control definitions, owners and frequencies' }, { arrow: '→', color: '#2D5F8A', with: 'Documentation', what: 'reports of changes to controls, owners, systems or processes' },
       { arrow: '↑', color: '#2D5F5B', with: 'Governance', what: 'oversight of late or missed controls' }] },
-  doc: { name: 'Documentation Centre', color: '#4E6683', btn: '#4E6683', href: '#control', tag: 'Source of truth',
+  doc: { name: 'Documentation Centre', color: '#4E6683', btn: '#4E6683', href: '#documentation', tag: 'Source of truth',
     desc: 'The source of truth everything else relies on: how processes run, which controls cover them, and the technology and data behind them. Its areas are linked together so a change in one shows where else it matters.',
     flows: [{ arrow: '→', color: '#4E6683', with: 'Control Execution', what: 'control definitions, owners and frequencies' }, { arrow: '←', color: '#2D5F8A', with: 'Control Execution', what: 'reports of changes to keep the documentation current' },
       { arrow: '→', color: '#9C7A2A', with: 'Analytics & Strategy', what: 'data from every documented area' }, { arrow: '↑', color: '#2D5F5B', with: 'Governance', what: 'approval of the documentation' }] },
@@ -169,7 +169,7 @@ export function Home ({ children }: { children?: React.ReactNode }) {
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <button type="button" className="cta" style={{ background: '#2D5F8A' }} onClick={confirm}>Confirm another</button>
-            {sent.chg && <a href="#control" className="ghost" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>Open Documentation Centre →</a>}
+            {sent.chg && <a href="#documentation" className="ghost" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>Open Documentation Centre →</a>}
           </div>
         </div>}
       </div>

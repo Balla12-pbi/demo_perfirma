@@ -19,6 +19,7 @@ import { EX_EXEC, EX_EXEC_STEPPED, EX_EXEC_TODAY } from '@/lib/domain/exampleExe
 import { PAGES, here, type Page, type View } from './routes'
 import { Nav } from '@/components/Nav'
 import { Home } from './Home'
+import { DocumentationHome } from './Documentation'
 import { FIRST_LINE, SECOND_LINE, type Design } from './designs'
 
 const O = 'demo'
@@ -50,6 +51,7 @@ function View ({ page }: { page: Page }) {
     case 'ai': return <div className="stack"><ExampleLinks orgId={O} here="ai" /><KeyRecord orgId={O} type="ai-uses" d={EX_AI_RECORD} backHref="#start" backLabel="Start" example /></div>
     case 'periods': return <div className="stack"><ExecutionView orgId={O} example={{ data: EX_EXEC, today: EX_EXEC_TODAY, stepped: EX_EXEC_STEPPED } as any} /></div>
     case 'run': return <div className="fl"><ExampleRun orgId={O} /></div>
+    case 'documentation': return <DocumentationHome />
     case 'first-line': return <Designs line="1st line" list={FIRST_LINE} />
     case 'second-line': return <Designs line="2nd line" list={SECOND_LINE} />
     default: return <Start />
