@@ -72,7 +72,7 @@ export function RecordPage ({ orgId, resourceKey, id, canWrite, backHref, backLa
 
 export function ResourceView ({ orgId, resourceKey, canWrite, embedded }: { orgId: string, resourceKey: string, canWrite: boolean, embedded?: boolean }) {
   const r = find(resourceKey)!
-  const base = `/api/orgs/${orgId}/r/${r.key}`
+  const base = `/api/orgs/${orgId}/r/${r.key}`; const router = useRouter()
   const [rows, setRows] = useState<Row[]>([]); const [total, setTotal] = useState(0)
   const [q, setQ] = useState(''); const [status, setStatus] = useState('')
   const [open, setOpen] = useState<{ row: Row | null, actions: { action: Action, waived?: boolean }[], links?: any } | null>(null)
@@ -98,10 +98,10 @@ export function ResourceView ({ orgId, resourceKey, canWrite, embedded }: { orgI
 
   async function openRow (row: Row | null) {
     // A control workflow is a page of its own.
-    if (row && r.key === 'control-workflows') { location.href = `/app/${orgId}/workflow/${row.control_id}`; return }
+    if (row && r.key === 'control-workflows') { router.push(`/app/${orgId}/workflow/${row.control_id}`); return }
     if (!row) { setOpen({ row: null, actions: [] }); return }
     // An IT system or dependency is a page of its own too.
-    if (reviewKindOf(r.key)) { location.href = `/app/${orgId}${recordPath(r.key, row.id)}`; return }
+    if (reviewKindOf(r.key)) { router.push(`/app/${orgId}${recordPath(r.key, row.id)}`); return }
     const d = await api(`${base}/${row.id}`); setOpen({ row: d.row, actions: d.actions, links: d.links })
   }
 

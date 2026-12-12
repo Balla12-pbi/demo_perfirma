@@ -25,6 +25,8 @@ import { AnalyticsCentre } from './AnalyticsCentre'
 import { FlowchartInventory, FlowchartGuide, FlowchartBuilder } from './Flowcharts'
 import { FIRST_LINE, SECOND_LINE, type Design } from './designs'
 import { RealPage } from './real'
+// A report in the Report (IPE) inventory opens the key report record design, as it is (report.html).
+const REPORT = /^\/it-dependencies\/reports\/[0-9a-f-]{36}$/
 import { apiFetch } from './backend/api'
 
 const O = 'demo'
@@ -125,7 +127,8 @@ function App () {
     <main className="main">
       {person && <div className="viewas-banner" role="status"><span>You are signed in as <b>{person.name}</b>, {person.team}. Anything you do lasts until the page reloads.</span>
         <button type="button" className="btn sm" onClick={() => pickAs('')}>Back to my view</button></div>}
-      {path ? <RealPage key={path + view + as} path={path} />
+      {path && REPORT.test(path) ? <iframe className="demo-frame" style={{ background: '#FFFFFF' }} src="report.html" title="Key report record" />
+        : path ? <RealPage key={path + view + as} path={path} />
         // The 1st line's home is the platform's own: their controls, their week and what is waiting on them.
         : view === 'first' && page === 'start' ? <RealPage key={'home' + as} path='' /> : <View key={page} page={page} />}
     </main>

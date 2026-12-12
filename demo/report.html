@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key report record</title>
+<!-- An exact copy of the "Key report record v2" design. Its markup and logic are the design's own; the few lines at the
+     end stand in for the design tool's runtime: {{…}} values, sc-if, sc-for and the onClick handlers. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2350C8}a:hover{color:#1A3D9A}
+button{font-family:inherit}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="dc">
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #17202B; background: #FFFFFF; min-height: 100vh; padding: 24px 24px 32px; box-sizing: border-box; font-size: 13px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px">
+
+<header style="padding: 0 0 16px; border-bottom: 1px solid #E6E8EC; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center">
+<div style="width: 38px; height: 38px; border-radius: 10px; background: #E8EEFC; display: flex; align-items: center; justify-content: center; flex: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A3D9A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 17v-3M12 17v-6M16 17v-4"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 3px; flex: 1 1 340px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<span style="background: {{accent}}; color: #FFFFFF; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 6px">RPT-0142</span>
+<span style="background: #E8EEFC; color: #1A3D9A; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px">Key report (IPE)</span>
+<span style="background: #F1ECFB; color: #3A2272; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px">Custom report</span>
+<span style="display: inline-flex; align-items: center; gap: 4px; background: #E3F4EC; color: #0F5034; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Reviewed and approved</span>
+</div>
+<h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">GL account balance report</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 26px; height: 26px; border-radius: 50%; background: #F1ECFB; color: #3A2272; font-weight: 700; font-size: 10px; display: flex; align-items: center; justify-content: center">GT</span>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 10px; color: #5A6575">Business owner</span><span style="font-size: 12px; font-weight: 500">Group treasurer</span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 26px; height: 26px; border-radius: 50%; background: #E3F4EC; color: #0F5034; font-weight: 700; font-size: 10px; display: flex; align-items: center; justify-content: center">EA</span>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 10px; color: #5A6575">IT owner</span><span style="font-size: 12px; font-weight: 500">ERP app owner</span></span>
+</div>
+</div>
+</header>
+
+<div role="group" aria-label="Choose a view" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px">
+<button type="button" onClick="{{showOverview}}" aria-pressed="{{isOverview}}" style="{{ovBtnStyle}}">
+<span style="width: 36px; height: 36px; border-radius: 10px; background: #EEF0F3; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3A4555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v4h1"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-size: 15px; font-weight: 700">Overview</span><span style="font-size: 12px; color: #5A6575">Start here: what each view is for and who does what</span></span>
+</button>
+<button type="button" onClick="{{showFull}}" aria-pressed="{{isFull}}" style="{{fullBtnStyle}}">
+<span style="width: 36px; height: 36px; border-radius: 10px; background: #FDF0E1; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A4500" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-size: 15px; font-weight: 700">Full record</span><span style="font-size: 12px; color: #5A6575">Only visible to the owners and the second line</span></span>
+</button>
+<button type="button" onClick="{{showOperator}}" aria-pressed="{{isOperator}}" style="{{opBtnStyle}}">
+<span style="width: 36px; height: 36px; border-radius: 10px; background: #E8EEFC; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A3D9A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-size: 15px; font-weight: 700">What control operators see</span><span style="font-size: 12px; color: #5A6575">Visible to everyone who uses this report in a control</span></span>
+</button>
+</div>
+
+<sc-if value="{{isOverview}}" hint-placeholder-val="{{true}}">
+<section style="padding: 6px 0 4px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px 40px">
+
+<div style="border-top: 3px solid #B35C00; padding-top: 14px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: #FDF0E1; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A4500" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">Full record</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #5A6575">What it's for</span><span style="font-size: 14px">Proves the report can be relied on</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #5A6575">Who can see it</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #F1ECFB; color: #3A2272; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">GT</span>Business owner</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #E3F4EC; color: #0F5034; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">EA</span>IT owner</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #E8EEFC; color: #13306F; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center">SOX</span>Second line</span>
+</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #5A6575">Who can modify it</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #F1ECFB; color: #3A2272; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">GT</span>Business owner</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #E3F4EC; color: #0F5034; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">EA</span>IT owner</span>
+</span></div>
+<button type="button" onClick="{{showFull}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border: 1px solid #B35C00; border-radius: 8px; background: #FFFFFF; color: #8A4500; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Open<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+
+<div style="border-top: 3px solid #2350C8; padding-top: 14px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: #E8EEFC; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A3D9A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">What control operators see</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #5A6575">What it's for</span><span style="font-size: 14px">Shows operators how to use the report correctly</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #5A6575">Who can see it</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #EEF0F3; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3A4555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14a6 6 0 0 1 3.5 6"></path></svg></span>All control operators using this report</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #5A6575">Who can modify it</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #E8EEFC; color: #13306F; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center">SOX</span>Second line</span>
+</div>
+<button type="button" onClick="{{showOperator}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border: 1px solid #2350C8; border-radius: 8px; background: #FFFFFF; color: #1A3D9A; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Open<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isFull}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap">
+<sc-if value="{{notEditingRec}}" hint-placeholder-val="{{true}}">
+<span style="font-size: 12px; color: #5A6575">Business owner and IT owner can edit</span>
+<button type="button" onClick="{{startRecEdit}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border: 1px solid #B35C00; border-radius: 8px; background: #FFFFFF; color: #8A4500; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Edit</button>
+</sc-if>
+<sc-if value="{{editingRec}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #FDF0E1; border-radius: 10px; padding: 10px 14px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A4500" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+<span style="font-size: 13px; color: #6B3A0A; flex: 1 1 300px"><b>Editing the full record.</b> Changes go to the business owner for approval and the SOX team for review before they replace the approved version.</span>
+<button type="button" onClick="{{cancelRecEdit}}" style="min-height: 32px; padding: 0 12px; border: 1px solid #C9D3E6; border-radius: 8px; background: #FFFFFF; color: #17202B; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer">Cancel</button>
+<button type="button" onClick="{{cancelRecEdit}}" style="min-height: 32px; padding: 0 12px; border: none; border-radius: 8px; background: #B35C00; color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">Submit for approval</button>
+</div>
+</sc-if>
+</div>
+
+
+<section style="border-top: 1px solid #E6E8EC; padding: 18px 0 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6575">How the data flows</h2>
+<span style="font-size: 12px; color: #5A6575">Each key field, traced to its table, system and the report</span>
+</div>
+<div style="overflow-x: auto">
+<div style="position: relative; width: 925px; height: 382px; margin: 0 auto; font-size: 12px">
+<svg width="54" height="8" viewBox="0 0 54 8" preserveAspectRatio="none" style="position: absolute; left: 190px; top: 48px; width: 54px; height: 8px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8A93A3" stroke="none" style="stroke: none; fill: #8A93A3; fill: context-stroke"/></marker></defs><path d="M 0 4 L 50 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg width="27" height="8" viewBox="0 0 27 8" preserveAspectRatio="none" style="position: absolute; left: 190px; top: 102px; width: 27px; height: 8px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 27 4"></path></svg>
+<svg width="27" height="8" viewBox="0 0 27 8" preserveAspectRatio="none" style="position: absolute; left: 190px; top: 156px; width: 27px; height: 8px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 27 4"></path></svg>
+<svg width="8" height="54" viewBox="0 0 8 54" preserveAspectRatio="none" style="position: absolute; left: 213px; top: 106px; width: 8px; height: 54px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 54"></path></svg>
+<svg width="27" height="8" viewBox="0 0 27 8" preserveAspectRatio="none" style="position: absolute; left: 217px; top: 129px; width: 27px; height: 8px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8A93A3" stroke="none" style="stroke: none; fill: #8A93A3; fill: context-stroke"/></marker></defs><path d="M 0 4 L 23 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg width="54" height="8" viewBox="0 0 54 8" preserveAspectRatio="none" style="position: absolute; left: 190px; top: 210px; width: 54px; height: 8px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8A93A3" stroke="none" style="stroke: none; fill: #8A93A3; fill: context-stroke"/></marker></defs><path d="M 0 4 L 50 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg width="54" height="8" viewBox="0 0 54 8" preserveAspectRatio="none" style="position: absolute; left: 190px; top: 264px; width: 54px; height: 8px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 5 4"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8A93A3" stroke="none" style="stroke: none; fill: #8A93A3; fill: context-stroke"/></marker></defs><path d="M 0 4 L 50 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg width="27" height="8" viewBox="0 0 27 8" preserveAspectRatio="none" style="position: absolute; left: 435px; top: 48px; width: 27px; height: 8px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 27 4"></path></svg>
+<svg width="27" height="8" viewBox="0 0 27 8" preserveAspectRatio="none" style="position: absolute; left: 435px; top: 129px; width: 27px; height: 8px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 27 4"></path></svg>
+<svg width="27" height="8" viewBox="0 0 27 8" preserveAspectRatio="none" style="position: absolute; left: 435px; top: 210px; width: 27px; height: 8px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 27 4"></path></svg>
+<svg width="27" height="8" viewBox="0 0 27 8" preserveAspectRatio="none" style="position: absolute; left: 435px; top: 264px; width: 27px; height: 8px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 27 4"></path></svg>
+<svg width="8" height="216" viewBox="0 0 8 216" preserveAspectRatio="none" style="position: absolute; left: 458px; top: 52px; width: 8px; height: 216px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 216"></path></svg>
+<svg width="27" height="8" viewBox="0 0 27 8" preserveAspectRatio="none" style="position: absolute; left: 462px; top: 156px; width: 27px; height: 8px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8A93A3" stroke="none" style="stroke: none; fill: #8A93A3; fill: context-stroke"/></marker></defs><path d="M 0 4 L 23 4" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+<svg width="54" height="8" viewBox="0 0 54 8" preserveAspectRatio="none" style="position: absolute; left: 680px; top: 156px; width: 54px; height: 8px; overflow: visible; fill: none; stroke: #8A93A3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8A93A3" stroke="none" style="stroke: none; fill: #8A93A3; fill: context-stroke"/></marker></defs><path d="M 0 4 L 50 4" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+
+<div style="position: absolute; left: 0px; top: 4px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.04em; color: #B35C00">1. KEY FIELDS</div>
+<div style="position: absolute; left: 245px; top: 4px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.04em; color: #1A3D9A">2. DATA TABLES</div>
+<div style="position: absolute; left: 490px; top: 4px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.04em; color: #3A4555">3. SOURCE SYSTEM</div>
+<div style="position: absolute; left: 735px; top: 4px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.04em; color: #0F6E56">4. REPORT</div>
+
+<div style="position: absolute; left: 0px; top: 30px; width: 190px; height: 44px; box-sizing: border-box; padding: 4px 10px; display: flex; align-items: center; background: #FFF8EE; border: 1.5px solid #C77A1A; border-radius: 9px; line-height: 16px"><span><b style="font-family: ui-monospace, Menlo, monospace; font-size: 12px">Account number</b><br><span style="font-size: 11px; color: #8A4500">Raw</span></span></div>
+<div style="position: absolute; left: 0px; top: 84px; width: 190px; height: 44px; box-sizing: border-box; padding: 4px 10px; display: flex; align-items: center; background: #FFF8EE; border: 1.5px solid #C77A1A; border-radius: 9px; line-height: 16px"><span><b style="font-family: ui-monospace, Menlo, monospace; font-size: 12px">Legal entity</b><br><span style="font-size: 11px; color: #8A4500">Raw</span></span></div>
+<div style="position: absolute; left: 0px; top: 138px; width: 190px; height: 44px; box-sizing: border-box; padding: 4px 10px; display: flex; align-items: center; background: #FFF8EE; border: 1.5px solid #C77A1A; border-radius: 9px; line-height: 16px"><span><b style="font-family: ui-monospace, Menlo, monospace; font-size: 12px">Closing balance</b><br><span style="font-size: 11px; color: #8A4500">Calculated · opening + activity</span></span></div>
+<div style="position: absolute; left: 0px; top: 192px; width: 190px; height: 44px; box-sizing: border-box; padding: 4px 10px; display: flex; align-items: center; background: #FFF8EE; border: 1.5px solid #C77A1A; border-radius: 9px; line-height: 16px"><span><b style="font-family: ui-monospace, Menlo, monospace; font-size: 12px">Period</b><br><span style="font-size: 11px; color: #8A4500">Raw</span></span></div>
+<div style="position: absolute; left: 0px; top: 246px; width: 190px; height: 44px; box-sizing: border-box; padding: 4px 10px; display: flex; align-items: center; background: #FFF8EE; border: 1.5px dashed #C77A1A; border-radius: 9px; line-height: 16px"><span><b style="font-family: ui-monospace, Menlo, monospace; font-size: 12px">Run date and parameters</b><br><span style="font-size: 11px; color: #8A4500">System · added at run time</span></span></div>
+
+<div style="position: absolute; left: 245px; top: 30px; width: 190px; height: 44px; box-sizing: border-box; padding: 4px 10px; display: flex; align-items: center; background: #EEF3FD; border: 1.5px solid #2350C8; border-radius: 9px; line-height: 16px"><span><b style="font-family: ui-monospace, Menlo, monospace; font-size: 12px">GL_ACCOUNTS</b><br><span style="font-size: 11px; color: #3A5BA8">Chart of accounts</span></span></div>
+<div style="position: absolute; left: 245px; top: 111px; width: 190px; height: 44px; box-sizing: border-box; padding: 4px 10px; display: flex; align-items: center; background: #EEF3FD; border: 1.5px solid #2350C8; border-radius: 9px; line-height: 16px"><span><b style="font-family: ui-monospace, Menlo, monospace; font-size: 12px">GL_BALANCES</b><br><span style="font-size: 11px; color: #3A5BA8">Balances by period</span></span></div>
+<div style="position: absolute; left: 245px; top: 192px; width: 190px; height: 44px; box-sizing: border-box; padding: 4px 10px; display: flex; align-items: center; background: #EEF3FD; border: 1.5px solid #2350C8; border-radius: 9px; line-height: 16px"><span><b style="font-family: ui-monospace, Menlo, monospace; font-size: 12px">GL_PERIODS</b><br><span style="font-size: 11px; color: #3A5BA8">Period status</span></span></div>
+<div style="position: absolute; left: 245px; top: 246px; width: 190px; height: 44px; box-sizing: border-box; padding: 4px 10px; display: flex; align-items: center; background: #EEF3FD; border: 1.5px dashed #2350C8; border-radius: 9px; line-height: 16px"><span><b style="font-family: ui-monospace, Menlo, monospace; font-size: 12px">Report header</b><br><span style="font-size: 11px; color: #3A5BA8">Created at run time</span></span></div>
+
+<div style="position: absolute; left: 490px; top: 132px; width: 190px; height: 56px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; background: #F4F6F9; border: 1.5px solid #5A6575; border-radius: 9px; line-height: 16px"><span><b style="font-family: ui-monospace, Menlo, monospace; font-size: 12px">ERP (finance)</b><br><span style="font-size: 11px; color: #4A5565">In-house · ITGCs in scope</span></span></div>
+
+<div style="position: absolute; left: 735px; top: 132px; width: 190px; height: 56px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; background: #E6F5F0; border: 3px solid #0F6E56; border-radius: 9px; line-height: 16px"><span><b style="font-family: ui-monospace, Menlo, monospace; font-size: 12px">ZFGL_CASH_BAL_01</b><br><span style="font-size: 11px; color: #0F5C48">Custom · baselined Mar 2025</span></span></div>
+
+
+<div style="position: absolute; left: 245px; top: 308px; width: 680px; height: 30px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; gap: 8px; background: #E3F4EC; border: 1px solid #BFE3CF; border-radius: 8px; font-size: 11px; color: #0F5034"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15724A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg><span><b>ITGCs</b> protect columns 2 to 4: access, change management and operations</span></div>
+
+<div style="position: absolute; left: 0px; top: 356px; width: 925px; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 12px; color: #3A4555">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border: 1.5px solid #C77A1A; background: #FFF8EE; border-radius: 3px"></span>Key field</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border: 1.5px solid #2350C8; background: #EEF3FD; border-radius: 3px"></span>Data table</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border: 1.5px solid #5A6575; background: #F4F6F9; border-radius: 3px"></span>Source system</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border: 3px solid #0F6E56; background: #E6F5F0; border-radius: 3px; box-sizing: border-box"></span>Key report (baselined)</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 22px; height: 0; border-top: 2px dashed #8A93A3"></span>Created at run time, not stored</span>
+</div>
+</div>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; align-items: stretch">
+
+<section style="border-top: 1px solid #E6E8EC; padding: 18px 0 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6575">Technical attributes and ITGCs</h2>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 8px; border-radius: 8px; padding: 6px 10px; font-size: 12px; line-height: 1.4; background: #E3F4EC; color: #0F5034">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15724A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M5 12l5 5 9-10"></path></svg>
+<span><b>Rely on ITGCs and the baseline.</b> Re-baseline if the report changes.</span>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: minmax(160px, 220px) 1fr; gap: 12px 24px; font-size: 14px; align-items: baseline">
+<dt style="color: #5A6575; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase">Technical name</dt><dd style="margin: 0; font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700">ZFGL_CASH_BAL_01</dd>
+<dt style="color: #5A6575; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase">Nature</dt><dd style="margin: 0; font-weight: 500">System-generated</dd>
+<dt style="color: #5A6575; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase">Source system</dt><dd style="margin: 0; font-weight: 500">ERP (finance), no reporting tool</dd>
+<dt style="color: #5A6575; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase">Type and logic</dt><dd style="margin: 0; font-weight: 500">Custom</dd>
+<dt style="color: #5A6575; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase">ITGCs</dt><dd style="margin: 0; font-weight: 500">In scope, hosted in-house</dd>
+<dt style="color: #5A6575; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase">Last modified</dt><dd style="margin: 0; font-weight: 500">14 Mar 2025</dd>
+<dt style="color: #5A6575; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase">Baselined</dt><dd style="margin: 0; font-weight: 500">Yes · <a href="#" style="font-weight: 500">baseline test, Mar 2025</a></dd>
+<dt style="color: #5A6575; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase">Extract shows</dt>
+<dd style="margin: 0; display: flex; flex-wrap: wrap; gap: 4px">
+<span style="display: inline-flex; align-items: center; gap: 3px; background: #E3F4EC; color: #0F5034; font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 999px"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>PDF</span>
+<span style="display: inline-flex; align-items: center; gap: 3px; background: #E3F4EC; color: #0F5034; font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 999px"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Total</span>
+<span style="display: inline-flex; align-items: center; gap: 3px; background: #E3F4EC; color: #0F5034; font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 999px"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Row count</span>
+</dd>
+</dl>
+</section>
+
+
+</div>
+
+<section style="border-top: 1px solid #E6E8EC; padding: 18px 0 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6575">Used in these controls</h2>
+<span style="font-size: 11px; color: #5A6575; margin-left: auto">From the control inventory</span>
+</div>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5">
+<li><a href="#" style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700">TR-01</a> Monthly bank reconciliation</li>
+<li><a href="#" style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700">GL-07</a> Monthly balance sheet review</li>
+<li><a href="#" style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700">FR-03</a> Cash flow statement preparation</li>
+</ul>
+</section>
+
+<section style="border-top: 1px solid #E6E8EC; padding: 18px 0 16px; display: flex; flex-direction: column; gap: 8px">
+<button type="button" onClick="{{toggleFields}}" aria-expanded="{{fieldsOpen}}" style="display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; background: none; border: none; padding: 0; cursor: pointer; font: inherit; color: inherit; text-align: left">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6575">Column provenance · raw vs calculated · controls per field</span>
+<span style="background: #FDF0E1; color: #6B3600; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px">5 key of 10</span>
+<span style="font-size: 11px; color: #5A6575; margin-left: auto">Key = used by a control</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6575" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{fieldsChevron}}"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{fieldsOpen}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 0">
+<button type="button" role="switch" aria-checked="{{keyOnly}}" aria-label="Key fields only" onClick="{{toggleKeyOnly}}" style="border: none; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 13px; color: #17202B"><span style="{{keyTrack}}"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>Key fields only</button>
+<span style="font-size: 12px; color: #5A6575">{{fieldCountText}}</span>
+</div>
+<div style="overflow-x: auto">
+<div role="table" aria-label="Report fields" style="min-width: 1040px; font-size: 12px">
+<div role="row" style="display: grid; grid-template-columns: 1.3fr 0.8fr 1.9fr 1.4fr 0.8fr 2.2fr; border-bottom: 2px solid #E6E8EC; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5A6575">
+<span role="columnheader" style="padding: 12px 10px">Field</span>
+<span role="columnheader" style="padding: 12px 10px">Type</span>
+<span role="columnheader" style="padding: 12px 10px">Description</span>
+<span role="columnheader" style="padding: 12px 10px">Source</span>
+<span role="columnheader" style="padding: 12px 10px">Source type</span>
+<span role="columnheader" style="padding: 12px 10px">Controls over it</span>
+</div>
+<sc-for list="{{fieldRows}}" as="r" hint-placeholder-count="10">
+<div role="row" style="{{r.rowStyle}}">
+<span role="cell" style="padding: 12px 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px"><span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700">{{r.name}}</span><sc-if value="{{r.key}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 3px; background: #B35C00; color: #FFFFFF; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 999px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M17 6l3 3M15 8l2 2"></path></svg>Key</span></sc-if></span>
+<span role="cell" style="padding: 12px 10px"><span style="{{r.typeStyle}}">{{r.type}}</span></span>
+<span role="cell" style="padding: 12px 10px; color: #3A4555; line-height: 1.4">{{r.desc}}</span>
+<span role="cell" style="padding: 12px 10px; line-height: 1.4"><span style="font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700">{{r.table}}</span><br><span style="color: #5A6575; font-size: 11px">{{r.system}}</span></span>
+<span role="cell" style="padding: 12px 10px"><span style="{{r.srcStyle}}">{{r.srcType}}</span></span>
+<span role="cell" style="padding: 12px 10px; display: flex; flex-direction: column; gap: 3px">
+<sc-for list="{{r.controls}}" as="c" hint-placeholder-count="2"><span style="font-size: 11px; line-height: 1.35"><b style="color: #13306F">{{c.id}}</b> {{c.text}}</span></sc-for>
+</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 11px; color: #4A5565; padding-bottom: 4px">
+<span><b>Raw</b> = taken as stored · <b>Calculated</b> = computed by the report logic (covered by the baseline) · <b>System</b> = added by the ERP at run time</span>
+<span style="margin-left: auto">Tables: <b>GL_ACCOUNTS</b> · <b>GL_BALANCES</b> · <b>GL_PERIODS</b> · <b>FX_RATES</b> (external feed)</span>
+</div>
+</sc-if>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; font-size: 11px; color: #5A6575">
+<span>Submitted by the IT owner on 3 Nov 2026 · Reviewed and approved by the Group treasurer on 10 Nov 2026</span>
+<span>Next review due [Nov 2027]</span>
+</footer>
+</sc-if>
+
+<sc-if value="{{isOperator}}" hint-placeholder-val="{{false}}">
+<section style="background: #FFFFFF; border: 1px solid #E2E7EE; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<span style="width: 24px; height: 24px; border-radius: 7px; background: #E8EEFC; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1A3D9A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+<h2 style="margin: 0; font-size: 14px; font-weight: 700">Control operator view</h2>
+<span style="{{visChipStyle}}">{{visChip}}</span>
+<div style="margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap">
+<sc-if value="{{notEditing}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{startEdit}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border: none; border-radius: 8px; background: #2350C8; color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Change what's visible</button>
+</sc-if>
+<a href="https://claude.ai/artifact/A2JP3D4vUwPyKh8mQdPuBy" style="display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border: 1px solid #C9D3E6; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 700">Open operator view<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+
+<div style="flex: 3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div aria-label="Preview of the control operator view" style="background: #F4F6F9; border: 1px solid #E2E7EE; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<span style="width: 18px; height: 18px; border-radius: 5px; background: #E8EEFC; flex: none"></span>
+<span style="font-size: 13px; font-weight: 700">GL account balance report</span>
+<span style="margin-left: auto; display: flex; gap: 4px">
+<span style="background: #FFFFFF; border: 1px solid #E2E7EE; font-size: 10px; padding: 2px 7px; border-radius: 999px">Group treasurer</span>
+<span style="background: #FFFFFF; border: 1px solid #E2E7EE; font-size: 10px; padding: 2px 7px; border-radius: 999px">ERP app owner</span>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px">
+<sc-if value="{{pPurpose}}" hint-placeholder-val="{{true}}">
+<div style="background: #FFFFFF; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 11px; font-weight: 700">What it's for</span><span style="font-size: 11px; color: #3A4555; line-height: 1.4">Closing balance of every cash account, by entity, for one month.</span></div>
+</sc-if>
+<div style="background: #E3F4EC; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; color: #0F5034">Yes, you can rely on it</span><span style="font-size: 10px; color: #1F5A40">Only if last modified is 14 Mar 2025.</span>
+<sc-if value="{{pFields}}" hint-placeholder-val="{{true}}"><span style="display: flex; flex-wrap: wrap; gap: 3px"><span style="background: #FFFFFF; color: #0F5034; font-size: 9px; padding: 1px 5px; border-radius: 999px">Account no.</span><span style="background: #FFFFFF; color: #0F5034; font-size: 9px; padding: 1px 5px; border-radius: 999px">Entity</span><span style="background: #FFFFFF; color: #0F5034; font-size: 9px; padding: 1px 5px; border-radius: 999px">Period</span><span style="background: #FFFFFF; color: #0F5034; font-size: 9px; padding: 1px 5px; border-radius: 999px">Closing balance</span><span style="background: #FFFFFF; color: #0F5034; font-size: 9px; padding: 1px 5px; border-radius: 999px">Run date</span></span></sc-if>
+</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 11px; font-weight: 700">Keep these</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 4px; font-size: 10px">
+<span style="background: #E8EEFC; color: #13306F; border-radius: 5px; padding: 4px 6px">1 Settings screenshot</span>
+<span style="background: #E8EEFC; color: #13306F; border-radius: 5px; padding: 4px 6px">2 Full PDF</span>
+<span style="background: #E8EEFC; color: #13306F; border-radius: 5px; padding: 4px 6px">3 Row count</span>
+<span style="background: #E8EEFC; color: #13306F; border-radius: 5px; padding: 4px 6px">4 Total agrees</span>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-if value="{{pEvidence}}" hint-placeholder-val="{{true}}"><span style="font-size: 10px; font-weight: 700; color: #2350C8; border: 1px solid #2350C8; border-radius: 5px; padding: 3px 8px">See good evidence</span></sc-if>
+<span style="font-size: 10px; font-weight: 700; color: #FFFFFF; background: #B35C00; border-radius: 5px; padding: 3px 8px">Report an issue</span>
+</div>
+</div>
+<sc-if value="{{pTech}}" hint-placeholder-val="{{false}}">
+<div style="background: #FFFFFF; border: 1px dashed #B8C1CE; border-radius: 8px; padding: 6px 10px; font-size: 10px; color: #3A4555"><b>Technical attributes</b> · custom report, ITGCs in scope, baselined Mar 2025</div>
+</sc-if>
+<sc-if value="{{pFlow}}" hint-placeholder-val="{{false}}">
+<div style="background: #FFFFFF; border: 1px dashed #B8C1CE; border-radius: 8px; padding: 6px 10px; font-size: 10px; color: #3A4555"><b>Data flow</b> · ERP tables → report → key fields → controls</div>
+</sc-if>
+</div>
+<span style="font-size: 11px; color: #5A6575">{{previewNote}}</span>
+</div>
+
+<div style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+
+<sc-if value="{{editing}}" hint-placeholder-val="{{false}}">
+<div style="border: 2px solid #C9D3E6; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700">Choose what operators see</span>
+<sc-for list="{{toggles}}" as="t" hint-placeholder-count="8">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid #EEF0F3">
+<span style="font-size: 12px">{{t.label}}</span>
+<sc-if value="{{t.locked}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: #5A6575"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Always shown</span></sc-if>
+<sc-if value="{{t.free}}" hint-placeholder-val="{{true}}"><button type="button" role="switch" aria-checked="{{t.on}}" aria-label="{{t.label}}" onClick="{{t.flip}}" style="border: none; background: none; padding: 0; cursor: pointer; display: flex"><span style="{{t.trackStyle}}"><span style="width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span></button></sc-if>
+</div>
+</sc-for>
+<span style="font-size: 11px; color: #5A6575; line-height: 1.4">Locked items are required for every key report. Changes go to the business owner and the SOX team for sign-off before operators see them.</span>
+<div style="display: flex; gap: 6px; justify-content: flex-end">
+<button type="button" onClick="{{cancelEdit}}" style="min-height: 32px; padding: 0 12px; border: 1px solid #C9D3E6; border-radius: 8px; background: #FFFFFF; color: #17202B; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer">Cancel</button>
+<button type="button" onClick="{{submitVis}}" style="min-height: 32px; padding: 0 12px; border: none; border-radius: 8px; background: #2350C8; color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">Submit for sign-off</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{notEditing}}" hint-placeholder-val="{{true}}">
+<span style="font-size: 12px; font-weight: 700">Sign-off of the operator view</span>
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #E2E7EE; border-radius: 8px"><span style="width: 20px; height: 20px; border-radius: 50%; background: #15724A; display: flex; align-items: center; justify-content: center; flex: none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span style="font-size: 12px; flex: 1"><b>{{step1}}</b> · ERP app owner (IT owner)</span><span style="font-size: 11px; color: #5A6575">{{step1Date}}</span></div>
+<sc-if value="{{signed}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #E2E7EE; border-radius: 8px"><span style="width: 20px; height: 20px; border-radius: 50%; background: #15724A; display: flex; align-items: center; justify-content: center; flex: none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span style="font-size: 12px; flex: 1"><b>Reviewed</b> · Group treasurer (business owner)</span><span style="font-size: 11px; color: #5A6575">11 Nov 2026</span></div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #BFE3CF; background: #F6FBF8; border-radius: 8px"><span style="width: 20px; height: 20px; border-radius: 50%; background: #15724A; display: flex; align-items: center; justify-content: center; flex: none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span style="font-size: 12px; flex: 1"><b>Validated</b> · SOX team (second line)</span><span style="font-size: 11px; color: #5A6575">12 Nov 2026</span></div>
+<span style="font-size: 11px; font-weight: 700; color: #4A5565; margin-top: 2px">Checked before sign-off</span>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 11px; line-height: 1.4; color: #3A4555">
+<span>✓ Content matches this approved record</span>
+<span>✓ Tested fields match the key fields</span>
+<span>✓ Reliance message matches the ITGC result</span>
+<span>✓ Nothing shown that operators shouldn't see</span>
+</div>
+</sc-if>
+<sc-if value="{{pending}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px dashed #C9D3E6; border-radius: 8px"><span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #C4CAD3; box-sizing: border-box; flex: none"></span><span style="font-size: 12px; flex: 1"><b>Review</b> · Group treasurer (business owner)</span><span style="font-size: 11px; color: #8A4500; font-weight: 700">Waiting</span></div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px dashed #C9D3E6; border-radius: 8px"><span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #C4CAD3; box-sizing: border-box; flex: none"></span><span style="font-size: 12px; flex: 1"><b>Validate</b> · SOX team (second line)</span><span style="font-size: 11px; color: #8A4500; font-weight: 700">Waiting</span></div>
+<div style="background: #FDF0E1; border-radius: 8px; padding: 8px 10px; font-size: 11px; color: #6B3A0A; line-height: 1.45">Operators keep seeing the last validated view until both sign-offs are done.</div>
+</sc-if>
+<span style="font-size: 11px; color: #5A6575">{{viewVersion}}</span>
+</sc-if>
+
+</div>
+</div>
+</section>
+
+</sc-if>
+</div>
+</div>
+</template>
+<script>
+// The design tool's runtime, in brief: a component's state and setState, and its markup drawn from renderVals().
+class DCLogic { constructor (props) { this.props = props } setState (o) { this.state = { ...this.state, ...o }; draw() } }
+
+class Component extends DCLogic {
+  state = { view: 'overview', controlsOpen: false, fieldsOpen: false, evidenceOpen: false, editVis: false, visPending: false, vis: { purpose: true, fields: true, evidence: true, tech: false, flow: false }, visDraft: { purpose: true, fields: true, evidence: true, tech: false, flow: false } };
+  visVals() {
+    const s = this.state;
+    const cur = s.editVis ? s.visDraft : s.vis;
+    const defs = [['owners', 'Owners and who to ask', true], ['purpose', 'What it\'s for', false], ['reliance', 'Can I rely on it?', true], ['fields', 'Tested fields', false], ['keep', 'What to keep', true], ['evidence', 'Evidence example', false], ['issue', 'Report an issue', true], ['tech', 'Technical attributes', false], ['flow', 'Data flow diagram', false]];
+    const toggles = defs.map((d) => {
+      const on = d[2] || !!cur[d[0]];
+      return {
+        label: d[1], locked: d[2], free: !d[2], on,
+        trackStyle: 'width: 36px; height: 20px; border-radius: 999px; padding: 2px; box-sizing: border-box; display: flex; transition: background .2s; background: ' + (on ? '#2350C8' : '#C4CAD3') + '; justify-content: ' + (on ? 'flex-end' : 'flex-start') + ';',
+        flip: () => this.setState({ visDraft: { ...this.state.visDraft, [d[0]]: !this.state.visDraft[d[0]] } })
+      };
+    });
+    const p = (k) => !!cur[k];
+    const pend = s.visPending;
+    return {
+      toggles, editing: s.editVis, notEditing: !s.editVis, signed: !pend, pending: pend,
+      startEdit: () => this.setState({ editVis: true, visDraft: { ...this.state.vis } }),
+      cancelEdit: () => this.setState({ editVis: false }),
+      submitVis: () => this.setState({ vis: { ...this.state.visDraft }, editVis: false, visPending: true }),
+      pPurpose: p('purpose'), pFields: p('fields'), pNever: p('never'), pEvidence: p('evidence'), pTech: p('tech'), pFlow: p('flow'),
+      visChip: pend ? 'Changes waiting for sign-off' : 'Validated',
+      visChipStyle: 'font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; ' + (pend ? 'background: #FDF0E1; color: #6B3600;' : 'background: #E3F4EC; color: #0F5034;'),
+      step1: pend ? 'Updated' : 'Drafted', step1Date: pend ? '12 Nov 2026' : '10 Nov 2026',
+      previewNote: s.editVis ? 'Preview updates as you switch items on or off.' : (pend ? 'Showing the proposed view (v1.1), not yet live.' : 'This is what operators see today.'),
+      viewVersion: pend ? 'Operator view v1.1 draft · v1.0 stays live until signed off' : 'Operator view v1.0 · re-validate whenever this record changes'
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const flip = (k) => () => this.setState({ [k]: !this.state[k] });
+    const chev = (open) => 'flex: none; transition: transform .2s; transform: rotate(' + (open ? 180 : 0) + 'deg);';
+    const pill = (bg, fg) => 'display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: ' + bg + '; color: ' + fg + ';';
+    const typeStyles = { Raw: pill('#EEF0F3', '#3A4555'), Calculated: pill('#F1ECFB', '#3A2272'), System: pill('#E8EEFC', '#13306F') };
+    const ITGC = { id: 'ITGC', text: 'ERP access and change management' };
+    const BASE = { id: 'Baseline', text: 'report logic tested Mar 2025' };
+    const rows = [
+      ['Account number', true, 'Raw', 'Code of each cash account in the chart of accounts', 'GL_ACCOUNTS', 'ERP (finance)', false, [{ id: 'GL-02', text: 'new GL accounts approved by controller' }, ITGC]],
+      ['Account description', false, 'Raw', 'Name of the account, for reading only', 'GL_ACCOUNTS', 'ERP (finance)', false, [{ id: 'GL-02', text: 'master data review' }]],
+      ['Legal entity', true, 'Raw', 'Company the balance belongs to', 'GL_BALANCES', 'ERP (finance)', false, [{ id: 'GL-03', text: 'entity setup approved' }, ITGC]],
+      ['Period', true, 'Raw', 'Month the balance relates to', 'GL_PERIODS', 'ERP (finance)', false, [{ id: 'GL-01', text: 'period close and lock' }, ITGC]],
+      ['Currency', false, 'Raw', 'Currency the account is held in', 'GL_BALANCES', 'ERP (finance)', false, [ITGC]],
+      ['FX rate', false, 'Raw', 'Month-end rate to group currency', 'FX_RATES', '[Rate provider] daily feed', true, [{ id: 'IT-INT-05', text: 'rate feed completeness check' }, { id: 'GL-09', text: 'month-end rates reviewed' }]],
+      ['Opening balance', false, 'Raw', 'Closing balance of the prior month', 'GL_BALANCES', 'ERP (finance)', false, [{ id: 'TR-01', text: 'prior month reconciled' }, ITGC]],
+      ['Period activity', false, 'Calculated', 'Sum of all journals posted in the month', 'GL_BALANCES', 'from posted journal lines', false, [{ id: 'GL-05', text: 'journal entry approval' }, BASE]],
+      ['Closing balance', true, 'Calculated', 'Opening balance plus period activity', 'Report logic', 'calculated at run time', false, [BASE, ITGC, { id: 'Use', text: 'total agreed to trial balance at each use' }]],
+      ['Run date and parameters', true, 'System', 'When the report ran, by whom, with which filters', 'Report header', 'ERP at run time', false, [ITGC, { id: 'Use', text: 'screenshot kept as evidence' }]]
+    ];
+    const shown = s.keyOnly ? rows.filter((r) => r[1]) : rows;
+    const fieldRows = shown.map((r) => ({
+      name: r[0], key: r[1], type: r[2], typeStyle: typeStyles[r[2]], desc: r[3], table: r[4], system: r[5],
+      srcType: r[6] ? 'External' : 'Internal', srcStyle: r[6] ? pill('#FDF0E1', '#6B3600') : pill('#E3F4EC', '#0F5034'),
+      controls: r[7],
+      rowStyle: 'display: grid; grid-template-columns: 1.3fr 0.8fr 1.9fr 1.4fr 0.8fr 2.2fr; align-items: start; border-bottom: 1px solid #EEF0F3;'
+    }));
+    return {
+      keyOnly: !!s.keyOnly,
+      toggleKeyOnly: () => this.setState({ keyOnly: !this.state.keyOnly }),
+      keyTrack: 'width: 36px; height: 20px; border-radius: 999px; padding: 2px; box-sizing: border-box; display: flex; transition: background .2s; background: ' + (s.keyOnly ? '#B35C00' : '#C4CAD3') + '; justify-content: ' + (s.keyOnly ? 'flex-end' : 'flex-start') + ';',
+      fieldCountText: s.keyOnly ? 'Showing 5 key fields of 10' : 'Showing all 10 fields',
+      isFull: s.view === 'full', isOperator: s.view === 'operator',
+      editingRec: !!s.editRec, notEditingRec: !s.editRec,
+      startRecEdit: () => this.setState({ editRec: true }), cancelRecEdit: () => this.setState({ editRec: false }),
+      isOverview: s.view === 'overview', showOverview: () => this.setState({ view: 'overview' }),
+      ovBtnStyle: 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; border-radius: 14px; cursor: pointer; font-family: inherit; color: #17202B; ' + (s.view === 'overview' ? 'background: #FFFFFF; border: 2px solid #3A4555;' : 'background: #F4F6F9; border: 2px solid transparent; opacity: 0.85;'),
+      showFull: () => this.setState({ view: 'full' }), showOperator: () => this.setState({ view: 'operator' }),
+      fullBtnStyle: 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; border-radius: 14px; cursor: pointer; font-family: inherit; color: #17202B; ' + (s.view === 'full' ? 'background: #FFFFFF; border: 2px solid #B35C00;' : 'background: #F4F6F9; border: 2px solid transparent; opacity: 0.85;'),
+      opBtnStyle: 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; border-radius: 14px; cursor: pointer; font-family: inherit; color: #17202B; ' + (s.view === 'operator' ? 'background: #FFFFFF; border: 2px solid #2350C8;' : 'background: #F4F6F9; border: 2px solid transparent; opacity: 0.85;'),
+      fieldRows,
+      ...this.visVals(),
+      accent: this.props.accent ?? '#2350C8',
+      controlsOpen: s.controlsOpen, fieldsOpen: s.fieldsOpen, evidenceOpen: s.evidenceOpen,
+      toggleControls: flip('controlsOpen'), toggleFields: flip('fieldsOpen'), toggleEvidence: flip('evidenceOpen'),
+      controlsChevron: chev(s.controlsOpen), fieldsChevron: chev(s.fieldsOpen),
+      evidenceLabel: s.evidenceOpen ? 'Hide evidence examples' : 'See what good evidence looks like'
+    };
+  }
+}
+
+// Drawing the template: {{name}} and {{a.b}} values, sc-if (shown when its value is true), sc-for (once per item,
+// the item named by "as"), and on… attributes bound to the functions renderVals() returns.
+const C = new Component({ accent: '#2350C8' })
+const T = document.getElementById('dc').content
+const RE = /\{\{\s*([^}]+?)\s*\}\}/g
+const look = (expr, sc) => { if (expr === 'true') return true; if (expr === 'false') return false
+  return expr.split('.').reduce((o, k) => (o == null ? undefined : o[k]), sc) }
+const fill = (txt, sc) => txt.replace(RE, (_, e) => { const v = look(e, sc); return v == null ? '' : String(v) })
+function out (node, sc) {
+  if (node.nodeType === 3) return [document.createTextNode(fill(node.data, sc))]
+  if (node.nodeType !== 1) return []
+  const tag = node.localName
+  if (tag === 'sc-if') { const m = RE.exec(node.getAttribute('value')); RE.lastIndex = 0; return look(m[1], sc) ? kids(node, sc) : [] }
+  if (tag === 'sc-for') { const m = RE.exec(node.getAttribute('list')); RE.lastIndex = 0; const as = node.getAttribute('as')
+    return (look(m[1], sc) || []).flatMap(item => kids(node, { ...sc, [as]: item })) }
+  const el = node.cloneNode(false)
+  for (const a of [...node.attributes]) {
+    if (a.name.startsWith('hint-')) { el.removeAttribute(a.name); continue }
+    if (!a.value.includes('{{')) continue
+    if (a.name.startsWith('on')) { el.removeAttribute(a.name); const m = RE.exec(a.value); RE.lastIndex = 0
+      const fn = look(m[1], sc); if (typeof fn === 'function') el.addEventListener(a.name.slice(2).toLowerCase(), fn); continue }
+    el.setAttribute(a.name, fill(a.value, sc))
+  }
+  for (const k of kids(node, sc)) el.appendChild(k)
+  return [el]
+}
+const kids = (node, sc) => [...node.childNodes].flatMap(n => out(n, sc))
+function draw () { const root = document.getElementById('root'), y = scrollY; root.replaceChildren(...kids(T, C.renderVals())); scrollTo(0, y) }
+draw()
+</script>
+</body>
+</html>
