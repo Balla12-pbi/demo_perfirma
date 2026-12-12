@@ -9,7 +9,7 @@ const C: Record<Key, { name: string, color: string, btn: string, href: string | 
     desc: 'Sets the framework, owns accountability and signs off. Its orbit takes in Control Execution, Documentation and Analytics: it oversees execution, approves the documentation and acts on the insights.',
     flows: [{ arrow: '↓', color: '#2D5F5B', with: 'Control Execution', what: 'oversight of late and missed controls' }, { arrow: '↓', color: '#2D5F5B', with: 'Documentation', what: 'approval of the documentation' },
       { arrow: '↑', color: '#9C7A2A', with: 'Analytics & Strategy', what: 'KPIs, trends and risk signals for decisions' }] },
-  exe: { name: 'Control Execution', color: '#2D5F8A', btn: '#2D5F8A', href: '#periods', tag: 'Do the controls',
+  exe: { name: 'Control Execution', color: '#2D5F8A', btn: '#2D5F8A', href: '#execution', tag: 'Do the controls',
     desc: 'Confirms every control was performed by its owner, on time, with a link to the evidence. As part of confirming, the owner can flag anything that has changed so the Documentation Centre can update it.',
     flows: [{ arrow: '←', color: '#4E6683', with: 'Documentation', what: 'control definitions, owners and frequencies' }, { arrow: '→', color: '#2D5F8A', with: 'Documentation', what: 'reports of changes to controls, owners, systems or processes' },
       { arrow: '↑', color: '#2D5F5B', with: 'Governance', what: 'oversight of late or missed controls' }] },
