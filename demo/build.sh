@@ -1,0 +1,13 @@
+#!/bin/sh
+# Builds the static demo into demo/dist: index.html (with the app's CSS) and app.js.
+set -e
+cd "$(dirname "$0")/.."
+mkdir -p demo/dist
+npx esbuild demo/app.tsx --bundle --minify --format=iife --outfile=demo/dist/app.js --jsx=automatic --define:process.env.NODE_ENV='"production"' --log-level=warning --tsconfig=tsconfig.json --alias:next/navigation=./demo/shims/navigation.ts --alias:next/link=./demo/shims/link.tsx
+{
+  printf '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Perfirma demo</title>\n'
+  printf '<meta name="claude:search" content="A clickable demo of Perfirma, a governance and controls platform. Follow one example control through its record, process flowchart, step-by-step workflow, IT system, AI use and each signed-off period. All data is made up.">\n<style>'
+  cat src/app/globals.css demo/demo.css
+  printf '</style></head><body><div id="root"></div><script src="app.js"></script></body></html>\n'
+} > demo/dist/index.html
+ls -la demo/dist
