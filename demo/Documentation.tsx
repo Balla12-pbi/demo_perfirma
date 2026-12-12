@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 type A = 'fl' | 'so' | 'ct' | 'ai' | 'sy' | 'dp' | 'da'
-export type MapArea = { name: string, group: string, color: string, tint: string, desc: string, items: string[], href: string | null, icon: string, pt?: [number, number] }
+export type MapArea = { name: string, group: string, color: string, tint: string, desc: string, items: string[], href: string | null, icon: string, pt?: [number, number], figure?: string }
 // A link: the two areas, what they share, and optionally its hand-drawn curve and where its label sits.
 export type MapLink = [string, string, string, string?, number?, number?]
 const AREA: Record<A, MapArea> = {
@@ -117,7 +117,7 @@ export function CentreMap ({ cfg }: { cfg: MapConfig }) {
           <span className="lbl">Areas</span>
           {cfg.order.map(a => <button key={a} type="button" className="mbtn" onClick={() => pick(a)}>
             <span style={{ display: 'flex', gap: 12, alignItems: 'center' }}><span className="dot" style={{ background: AR[a].color, width: 14, height: 14 }} />
-              <span><strong style={{ fontWeight: 600 }}>{AR[a].name}</strong><span style={{ display: 'block', fontSize: 12, color: '#66726F', marginTop: 2 }}>{AR[a].group}</span></span></span>
+              <span><strong style={{ fontWeight: 600 }}>{AR[a].name}</strong><span style={{ display: 'block', fontSize: 12, color: '#66726F', marginTop: 2 }}>{AR[a].group}{AR[a].figure ? ` · ${AR[a].figure}` : ''}</span></span></span>
             <span aria-hidden="true" style={{ color: '#8A9592' }}>→</span></button>)}
         </>}
         {ar && <>

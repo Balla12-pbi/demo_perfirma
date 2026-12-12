@@ -49,6 +49,14 @@ function build (c: Ct) {
 const ALL = Object.fromEntries(CT.map(c => [c.id, build(c)]))
 const KPI = { ok: 0, late: 0, over: 0, due: 0 } as Record<string, number>
 Object.values(ALL).flat().forEach(p => { if (p.key in KPI) KPI[p.key]++ })
+const subs = Object.values(ALL).flat()
+const done = subs.filter(p => p.ch === 'o' || p.ch === 'l').length
+/** Where confirming the controls stands, for the centre's home. */
+export const EXE_FIG = {
+  dashboard: `${KPI.over} overdue · ${done ? Math.round(KPI.ok / done * 100) + '% on time this year' : 'nothing confirmed yet this year'}`,
+  confirm: `${KPI.over + KPI.due} to confirm now · ${subs.filter(p => p.signoff.startsWith('Awaiting')).length} waiting for a reviewer`,
+  deadlines: `${KPI.due} due in the next 14 days`
+}
 const lastOf = (id: string) => { let l = -1; ALL[id].forEach((p, i) => { if (p.ch !== 'u') l = i }); return l }
 const Ic = ({ d, s = 16 }: { d: string, s?: number }) => <svg className="ic" width={s} height={s} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: d }} />
 

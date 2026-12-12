@@ -21,6 +21,7 @@ import { Home } from './Home'
 import { DocumentationHome } from './Documentation'
 import { GovernanceHome } from './Governance'
 import { ExecutionHome } from './Execution'
+import { ExecutionCentre } from './ExecutionCentre'
 import { FIRST_LINE, SECOND_LINE, type Design } from './designs'
 
 const O = 'demo'
@@ -54,7 +55,8 @@ function View ({ page }: { page: Page }) {
     case 'run': return <div className="fl"><ExampleRun orgId={O} /></div>
     case 'documentation': return <DocumentationHome />
     case 'governance': return <GovernanceHome />
-    case 'execution': return <ExecutionHome />
+    case 'execution': return <ExecutionCentre />
+    case 'confirm': return <ExecutionHome />
     case 'first-line': return <Designs line="1st line" list={FIRST_LINE} />
     case 'second-line': return <Designs line="2nd line" list={SECOND_LINE} />
     default: return <Start />

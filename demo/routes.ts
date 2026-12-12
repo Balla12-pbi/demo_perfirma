@@ -12,7 +12,8 @@ export const PAGES = [
   { hash: 'erp', title: 'The ERP record', first: '/my/it', second: '/it-systems' },
   { hash: 'ai', title: 'Its AI', first: '/my/it/ai', second: '/ai-in-controls' },
   { hash: 'execution', title: 'Control Execution', first: '/my/execution', second: '/execution' },
-  { hash: 'periods', title: 'Each period', first: '/my/execution', second: '/controls/runs' },
+  { hash: 'confirm', title: 'Confirm controls', first: '/my/execution', second: '/controls/runs' },
+  { hash: 'periods', title: 'Each period', first: '/my/execution', second: '/due' },
   { hash: 'run', title: 'One period in full', first: '/my/execution/example', second: '/controls/runs' },
   { hash: 'first-line', title: '1st line designs', first: '/designs', second: '/designs' },
   { hash: 'second-line', title: '2nd line designs', first: '/designs', second: '/designs' }
@@ -26,7 +27,7 @@ const MAP: [RegExp, Page][] = [
   [/^\/my\/it\/ai$/, 'ai'], [/^\/ai-in-controls(\/.*)?$/, 'ai'],
   [/^\/my\/it$/, 'landscape'], [/^\/it-systems(\/example|\/systems)?$/, 'landscape'],
   [/^\/my\/execution\/example$/, 'run'],
-  [/^\/my\/execution$/, 'periods'], [/^\/controls\/runs(\/.*)?$/, 'periods'], [/^\/due$/, 'periods'], [/^\/execution(\/dashboard)?$/, 'execution'],
+  [/^\/my\/execution$/, 'periods'], [/^\/controls\/runs(\/.*)?$/, 'confirm'], [/^\/due$/, 'periods'], [/^\/execution$/, 'execution'],
   [/^\/workflow\/.+$/, 'workflow'],
   [/^\/(my\/)?flowcharts(\/.*)?$/, 'flowchart'],
   [/^\/my\/controls$/, 'control'], [/^\/controls(\/example|\/inventory)?$/, 'control'], [/^\/control\/.+$/, 'control'], [/^\/documentation(\/dashboard)?$/, 'documentation']
