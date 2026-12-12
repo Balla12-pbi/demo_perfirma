@@ -9,9 +9,14 @@ const COLOUR: Record<string, [string, string]> = {
   consultation: ['#A0563B', '#F5E6DF'], guidemate: ['#7A5E1E', '#F1EAD8'], logs: ['#66708A', '#E7E9EF'],
   access: ['#6F86A8', '#E6ECF4'], master_data: ['#4E6683', '#E4E9EF'], settings: ['#2E3E57', '#E1E5EC']
 }
+// Where each area sits, so no two labels overlap: nine areas on the even ring crowd its left and right ends.
+const PT: Record<string, [number, number]> = {
+  dashboard: [500, 50], monitoring: [715, 80], communication: [920, 185], consultation: [875, 340], guidemate: [645, 355],
+  logs: [355, 355], access: [125, 340], master_data: [80, 185], settings: [285, 80]
+}
 const group = Object.fromEntries(GOV_GROUPS)
 const areas: Record<string, MapArea> = Object.fromEntries(GOV_AREAS.map(a => [a.id, {
-  name: a.name, group: group[a.group], color: COLOUR[a.id][0], tint: COLOUR[a.id][1], desc: a.about, items: a.inside, href: '#' + a.path, icon: a.icon }]))
+  name: a.name, group: group[a.group], color: COLOUR[a.id][0], tint: COLOUR[a.id][1], desc: a.about, items: a.inside, href: '#' + a.path, icon: a.icon, pt: PT[a.id] }]))
 
 export const GovernanceHome = () => <CentreMap cfg={{
   eyebrow: 'OVERSEES EVERY CENTRE', title: 'Governance Centre', headIcon: SHIELD, core: 'Oversight', coreIcon: SHIELD,
