@@ -18,19 +18,22 @@ import { EX_AI_RECORD } from '@/lib/domain/exampleAi'
 import { EX_EXEC, EX_EXEC_STEPPED, EX_EXEC_TODAY } from '@/lib/domain/exampleExecution'
 import { PAGES, here, type Page, type View } from './routes'
 import { Nav } from '@/components/Nav'
+import { Home } from './Home'
 import { FIRST_LINE, SECOND_LINE, type Design } from './designs'
 
 const O = 'demo'
 const read = (): Page => { const h = location.hash.slice(1); return (PAGES.some(p => p.hash === h) ? h : 'start') as Page }
 
 function Start () {
-  return <div className="stack">
-    <div className="top"><div><h1>Perfirma, a clickable demo</h1>
-      <p className="lead">One control, AR-REC-01 (receivables reconciled to the general ledger), followed through everything Perfirma keeps about it: its record, where it sits in the process, how to perform it, the system and AI it relies on, and each period it was done and signed off.</p></div></div>
-    <div className="notice small">Everything here is an example, with made-up people, companies and figures. Nothing is saved: buttons that would change a real record do nothing in the demo.</div>
-    <ExampleLinks orgId={O} here={'none' as any} />
-    <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}><a className="btn" href="#first-line">1st line designs →</a><a className="btn" href="#second-line">2nd line designs →</a></div>
-  </div>
+  return <Home>
+    <section className="stack">
+      <div><h2 style={{ margin: 0 }}>Follow one control through Perfirma</h2>
+        <p className="lead" style={{ margin: '6px 0 0' }}>AR-REC-01, receivables reconciled to the general ledger: its record, where it sits in the process, how to perform it, the system and AI it relies on, and each period it was done and signed off.</p></div>
+      <div className="notice small">Everything here is an example, with made-up people, companies and figures. Nothing is saved.</div>
+      <ExampleLinks orgId={O} here={'none' as any} />
+      <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}><a className="btn" href="#first-line">1st line designs →</a><a className="btn" href="#second-line">2nd line designs →</a></div>
+    </section>
+  </Home>
 }
 
 function Designs ({ line, list }: { line: string, list: Design[] }) {
