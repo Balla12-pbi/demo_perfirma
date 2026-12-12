@@ -1,6 +1,4 @@
 <!DOCTYPE html>
-<!-- The control workflow page, from the "Workflow example - AR to GL Reconciliation" design, shown in a frame on the
-     demo's "Its workflow" page. Illustrative: the people are the demo's fictional ones and nothing is sent. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -17,10 +15,12 @@
   --rev:#74467A; --rev-soft:#F1E6EE; --sys:#3D5A80; --sys-soft:#E5EBF2;
   --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
-  box-sizing:border-box;color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
+:root{color-scheme:light}
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--sans);font-variant-numeric:tabular-nums}
 button,input{font:inherit;color:inherit}
@@ -29,6 +29,8 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 svg.i.sm{width:14px;height:14px}
 svg.i.lg{width:24px;height:24px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+/* header */
 header.top{padding:26px 0 16px}
 .eyebrow{display:inline-flex;gap:6px;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 h1{font:700 clamp(1.45rem,3.2vw,2rem)/1.15 var(--serif);margin:4px 0 10px;letter-spacing:-.01em}
@@ -38,6 +40,8 @@ h1{font:700 clamp(1.45rem,3.2vw,2rem)/1.15 var(--serif);margin:4px 0 10px;letter
 .chip svg{color:var(--accent);width:15px;height:15px}
 .chip.demo{background:var(--warn-soft);border-color:transparent;color:var(--warn);font-weight:700}
 .chip.demo svg{color:var(--warn)}
+
+/* section nav */
 nav.sn{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
 nav.sn ol{list-style:none;margin:0 auto;padding:8px 16px;max-width:1100px;display:flex;gap:6px;overflow-x:auto}
 nav.sn a{display:flex;gap:8px;align-items:center;padding:6px 12px 6px 6px;border-radius:99px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.88rem;white-space:nowrap;border:1px solid transparent}
@@ -45,6 +49,8 @@ nav.sn a .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:ce
 nav.sn a:hover{color:var(--ink)}
 nav.sn a.on{background:var(--sheet);border-color:var(--rule);color:var(--ink)}
 nav.sn a.on .n{background:var(--accent);border-color:var(--accent);color:var(--sheet)}
+
+/* sections */
 main{padding:20px 0 56px}
 section.sec{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:20px clamp(16px,3vw,26px);margin-bottom:16px}
 .sh{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
@@ -59,22 +65,34 @@ section.sec{background:var(--sheet);border:1px solid var(--rule);border-radius:1
 .tag.rep{background:var(--warn-soft);color:var(--warn)}
 .tag.t{background:var(--paper);color:var(--muted)}
 .tag.ill{background:var(--warn-soft);color:var(--warn)}
+
+
+/* plain-language data flow */
 .df{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr) 72px minmax(0,1fr) 72px minmax(0,1fr);grid-template-rows:auto auto auto;row-gap:8px;align-items:stretch}
 .dfj{grid-row:1;grid-column:5;display:flex;flex-direction:column;align-items:center;gap:2px}
 .jchip{display:inline-flex;gap:6px;align-items:center;font-size:.76rem;font-weight:600;color:var(--warn);background:var(--warn-soft);border:1px dashed var(--warn);border-radius:99px;padding:4px 10px;text-align:center;line-height:1.25}
 .dfj .dn{transform:rotate(90deg);color:var(--warn)}
 .dfb{grid-row:2;border:1.5px solid var(--rule);border-radius:12px;padding:12px;background:var(--sheet);display:flex;flex-direction:column;gap:6px;min-width:0}
 .dfb.act{grid-column:1}.dfb.sl{grid-column:3}.dfb.gl{grid-column:5}.dfb.fs{grid-column:7}
+.dfb .dk{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .dfb b{font-size:.95rem;line-height:1.25}
 .dfb.sl,.dfb.gl{border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 45%,var(--sheet))}
-.dfa{grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);text-align:center}
+.acts{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:.84rem}
+.acts li{display:flex;gap:7px;align-items:center}
+.acts svg{color:var(--accent)}
+.mini{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:.8rem;background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:7px 9px;margin-top:2px}
+.mini span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.mini .tot{font-weight:700;border-top:1px solid var(--rule);padding-top:3px}
+.mini .hl{font-weight:700;color:var(--accent)}
+.fsn{font-size:.74rem;color:var(--muted)}
+.dfa{grid-row:2;}
 .dfa.a1{grid-column:2}.dfa.a2{grid-column:4}.dfa.a3{grid-column:6}
+.dfa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);text-align:center}
 .dfa small{font-size:.7rem;line-height:1.2}
 .dfc{grid-row:3;grid-column:3/6;display:flex;gap:12px;align-items:center;background:var(--accent);color:var(--sheet);border-radius:12px;padding:10px 14px;font-size:.88rem;position:relative;margin-top:18px}
 .dfc::before{content:"";position:absolute;top:-20px;left:calc((100% - 72px)/4);right:calc((100% - 72px)/4);height:20px;border:2px solid var(--accent);border-bottom:0;border-radius:8px 8px 0 0}
 .cmp{display:inline-flex;gap:6px;align-items:center;background:var(--sheet);color:var(--accent);border-radius:8px;padding:5px 9px;font-weight:700;white-space:nowrap}
 .cmp .eq{font-size:1.1rem}
-.cmp svg{width:20px;height:20px}
 @media (max-width:760px){
   .df{grid-template-columns:1fr;grid-template-rows:none}
   .dfb.act,.dfa.a1,.dfa.a2,.dfa.a3,.dfb.sl,.dfj,.dfb.gl,.dfb.fs,.dfc{grid-column:1;grid-row:auto}
@@ -83,6 +101,7 @@ section.sec{background:var(--sheet);border:1px solid var(--rule);border-radius:1
   .dfb.act{order:1}.dfa.a1{order:2}.dfb.sl{order:3}.dfa.a2{order:4}.dfj{order:5}.dfb.gl{order:6}.dfc{order:7}.dfa.a3{order:8}.dfb.fs{order:9}
   .dfc{margin-top:4px;flex-direction:column;align-items:flex-start}.dfc::before{display:none}
 }
+
 .dfi{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--paper);color:var(--accent);grid-column:1;grid-row:1}
 .dfi svg.i.lg{width:15px;height:15px}
 .df .dfb{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:4px;align-items:center;align-content:start;padding:9px 10px;border-radius:10px}
@@ -93,6 +112,9 @@ section.sec{background:var(--sheet);border:1px solid var(--rule);border-radius:1
 .dfb.sl .dfi,.dfb.gl .dfi{background:var(--sheet)}
 .dfb p{margin:0;font-size:.84rem;color:var(--muted);line-height:1.4}
 .aka{margin-top:auto;align-self:flex-start;font-size:.7rem;font-weight:600;color:var(--accent);background:var(--sheet);border:1px solid var(--rule);border-radius:99px;padding:1px 8px}
+.dfb{align-items:flex-start}
+.cmp svg{width:20px;height:20px}
+
 .timing{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin-bottom:14px;background:var(--sheet)}
 .timing .tl{display:inline-flex;gap:6px;align-items:center;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:4px}
 .timing .ms{display:flex;gap:9px;align-items:center;flex:1 1 170px;min-width:0}
@@ -103,6 +125,9 @@ section.sec{background:var(--sheet);border:1px solid var(--rule);border-radius:1
 .timing .ms span:last-child{font-size:.76rem;color:var(--muted);line-height:1.3}
 .timing .ta{color:var(--muted);width:16px;height:16px}
 @media (max-width:700px){.timing .ta{display:none}.timing .ms{flex-basis:100%}}
+
+
+/* illustrative evidence mocks */
 .win .blur{filter:blur(3.5px);user-select:none;display:inline-block}
 .mk-wrap{position:relative}
 .win{position:relative;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#fff;color:#1f2933;font:400 11.5px/1.45 var(--sans);box-shadow:0 2px 8px rgba(60,45,20,.08)}
@@ -140,6 +165,7 @@ section.sec{background:var(--sheet);border:1px solid var(--rule);border-radius:1
 .marks li{display:flex;gap:8px;align-items:flex-start;font-size:.84rem}
 .marks .mk{margin-top:2px}
 .mcap{display:flex;gap:6px;align-items:center;margin:10px 0 0;font-size:.76rem;color:var(--warn)}
+
 .chg{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border:1.5px dashed var(--warn);border-radius:12px;background:color-mix(in srgb,var(--warn-soft) 55%,var(--sheet))}
 .chg .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none}
 .chg>div{flex:1 1 300px;min-width:0}
@@ -176,9 +202,28 @@ section.sec{background:var(--sheet);border:1px solid var(--rule);border-radius:1
 .btn2{border:1px solid var(--rule);background:var(--sheet);border-radius:99px;padding:8px 16px;font-weight:600;font-size:.88rem;cursor:pointer}
 .btn2.primary{background:var(--accent);border-color:var(--accent);color:var(--sheet)}
 @media (max-width:520px){.row2{grid-template-columns:1fr}.chgbtn{width:100%;justify-content:center}}
+
+/* paired rows */
 .pair{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-bottom:16px;align-items:stretch}
 .pair>.sec{margin-bottom:0}
 @media (max-width:900px){.pair{grid-template-columns:1fr}}
+
+/* 1. context flow */
+.ctx{display:flex;flex-direction:row;align-items:stretch;gap:0}
+.cx{flex:1 1 0;min-width:0;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--paper);display:flex;flex-direction:column;gap:5px}
+.cx .ci{display:flex;gap:8px;align-items:flex-start;font-weight:600;font-size:.88rem;line-height:1.25}
+.cx .ci svg{margin-top:1px}
+.cx .ci svg{color:var(--muted)}
+.cx small{color:var(--muted);font-size:.76rem;line-height:1.35}
+.cx.pre{border-style:dashed}
+.cx.pre .ci svg{color:var(--accent)}
+.cx.me{background:var(--accent);border-color:var(--accent);color:var(--sheet)}
+.cx.me .ci svg,.cx.me small{color:var(--sheet)}
+.cx .k{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cx.me .k{color:var(--sheet);opacity:.85}
+.ca{display:grid;place-items:center;color:var(--muted);padding:0 5px;flex:none}
+.ca svg{width:16px;height:16px}
+@media (max-width:700px){.ctx{flex-direction:column}.ca{padding:3px 0}.ca svg{transform:rotate(90deg)}}
 .obj{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:10px;background:var(--accent-soft);margin-bottom:18px}
 .obj svg{color:var(--accent)}
 .obj b{display:block;font-size:.92rem;margin-bottom:3px;color:var(--accent)}
@@ -197,6 +242,14 @@ section.sec{background:var(--sheet);border:1px solid var(--rule);border-radius:1
 .risk2 .imt{grid-column:1/-1;padding:8px 14px 0;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-top:1px solid var(--rule)}
 .risk2 .imt+.im,.risk2 .imt~.im{border-top:0}
 @media (max-width:700px){.risk2 .imp{grid-template-columns:1fr}.risk2 .im+.im{border-left:0;border-top:1px solid var(--rule)}}
+.ctxnote{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.84rem}
+.ctxnote span{display:inline-flex;gap:6px;align-items:center;color:var(--muted)}
+.sw{width:14px;height:14px;border-radius:4px;border:1.5px dashed var(--accent);display:inline-block}
+.sw.me{background:var(--accent);border:0}
+.risk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--fail-soft);color:var(--fail);font-size:.88rem}
+.risk b{font-weight:700}
+
+/* 2. what you need: small boxes */
 .need{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 @media (max-width:900px){.need{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.need{grid-template-columns:1fr}}
@@ -206,8 +259,14 @@ section.sec{background:var(--sheet);border:1px solid var(--rule);border-radius:1
 .need .nb .nbody{padding:0;gap:7px}
 .need .lk{align-items:flex-start;font-size:.8rem}
 .need .lk .lab{white-space:normal;overflow:visible;line-height:1.3}
+details.nb{border:1px solid var(--rule);border-radius:8px;min-width:0;background:var(--sheet)}
+details.nb[open]{border-color:color-mix(in srgb,var(--accent) 40%,var(--rule))}
+.nb summary{list-style:none;cursor:pointer;padding:7px 10px}
+.nb summary::-webkit-details-marker{display:none}
 .nb .nh{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.86rem}
 .nb .nh .sum{margin-left:auto;font-weight:500;font-size:.74rem;color:var(--muted);white-space:nowrap}
+.nb .nh .cv{color:var(--muted);transition:transform .15s}
+.nb[open] .nh .cv{transform:rotate(90deg)}
 .nb .nbody{padding:2px 10px 9px 42px;display:flex;flex-direction:column;gap:5px}
 .nb .nh .ic{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;flex:none}
 .nb .nh .ic svg{width:14px;height:14px}
@@ -217,9 +276,12 @@ section.sec{background:var(--sheet);border:1px solid var(--rule);border-radius:1
 .ic.purple{background:var(--rev-soft);color:var(--rev)}
 .ic.slate{background:var(--sys-soft);color:var(--sys)}
 .ic.red{background:var(--fail-soft);color:var(--fail)}
+.nb .line{font-size:.78rem;color:var(--muted);line-height:1.35}
 .acc{display:flex;flex-direction:column;gap:3px}
 .acc label{display:flex;gap:6px;align-items:center;font-size:.78rem;cursor:pointer}
 .acc input{accent-color:var(--pass);width:14px;height:14px;margin:0}
+
+/* links (compact) */
 .lk{display:flex;gap:6px;align-items:center;font-size:.78rem;min-width:0}
 .lk .lab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lk a.go{display:inline-flex;gap:3px;align-items:center;color:var(--accent);font-weight:700;text-decoration:none}
@@ -232,48 +294,54 @@ section.sec{background:var(--sheet);border:1px solid var(--rule);border-radius:1
 .lk form input{flex:1;min-width:0;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:2px 6px;font-size:.78rem}
 .btn{border:1px solid var(--rule);background:var(--sheet);padding:3px 8px;border-radius:5px;cursor:pointer;font-weight:600;font-size:.76rem}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--sheet)}
+
+/* 3. process flowchart */
 .legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;color:var(--muted)}
-.fcwrap{background:var(--paper);border:1px solid var(--rule);border-radius:12px;overflow:hidden;padding:30px 30px 16px 12px}
-.fc{position:relative;display:grid;grid-template-columns:minmax(0,1fr);column-gap:40px;row-gap:24px;align-items:stretch}
-.band{grid-column:1/-1;border-radius:10px;position:relative;z-index:0;margin:-26px -12px -8px -4px}
-.band.prep{grid-row:1/7;background:color-mix(in srgb,var(--accent-soft) 45%,var(--paper))}
-.band.rev{grid-row:7/9;margin-top:-20px}
-.band .bl{position:absolute;left:10px;top:6px;display:block}
-.band .bl span{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:6px;align-items:center}
+.fcwrap{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:22px 18px 22px 52px;overflow:hidden}
+.fc{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 116px minmax(0,1fr);column-gap:40px;row-gap:34px;align-items:stretch}
+.band{grid-column:1/-1;margin:-12px -12px -12px -46px;border-radius:10px;position:relative;z-index:0}
+.band.prep{grid-row:1/3;background:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
+.band.rev{grid-row:3;background:color-mix(in srgb,var(--rev-soft) 70%,transparent)}
+.band .bl{position:absolute;left:0;top:0;bottom:0;width:34px;display:flex;align-items:center;justify-content:center}
+.band .bl span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:6px;align-items:center}
 .band.prep .bl span{color:var(--accent)}
 .band.rev .bl span{color:var(--rev)}
 svg.wires{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:visible}
 svg.wires path{fill:none;stroke:var(--muted);stroke-width:1.6}
 svg.wires polygon{fill:var(--muted)}
 svg.wires text{font:700 11px var(--sans);fill:var(--muted);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
-svg.wires path.no{stroke:var(--fail)}
+svg.wires .no path,svg.wires path.no{stroke:var(--fail)}
 svg.wires polygon.no{fill:var(--fail)}
 svg.wires text.no{fill:var(--fail)}
 svg.wires text.yes{fill:var(--pass)}
-.node{position:relative;z-index:2;text-align:left;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:4px;cursor:pointer;min-width:0;transition:border-color .15s,box-shadow .15s;justify-self:center;width:min(100%,240px)}
+
+.node{position:relative;z-index:2;text-align:left;background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:10px 11px;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0;transition:border-color .15s,box-shadow .15s}
 .node:hover{border-color:var(--accent)}
-.node[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--accent-soft)}
+.node[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .node.r:hover,.node.r[aria-pressed="true"]{border-color:var(--rev)}
-.node.r[aria-pressed="true"]{box-shadow:0 0 0 3px var(--rev-soft);background:var(--rev-soft)}
+.node.r[aria-pressed="true"]{box-shadow:0 0 0 3px var(--rev-soft)}
 .node.x{border-color:color-mix(in srgb,var(--fail) 45%,var(--rule));background:color-mix(in srgb,var(--fail-soft) 60%,var(--sheet))}
 .node.x:hover,.node.x[aria-pressed="true"]{border-color:var(--fail)}
 .node.x[aria-pressed="true"]{box-shadow:0 0 0 3px var(--fail-soft)}
-.node .nt{display:flex;gap:7px;align-items:center;font-weight:400;font-size:.8rem;line-height:1.25}
-.node .num{width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--sheet);font-size:.62rem;font-weight:600;display:grid;place-items:center;flex:none}
+.node .nt{display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:.88rem;line-height:1.25}
+.node .num{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--sheet);font-size:.7rem;display:grid;place-items:center;flex:none}
 .node.x .num{background:var(--fail)}
-.node .meta{display:flex;flex-wrap:wrap;gap:3px}
-.node .tag{font-size:.6rem;font-weight:600;padding:0 5px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.node .tm{font-size:.66rem;color:var(--muted);display:flex;gap:4px;align-items:center;margin-top:auto}
-.dia{position:relative;z-index:2;width:92px;height:92px;justify-self:center;align-self:center;background:none;border:0;cursor:pointer;display:grid;place-items:center;padding:0}
+.node .meta{display:flex;flex-wrap:wrap;gap:4px}
+.node .tag{font-size:.66rem;padding:1px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.node .tm{font-size:.72rem;color:var(--muted);display:flex;gap:4px;align-items:center;margin-top:auto}
+.dia{position:relative;z-index:2;width:116px;height:116px;justify-self:center;align-self:center;background:none;border:0;cursor:pointer;display:grid;place-items:center;padding:0}
 .dia::before{content:"";position:absolute;width:70.7%;height:70.7%;left:14.65%;top:14.65%;transform:rotate(45deg);background:var(--sheet);border:1.5px solid var(--warn);border-radius:6px;transition:box-shadow .15s}
 .dia:hover::before,.dia[aria-pressed="true"]::before{box-shadow:0 0 0 3px var(--warn-soft)}
-.dia span{position:relative;font-weight:400;font-size:.72rem;line-height:1.2;text-align:center;max-width:58px}
-.dia small{display:block;font-weight:400;font-size:.6rem;color:var(--muted)}
-.n1{grid-row:1}.n2{grid-row:2}.n3{grid-row:3}.nd{grid-row:4}.n4{grid-row:5}.n5{grid-row:6}.n6{grid-row:7;margin-top:6px}.end{grid-row:8}
-.n1,.n2,.n3,.nd,.n4,.n5,.n6,.end{grid-column:1}
-.end{justify-self:center;align-self:center;z-index:2;display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:5px 11px;background:var(--pass-soft);color:var(--pass);font-weight:500;font-size:.74rem;border:1.5px solid color-mix(in srgb,var(--pass) 40%,transparent)}
+.dia span{position:relative;font-weight:700;font-size:.8rem;line-height:1.2;text-align:center;max-width:72px}
+.dia small{display:block;font-weight:600;font-size:.66rem;color:var(--muted)}
+.n1{grid-row:1;grid-column:1}.n2{grid-row:1;grid-column:2}.n3{grid-row:1;grid-column:3}.nd{grid-row:1;grid-column:4}.n5{grid-row:1;grid-column:5}
+.n4{grid-row:2;grid-column:3/5;justify-self:center;width:min(100%,250px)}
+.n6{grid-row:3;grid-column:5}
+.end{grid-row:3;grid-column:3/5;justify-self:center;align-self:center;z-index:2;display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:7px 14px;background:var(--pass-soft);color:var(--pass);font-weight:700;font-size:.82rem;border:1.5px solid color-mix(in srgb,var(--pass) 40%,transparent)}
 .hint{display:flex;gap:6px;align-items:center;font-size:.8rem;color:var(--muted);margin:10px 0 0}
-.detail{border:1.5px solid var(--accent);border-radius:12px;overflow:hidden;background:var(--sheet)}
+
+/* detail panel */
+.detail{margin-top:14px;border:1.5px solid var(--accent);border-radius:12px;overflow:hidden;background:var(--sheet)}
 .detail.r{border-color:var(--rev)} .detail.x{border-color:var(--fail)} .detail.d{border-color:var(--warn)}
 .dh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:var(--accent-soft)}
 .detail.r .dh{background:var(--rev-soft)} .detail.x .dh{background:var(--fail-soft)} .detail.d .dh{background:var(--warn-soft)}
@@ -284,7 +352,7 @@ svg.wires text.yes{fill:var(--pass)}
 .dh .navb{margin-left:auto;display:flex;gap:6px}
 .dh .navb button{border:1px solid var(--rule);background:var(--sheet);border-radius:99px;padding:4px 10px;font-size:.8rem;font-weight:600;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
 .dh .navb button:disabled{opacity:.4;cursor:default}
-.db{display:grid;grid-template-columns:1fr;gap:18px;padding:16px}
+.db{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:18px;padding:16px}
 .db h4{display:flex;gap:6px;align-items:center;margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .db h4:not(:first-child){margin-top:16px}
 ol.todo{margin:0;padding:0;list-style:none;counter-reset:t;display:flex;flex-direction:column;gap:7px}
@@ -298,10 +366,14 @@ ul.crit li svg{margin-top:2px}
 .kv dt:first-of-type,.kv dt:first-of-type+dd{border-top:0}
 .kv dt{color:var(--muted);font-weight:600;background:var(--paper)}
 code{font:600 .76rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--accent-soft);color:var(--accent);padding:1px 5px;border-radius:4px;word-break:break-all}
-.shot{border:2px dashed var(--rule);border-radius:10px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--muted);font-size:.82rem;padding:16px;background:var(--paper)}
+.shot{border:2px dashed var(--rule);border-radius:10px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--muted);font-size:.82rem;padding:16px;background:var(--paper)}
+.shot svg{width:30px;height:30px;opacity:.7}
+.shot b{color:var(--ink);font-size:.86rem}
 .note{display:flex;gap:8px;align-items:flex-start;font-size:.84rem;padding:9px 11px;border-radius:8px;margin-top:12px}
 .note.warn{background:var(--warn-soft);color:var(--warn)}
 .note.bad{background:var(--fail-soft);color:var(--fail)}
+
+/* 4. unsure */
 .help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .hc{border:1px solid var(--rule);border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .hc .q{font-size:.7rem;color:var(--muted);line-height:1.25}
@@ -318,6 +390,8 @@ code{font:600 .76rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgr
 .faq summary svg{color:var(--accent);transition:transform .15s}
 .faq details[open] summary svg{transform:rotate(90deg)}
 .faq p{margin:0 0 10px 26px;font-size:.84rem;color:var(--muted);max-width:72ch}
+
+/* 5. support */
 .sup{display:flex;flex-direction:column;gap:8px}
 .sb{display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--rule);border-radius:10px;padding:11px 74px 11px 12px;background:var(--sheet);cursor:pointer;position:relative}
 .sb:hover{border-color:var(--accent)}
@@ -327,20 +401,45 @@ code{font:600 .76rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgr
 .sb .tag{position:absolute;top:50%;right:10px;transform:translateY(-50%)}
 .supmsg{margin-top:10px;font-size:.84rem;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:8px 12px;display:none;gap:8px;align-items:center}
 .supmsg.show{display:flex}
-@media (max-width:480px){.kv{grid-template-columns:1fr}.kv dd{border-top:0}.dh .navb{margin-left:0;width:100%}}
-.road{list-style:none;margin:18px 0 6px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
-.stn{position:relative;display:flex;justify-content:center;--cc:var(--accent)}
+
+@media (max-width:860px){
+  .fcwrap{padding:34px 34px 18px 14px}
+  .fc{grid-template-columns:minmax(0,1fr);row-gap:30px}
+  .band{margin:-30px -14px -10px -6px}
+  .band.rev{margin-top:-24px}
+  .n6{margin-top:8px}
+  .band.prep{grid-row:1/7}
+  .band.rev{grid-row:7/9}
+  .band .bl{left:10px;top:7px;bottom:auto;width:auto;height:auto;display:block}
+  .band .bl span{writing-mode:horizontal-tb;transform:none}
+  .n1{grid-row:1;grid-column:1}.n2{grid-row:2;grid-column:1}.n3{grid-row:3;grid-column:1}.nd{grid-row:4;grid-column:1}
+  .n4{grid-row:5;grid-column:1;width:100%}.n5{grid-row:6;grid-column:1}.n6{grid-row:7;grid-column:1}.end{grid-row:8;grid-column:1}
+  .db{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .kv{grid-template-columns:1fr}.kv dd{border-top:0}
+  .dh .navb{margin-left:0;width:100%}
+}
+/* overview + single-section views */
+
+.road{list-style:none;margin:8px 0 6px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.stn{position:relative;display:flex;justify-content:center}
 .stn::before{content:"";position:absolute;top:66px;left:-50%;right:50%;height:1px;background:var(--rule);z-index:0}
 .stn:first-child::before{display:none}
+.stn.done-line::before{background:var(--pass)}
+.stn{--cc:var(--accent)}
 .stn.done-line::before{background:var(--accent)}
 .road .oc{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:none;border:0;padding:6px 8px 10px;border-radius:14px;cursor:pointer;width:100%;color:var(--ink)}
 .road .ph{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cc)}
 .road .dot{position:relative;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--sheet);border:1.25px solid var(--cc);color:var(--cc);transition:transform .2s,box-shadow .2s,background .2s}
-.road .dot>svg{stroke-width:1.5;width:30px;height:30px}
+.road .dot>svg{stroke-width:1.5}
+.road .dot>svg{width:30px;height:30px}
 .stn.c3 .dot{width:92px;height:92px;margin-top:-8px;margin-bottom:-8px}
 .stn.c3 .dot>svg{width:36px;height:36px}
 .stn.c3 .ph{transform:translateY(-10px)}
+.road{margin-top:18px}
 .road .on{position:absolute;top:-4px;right:-4px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--sheet);font-size:.72rem;font-weight:700;display:grid;place-items:center;border:2px solid var(--paper)}
+
 .road b{font:700 1rem/1.2 var(--serif);margin-top:4px}
 .road .ds{font-size:.8rem;color:var(--muted);line-height:1.35;max-width:170px}
 .road .go{display:inline-flex;gap:4px;align-items:center;font-size:.8rem;font-weight:700;color:var(--cc);opacity:0;transform:translateY(-3px);transition:opacity .2s,transform .2s}
@@ -349,6 +448,7 @@ code{font:600 .76rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgr
 .ov.any .start{display:none}
 .road .oc:hover .dot,.road .oc:focus-visible .dot{transform:scale(1.08);box-shadow:0 8px 20px rgba(60,45,20,.15);background:color-mix(in srgb,var(--cc) 10%,var(--sheet))}
 .road .oc:hover .go,.road .oc:focus-visible .go{opacity:1;transform:none}
+.road .oc:focus-visible{outline:2px solid var(--cc);outline-offset:2px}
 @media (max-width:760px){
   .road{grid-template-columns:1fr;gap:6px;max-width:420px}
   .stn{justify-content:flex-start}
@@ -363,6 +463,7 @@ code{font:600 .76rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgr
 .ovtop{display:flex;gap:12px;align-items:center;margin:4px 0 12px;font-size:.84rem;color:var(--muted)}
 .ovbar{flex:1;max-width:260px;height:6px;border-radius:99px;background:var(--rule);overflow:hidden}
 .ovbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+@media (prefers-reduced-motion:reduce){.oc,.oc .oh .ic,.oc .open svg{transition:none}.oc:hover{transform:none}.oc:hover .oh .ic{transform:none}}
 .ovintro{margin:6px 0 4px;color:var(--muted);font-size:.92rem}
 body.single .pair{display:block}
 body.single .pair>.sec{margin-bottom:16px}
@@ -376,11 +477,41 @@ body.home .pair{display:none}
 .pager button.home{color:var(--accent)}
 .pager .sp{flex:1}
 body.home .pager{display:none}
+
+/* how: vertical flowchart left, procedure right */
 #how{--rev:#143D24;--rev-soft:#B9D5BF}
 #how .band.rev{background:#B9D5BF}
+#how .band.prep{background:color-mix(in srgb,var(--accent-soft) 45%,var(--paper))}
 .howgrid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px;align-items:start}
-.howgrid .detail{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+.howgrid .detail{margin-top:0;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+.howgrid .db{grid-template-columns:1fr}
+.howgrid .shot{min-height:170px}
+.fcwrap{padding:30px 30px 16px 12px}
+.fc{grid-template-columns:minmax(0,1fr);row-gap:24px}
+.band{margin:-26px -12px -8px -4px}
+.band.rev{margin-top:-20px}
+.band.prep{grid-row:1/7}
+.band.rev{grid-row:7/9}
+.band .bl{left:10px;top:6px;bottom:auto;width:auto;height:auto;display:block}
+.band .bl span{writing-mode:horizontal-tb;transform:none;font-size:.66rem}
+.n1{grid-row:1}.n2{grid-row:2}.n3{grid-row:3}.nd{grid-row:4}.n4{grid-row:5}.n5{grid-row:6}.n6{grid-row:7;margin-top:6px}.end{grid-row:8}
+.n1,.n2,.n3,.nd,.n4,.n5,.n6,.end{grid-column:1}
+.node{justify-self:center;width:min(100%,240px);padding:7px 9px;gap:4px;border-width:1px;border-radius:8px}
+.node .nt{font-weight:400;font-size:.8rem;gap:7px;align-items:center}
+.node .num{width:18px;height:18px;font-size:.62rem;font-weight:600}
+.node .meta{gap:3px}
+.node .tag{font-size:.6rem;font-weight:600;padding:0 5px}
+.node .tm{font-size:.66rem}
+.node[aria-pressed="true"]{background:var(--accent-soft)}
+.node.r[aria-pressed="true"]{background:var(--rev-soft)}
+.dia{width:92px;height:92px}
+.dia span{font-weight:400;font-size:.72rem;max-width:58px}
+.dia small{font-weight:400;font-size:.6rem}
+.end{font-weight:500;font-size:.74rem;padding:5px 11px}
 @media (max-width:900px){.howgrid{grid-template-columns:1fr}.howgrid .detail{position:static;max-height:none}}
+
+@media print{body.single section.sec,body.home section.sec{display:block}body.home .pair,body.single .pair{display:block}#overview,.pager{display:none}
+nav.sn,.sup,.lk button.ed,.dh .navb{display:none}}
 </style>
 </head>
 <body>
@@ -390,6 +521,7 @@ body.home .pager{display:none}
  <symbol id="book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
  <symbol id="folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
  <symbol id="user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
  <symbol id="users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
@@ -404,6 +536,7 @@ body.home .pager{display:none}
  <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
  <symbol id="layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></symbol>
  <symbol id="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
  <symbol id="bank" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="M2 10l10-6 10 6"/></symbol>
  <symbol id="arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
  <symbol id="chev" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
@@ -412,21 +545,23 @@ body.home .pager{display:none}
  <symbol id="pointer" viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></symbol>
  <symbol id="list" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+ <symbol id="hold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="10" y1="15" x2="10" y2="9"/><line x1="14" y1="15" x2="14" y2="9"/></symbol>
  <symbol id="flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
  <symbol id="xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol>
  <symbol id="pound" viewBox="0 0 24 24"><path d="M17 7.5A4 4 0 0 0 9.5 6C9 7 9 8.5 9 10v8"/><line x1="6" y1="12" x2="14" y2="12"/><path d="M6 19h12"/></symbol>
  <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+ <symbol id="chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
 </defs></svg>
 
 <div class="wrap">
   <header class="top">
-    <span class="eyebrow"><svg class="i sm"><use href="#shield"/></svg>SOX control workflow · AR-REC-01</span>
+    <span class="eyebrow"><svg class="i sm"><use href="#shield"/></svg>SOX control workflow</span>
     <h1>Monthly AR Sub-ledger to GL Reconciliation</h1>
     <div class="chips">
       <span class="chip"><svg class="i"><use href="#calendar"/></svg>Monthly, <b>by working day 5</b></span>
       <span class="chip"><svg class="i"><use href="#db"/></svg>Systems <b>SAP · BlackLine</b></span>
-      <span class="chip"><svg class="i"><use href="#user"/></svg>Owner <b>Alex Patel</b></span>
-      <span class="chip"><svg class="i"><use href="#eye"/></svg>Reviewer <b>Maya Reed</b></span>
+      <span class="chip"><svg class="i"><use href="#user"/></svg>Owner <b>Beyonce Zed</b></span>
+      <span class="chip"><svg class="i"><use href="#eye"/></svg>Reviewer <b>Katy Perry</b></span>
       <span class="chip"><svg class="i"><use href="#clock"/></svg>About <b>1 h 30 min</b> a month</span>
       <span class="chip demo"><svg class="i"><use href="#alert"/></svg>Illustrative example</span>
     </div>
@@ -447,11 +582,36 @@ body.home .pager{display:none}
     <p class="ovintro">Five parts, in order. Select any part to open it.</p>
     <div class="ovtop"><span id="ovProg"></span><div class="ovbar"><i id="ovBar"></i></div></div>
     <ol class="ov road">
-      <li class="stn c1"><button class="oc" type="button" data-view="why"><span class="ph">Understand</span><span class="dot"><svg class="i"><use href="#flag"/></svg><span class="on">1</span></span><b>Why it exists</b><span class="ds">The risk and where it fits</span><span class="start">Start here</span><span class="go">Open<svg class="i sm"><use href="#arrow"/></svg></span></button></li>
-      <li class="stn c2"><button class="oc" type="button" data-view="need"><span class="ph">Prepare</span><span class="dot"><svg class="i"><use href="#list"/></svg><span class="on">2</span></span><b>What you need</b><span class="ds">Access, guides and templates</span><span class="go">Open<svg class="i sm"><use href="#arrow"/></svg></span></button></li>
-      <li class="stn c3"><button class="oc" type="button" data-view="how"><span class="ph">Perform</span><span class="dot"><svg class="i"><use href="#checkc"/></svg><span class="on">3</span></span><b>How to perform it</b><span class="ds">6 steps · about 1 h 30 min</span><span class="go">Open<svg class="i sm"><use href="#arrow"/></svg></span></button></li>
-      <li class="stn c4"><button class="oc" type="button" data-view="unsure"><span class="ph">Ask</span><span class="dot"><svg class="i"><use href="#help"/></svg><span class="on">4</span></span><b>If you’re unsure</b><span class="ds">Contacts and common questions</span><span class="go">Open<svg class="i sm"><use href="#arrow"/></svg></span></button></li>
-      <li class="stn c5"><button class="oc" type="button" data-view="support"><span class="ph">Get help</span><span class="dot"><svg class="i"><use href="#spark"/></svg><span class="on">5</span></span><b>Peace of mind</b><span class="ds">Tools to check and remind</span><span class="go">Open<svg class="i sm"><use href="#arrow"/></svg></span></button></li>
+      <li class="stn c1"><button class="oc" type="button" data-view="why">
+        <span class="ph">Understand</span>
+        <span class="dot"><svg class="i "><use href="#flag"/></svg><span class="on">1</span></span>
+        <b>Why it exists</b><span class="ds">The risk and where it fits</span><span class="start">Start here</span>
+        <span class="go">Open<svg class="i sm"><use href="#arrow"/></svg></span>
+      </button></li>
+      <li class="stn c2"><button class="oc" type="button" data-view="need">
+        <span class="ph">Prepare</span>
+        <span class="dot"><svg class="i "><use href="#list"/></svg><span class="on">2</span></span>
+        <b>What you need</b><span class="ds">Access, guides and templates</span>
+        <span class="go">Open<svg class="i sm"><use href="#arrow"/></svg></span>
+      </button></li>
+      <li class="stn c3"><button class="oc" type="button" data-view="how">
+        <span class="ph">Perform</span>
+        <span class="dot"><svg class="i "><use href="#checkc"/></svg><span class="on">3</span></span>
+        <b>How to perform it</b><span class="ds">6 steps · about 1 h 30 min</span>
+        <span class="go">Open<svg class="i sm"><use href="#arrow"/></svg></span>
+      </button></li>
+      <li class="stn c4"><button class="oc" type="button" data-view="unsure">
+        <span class="ph">Ask</span>
+        <span class="dot"><svg class="i "><use href="#help"/></svg><span class="on">4</span></span>
+        <b>If you’re unsure</b><span class="ds">Contacts and common questions</span>
+        <span class="go">Open<svg class="i sm"><use href="#arrow"/></svg></span>
+      </button></li>
+      <li class="stn c5"><button class="oc" type="button" data-view="support">
+        <span class="ph">Get help</span>
+        <span class="dot"><svg class="i "><use href="#spark"/></svg><span class="on">5</span></span>
+        <b>Peace of mind</b><span class="ds">Tools to check and remind</span>
+        <span class="go">Open<svg class="i sm"><use href="#arrow"/></svg></span>
+      </button></li>
     </ol>
     <div class="chg">
       <span class="ic amber"><svg class="i lg"><use href="#flag"/></svg></span>
@@ -461,20 +621,47 @@ body.home .pager{display:none}
   </section>
 
   <div class="pair">
+  <!-- 1 WHY -->
   <section class="sec" id="why">
     <div class="sh"><h2><span class="n">1</span>Why this control exists</h2></div>
     <div class="obj"><svg class="i lg"><use href="#flag"/></svg><div><b>Control objective</b><p>Each month, confirm that the AR sub-ledger (what each customer owes) agrees to the trade receivables balance in the general ledger, and that every difference is explained, supported and resolved. This gives assurance that the GL is complete and accurate, and that the receivables balance reported in the financial statements is right.</p></div></div>
     <h3 class="subh"><svg class="i sm"><use href="#arrow"/></svg>How it works, in plain terms</h3>
     <div class="df" role="img" aria-label="Invoices, customer payments and credit notes are recorded in the customer list (AR sub-ledger), which tracks what each customer owes. The total is sent automatically to the general ledger, the company's main accounts. Manual adjustments can also be posted straight into the general ledger. The general ledger feeds the financial statements. This control compares the sub-ledger total with the general ledger total each month.">
       <div class="dfj"><span class="jchip"><svg class="i sm"><use href="#pen"/></svg>Manual adjustments can also go straight in here</span><svg class="i dn"><use href="#arrow"/></svg></div>
-      <div class="dfb act"><span class="dfi"><svg class="i lg"><use href="#file"/></svg></span><b>Sales happen</b><p>Invoices, customer payments and credit notes</p></div>
+
+      <div class="dfb act">
+        <span class="dfi"><svg class="i lg"><use href="#file"/></svg></span>
+        <b>Sales happen</b>
+        <p>Invoices, customer payments and credit notes</p>
+      </div>
       <div class="dfa a1"><svg class="i"><use href="#arrow"/></svg><small>recorded</small></div>
-      <div class="dfb sl"><span class="dfi"><svg class="i lg"><use href="#users"/></svg></span><b>Customer list</b><p>Keeps track of what each customer owes</p><span class="aka">AR sub-ledger</span></div>
+
+      <div class="dfb sl">
+        <span class="dfi"><svg class="i lg"><use href="#users"/></svg></span>
+        <b>Customer list</b>
+        <p>Keeps track of what each customer owes</p>
+        <span class="aka">AR sub-ledger</span>
+      </div>
       <div class="dfa a2"><svg class="i"><use href="#arrow"/></svg><small>sent automatically</small></div>
-      <div class="dfb gl"><span class="dfi"><svg class="i lg"><use href="#db"/></svg></span><b>Main accounts</b><p>Holds the company’s overall totals</p><span class="aka">General ledger</span></div>
+
+      <div class="dfb gl">
+        <span class="dfi"><svg class="i lg"><use href="#db"/></svg></span>
+        <b>Main accounts</b>
+        <p>Holds the company’s overall totals</p>
+        <span class="aka">General ledger</span>
+      </div>
       <div class="dfa a3"><svg class="i"><use href="#arrow"/></svg><small>reported</small></div>
-      <div class="dfb fs"><span class="dfi"><svg class="i lg"><use href="#bank"/></svg></span><b>Financial statements</b><p>What investors and auditors see</p></div>
-      <div class="dfc"><span class="cmp"><svg class="i"><use href="#users"/></svg><span class="eq">=</span><svg class="i"><use href="#db"/></svg></span><span><b>This control:</b> each month, check that the customer list and the main accounts agree. If they don’t, find out why and fix it.</span></div>
+
+      <div class="dfb fs">
+        <span class="dfi"><svg class="i lg"><use href="#bank"/></svg></span>
+        <b>Financial statements</b>
+        <p>What investors and auditors see</p>
+      </div>
+
+      <div class="dfc">
+        <span class="cmp"><svg class="i"><use href="#users"/></svg><span class="eq">=</span><svg class="i"><use href="#db"/></svg></span>
+        <span><b>This control:</b> each month, check that the customer list and the main accounts agree. If they don’t, find out why and fix it.</span>
+      </div>
     </div>
     <div class="risk2">
       <div class="rh"><svg class="i lg"><use href="#alert"/></svg><div><b>Risk covered</b><p>The GL is not complete and accurate: postings are missing, duplicated or misposted, so the sub-ledger and GL don’t agree. Ultimately, the AR balance reported in the financial statements could be wrong.</p></div></div>
@@ -486,21 +673,29 @@ body.home .pager{display:none}
     </div>
   </section>
 
+  <!-- 2 NEED -->
   <section class="sec" id="need">
     <div class="sh"><h2><span class="n">2</span>What you need to start</h2></div>
     <div class="need">
-      <div class="nb"><div class="nh"><span class="ic blue"><svg class="i"><use href="#lock"/></svg></span>Access<span class="sum" id="accSum"></span></div><div class="nbody"><div class="acc" id="acc"></div></div></div>
-      <div class="nb"><div class="nh"><span class="ic purple"><svg class="i"><use href="#book"/></svg></span>Guides</div><div class="nbody"><div data-link="g.ipe" data-label="IPE guide"></div><div data-link="g.pol" data-label="Reconciliation policy (thresholds)"></div></div></div>
-      <div class="nb"><div class="nh"><span class="ic amber"><svg class="i"><use href="#layout"/></svg></span>Templates</div><div class="nbody"><div data-link="t.rec" data-label="Reconciliation template"></div><div data-link="t.ipe" data-label="IPE check"></div><div data-link="t.jnl" data-label="Journal request form"></div></div></div>
-      <div class="nb"><div class="nh"><span class="ic green"><svg class="i"><use href="#star"/></svg></span>Good example</div><div class="nbody"><div data-link="m.pack" data-label="Mock evidence pack"></div></div></div>
-      <div class="nb"><div class="nh"><span class="ic slate"><svg class="i"><use href="#folder"/></svg></span>Evidence location</div><div class="nbody"><div data-link="f.ev" data-label="BlackLine reconciliation"></div></div></div>
+      <div class="nb"><div class="nh"><span class="ic blue"><svg class="i"><use href="#lock"/></svg></span>Access<span class="sum" id="accSum"></span></div>
+        <div class="nbody"><div class="acc" id="acc"></div></div></div>
+      <div class="nb"><div class="nh"><span class="ic purple"><svg class="i"><use href="#book"/></svg></span>Guides</div>
+        <div class="nbody"><div data-link="g.ipe" data-label="IPE guide"></div><div data-link="g.pol" data-label="Reconciliation policy (thresholds)"></div></div></div>
+      <div class="nb"><div class="nh"><span class="ic amber"><svg class="i"><use href="#layout"/></svg></span>Templates</div>
+        <div class="nbody"><div data-link="t.rec" data-label="Reconciliation template"></div><div data-link="t.ipe" data-label="IPE check"></div><div data-link="t.jnl" data-label="Journal request form"></div></div></div>
+      <div class="nb"><div class="nh"><span class="ic green"><svg class="i"><use href="#star"/></svg></span>Good example</div>
+        <div class="nbody"><div data-link="m.pack" data-label="Mock evidence pack"></div></div></div>
+      <div class="nb"><div class="nh"><span class="ic slate"><svg class="i"><use href="#folder"/></svg></span>Evidence location</div>
+        <div class="nbody"><div data-link="f.ev" data-label="BlackLine reconciliation"></div></div></div>
     </div>
   </section>
   </div>
 
+  <!-- 3 HOW -->
   <section class="sec" id="how">
     <div class="sh"><h2><span class="n">3</span>How to perform the control</h2>
       <div class="legend"><span class="tag sys"><svg class="i"><use href="#db"/></svg>IT system</span><span class="tag rep"><svg class="i"><use href="#file"/></svg>Report / file</span></div></div>
+
     <div class="timing" aria-label="Timing">
       <span class="tl"><svg class="i"><use href="#calendar"/></svg>Timing</span>
       <div class="ms"><span class="d">Working day 2</span><span><b>Ledgers closed</b>Reports can be run</span></div>
@@ -509,25 +704,29 @@ body.home .pager{display:none}
       <svg class="i ta"><use href="#arrow"/></svg>
       <div class="ms r"><span class="d">Working day 5</span><span><b>Reviewer approves</b>Step 6 done, control complete</span></div>
     </div>
+
     <div class="howgrid">
-      <div class="howl">
-        <div class="fcwrap"><div class="fc" id="fc">
-          <div class="band prep"><div class="bl"><span><svg class="i sm"><use href="#user"/></svg>Preparer</span></div></div>
-          <div class="band rev"><div class="bl"><span><svg class="i sm"><use href="#eye"/></svg>Reviewer</span></div></div>
-          <svg class="wires" id="wires" aria-hidden="true"></svg>
-        </div></div>
-        <p class="hint"><svg class="i sm"><use href="#pointer"/></svg>Select a step to see the procedure.</p>
+    <div class="howl">
+    <div class="fcwrap">
+      <div class="fc" id="fc">
+        <div class="band prep"><div class="bl"><span><svg class="i sm"><use href="#user"/></svg>Preparer</span></div></div>
+        <div class="band rev"><div class="bl"><span><svg class="i sm"><use href="#eye"/></svg>Reviewer</span></div></div>
+        <svg class="wires" id="wires" aria-hidden="true"></svg>
       </div>
-      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+    <p class="hint"><svg class="i sm"><use href="#pointer"/></svg>Select a step to see the procedure.</p>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"></div>
     </div>
   </section>
 
   <div class="pair">
+  <!-- 4 UNSURE -->
   <section class="sec" id="unsure">
     <div class="sh"><h2><span class="n">4</span>Where to go if you’re unsure</h2></div>
     <div class="help">
-      <div class="hc"><span class="q">Differences or thresholds</span><div class="who"><span class="av ic blue">AP</span><div><b>Alex Patel</b><span>Control owner</span></div></div><div data-link="c.ap" data-label="Contact"></div></div>
-      <div class="hc"><span class="q">Review or approval</span><div class="who"><span class="av ic purple">MR</span><div><b>Maya Reed</b><span>Reviewer</span></div></div><div data-link="c.mr" data-label="Contact"></div></div>
+      <div class="hc"><span class="q">Differences or thresholds</span><div class="who"><span class="av ic blue">BZ</span><div><b>Beyonce Zed</b><span>Control owner</span></div></div><div data-link="c.bz" data-label="Contact"></div></div>
+      <div class="hc"><span class="q">Review or approval</span><div class="who"><span class="av ic purple">KP</span><div><b>Katy Perry</b><span>Reviewer</span></div></div><div data-link="c.kp" data-label="Contact"></div></div>
       <div class="hc"><span class="q">SAP or BlackLine access</span><div class="who"><span class="av ic slate"><svg class="i sm"><use href="#db"/></svg></span><div><b>IT service desk</b><span>Finance systems</span></div></div><div data-link="c.it" data-label="Raise a ticket"></div></div>
       <div class="hc"><span class="q">SOX approach or audit requests</span><div class="who"><span class="av ic green"><svg class="i sm"><use href="#shield"/></svg></span><div><b>Internal controls team</b><span>SOX office</span></div></div><div data-link="c.sox" data-label="Mailbox"></div></div>
     </div>
@@ -538,6 +737,7 @@ body.home .pager{display:none}
     </div>
   </section>
 
+  <!-- 5 SUPPORT -->
   <section class="sec" id="support">
     <div class="sh"><h2><span class="n">5</span>Peace of mind</h2><p>Planned tools, shown here for illustration</p></div>
     <div class="sup">
@@ -594,7 +794,7 @@ body.home .pager{display:none}
 </dialog>
 
 <script>
-const KEY="pf-demo-workflow-v1";
+const KEY="ar-gl-recon-flow-v1";
 let S; try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={};}
 S=Object.assign({links:{},access:{},sel:"n1",visited:{}},S);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
@@ -605,34 +805,43 @@ const SYS=t=>`<span class="tag sys">${I("db")}${t}</span>`;
 const REP=t=>`<span class="tag rep">${I("file")}${t}</span>`;
 const kv=rows=>`<dl class="kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
 
+/* ---------- access ---------- */
 const ACC=[["ar","SAP: AR reports"],["gl","SAP: GL balances"],["bl","BlackLine: prepare (or review)"]];
 function renderAcc(){$("acc").innerHTML=ACC.map(([k,t])=>`<label><input type="checkbox" data-acc="${k}" ${S.access[k]?"checked":""}>${t}</label>`).join("");accSum();}
 function accSum(){const n=ACC.filter(([k])=>S.access[k]).length;$("accSum").textContent=n===ACC.length?"All confirmed":`${n} of ${ACC.length} confirmed`;}
 
+/* ---------- steps ---------- */
 const N={
- n1:{n:"1",role:"p",t:"Extract the AR sub-ledger balance",time:"10 min",sys:["SAP"],rep:["S_ALR_87012178"],short:["Aged debtors report"],
+ n1:{n:"1",role:"p",t:"Extract the AR sub-ledger balance",time:"10 min",
+   sys:["SAP"],rep:["S_ALR_87012178"],short:["Aged debtors report"],
    todo:["In SAP, run transaction <code>S_ALR_87012178</code> (customer open items)","Set the parameters shown","Export to Excel and note the total AR balance","Save as <code>AR_Subledger_YYYY-MM.xlsx</code> and attach in BlackLine"],
    spec:["Report parameters",[["Company codes","<code>GB10</code>, <code>IE10</code>"],["Open items at key date","31 Oct 2026"],["Customers","All, including one-time customers"],["Reconciliation account","<code>120000</code>"]]],
    good:"Aged debtors report with key date, company codes and total visible"},
- n2:{n:"2",role:"p",t:"Extract GL balance and run IPE checks",time:"15 min",sys:["SAP"],rep:["FAGLB03"],short:["GL balance display"],
+ n2:{n:"2",role:"p",t:"Extract GL balance and run IPE checks",time:"15 min",
+   sys:["SAP"],rep:["FAGLB03"],short:["GL balance display"],
    todo:["Run <code>FAGLB03</code> for account <code>120000</code>, same company codes, period 10 / 2026","Record the closing balance","Check both reports use the same company codes and period end","Agree the GL balance to the trial balance","Agree the AR report total to the sum of customer balances","Record results and screenshots on the IPE template"],
    note:["warn","If the period isn’t closed yet, wait. Balances run before close can change."],
    good:"IPE template with both parameter screens and the TB tie-out"},
- n3:{n:"3",role:"p",t:"Compare balances and calculate the difference",time:"10 min",sys:["BlackLine"],rep:["Reconciliation template"],
+ n3:{n:"3",role:"p",t:"Compare balances and calculate the difference",time:"10 min",
+   sys:["BlackLine"],rep:["Reconciliation template"],
    todo:["Enter the AR sub-ledger and GL balances in the BlackLine reconciliation","BlackLine calculates the difference","List known reconciling items carried forward from last month","Check the unexplained difference against the threshold"],
    good:"BlackLine reconciliation showing both balances, reconciling items and the unexplained difference"},
- nd:{n:"?",role:"d",t:"Reconciled within threshold?",time:"",sys:[],rep:[],critTitle:"All three must be true",
+ nd:{n:"?",role:"d",t:"Reconciled within threshold?",time:"",sys:[],rep:[],
+   critTitle:"All three must be true",
    crit:["Unexplained difference is £1,000 or less","Every reconciling item is described and supported","No reconciling item is older than 60 days"],
    yes:"Go to step 5",no:"Go to step 4",
    why:"An unexplained or old difference can hide a misposting or a missing invoice. The threshold keeps small rounding items from blocking the close, while anything material gets investigated."},
- n4:{n:"4",role:"x",t:"Investigate and resolve differences",time:"20–40 min",sys:["SAP","BlackLine"],rep:["Journal request form"],
-   todo:["Look for direct GL postings to <code>120000</code> that bypassed the sub-ledger","Check timing items, FX revaluation and unapplied cash","Raise a journal request for any genuine error","Document each item in BlackLine with support","Escalate items over £10,000 or older than 60 days to Alex Patel"],
+ n4:{n:"4",role:"x",t:"Investigate and resolve differences",time:"20–40 min",
+   sys:["SAP","BlackLine"],rep:["Journal request form"],
+   todo:["Look for direct GL postings to <code>120000</code> that bypassed the sub-ledger","Check timing items, FX revaluation and unapplied cash","Raise a journal request for any genuine error","Document each item in BlackLine with support","Escalate items over £10,000 or older than 60 days to Beyonce Zed"],
    note:["bad","Don’t post a “plug” journal to force the balances to agree. Every difference must be explained."],
    good:"Reconciling items in BlackLine, each with an explanation and supporting document"},
- n5:{n:"5",role:"p",t:"Attach evidence and submit",time:"5 min",sys:["BlackLine"],rep:["IPE template"],
+ n5:{n:"5",role:"p",t:"Attach evidence and submit",time:"5 min",
+   sys:["BlackLine"],rep:["IPE template"],
    todo:["Attach both reports, the IPE template and support for reconciling items","Confirm the unexplained difference is within threshold","Submit the reconciliation for review in BlackLine by working day 4"],
    good:"Reconciliation in “Submitted” status with all attachments"},
- n6:{n:"6",role:"r",t:"Review and approve",time:"20 min",sys:["BlackLine","SAP (read only)"],rep:["Reconciliation template"],
+ n6:{n:"6",role:"r",t:"Review and approve",time:"20 min",
+   sys:["BlackLine","SAP (read only)"],rep:["Reconciliation template"],
    todo:["Agree both balances to the attached reports and the trial balance","Challenge reconciling items: are they valid, supported and recent?","Check correcting journals were raised and posted","Approve in BlackLine by working day 5, or reject with comments"],
    note:["warn","The reviewer must be a different person from the preparer."],
    good:"Reconciliation in “Approved” status with reviewer name and date"}
@@ -644,7 +853,10 @@ function renderNodes(){
   fc.querySelectorAll(".node,.dia,.end").forEach(e=>e.remove());
   ORDER.forEach(id=>{
     const s=N[id];
-    if(id==="nd"){fc.insertAdjacentHTML("beforeend",`<button type="button" class="dia nd" id="${id}" data-node="${id}" aria-pressed="false"><span>Reconciled?<small>Within threshold</small></span></button>`);return;}
+    if(id==="nd"){
+      fc.insertAdjacentHTML("beforeend",`<button type="button" class="dia nd" id="${id}" data-node="${id}" aria-pressed="false"><span>Reconciled?<small>Within threshold</small></span></button>`);
+      return;
+    }
     const cls=s.role==="r"?"r":s.role==="x"?"x":"";
     fc.insertAdjacentHTML("beforeend",`<button type="button" class="node ${id} ${cls}" id="${id}" data-node="${id}" aria-pressed="false">
       <span class="nt"><span class="num">${s.n}</span>${s.t}</span>
@@ -654,37 +866,68 @@ function renderNodes(){
   fc.insertAdjacentHTML("beforeend",`<span class="end">${I("checkc","sm")}Control complete</span>`);
 }
 
-const MOB=[["n1","b","n2","t"],["n2","b","n3","t"],["n3","b","nd","t"],["nd","b","n4","t","No","no"],["n4","b","n5","t"],["nd","r","n5","r","Yes","yes",.5,.5],["n5","b","n6","t"],["n6","b","end","t"]];
-function anchor(el,side,f,box){const r=el.getBoundingClientRect(),x=r.left-box.left,y=r.top-box.top;
-  if(side==="l")return[x,y+r.height*f];if(side==="r")return[x+r.width,y+r.height*f];if(side==="t")return[x+r.width*f,y];return[x+r.width*f,y+r.height];}
+/* ---------- connectors ---------- */
+const DESK=[
+ ["n1","r","n2","l"],["n2","r","n3","l"],["n3","r","nd","l"],
+ ["nd","r","n5","l","Yes","yes"],["nd","b","n4","t","No","no",.5,.5],
+ ["n4","r","n5","b","","",.5,.3],["n5","b","n6","t","","",.6,.6],
+ ["n6","l","end","r"]
+];
+const MOB=[
+ ["n1","b","n2","t"],["n2","b","n3","t"],["n3","b","nd","t"],
+ ["nd","b","n4","t","No","no"],["n4","b","n5","t"],
+ ["nd","r","n5","r","Yes","yes",.5,.5],["n5","b","n6","t"],["n6","b","end","t"]
+];
+function anchor(el,side,f,box){
+  const r=el.getBoundingClientRect(),x=r.left-box.left,y=r.top-box.top;
+  if(side==="l") return [x,y+r.height*f];
+  if(side==="r") return [x+r.width,y+r.height*f];
+  if(side==="t") return [x+r.width*f,y];
+  return [x+r.width*f,y+r.height];
+}
 function route([x1,y1],[x2,y2],fs,ts){
+  if(fs==="r"&&ts==="l"){const m=(x1+x2)/2;return Math.abs(y1-y2)<1?`M${x1} ${y1}H${x2-2}`:`M${x1} ${y1}H${m}V${y2}H${x2-2}`;}
+  if(fs==="l"&&ts==="r"){const m=(x1+x2)/2;return Math.abs(y1-y2)<1?`M${x1} ${y1}H${x2+2}`:`M${x1} ${y1}H${m}V${y2}H${x2+2}`;}
   if(fs==="b"&&ts==="t"){const m=(y1+y2)/2;return Math.abs(x1-x2)<1?`M${x1} ${y1}V${y2-2}`:`M${x1} ${y1}V${m}H${x2}V${y2-2}`;}
+  if(fs==="r"&&ts==="b") return `M${x1} ${y1}H${x2}V${y2+2}`;
   if(fs==="r"&&ts==="r"){const bx=Math.max(x1,x2)+22;return `M${x1} ${y1}H${bx}V${y2}H${x2+2}`;}
-  return `M${x1} ${y1}L${x2} ${y2}`;}
-function head([x,y],ts){const p={l:[[x,y],[x-8,y-4.5],[x-8,y+4.5]],r:[[x,y],[x+8,y-4.5],[x+8,y+4.5]],t:[[x,y],[x-4.5,y-8],[x+4.5,y-8]],b:[[x,y],[x-4.5,y+8],[x+4.5,y+8]]}[ts];return p.map(q=>q.join(",")).join(" ");}
+  return `M${x1} ${y1}L${x2} ${y2}`;
+}
+function head([x,y],ts){
+  const p={l:[[x,y],[x-8,y-4.5],[x-8,y+4.5]],r:[[x,y],[x+8,y-4.5],[x+8,y+4.5]],t:[[x,y],[x-4.5,y-8],[x+4.5,y-8]],b:[[x,y],[x-4.5,y+8],[x+4.5,y+8]]}[ts];
+  return p.map(q=>q.join(",")).join(" ");
+}
 function draw(){
   const fc=$("fc"),svg=$("wires"),box=fc.getBoundingClientRect();
-  if(!box.width)return;
   let out="";
   MOB.forEach(([a,as,b,bs,lab,cls,fa=.5,fb=.5])=>{
-    const ea=a==="end"?fc.querySelector(".end"):$(a),eb=b==="end"?fc.querySelector(".end"):$(b);
-    if(!ea||!eb)return;
-    const p1=anchor(ea,as,fa,box),p2=anchor(eb,bs,fb,box),c=cls==="no"?"no":"";
+    const ea=a==="end"?fc.querySelector(".end"):$(a), eb=b==="end"?fc.querySelector(".end"):$(b);
+    if(!ea||!eb) return;
+    const p1=anchor(ea,as,fa,box),p2=anchor(eb,bs,fb,box);
+    const c=cls==="no"?"no":"";
     out+=`<path class="${c}" d="${route(p1,p2,as,bs)}"/><polygon class="${c}" points="${head(p2,bs)}"/>`;
-    if(lab){const[lx,ly]=as==="r"?[p1[0]+8,p1[1]-7]:[p1[0]+8,p1[1]+15];out+=`<text class="${cls}" x="${lx}" y="${ly}">${lab}</text>`;}
+    if(lab){
+      const [lx,ly]=as==="r"?[p1[0]+8,p1[1]-7]:[p1[0]+8,p1[1]+15];
+      out+=`<text class="${cls}" x="${lx}" y="${ly}">${lab}</text>`;
+    }
   });
-  svg.setAttribute("width",box.width);svg.setAttribute("height",box.height);svg.setAttribute("viewBox",`0 0 ${box.width} ${box.height}`);svg.innerHTML=out;
+  svg.setAttribute("width",box.width);svg.setAttribute("height",box.height);
+  svg.setAttribute("viewBox",`0 0 ${box.width} ${box.height}`);
+  svg.innerHTML=out;
 }
 
+/* ---------- detail panel ---------- */
+
+/* ---------- illustrative evidence (fake data) ---------- */
 const M=n=>`<span class="mk">${n}</span>`;
 const WIN=(app,cls,title,body)=>`<div class="win ${cls}"><div class="wt"><span class="dots"><i></i><i></i><i></i></span><b>${app}</b><span>${title}</span></div><div class="wb">${body}</div><span class="wm">SAMPLE</span></div>`;
 const MOCK={
  n1:{html:WIN("SAP","sap","Customer Open Items by Due Date · S_ALR_87012178",`
-  <div class="hdr"><span>Company code: <b>GB10, IE10</b> ${M(1)}</span><span>Key date: <b>31.10.2026</b> ${M(2)}</span><span>Run: 03.11.2026 08:14 · user <span class="blur">NKAUR</span> ${M(3)}</span></div>
+  <div class="hdr"><span>Company code: <b>GB10, IE10</b> ${M(1)}</span><span>Key date: <b>31.10.2026</b> ${M(2)}</span><span>Run: 03.11.2026 08:14 · user <span class="blur">APATEL</span> ${M(3)}</span></div>
   <table class="mt"><thead><tr><th>Customer</th><th>Name</th><th>Not due</th><th>1–30</th><th>31–60</th><th>&gt;60</th><th>Total</th></tr></thead><tbody>
-  <tr><td><span class="blur">100231</span></td><td><span class="blur">Customer A Ltd</span></td><td>12,400.00</td><td>3,250.00</td><td>0.00</td><td>0.00</td><td>15,650.00</td></tr>
-  <tr><td><span class="blur">100245</span></td><td><span class="blur">Customer B plc</span></td><td>48,900.00</td><td>9,120.50</td><td>1,200.00</td><td>0.00</td><td>59,220.50</td></tr>
-  <tr><td><span class="blur">100310</span></td><td><span class="blur">Customer C</span></td><td>22,035.00</td><td>0.00</td><td>0.00</td><td>840.00</td><td>22,875.00</td></tr>
+  <tr><td><span class="blur">100231</span></td><td><span class="blur">Northwind Retail Ltd</span></td><td>12,400.00</td><td>3,250.00</td><td>0.00</td><td>0.00</td><td>15,650.00</td></tr>
+  <tr><td><span class="blur">100245</span></td><td><span class="blur">Bluebell Foods plc</span></td><td>48,900.00</td><td>9,120.50</td><td>1,200.00</td><td>0.00</td><td>59,220.50</td></tr>
+  <tr><td><span class="blur">100310</span></td><td><span class="blur">Harbour Logistics</span></td><td>22,035.00</td><td>0.00</td><td>0.00</td><td>840.00</td><td>22,875.00</td></tr>
   <tr><td colspan="7" class="gap">… 212 more customers …</td></tr>
   <tr class="tot"><td colspan="6">Grand total ${M(4)}</td><td>482,910.35</td></tr></tbody></table>`),
   marks:["Company codes match the scope of the control","Key date is the last day of the month","Run date, time and user are visible, after the ledgers closed","Grand total is shown and copied to the reconciliation"]},
@@ -696,7 +939,7 @@ const MOCK={
   <tr><td>4</td><td>AR total = sum of customer lines ${M(2)}</td><td class="ok">✓ 482,910.35</td><td>Recalc tab</td></tr>
   <tr><td>5</td><td>GL balance agrees to trial balance ${M(3)}</td><td class="ok">✓ Agreed</td><td>TB_Oct26.xlsx</td></tr>
   </tbody></table>
-  <div class="foot">Prepared by: <span class="blur">N. Kaur</span> · 03.11.2026 ${M(4)}</div>`),
+  <div class="foot">Prepared by: <span class="blur">A. Patel</span> · 03.11.2026 ${M(4)}</div>`),
   marks:["GL balance with account and period clearly stated","Report total recalculated, not just copied","GL agreed to the trial balance","Preparer name and date recorded"]},
  n3:{html:WIN("BlackLine","bl","120000 Trade receivables · GB10 · Oct 2026",`
   <div class="kvs"><span>GL balance</span><b>483,160.35</b><span>AR sub-ledger balance ${M(1)}</span><b>482,910.35</b><span>Difference</span><b>250.00</b></div>
@@ -707,118 +950,134 @@ const MOCK={
   marks:["Both balances shown and agree to the attached reports","Each reconciling item has a date, a clear description and support","Unexplained difference shown against the threshold"]},
  n4:{html:WIN("BlackLine","bl",`Reconciling item · <span class="blur">JE 100877</span>`,`
   <div class="kvs"><span>Found</span><b>Manual journal posted to the AR control account</b><span>Posted by</span><b>GL team · 29.10.2026</b><span>Root cause ${M(1)}</span><b>Wrong account selected (120000 instead of 120900)</b><span>Action ${M(2)}</span><b>Correcting journal <span class="blur">JR-2026-1043</span>, posted 04.11.2026</b><span>Age</span><b>6 days · below 60-day limit</b></div>
-  <div class="mail"><div class="mh">✉ To: <span class="blur">Alex Patel</span> · Subject: AR rec Oct-26: direct posting to 120000 ${M(3)}</div><div class="mbody">Hi <span class="blur">Alex</span>, FYI we found a £250 manual journal posted directly to the AR control account. Correction raised (<span class="blur">JR-2026-1043</span>). No other unexplained items.</div></div>`),
+  <div class="mail"><div class="mh">✉ To: <span class="blur">Beyonce Zed</span> · Subject: AR rec Oct-26: direct posting to 120000 ${M(3)}</div><div class="mbody">Hi <span class="blur">Beyonce</span>, FYI we found a £250 manual journal posted directly to the AR control account. Correction raised (<span class="blur">JR-2026-1043</span>). No other unexplained items.</div></div>`),
   marks:["Root cause is explained, not just the amount","Correcting action has a reference and date","Owner informed in writing (needed for items over £10,000 or older than 60 days)"]},
  n5:{html:WIN("BlackLine","bl","120000 Trade receivables · GB10 · Oct 2026",`
-  <div class="status sub">● Submitted · 05.11.2026 16:42 · <span class="blur">N. Kaur</span> ${M(1)}</div>
+  <div class="status sub">● Submitted · 05.11.2026 16:42 · <span class="blur">A. Patel</span> ${M(1)}</div>
   <div class="sub">Attachments ${M(2)}</div>
   <ul class="att"><li>📄 AR_Subledger_2026-10.xlsx</li><li>📄 GL_FAGLB03_2026-10.png</li><li>📄 IPE_Check_AR_2026-10.xlsx</li><li>📄 <span class="blur">JE100877</span>_support.pdf</li><li>📄 <span class="blur">JR-2026-1043</span>_posted.pdf</li></ul>
   <div class="kvs end"><span>Unexplained difference</span><b class="okb">0.00 ✓</b></div>`),
   marks:["Submitted by working day 4, with name and time stamp","Every report, check and support document is attached"]},
  n6:{html:WIN("BlackLine","bl","120000 Trade receivables · GB10 · Oct 2026",`
-  <div class="status ok">● Approved · 06.11.2026 11:05 · <span class="blur">M. Reed</span> ${M(1)}</div>
-  <div class="kvs"><span>Preparer</span><b><span class="blur">N. Kaur</span> · 05.11.2026</b><span>Reviewer ${M(2)}</span><b><span class="blur">M. Reed</span> · 06.11.2026</b></div>
+  <div class="status ok">● Approved · 06.11.2026 11:05 · <span class="blur">K. Perry</span> ${M(1)}</div>
+  <div class="kvs"><span>Preparer</span><b><span class="blur">A. Patel</span> · 05.11.2026</b><span>Reviewer ${M(2)}</span><b><span class="blur">K. Perry</span> · 06.11.2026</b></div>
   <div class="sub">Reviewer comment ${M(3)}</div>
   <div class="note2">Agreed GL and sub-ledger balances to TB and attached reports. Challenged <span class="blur">JE 100877</span>: correction <span class="blur">JR-2026-1043</span> posted 04.11. No other items. Approved.</div>`),
   marks:["Approved by working day 5, with name and time stamp","Reviewer is a different person from the preparer","Comment says what was checked, not just “reviewed”"]}
 };
 function roleTag(r){return r==="r"?`<span class="tag rv">${I("eye")}Reviewer</span>`:r==="d"?`<span class="tag t">${I("help")}Decision</span>`:`<span class="tag p">${I("user")}Preparer</span>`;}
 function renderDetail(){
-  const id=S.sel,s=N[id],i=ORDER.indexOf(id);
+  const id=S.sel, s=N[id], i=ORDER.indexOf(id);
   document.querySelectorAll("[data-node]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.node===id));
   const cls=s.role==="r"?"r":s.role==="x"?"x":s.role==="d"?"d":"";
-  const left=s.role==="d"
-    ?`<h4>${I("checkc","sm")}${s.critTitle}</h4><ul class="crit">${s.crit.map(c=>`<li>${I("checkc","sm")}<span>${c}</span></li>`).join("")}</ul>
-      <h4>${I("arrow","sm")}Then</h4><ul class="crit"><li style="color:var(--pass)">${I("checkc","sm")}<span><b>Yes:</b> ${s.yes}</span></li><li style="color:var(--fail)">${I("alert","sm")}<span><b>No:</b> ${s.no}</span></li></ul>`
-    :`<h4>${I("list","sm")}What to do</h4><ol class="todo">${s.todo.map(t=>`<li><span>${t}</span></li>`).join("")}</ol>
-      ${s.spec?`<h4>${I("db","sm")}${s.spec[0]} <span class="tag ill">Illustrative</span></h4>${kv(s.spec[1])}`:""}
-      ${s.note?`<div class="note ${s.note[0]}">${I("alert","sm")}<span>${s.note[1]}</span></div>`:""}`;
-  const right=s.role==="d"
-    ?`<h4>${I("help","sm")}Why it matters</h4><p style="margin:0;font-size:.88rem;color:var(--muted)">${s.why}</p>`
-    :`<h4>${I("image","sm")}What good evidence looks like</h4>
-      ${MOCK[id]?`<div class="mk-wrap">${MOCK[id].html}</div><ol class="marks">${MOCK[id].marks.map((m,k)=>`<li><span class="mk">${k+1}</span><span>${m}</span></li>`).join("")}</ol>
-      <p class="mcap">${I("alert","sm")}Illustrative sample with made-up data.</p>`
-      :`<div class="shot">${I("image")}<b>Screenshot to be added</b><span>${s.good}</span></div>`}`;
+  const left = s.role==="d"
+    ? `<h4>${I("checkc","sm")}${s.critTitle||"Check all criteria"}</h4>
+       <ul class="crit">${s.crit.map(c=>`<li>${I("checkc","sm")}<span>${c}</span></li>`).join("")}</ul>
+       <h4>${I("arrow","sm")}Then</h4>
+       <ul class="crit"><li style="color:var(--pass)">${I("checkc","sm")}<span><b>Yes:</b> ${s.yes}</span></li><li style="color:var(--fail)">${I("alert","sm")}<span><b>No:</b> ${s.no}</span></li></ul>`
+    : `<h4>${I("list","sm")}What to do</h4><ol class="todo">${s.todo.map(t=>`<li><span>${t}</span></li>`).join("")}</ol>
+       ${s.spec?`<h4>${I("db","sm")}${s.spec[0]} <span class="tag ill">Illustrative</span></h4>${kv(s.spec[1])}`:""}
+       ${s.note?`<div class="note ${s.note[0]}">${I("alert","sm")}<span>${s.note[1]}</span></div>`:""}`;
+  const right = s.role==="d"
+    ? `<h4>${I("help","sm")}Why it matters</h4><p style="margin:0;font-size:.88rem;color:var(--muted)">${s.why}</p>`
+    : `<h4>${I("image","sm")}What good evidence looks like</h4>
+       ${MOCK[id]?`<div class="mk-wrap">${MOCK[id].html}</div>
+       <ol class="marks">${MOCK[id].marks.map((m,k)=>`<li><span class="mk">${k+1}</span><span>${m}</span></li>`).join("")}</ol>
+       <p class="mcap">${I("alert","sm")}Illustrative sample with made-up data. Replace with a real screenshot.</p>`
+       :`<div class="shot">${I("image")}<b>Screenshot to be added</b><span>${s.good}</span></div>`}`;
   $("detail").className="detail "+cls;
-  $("detail").innerHTML=`<div class="dh"><span class="num">${s.n}</span>
+  $("detail").innerHTML=`
+   <div class="dh"><span class="num">${s.n}</span>
     <div><h3>${s.t}</h3><div class="tags">${roleTag(s.role)}${s.sys.map(SYS).join("")}${s.rep.map(REP).join("")}${s.time?`<span class="tag t">${I("clock")}${s.time}</span>`:""}</div></div>
     <div class="navb"><button type="button" data-step="${ORDER[i-1]||""}" ${i===0?"disabled":""}>${I("chevl","sm")}Previous</button><button type="button" data-step="${ORDER[i+1]||""}" ${i===ORDER.length-1?"disabled":""}>Next${I("chev","sm")}</button></div>
-   </div><div class="db"><div>${left}</div><div>${right}</div></div>`;
+   </div>
+   <div class="db"><div>${left}</div><div>${right}</div></div>`;
 }
 function select(id,scroll){S.sel=id;save();renderDetail();if(scroll&&matchMedia("(max-width:900px)").matches)$("detail").scrollIntoView({block:"start",behavior:"smooth"});else $("detail").scrollTop=0;}
 
-function linkHTML(id,label){const url=S.links[id];
+/* ---------- links ---------- */
+function linkHTML(id,label){
+  const url=S.links[id];
   return `<div class="lk" data-link="${id}" data-label="${esc(label)}"><span class="lab">${esc(label)}</span>
     ${url?`<a class="go" href="${esc(url)}" target="_blank" rel="noopener">Open${I("ext")}</a>`:`<span class="ph">Link to add</span>`}
-    <button class="ed" type="button" data-edit="${id}" aria-label="${url?"Change":"Add"} link for ${esc(label)}" title="${url?"Change":"Add"} link">${I("pen")}</button></div>`;}
-function editHTML(id,label){return `<div class="lk" data-link="${id}" data-label="${esc(label)}"><form data-form="${id}"><input type="url" placeholder="https://" value="${esc(S.links[id]||"")}" aria-label="${esc(label)} link"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-cancel="${id}">✕</button></form></div>`;}
+    <button class="ed" type="button" data-edit="${id}" aria-label="${url?"Change":"Add"} link for ${esc(label)}" title="${url?"Change":"Add"} link">${I("pen")}</button></div>`;
+}
+function editHTML(id,label){
+  return `<div class="lk" data-link="${id}" data-label="${esc(label)}"><form data-form="${id}"><input type="url" placeholder="https://" value="${esc(S.links[id]||"")}" aria-label="${esc(label)} link"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-cancel="${id}">✕</button></form></div>`;
+}
 function paintLinks(){document.querySelectorAll("[data-link]").forEach(el=>{el.outerHTML=linkHTML(el.dataset.link,el.dataset.label);});}
 
+/* ---------- events ---------- */
 document.addEventListener("click",e=>{
-  const n=e.target.closest("[data-node]");if(n){select(n.dataset.node,true);return;}
-  const st=e.target.closest("[data-step]");if(st&&st.dataset.step){select(st.dataset.step,false);return;}
+  const n=e.target.closest("[data-node]"); if(n){select(n.dataset.node,true);return;}
+  const st=e.target.closest("[data-step]"); if(st&&st.dataset.step){select(st.dataset.step,false);return;}
   const ed=e.target.closest("[data-edit]");
   if(ed){const b=ed.closest("[data-link]");b.outerHTML=editHTML(b.dataset.link,b.dataset.label);document.querySelector(`[data-form="${ed.dataset.edit}"] input`)?.focus();return;}
-  const c=e.target.closest("[data-cancel]");if(c){const b=c.closest("[data-link]");b.outerHTML=linkHTML(b.dataset.link,b.dataset.label);return;}
+  const c=e.target.closest("[data-cancel]");
+  if(c){const b=c.closest("[data-link]");b.outerHTML=linkHTML(b.dataset.link,b.dataset.label);return;}
   const sp=e.target.closest("[data-sup]");
   if(sp){const m=$("supmsg");m.querySelector("span").textContent=`${sp.dataset.sup} is a planned feature and isn’t connected yet.`;m.classList.add("show");}
 });
 document.addEventListener("submit",e=>{
-  const f=e.target.closest("[data-form]");if(!f)return;e.preventDefault();
-  const inp=f.querySelector("input"),v=inp.value.trim();
+  const f=e.target.closest("[data-form]"); if(!f) return; e.preventDefault();
+  const inp=f.querySelector("input"), v=inp.value.trim();
   if(v&&!/^https?:\/\//i.test(v)){inp.setCustomValidity("Enter a full link starting with https://");inp.reportValidity();return;}
-  if(v)S.links[f.dataset.form]=v;else delete S.links[f.dataset.form];
-  save();const b=f.closest("[data-link]");b.outerHTML=linkHTML(b.dataset.link,b.dataset.label);
+  if(v) S.links[f.dataset.form]=v; else delete S.links[f.dataset.form];
+  save(); const b=f.closest("[data-link]"); b.outerHTML=linkHTML(b.dataset.link,b.dataset.label);
 });
-document.addEventListener("input",e=>{if(e.target.matches("[data-form] input"))e.target.setCustomValidity("");});
+document.addEventListener("input",e=>{if(e.target.matches("[data-form] input")) e.target.setCustomValidity("");});
 document.addEventListener("change",e=>{if(e.target.dataset.acc){S.access[e.target.dataset.acc]=e.target.checked;save();accSum();}});
 
+/* report a change (illustration) */
 const chgDlg=$("chgDlg");
 $("chgOpen").addEventListener("click",()=>{$("chgMsg").hidden=true;chgDlg.showModal?chgDlg.showModal():chgDlg.setAttribute("open","");});
 chgDlg.addEventListener("click",e=>{if(e.target===chgDlg||e.target.closest("[data-close-chg]"))chgDlg.close();});
 $("chgForm").addEventListener("change",e=>{if(e.target.name==="upd")$("chgSecs").hidden=e.target.value!=="yes";});
 $("chgSend").addEventListener("click",()=>{$("chgMsg").hidden=false;$("chgMsg").scrollIntoView({block:"nearest"});});
 
+/* views: overview or one section at a time */
 const VIEWS=[["why","Why it exists"],["need","What you need"],["how","How to perform it"],["unsure","If you’re unsure"],["support","Peace of mind"]];
 const navA=[...document.querySelectorAll("nav.sn a")];
 function show(v,scroll){
   const ids=VIEWS.map(x=>x[0]);
-  if(!ids.includes(v))v="overview";
+  if(!ids.includes(v)) v="overview";
   if(v!=="overview"){S.visited[v]=true;save();}
   renderOv();
   document.body.classList.toggle("home",v==="overview");
   document.body.classList.toggle("single",v!=="overview");
   ids.forEach(id=>$(id).classList.toggle("show",id===v));
   navA.forEach(a=>{a.classList.toggle("on",a.dataset.s===v);a.toggleAttribute("aria-current",a.dataset.s===v);});
-  const i=ids.indexOf(v),pg=$("pager");
+  const i=ids.indexOf(v), pg=$("pager");
   pg.innerHTML=v==="overview"?"":
     `<button type="button" class="home" data-view="overview">${I("layout","sm")}Overview</button><span class="sp"></span>`+
     (i>0?`<button type="button" data-view="${ids[i-1]}">${I("chevl","sm")}${VIEWS[i-1][1]}</button>`:"")+
     (i<ids.length-1?`<button type="button" data-view="${ids[i+1]}">${VIEWS[i+1][1]}${I("chev","sm")}</button>`:"");
-  if(v==="how"){requestAnimationFrame(draw);setTimeout(draw,60);}
-  if(scroll!==false)window.scrollTo({top:0});
+  if(v==="how") requestAnimationFrame(draw);
+  if(scroll!==false) window.scrollTo({top:0});
 }
 function renderOv(){
-  const ids=VIEWS.map(x=>x[0]),n=ids.filter(id=>S.visited[id]).length;
+  const ids=VIEWS.map(x=>x[0]), n=ids.filter(id=>S.visited[id]).length;
+  ids.forEach(id=>{const c=document.querySelector(`.oc[data-view="${id}"]`);if(c)c.classList.toggle("seen",!!S.visited[id]);});
   document.querySelector(".ov").classList.toggle("any",n>0);
   $("ovProg").textContent=n===ids.length?"All 5 sections viewed":`${n} of ${ids.length} sections viewed`;
   $("ovBar").style.width=(n/ids.length*100)+"%";
   ids.forEach((id,k)=>{const li=document.querySelector(`.oc[data-view="${id}"]`)?.closest(".stn");if(li)li.classList.toggle("done-line",k>0&&!!S.visited[id]&&!!S.visited[ids[k-1]]);});
 }
-// Sections are kept in the frame's own state, not its address, so the demo's address stays the page's.
-let cur="overview";
-function go(v){cur=v;show(v);}
+function go(v){ if(location.hash!=="#"+v) history.pushState(null,"","#"+v); show(v); }
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-view]");if(t){e.preventDefault();go(t.dataset.view);return;}
-  const a=e.target.closest("nav.sn a");if(a){e.preventDefault();go(a.dataset.s);}
+  const t=e.target.closest("[data-view]"); if(t){e.preventDefault();go(t.dataset.view);return;}
+  const a=e.target.closest("nav.sn a"); if(a){e.preventDefault();go(a.dataset.s);}
 });
-show("overview",false);
+addEventListener("popstate",()=>show(location.hash.slice(1)||"overview"));
+show(location.hash.slice(1)||"overview",false);
 
-renderAcc();renderNodes();paintLinks();
-if(!N[S.sel])S.sel="n1";
-renderDetail();draw();
-if("ResizeObserver" in window)new ResizeObserver(draw).observe($("fc"));else addEventListener("resize",draw);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+/* init */
+renderAcc(); renderNodes(); paintLinks();
+if(!N[S.sel]) S.sel="n1";
+renderDetail();
+draw();
+if("ResizeObserver" in window) new ResizeObserver(draw).observe($("fc")); else addEventListener("resize",draw);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
 </script>
 </body>
 </html>
