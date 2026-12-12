@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
+  "framework": null,
   "installCommand": "npm ci",
-  "buildCommand": "next build"
+  "buildCommand": "sh demo/build.sh",
+  "outputDirectory": "demo/dist",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
