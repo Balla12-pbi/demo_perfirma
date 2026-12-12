@@ -4,3 +4,6 @@
 .demo-design:hover{border-color:var(--brand);text-decoration:none}
 .demo-design small{color:var(--ink-2);font-size:13px;line-height:1.4}
 .demo-design span{margin-top:auto;padding-top:8px;color:var(--brand);font-weight:600;font-size:13px}
+
+/* A page from a design, shown whole in a frame (the control workflow). */
+.demo-frame{display:block;width:100%;height:calc(100vh - 64px);min-height:560px;border:1px solid #E3E8E6;border-radius:16px;background:#F8F2E6}

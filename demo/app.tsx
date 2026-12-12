@@ -5,7 +5,6 @@ import { Mark } from '@/components/Mark'
 import { ExampleLinks } from '@/components/ExampleLinks'
 import { ControlOverview } from '@/components/ControlOverview'
 import { FlowchartView } from '@/components/FlowchartView'
-import { ExampleWorkflow } from '@/components/ExampleWorkflow'
 import { SystemLandscape } from '@/components/SystemLandscape'
 import { SystemRecord } from '@/components/SystemRecord'
 import { KeyRecord } from '@/components/KeyRecord'
@@ -45,7 +44,7 @@ function View ({ page }: { page: Page }) {
     case 'control': return <div className="stack"><ExampleLinks orgId={O} here="control" /><ControlOverview orgId={O} d={EX_RECORD} example />
       <section className="co-card"><h3>The last six months</h3><ul className="cx-runs">{EX_RUNS.map(([m, r]) => <li key={m} className={r === 'On time' ? '' : 'late'}><i aria-hidden="true">✓</i><b>{m}</b><small>{r}</small></li>)}</ul></section></div>
     case 'flowchart': return <FlowchartView orgId={O} id="example" canEdit={false} demo={{ chart: EX_FLOW, ctx: EX_FLOW_CTX, lanes: EX_LANES, signer: { gl: 'Sam Ortiz', ar: 'Alex Patel', fc: 'Tom Hale' }, talk: EX_TALK } as any} />
-    case 'workflow': return <ExampleWorkflow orgId={O} />
+    case 'workflow': return <iframe className="demo-frame" src="workflow.html" title="Control workflow: AR-REC-01" />
     case 'landscape': return <div className="stack"><div className="top"><div><h1>System landscape, a completed example</h1>
       <p className="lead">How data moves between the systems, left to right: sources, the ERP, then the tools and reporting that take from it. Open the ERP to see its record.</p></div></div>
       <ExampleLinks orgId={O} here="system" /><SystemLandscape orgId={O} map={layout(EX_SYSTEMS, EX_INTERFACES)} open={{ [EX_ERP]: '#erp' }} /></div>

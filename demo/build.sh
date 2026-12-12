@@ -10,4 +10,5 @@ npx esbuild demo/app.tsx --bundle --minify --format=iife --outfile=demo/dist/app
   cat src/app/globals.css demo/demo.css demo/home.css demo/doc.css demo/exec.css
   printf '</style></head><body><div id="root"></div><script src="app.js"></script></body></html>\n'
 } > demo/dist/index.html
+cp demo/workflow.html demo/dist/workflow.html
 ls -la demo/dist
