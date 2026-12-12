@@ -23,9 +23,13 @@ import { ExecutionHome } from './Execution'
 import { ExecutionCentre, ExecutionDash } from './ExecutionCentre'
 import { FlowchartInventory, FlowchartGuide, FlowchartBuilder } from './Flowcharts'
 import { FIRST_LINE, SECOND_LINE, type Design } from './designs'
+import { RealPage } from './real'
+import { apiFetch } from './backend/api'
 
 const O = 'demo'
 const read = (): Page => { const h = location.hash.slice(1); return (PAGES.some(p => p.hash === h) ? h : 'start') as Page }
+/** An app path in the hash (#/monitoring) runs the platform's own page. */
+const readPath = () => location.hash.startsWith('#/') ? decodeURIComponent(location.hash.slice(1)) : null
 
 function Start () {
   return <Home />
@@ -76,12 +80,14 @@ const store = (k: string, v?: string) => { try { if (v === undefined) return loc
 
 function App () {
   const [page, setPage] = useState<Page>(read)
+  const [path, setPath] = useState<string | null>(readPath)
   const [view, setView] = useState<View>(() => store('view') === 'first' ? 'first' : 'second')
   const [as, setAs] = useState<string>(() => store('as') ?? '')
   const [miss, setMiss] = useState('')
-  here.view = view; here.page = page
+  here.view = view; here.page = page; here.path = path ? path.split('?')[0] : null
+  here.as = PEOPLE.find(p => p.id === as)?.name ?? null
   useEffect(() => {
-    const on = () => { setPage(read()); scrollTo(0, 0) }
+    const on = () => { setPage(read()); setPath(readPath()); scrollTo(0, 0) }
     const m = (e: any) => { setMiss(e.detail ?? 'That page isn’t part of the demo.'); setTimeout(() => setMiss(''), 2600) }
     addEventListener('hashchange', on); addEventListener('demo-miss', m)
     return () => { removeEventListener('hashchange', on); removeEventListener('demo-miss', m) }
@@ -103,7 +109,7 @@ function App () {
           <option value="">Myself</option>
           {['Control owners', 'Preparers and reviewers', 'Everyone else in the directory'].map(g => <optgroup key={g} label={g}>{PEOPLE.filter(p => p.group === g).map(p => <option key={p.id} value={p.id}>{p.name} · {p.team}</option>)}</optgroup>)}
         </select></label>
-      <Nav key={view + page} orgId={O} addOns={[]} showTasks view={view} oversight />
+      <Nav key={view + page + path} orgId={O} addOns={[]} showTasks view={view} oversight />
       <div className="group" style={{ fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ink-3)', padding: '12px 8px 4px' }}>Designs</div>
       <a href={'#' + designs.hash} className={page === designs.hash ? 'on' : ''}>{designs.title}</a>
       <div style={{ marginTop: 'auto', padding: '8px 10px' }}><button type="button" className="btn sm" onClick={() => dispatchEvent(new CustomEvent('demo-miss', { detail: 'There’s nothing to sign out of in the demo.' }))}>Sign out</button></div>
@@ -111,13 +117,13 @@ function App () {
     <main className="main">
       {person && view === 'first' && <div className="viewas-banner" role="status"><span>You are seeing what <b>{person.name}</b> sees. Anything you do still uses your own access.</span>
         <button type="button" className="btn sm" onClick={() => pickAs('')}>Back to my view</button></div>}
-      <View key={page} page={page} />
+      {path ? <RealPage key={path + view + as} path={path} /> : <View key={page} page={page} />}
     </main>
     {miss && <div role="status" className="demo-toast">{miss}</div>}
   </div>
 }
 
-// Anything that would reach the server answers as a demo instead.
+// Calls to the platform's API run its own route handlers in the browser, on the stand-in database.
 const real = window.fetch.bind(window)
-window.fetch = (async (u: any, o?: any) => typeof u === 'string' && u.startsWith('/api/') ? new Response(JSON.stringify({ error: 'Nothing is saved in the demo.' }), { status: 403, headers: { 'content-type': 'application/json' } }) : real(u, o)) as any
+window.fetch = ((u: any, o?: any) => typeof u === 'string' && u.startsWith('/api/') ? apiFetch(u, o) : real(u, o)) as any
 createRoot(document.getElementById('root')!).render(<App />)

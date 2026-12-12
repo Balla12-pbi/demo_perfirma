@@ -37,13 +37,22 @@ const MAP: [RegExp, Page][] = [
   [/^\/(my\/)?flowcharts(\/.*)?$/, 'flowchart'],
   [/^\/my\/controls$/, 'control'], [/^\/controls(\/example|\/inventory)?$/, 'control'], [/^\/control\/.+$/, 'control'], [/^\/documentation(\/dashboard)?$/, 'documentation']
 ]
-export function routeFor (href: string): { hash: Page } | null {
+/** The platform's own pages the demo runs as they are, on the example company (real.tsx). Checked after MAP, so a
+ * page drawn for the demo wins. Their hash is the app path itself: #/monitoring. */
+export const REAL: RegExp[] = [/^\/governance\/dashboard$/, /^\/monitoring$/, /^\/master_data$/, /^\/access$/, /^\/communication$/, /^\/consultation$/,
+  /^\/guide(\/.*)?$/, /^\/logs$/, /^\/settings$/, /^\/analytics(\/[a-z]+)?$/, /^\/data$/, /^\/it-dependencies(\/[a-z-]+)?$/, /^\/my\/tasks$/, /^\/tasks$/, /^\/setup$/,
+  /^\/execution\/dashboard\/mine$/]
+export function routeFor (href: string): { hash: string } | null {
+  if (href.startsWith('#/')) return { hash: href.slice(1) }
   if (href.startsWith('#')) return PAGES.some(p => p.hash === href.slice(1)) ? { hash: href.slice(1) as Page } : null
-  const path = href.split(/[?#]/)[0].replace(/^\/app\/[^/]+/, '').replace(/\/$/, '')
+  const [p0, q] = href.split('#')[0].split('?')
+  const path = p0.replace(/^\/app\/[^/]+/, '').replace(/\/$/, '')
   const m = MAP.find(([r]) => r.test(path))
-  return m ? { hash: m[1] } : null
+  if (m && !(path === '/execution/dashboard' && /mine=1/.test(q ?? ''))) return { hash: m[1] }
+  const real = path === '/execution/dashboard' ? '/execution/dashboard/mine' : path
+  return REAL.some(r => r.test(real)) ? { hash: real + (q ? '?' + q : '') } : null
 }
 
 /** Where the demo is now, for usePathname. */
-export const here: { view: View, page: Page } = { view: 'second', page: 'start' }
-export const pathnameNow = () => '/app/demo' + (PAGES.find(p => p.hash === here.page)?.[here.view] ?? '')
+export const here: { view: View, page: Page, path: string | null, as: string | null } = { view: 'second', page: 'start', path: null, as: null }
+export const pathnameNow = () => '/app/demo' + (here.path ?? PAGES.find(p => p.hash === here.page)?.[here.view] ?? '')

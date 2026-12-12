@@ -17,7 +17,7 @@ const C: Record<Key, { name: string, color: string, btn: string, href: string | 
     desc: 'The source of truth everything else relies on: how processes run, which controls cover them, and the technology and data behind them. Its areas are linked together so a change in one shows where else it matters.',
     flows: [{ arrow: '→', color: '#4E6683', with: 'Control Execution', what: 'control definitions, owners and frequencies' }, { arrow: '←', color: '#2D5F8A', with: 'Control Execution', what: 'reports of changes to keep the documentation current' },
       { arrow: '→', color: '#9C7A2A', with: 'Analytics & Strategy', what: 'data from every documented area' }, { arrow: '↑', color: '#2D5F5B', with: 'Governance', what: 'approval of the documentation' }] },
-  ana: { name: 'Analytics & Strategy', color: '#9C7A2A', btn: '#7E5F17', href: null, tag: 'Read the data',
+  ana: { name: 'Analytics & Strategy', color: '#9C7A2A', btn: '#7E5F17', href: '#/analytics', tag: 'Read the data',
     desc: 'Reads data from every centre to show where effort goes, where risk builds up and what to streamline next, and passes those insights to Governance.',
     flows: [{ arrow: '←', color: '#4E6683', with: 'Documentation & Execution', what: 'data from every centre' }, { arrow: '↑', color: '#9C7A2A', with: 'Governance', what: 'insights and recommendations' }] }
 }

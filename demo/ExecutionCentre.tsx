@@ -22,7 +22,6 @@ export const ExecutionCentre = () => <CentreMap cfg={{
   coreColor: '#2D5F8A', coreRing: '#E1EAF3', groups: EXE_GROUPS.map(g => g[1]), insideLabel: 'What you do here',
   order: EXE_AREAS.map(a => a.id), areas, links: EXE_CONNECTIONS.map(c => [c.from, c.to, c.how]) }} />
 
-const miss = () => dispatchEvent(new CustomEvent('demo-miss', { detail: 'Building your own dashboard uses the assistant, which isn’t part of the demo.' }))
 /** Control Execution's dashboard: the platform's own page, on the demo's illustrative periods. */
 export const ExecutionDash = () => <ExecutionDashboard orgId="demo" d={EXE_DASH}
-  tabs={<nav className="db-tabs" aria-label="Dashboard view"><a href="#exec-dashboard" className="on" aria-current="page">Standard</a><a href="#exec-dashboard" onClick={e => { e.preventDefault(); miss() }}>Build your own</a></nav>} />
+  tabs={<nav className="db-tabs" aria-label="Dashboard view"><a href="#exec-dashboard" className="on" aria-current="page">Standard</a><a href="#/execution/dashboard/mine">Build your own</a></nav>} />

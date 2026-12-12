@@ -1,0 +1,23 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "..",
+    "paths": {
+      "@/lib/supabase/server": [
+        "./demo/backend/db.ts"
+      ],
+      "@/lib/supabase/client": [
+        "./demo/backend/browserClient.ts"
+      ],
+      "@/lib/server/email": [
+        "./demo/backend/email.ts"
+      ],
+      "@/lib/server/notify": [
+        "./demo/backend/notify.ts"
+      ],
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  }
+}

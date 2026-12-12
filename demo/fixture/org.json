@@ -1,0 +1,1654 @@
+{
+ "entities": [
+  {
+   "id": "f581470d-1b43-4d71-8c55-30d5dd82166d",
+   "code": "GRP",
+   "name": "Example Retail Group plc",
+   "segment": "Group",
+   "business_unit": "Group functions",
+   "region": "Europe",
+   "country": "United Kingdom",
+   "parent_code": null
+  },
+  {
+   "id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "code": "GB10",
+   "name": "Retail UK Ltd",
+   "segment": "Retail",
+   "business_unit": "UK retail",
+   "region": "Europe",
+   "country": "United Kingdom",
+   "parent_code": "GRP"
+  },
+  {
+   "id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "code": "IE10",
+   "name": "Retail Ireland Ltd",
+   "segment": "Retail",
+   "business_unit": "Irish retail",
+   "region": "Europe",
+   "country": "Ireland",
+   "parent_code": "GRP"
+  }
+ ],
+ "fslis": [
+  {
+   "id": "0a1db8fb-670d-48d7-8943-d0fa08c4b675",
+   "name": "Cash & cash equivalents",
+   "statement": "Balance sheet"
+  },
+  {
+   "id": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+   "name": "Trade receivables",
+   "statement": "Balance sheet"
+  },
+  {
+   "id": "f2e9ca3f-4538-40a7-836b-b54c90c2dd58",
+   "name": "Intercompany balances",
+   "statement": "Balance sheet"
+  },
+  {
+   "id": "1771ca89-a027-4c6b-85d6-752e7eed6305",
+   "name": "Property, plant & equipment",
+   "statement": "Balance sheet"
+  },
+  {
+   "id": "2ce984ed-b256-446e-887f-e0f4fe898987",
+   "name": "Revenue",
+   "statement": "Income statement"
+  },
+  {
+   "id": "b67abcee-039e-43d3-8726-c45effe34f5a",
+   "name": "Foreign exchange",
+   "statement": "Income statement"
+  }
+ ],
+ "accounts": [
+  {
+   "id": "48a61d5d-1bc8-4ada-8b01-aff295e46c08",
+   "number": "100000",
+   "name": "Cash at bank",
+   "fsli_id": "0a1db8fb-670d-48d7-8943-d0fa08c4b675"
+  },
+  {
+   "id": "e1f8c0bf-dd7f-41f4-8545-af93ac261e8e",
+   "number": "120000",
+   "name": "Trade receivables control",
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725"
+  },
+  {
+   "id": "fd3486e5-e512-446d-8d1b-d5c46a02cd33",
+   "number": "120900",
+   "name": "Receivables clearing",
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725"
+  },
+  {
+   "id": "64ad05dd-e1c9-4d6d-8e1f-998aa04a8e25",
+   "number": "130000",
+   "name": "Intercompany receivables",
+   "fsli_id": "f2e9ca3f-4538-40a7-836b-b54c90c2dd58"
+  },
+  {
+   "id": "ab181f25-b683-464b-805e-29bbb3602ea8",
+   "number": "160000",
+   "name": "Fixed assets at cost",
+   "fsli_id": "1771ca89-a027-4c6b-85d6-752e7eed6305"
+  },
+  {
+   "id": "76cd6897-4cfe-4138-8f67-66f299c20942",
+   "number": "169000",
+   "name": "Accumulated depreciation",
+   "fsli_id": "1771ca89-a027-4c6b-85d6-752e7eed6305"
+  },
+  {
+   "id": "ae13e970-b526-41d5-8eb1-f9bd934ce997",
+   "number": "400000",
+   "name": "Sales revenue",
+   "fsli_id": "2ce984ed-b256-446e-887f-e0f4fe898987"
+  },
+  {
+   "id": "624aea3d-b4fc-4518-8bdb-14d775e5436f",
+   "number": "790000",
+   "name": "FX gains and losses",
+   "fsli_id": "b67abcee-039e-43d3-8726-c45effe34f5a"
+  },
+  {
+   "id": "",
+   "number": "",
+   "name": "",
+   "fsli_id": "b67abcee-039e-43d3-8726-c45effe34f5a"
+  }
+ ],
+ "processes": [
+  {
+   "id": "e3efbb1b-36cb-423f-8b53-a73299e9c0bf",
+   "code": "TRS",
+   "name": "Treasury"
+  },
+  {
+   "id": "9d09f43a-8fb4-4d6d-8c28-9f10a2b16226",
+   "code": "OTC",
+   "name": "Order to cash"
+  },
+  {
+   "id": "0513cb21-229e-443c-85bf-78c974eecda2",
+   "code": "RTR",
+   "name": "Record to report"
+  },
+  {
+   "id": "817e7af3-5dfd-4a8b-8f2a-4290f0e6a21e",
+   "code": "FA",
+   "name": "Fixed assets"
+  },
+  {
+   "id": "7e601add-1e9e-4856-8696-e5f788205584",
+   "code": "ELC",
+   "name": "Entity-level controls"
+  },
+  {
+   "id": "8ecc0140-e7f1-476b-8a65-4885370bb122",
+   "code": "ITGC",
+   "name": "IT general controls"
+  }
+ ],
+ "fsliProcess": [
+  {
+   "fsli_id": "0a1db8fb-670d-48d7-8943-d0fa08c4b675",
+   "process_id": "e3efbb1b-36cb-423f-8b53-a73299e9c0bf",
+   "relation": "P"
+  },
+  {
+   "fsli_id": "0a1db8fb-670d-48d7-8943-d0fa08c4b675",
+   "process_id": "9d09f43a-8fb4-4d6d-8c28-9f10a2b16226",
+   "relation": "S"
+  },
+  {
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+   "process_id": "9d09f43a-8fb4-4d6d-8c28-9f10a2b16226",
+   "relation": "P"
+  },
+  {
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+   "process_id": "0513cb21-229e-443c-85bf-78c974eecda2",
+   "relation": "S"
+  },
+  {
+   "fsli_id": "f2e9ca3f-4538-40a7-836b-b54c90c2dd58",
+   "process_id": "0513cb21-229e-443c-85bf-78c974eecda2",
+   "relation": "P"
+  },
+  {
+   "fsli_id": "1771ca89-a027-4c6b-85d6-752e7eed6305",
+   "process_id": "817e7af3-5dfd-4a8b-8f2a-4290f0e6a21e",
+   "relation": "P"
+  },
+  {
+   "fsli_id": "1771ca89-a027-4c6b-85d6-752e7eed6305",
+   "process_id": "0513cb21-229e-443c-85bf-78c974eecda2",
+   "relation": "S"
+  },
+  {
+   "fsli_id": "2ce984ed-b256-446e-887f-e0f4fe898987",
+   "process_id": "9d09f43a-8fb4-4d6d-8c28-9f10a2b16226",
+   "relation": "P"
+  },
+  {
+   "fsli_id": "b67abcee-039e-43d3-8726-c45effe34f5a",
+   "process_id": "0513cb21-229e-443c-85bf-78c974eecda2",
+   "relation": "P"
+  },
+  {
+   "fsli_id": "b67abcee-039e-43d3-8726-c45effe34f5a",
+   "process_id": "e3efbb1b-36cb-423f-8b53-a73299e9c0bf",
+   "relation": "S"
+  },
+  {
+   "fsli_id": "0a1db8fb-670d-48d7-8943-d0fa08c4b675",
+   "process_id": "7e601add-1e9e-4856-8696-e5f788205584",
+   "relation": "Pv"
+  },
+  {
+   "fsli_id": "0a1db8fb-670d-48d7-8943-d0fa08c4b675",
+   "process_id": "8ecc0140-e7f1-476b-8a65-4885370bb122",
+   "relation": "Pv"
+  },
+  {
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+   "process_id": "7e601add-1e9e-4856-8696-e5f788205584",
+   "relation": "Pv"
+  },
+  {
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+   "process_id": "8ecc0140-e7f1-476b-8a65-4885370bb122",
+   "relation": "Pv"
+  },
+  {
+   "fsli_id": "f2e9ca3f-4538-40a7-836b-b54c90c2dd58",
+   "process_id": "7e601add-1e9e-4856-8696-e5f788205584",
+   "relation": "Pv"
+  },
+  {
+   "fsli_id": "f2e9ca3f-4538-40a7-836b-b54c90c2dd58",
+   "process_id": "8ecc0140-e7f1-476b-8a65-4885370bb122",
+   "relation": "Pv"
+  },
+  {
+   "fsli_id": "1771ca89-a027-4c6b-85d6-752e7eed6305",
+   "process_id": "7e601add-1e9e-4856-8696-e5f788205584",
+   "relation": "Pv"
+  },
+  {
+   "fsli_id": "1771ca89-a027-4c6b-85d6-752e7eed6305",
+   "process_id": "8ecc0140-e7f1-476b-8a65-4885370bb122",
+   "relation": "Pv"
+  },
+  {
+   "fsli_id": "2ce984ed-b256-446e-887f-e0f4fe898987",
+   "process_id": "7e601add-1e9e-4856-8696-e5f788205584",
+   "relation": "Pv"
+  },
+  {
+   "fsli_id": "2ce984ed-b256-446e-887f-e0f4fe898987",
+   "process_id": "8ecc0140-e7f1-476b-8a65-4885370bb122",
+   "relation": "Pv"
+  },
+  {
+   "fsli_id": "b67abcee-039e-43d3-8726-c45effe34f5a",
+   "process_id": "7e601add-1e9e-4856-8696-e5f788205584",
+   "relation": "Pv"
+  },
+  {
+   "fsli_id": "b67abcee-039e-43d3-8726-c45effe34f5a",
+   "process_id": "8ecc0140-e7f1-476b-8a65-4885370bb122",
+   "relation": "Pv"
+  }
+ ],
+ "people": [
+  {
+   "id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
+   "employee_id": "E101",
+   "email": "maya.reed@retail.example",
+   "full_name": "Maya Reed",
+   "title": "Finance Controller",
+   "team": "Financial control",
+   "manager_id": null,
+   "active": true
+  },
+  {
+   "id": "56ee40c4-99a6-494d-88c3-c84a47135a47",
+   "employee_id": "E102",
+   "email": "tom.hale@retail.example",
+   "full_name": "Tom Hale",
+   "title": "Financial control manager",
+   "team": "Financial control",
+   "manager_id": "E101",
+   "active": true
+  },
+  {
+   "id": "f846bbe8-6817-468b-8973-420318c32b53",
+   "employee_id": "E110",
+   "email": "sam.ortiz@retail.example",
+   "full_name": "Sam Ortiz",
+   "title": "Treasury and GL accountant",
+   "team": "General ledger",
+   "manager_id": "E101",
+   "active": true
+  },
+  {
+   "id": "ae5bae63-8d91-49ce-8526-67bc79de3986",
+   "employee_id": "E111",
+   "email": "priya.shah@retail.example",
+   "full_name": "Priya Shah",
+   "title": "Fixed assets and revenue accountant",
+   "team": "Revenue and fixed assets",
+   "manager_id": "E101",
+   "active": true
+  },
+  {
+   "id": "57062c97-dc66-4686-87b0-2ecd85fc46d8",
+   "employee_id": "E112",
+   "email": "alex.patel@retail.example",
+   "full_name": "Alex Patel",
+   "title": "AR lead",
+   "team": "Accounts receivable",
+   "manager_id": "E101",
+   "active": true
+  },
+  {
+   "id": "2f4c607a-acdc-4f82-874d-0b22369addc4",
+   "employee_id": "E113",
+   "email": "jordan.lee@retail.example",
+   "full_name": "Jordan Lee",
+   "title": "Group reporting accountant",
+   "team": "Group reporting",
+   "manager_id": "E101",
+   "active": true
+  },
+  {
+   "id": "c4fea022-f7f1-41ee-8d1f-843da49fd49b",
+   "employee_id": "E114",
+   "email": "nina.kaur@retail.example",
+   "full_name": "Nina Kaur",
+   "title": "AR accountant",
+   "team": "Accounts receivable",
+   "manager_id": "E112",
+   "active": true
+  },
+  {
+   "id": "67133cbd-5659-4c22-8904-e5bbbbb20fa5",
+   "employee_id": "E201",
+   "email": "dana.brooks@retail.example",
+   "full_name": "Dana Brooks",
+   "title": "ERP application owner",
+   "team": "IT – finance systems",
+   "manager_id": null,
+   "active": true
+  },
+  {
+   "id": "45357e8c-8f42-485c-8567-99d8339c3d61",
+   "employee_id": "E301",
+   "email": "lee.carter@retail.example",
+   "full_name": "Lee Carter",
+   "title": "SOX and internal controls lead",
+   "team": "Internal controls",
+   "manager_id": null,
+   "active": true
+  }
+ ],
+ "controls": [
+  {
+   "id": "e1ab0e31-88aa-4d13-8799-a8314a19cc67",
+   "control_ref": "TR-BANK-07",
+   "name": "Bank reconciliation",
+   "description": "Each month the treasury accountant reconciles every bank account in the ERP to the bank statement, explains each reconciling item and clears items older than 30 days. The Finance Controller reviews it.",
+   "objective": "To make sure cash in the ledger agrees to the bank each month.",
+   "risk_ref": "R-TR-01",
+   "risk_desc": "Cash in the ledger does not agree to the bank, so cash is misstated.",
+   "process_id": "e3efbb1b-36cb-423f-8b53-a73299e9c0bf",
+   "owner_person_id": "f846bbe8-6817-468b-8973-420318c32b53",
+   "owner_ref": "sam.ortiz@retail.example",
+   "frequency": "monthly",
+   "nature": "manual",
+   "control_kind": "detective",
+   "key_control": true,
+   "uses_threshold": false,
+   "threshold": null,
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "status": "active",
+   "confirmed_at": "2026-05-12T09:00:00Z",
+   "uses_reports": false,
+   "uses_bot": false,
+   "uses_it": true,
+   "interface_control": false,
+   "assertions": "Existence or occurrence; Completeness",
+   "evidence": "Signed-off bank reconciliation and the bank statement",
+   "due_by": "Working day 5",
+   "data_sensitivity": null,
+   "ownership_disputed_at": null
+  },
+  {
+   "id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "control_ref": "GL-JE-05",
+   "name": "Manual journal entry review",
+   "description": "Each month the GL accountant reviews the journal listing for manual journals, checks each one over 50,000 and a sample below it to its support, and confirms it was approved in the journal workflow.",
+   "objective": "To make sure manual journals are valid, supported and approved.",
+   "risk_ref": "R-AR-01",
+   "risk_desc": "Receivables in the ledger do not agree to what customers owe, so revenue and receivables are misstated.",
+   "process_id": "0513cb21-229e-443c-85bf-78c974eecda2",
+   "owner_person_id": "f846bbe8-6817-468b-8973-420318c32b53",
+   "owner_ref": "sam.ortiz@retail.example",
+   "frequency": "monthly",
+   "nature": "manual",
+   "control_kind": "detective",
+   "key_control": true,
+   "uses_threshold": true,
+   "threshold": "Every journal over 50,000, and a sample below it",
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "status": "active",
+   "confirmed_at": "2026-05-12T09:00:00Z",
+   "uses_reports": true,
+   "uses_bot": false,
+   "uses_it": true,
+   "interface_control": false,
+   "assertions": "Existence or occurrence; Accuracy",
+   "evidence": "Journal listing, each journal ticked as reviewed",
+   "due_by": "Working day 6",
+   "data_sensitivity": null,
+   "ownership_disputed_at": null
+  },
+  {
+   "id": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
+   "control_ref": "FA-DEP-04",
+   "name": "Fixed asset depreciation review",
+   "description": "Each month the revenue and fixed assets accountant reviews the depreciation run and its exceptions, and agrees the charge to the expectation from the prior month.",
+   "objective": "To make sure depreciation is complete and calculated on the right lives.",
+   "risk_ref": "R-FA-01",
+   "risk_desc": "Depreciation is wrong because asset lives or start dates are wrong.",
+   "process_id": "817e7af3-5dfd-4a8b-8f2a-4290f0e6a21e",
+   "owner_person_id": "ae5bae63-8d91-49ce-8526-67bc79de3986",
+   "owner_ref": "priya.shah@retail.example",
+   "frequency": "monthly",
+   "nature": "it_dependent",
+   "control_kind": "detective",
+   "key_control": false,
+   "uses_threshold": false,
+   "threshold": null,
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "status": "active",
+   "confirmed_at": "2026-05-12T09:00:00Z",
+   "uses_reports": false,
+   "uses_bot": false,
+   "uses_it": true,
+   "interface_control": false,
+   "assertions": "Valuation; Accuracy",
+   "evidence": "Depreciation run and the review of exceptions",
+   "due_by": "Working day 4",
+   "data_sensitivity": null,
+   "ownership_disputed_at": null
+  },
+  {
+   "id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+   "control_ref": "REV-CUT-06",
+   "name": "Revenue cut-off testing",
+   "description": "Each quarter the revenue accountant tests invoices posted five days either side of the quarter end against proof of delivery, and corrects any in the wrong period.",
+   "objective": "To make sure revenue is recorded in the period the goods were delivered.",
+   "risk_ref": "R-REV-01",
+   "risk_desc": "Revenue is recorded in the wrong period.",
+   "process_id": "9d09f43a-8fb4-4d6d-8c28-9f10a2b16226",
+   "owner_person_id": "ae5bae63-8d91-49ce-8526-67bc79de3986",
+   "owner_ref": "priya.shah@retail.example",
+   "frequency": "quarterly",
+   "nature": "manual",
+   "control_kind": "detective",
+   "key_control": true,
+   "uses_threshold": false,
+   "threshold": null,
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "status": "active",
+   "confirmed_at": "2026-05-12T09:00:00Z",
+   "uses_reports": true,
+   "uses_bot": false,
+   "uses_it": true,
+   "interface_control": false,
+   "assertions": "Cut-off; Occurrence",
+   "evidence": "Cut-off testing file",
+   "due_by": "Working day 8",
+   "data_sensitivity": null,
+   "ownership_disputed_at": null
+  },
+  {
+   "id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "control_ref": "AR-REC-01",
+   "name": "Monthly AR sub-ledger to GL reconciliation",
+   "description": "Each month the AR lead compares the aged debtors report with the receivables control account. Any difference over 1,000 is investigated and corrected. Financial control reviews and approves by working day 5. The difference explainer (AI-003) suggests the likely cause of a difference for the preparer to check; it never decides.",
+   "objective": "To make sure what customers owe agrees to the general ledger each month.",
+   "risk_ref": "R-AR-01",
+   "risk_desc": "Receivables in the ledger do not agree to what customers owe, so revenue and receivables are misstated.",
+   "process_id": "9d09f43a-8fb4-4d6d-8c28-9f10a2b16226",
+   "owner_person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
+   "owner_ref": "maya.reed@retail.example",
+   "frequency": "monthly",
+   "nature": "manual",
+   "control_kind": "detective",
+   "key_control": true,
+   "uses_threshold": true,
+   "threshold": "Unexplained difference over 1,000 is investigated",
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "status": "active",
+   "confirmed_at": "2026-05-12T09:00:00Z",
+   "uses_reports": true,
+   "uses_bot": false,
+   "uses_it": true,
+   "interface_control": false,
+   "assertions": "Existence or occurrence; Completeness; Accuracy",
+   "evidence": "AR-REC-01 folder, a subfolder for each month. Kept for seven years.",
+   "due_by": "Working day 5",
+   "data_sensitivity": null,
+   "ownership_disputed_at": null
+  },
+  {
+   "id": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
+   "control_ref": "AR-CASH-08",
+   "name": "Unapplied cash review",
+   "description": "Each week the AR accountant reviews unapplied cash, applies or explains each item, and escalates items older than 30 days. The cash matching agent (AGT-007) suggests matches; the accountant decides.",
+   "objective": "To make sure cash received is applied promptly and to the right customer.",
+   "risk_ref": "R-AR-02",
+   "risk_desc": "Cash received is not applied to the right customer, so receivables are misstated.",
+   "process_id": "9d09f43a-8fb4-4d6d-8c28-9f10a2b16226",
+   "owner_person_id": "c4fea022-f7f1-41ee-8d1f-843da49fd49b",
+   "owner_ref": "nina.kaur@retail.example",
+   "frequency": "weekly",
+   "nature": "manual",
+   "control_kind": "detective",
+   "key_control": false,
+   "uses_threshold": false,
+   "threshold": null,
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "status": "active",
+   "confirmed_at": "2026-05-12T09:00:00Z",
+   "uses_reports": true,
+   "uses_bot": false,
+   "uses_it": true,
+   "interface_control": false,
+   "assertions": "Existence or occurrence; Accuracy",
+   "evidence": "Unapplied cash listing, each item cleared or explained",
+   "due_by": "Each Friday",
+   "data_sensitivity": null,
+   "ownership_disputed_at": null
+  },
+  {
+   "id": "62e44be7-6690-4efd-814e-f0703cc4e94d",
+   "control_ref": "FX-REV-09",
+   "name": "FX revaluation review",
+   "description": "Each month the group reporting accountant checks the revaluation run used the month-end rates from the FX rates feed and reviews the gains and losses posted.",
+   "objective": "To make sure foreign currency balances are revalued at the month-end rates.",
+   "risk_ref": "R-FX-01",
+   "risk_desc": "Foreign currency balances are revalued at the wrong rates.",
+   "process_id": "0513cb21-229e-443c-85bf-78c974eecda2",
+   "owner_person_id": "2f4c607a-acdc-4f82-874d-0b22369addc4",
+   "owner_ref": "jordan.lee@retail.example",
+   "frequency": "monthly",
+   "nature": "manual",
+   "control_kind": "detective",
+   "key_control": true,
+   "uses_threshold": false,
+   "threshold": null,
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "status": "active",
+   "confirmed_at": "2026-05-12T09:00:00Z",
+   "uses_reports": true,
+   "uses_bot": false,
+   "uses_it": true,
+   "interface_control": false,
+   "assertions": "Valuation; Accuracy",
+   "evidence": "Revaluation run and the rates used",
+   "due_by": "Working day 3",
+   "data_sensitivity": null,
+   "ownership_disputed_at": null
+  },
+  {
+   "id": "e9989cb0-3d92-4a5a-83c9-a51c8bb1f2ee",
+   "control_ref": "IC-REC-10",
+   "name": "Intercompany reconciliation",
+   "description": "Each month the group reporting accountant matches the intercompany balances between GB10 and IE10, explains each difference and agrees corrections with both companies.",
+   "objective": "To make sure intercompany balances agree before consolidation.",
+   "risk_ref": "R-IC-01",
+   "risk_desc": "Intercompany balances do not agree, so they do not eliminate on consolidation.",
+   "process_id": "0513cb21-229e-443c-85bf-78c974eecda2",
+   "owner_person_id": "2f4c607a-acdc-4f82-874d-0b22369addc4",
+   "owner_ref": "jordan.lee@retail.example",
+   "frequency": "monthly",
+   "nature": "manual",
+   "control_kind": "detective",
+   "key_control": true,
+   "uses_threshold": true,
+   "threshold": "Differences over 5,000 are corrected before consolidation",
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "status": "active",
+   "confirmed_at": "2026-05-12T09:00:00Z",
+   "uses_reports": true,
+   "uses_bot": false,
+   "uses_it": true,
+   "interface_control": false,
+   "assertions": "Completeness; Accuracy",
+   "evidence": "Intercompany matching report, differences explained",
+   "due_by": "Working day 4",
+   "data_sensitivity": null,
+   "ownership_disputed_at": null
+  }
+ ],
+ "controlScope": [
+  {
+   "control_id": "e1ab0e31-88aa-4d13-8799-a8314a19cc67",
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "0a1db8fb-670d-48d7-8943-d0fa08c4b675",
+   "account_id": null
+  },
+  {
+   "control_id": "e1ab0e31-88aa-4d13-8799-a8314a19cc67",
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "0a1db8fb-670d-48d7-8943-d0fa08c4b675",
+   "account_id": null
+  },
+  {
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+   "account_id": null
+  },
+  {
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "2ce984ed-b256-446e-887f-e0f4fe898987",
+   "account_id": null
+  },
+  {
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+   "account_id": null
+  },
+  {
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "2ce984ed-b256-446e-887f-e0f4fe898987",
+   "account_id": null
+  },
+  {
+   "control_id": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "1074113e-7de9-4cf5-86d6-d9d974e6d0cc",
+   "account_id": null
+  },
+  {
+   "control_id": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "4a799d83-7547-40fc-8fb3-7c6f0c2630de",
+   "account_id": null
+  },
+  {
+   "control_id": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "1074113e-7de9-4cf5-86d6-d9d974e6d0cc",
+   "account_id": null
+  },
+  {
+   "control_id": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "4a799d83-7547-40fc-8fb3-7c6f0c2630de",
+   "account_id": null
+  },
+  {
+   "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "2ce984ed-b256-446e-887f-e0f4fe898987",
+   "account_id": null
+  },
+  {
+   "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+   "account_id": null
+  },
+  {
+   "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "2ce984ed-b256-446e-887f-e0f4fe898987",
+   "account_id": null
+  },
+  {
+   "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+   "account_id": null
+  },
+  {
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+   "account_id": null
+  },
+  {
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+   "account_id": null
+  },
+  {
+   "control_id": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+   "account_id": null
+  },
+  {
+   "control_id": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "0a1db8fb-670d-48d7-8943-d0fa08c4b675",
+   "account_id": null
+  },
+  {
+   "control_id": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+   "account_id": null
+  },
+  {
+   "control_id": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "0a1db8fb-670d-48d7-8943-d0fa08c4b675",
+   "account_id": null
+  },
+  {
+   "control_id": "62e44be7-6690-4efd-814e-f0703cc4e94d",
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "b67abcee-039e-43d3-8726-c45effe34f5a",
+   "account_id": null
+  },
+  {
+   "control_id": "62e44be7-6690-4efd-814e-f0703cc4e94d",
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "b67abcee-039e-43d3-8726-c45effe34f5a",
+   "account_id": null
+  },
+  {
+   "control_id": "e9989cb0-3d92-4a5a-83c9-a51c8bb1f2ee",
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "f2e9ca3f-4538-40a7-836b-b54c90c2dd58",
+   "account_id": null
+  },
+  {
+   "control_id": "e9989cb0-3d92-4a5a-83c9-a51c8bb1f2ee",
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "f2e9ca3f-4538-40a7-836b-b54c90c2dd58",
+   "account_id": null
+  }
+ ],
+ "dependencies": [
+  {
+   "control_id": "e1ab0e31-88aa-4d13-8799-a8314a19cc67",
+   "kind": "system",
+   "target_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4"
+  },
+  {
+   "control_id": "e1ab0e31-88aa-4d13-8799-a8314a19cc67",
+   "kind": "system",
+   "target_id": "7597ddb2-6692-4785-8da4-9d5647ba2a22"
+  },
+  {
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "kind": "system",
+   "target_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4"
+  },
+  {
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "kind": "system",
+   "target_id": "096fc6b5-487f-4b2c-84f9-e8b7917def53"
+  },
+  {
+   "control_id": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
+   "kind": "system",
+   "target_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4"
+  },
+  {
+   "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+   "kind": "system",
+   "target_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4"
+  },
+  {
+   "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+   "kind": "system",
+   "target_id": "31f95c68-1299-49fa-85ad-6db6768abed3"
+  },
+  {
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "kind": "system",
+   "target_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4"
+  },
+  {
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "kind": "system",
+   "target_id": "7597ddb2-6692-4785-8da4-9d5647ba2a22"
+  },
+  {
+   "control_id": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
+   "kind": "system",
+   "target_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4"
+  },
+  {
+   "control_id": "62e44be7-6690-4efd-814e-f0703cc4e94d",
+   "kind": "system",
+   "target_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4"
+  },
+  {
+   "control_id": "e9989cb0-3d92-4a5a-83c9-a51c8bb1f2ee",
+   "kind": "system",
+   "target_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4"
+  },
+  {
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "kind": "report",
+   "target_id": "71899ffb-22f8-4660-80e4-fb1c8bdd95a9"
+  },
+  {
+   "control_id": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
+   "kind": "report",
+   "target_id": "71899ffb-22f8-4660-80e4-fb1c8bdd95a9"
+  },
+  {
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "kind": "report",
+   "target_id": "23f6cf81-2689-4487-8b08-3e8d7faa527c"
+  },
+  {
+   "control_id": "62e44be7-6690-4efd-814e-f0703cc4e94d",
+   "kind": "report",
+   "target_id": "23f6cf81-2689-4487-8b08-3e8d7faa527c"
+  },
+  {
+   "control_id": "e9989cb0-3d92-4a5a-83c9-a51c8bb1f2ee",
+   "kind": "report",
+   "target_id": "23f6cf81-2689-4487-8b08-3e8d7faa527c"
+  },
+  {
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "kind": "report",
+   "target_id": "95fb43c1-fbe7-4e0d-8fdc-556f03434836"
+  },
+  {
+   "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+   "kind": "report",
+   "target_id": "9b54a3b8-0382-4767-8b50-a12c62cffea7"
+  },
+  {
+   "control_id": "e1ab0e31-88aa-4d13-8799-a8314a19cc67",
+   "kind": "interface",
+   "target_id": "337bebd4-224c-406f-8087-a65b797c317b"
+  },
+  {
+   "control_id": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
+   "kind": "interface",
+   "target_id": "337bebd4-224c-406f-8087-a65b797c317b"
+  },
+  {
+   "control_id": "62e44be7-6690-4efd-814e-f0703cc4e94d",
+   "kind": "interface",
+   "target_id": "3117ac34-03bb-4e07-8848-729761c68605"
+  },
+  {
+   "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+   "kind": "interface",
+   "target_id": "b5f21993-3855-4c9f-883c-8eb048aaa8c2"
+  },
+  {
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "kind": "interface",
+   "target_id": "b0f18671-6054-4bed-8e7c-6600fb0e0ea0"
+  },
+  {
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "kind": "interface",
+   "target_id": "5bfd90d3-af39-43f2-8ab3-31e7c8e5116c"
+  },
+  {
+   "control_id": "e1ab0e31-88aa-4d13-8799-a8314a19cc67",
+   "kind": "service_org",
+   "target_id": "62192f3b-9bce-49c4-8aa0-b173b578bad6"
+  },
+  {
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "kind": "service_org",
+   "target_id": "62192f3b-9bce-49c4-8aa0-b173b578bad6"
+  },
+  {
+   "control_id": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
+   "kind": "service_org",
+   "target_id": "62192f3b-9bce-49c4-8aa0-b173b578bad6"
+  },
+  {
+   "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+   "kind": "service_org",
+   "target_id": "62192f3b-9bce-49c4-8aa0-b173b578bad6"
+  },
+  {
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "kind": "service_org",
+   "target_id": "62192f3b-9bce-49c4-8aa0-b173b578bad6"
+  },
+  {
+   "control_id": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
+   "kind": "service_org",
+   "target_id": "62192f3b-9bce-49c4-8aa0-b173b578bad6"
+  },
+  {
+   "control_id": "62e44be7-6690-4efd-814e-f0703cc4e94d",
+   "kind": "service_org",
+   "target_id": "62192f3b-9bce-49c4-8aa0-b173b578bad6"
+  },
+  {
+   "control_id": "e9989cb0-3d92-4a5a-83c9-a51c8bb1f2ee",
+   "kind": "service_org",
+   "target_id": "62192f3b-9bce-49c4-8aa0-b173b578bad6"
+  },
+  {
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "kind": "ai_use",
+   "target_id": "a71db790-53e0-4194-8765-d4704103681a"
+  },
+  {
+   "control_id": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
+   "kind": "ai_use",
+   "target_id": "b229dc67-bb31-458c-8cb8-095467756f0c"
+  }
+ ],
+ "scope": [
+  {
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "0a1db8fb-670d-48d7-8943-d0fa08c4b675"
+  },
+  {
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725"
+  },
+  {
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "2ce984ed-b256-446e-887f-e0f4fe898987"
+  },
+  {
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "1771ca89-a027-4c6b-85d6-752e7eed6305"
+  },
+  {
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "f2e9ca3f-4538-40a7-836b-b54c90c2dd58"
+  },
+  {
+   "entity_id": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+   "fsli_id": "b67abcee-039e-43d3-8726-c45effe34f5a"
+  },
+  {
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "0a1db8fb-670d-48d7-8943-d0fa08c4b675"
+  },
+  {
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "b8d475a2-8b3f-404c-824e-0b816f6df725"
+  },
+  {
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "2ce984ed-b256-446e-887f-e0f4fe898987"
+  },
+  {
+   "entity_id": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+   "fsli_id": "f2e9ca3f-4538-40a7-836b-b54c90c2dd58"
+  }
+ ],
+ "riskAssessments": [],
+ "flowcharts": [
+  {
+   "id": "d40bbdbf-c470-401f-8af5-dce2f94e3e3b",
+   "ref": "FC-019",
+   "title": "Receivables reconciliation",
+   "process_id": "9d09f43a-8fb4-4d6d-8c28-9f10a2b16226",
+   "version": 2,
+   "status": "draft",
+   "approved_at": null,
+   "sod_waived": false
+  }
+ ],
+ "flowchartControls": [
+  {
+   "flowchart_id": "d40bbdbf-c470-401f-8af5-dce2f94e3e3b",
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10"
+  }
+ ],
+ "workflows": [
+  {
+   "id": "68355000-64c0-4c7d-8ad7-cefcc7dec076",
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false
+  }
+ ],
+ "systems": [
+  {
+   "id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "ref": "SYS-ERP",
+   "name": "ERP",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "owner_person_id": "67133cbd-5659-4c22-8904-e5bbbbb20fa5",
+   "business_owner_person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
+   "itgc_in_scope": true,
+   "category": "Cloud application",
+   "vendor": "Cloud ERP vendor",
+   "hosting": "SaaS",
+   "description": "The company's core finance system. It holds the general ledger, receivables, payables, fixed assets and cash for both companies, and is the source of the trial balance and most key reports.",
+   "service_org_id": "62192f3b-9bce-49c4-8aa0-b173b578bad6"
+  },
+  {
+   "id": "7597ddb2-6692-4785-8da4-9d5647ba2a22",
+   "ref": "SYS-REC",
+   "name": "Reconciliation tool",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "owner_person_id": "67133cbd-5659-4c22-8904-e5bbbbb20fa5",
+   "business_owner_person_id": "56ee40c4-99a6-494d-88c3-c84a47135a47",
+   "itgc_in_scope": true,
+   "category": "Cloud application",
+   "vendor": "Reconciliation software vendor",
+   "hosting": "SaaS",
+   "description": "Holds each balance sheet reconciliation, its support and both sign-offs. Balances are loaded nightly from the ERP (IF-010).",
+   "service_org_id": null
+  },
+  {
+   "id": "31f95c68-1299-49fa-85ad-6db6768abed3",
+   "ref": "SYS-003",
+   "name": "Billing platform",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "owner_person_id": "67133cbd-5659-4c22-8904-e5bbbbb20fa5",
+   "business_owner_person_id": "ae5bae63-8d91-49ce-8526-67bc79de3986",
+   "itgc_in_scope": true,
+   "category": "Cloud application",
+   "vendor": "Billing software vendor",
+   "hosting": "SaaS",
+   "description": "Raises customer invoices and sends them to the ERP in real time (IF-005).",
+   "service_org_id": null
+  },
+  {
+   "id": "7c5de24e-902d-4a90-86ac-3f52c8f4b7a5",
+   "ref": "SYS-004",
+   "name": "HR and payroll",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "owner_person_id": "67133cbd-5659-4c22-8904-e5bbbbb20fa5",
+   "business_owner_person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
+   "itgc_in_scope": true,
+   "category": "Cloud application",
+   "vendor": "Payroll software vendor",
+   "hosting": "SaaS",
+   "description": "Pays employees and sends the monthly payroll journal to the ERP (IF-007).",
+   "service_org_id": null
+  },
+  {
+   "id": "98204702-c1da-401a-8b01-f9618bfc0d4d",
+   "ref": "SYS-005",
+   "name": "Data warehouse",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "owner_person_id": "67133cbd-5659-4c22-8904-e5bbbbb20fa5",
+   "business_owner_person_id": "2f4c607a-acdc-4f82-874d-0b22369addc4",
+   "itgc_in_scope": true,
+   "category": "IT system",
+   "vendor": "In-house",
+   "hosting": "Cloud",
+   "description": "Holds a nightly copy of the ledger for reporting (IF-014).",
+   "service_org_id": null
+  },
+  {
+   "id": "5b884b0f-137a-408c-875f-12d99ccf92f0",
+   "ref": "SYS-006",
+   "name": "BI reporting tool",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "owner_person_id": "67133cbd-5659-4c22-8904-e5bbbbb20fa5",
+   "business_owner_person_id": "2f4c607a-acdc-4f82-874d-0b22369addc4",
+   "itgc_in_scope": false,
+   "category": "Cloud application",
+   "vendor": "BI software vendor",
+   "hosting": "SaaS",
+   "description": "Management dashboards built on the data warehouse. Not relied on by a key control.",
+   "service_org_id": null
+  },
+  {
+   "id": "096fc6b5-487f-4b2c-84f9-e8b7917def53",
+   "ref": "EUC-001",
+   "name": "Spreadsheet journals",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "owner_person_id": "67133cbd-5659-4c22-8904-e5bbbbb20fa5",
+   "business_owner_person_id": "f846bbe8-6817-468b-8973-420318c32b53",
+   "itgc_in_scope": false,
+   "category": "Other",
+   "vendor": "In-house",
+   "hosting": "On premise",
+   "description": "The spreadsheet template manual journals are prepared in, uploaded to the ERP (IF-009).",
+   "service_org_id": null
+  }
+ ],
+ "reports": [
+  {
+   "id": "71899ffb-22f8-4660-80e4-fb1c8bdd95a9",
+   "ref": "RPT-014",
+   "name": "Aged debtors (customer open items)",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "key_report": true,
+   "ca_procedure": "Total agreed to the GL balance; total recalculated from the customer lines; parameters screenshot kept",
+   "itgc_in_scope": true,
+   "report_type": "standard",
+   "owner_person_id": "57062c97-dc66-4686-87b0-2ecd85fc46d8",
+   "data_fields": null,
+   "controls": [
+    "AR-REC-01",
+    "AR-CASH-08"
+   ]
+  },
+  {
+   "id": "23f6cf81-2689-4487-8b08-3e8d7faa527c",
+   "ref": "RPT-015",
+   "name": "GL balance display",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "key_report": true,
+   "ca_procedure": "Agreed to the trial balance; standard report, not modified",
+   "itgc_in_scope": true,
+   "report_type": "standard",
+   "owner_person_id": "f846bbe8-6817-468b-8973-420318c32b53",
+   "data_fields": null,
+   "controls": [
+    "AR-REC-01",
+    "FX-REV-09",
+    "IC-REC-10"
+   ]
+  },
+  {
+   "id": "95fb43c1-fbe7-4e0d-8fdc-556f03434836",
+   "ref": "RPT-021",
+   "name": "Journal listing",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "key_report": true,
+   "ca_procedure": "Row count agreed to the journal register; parameters screenshot kept",
+   "itgc_in_scope": true,
+   "report_type": "standard",
+   "owner_person_id": "f846bbe8-6817-468b-8973-420318c32b53",
+   "data_fields": null,
+   "controls": [
+    "GL-JE-05"
+   ]
+  },
+  {
+   "id": "9b54a3b8-0382-4767-8b50-a12c62cffea7",
+   "ref": "RPT-030",
+   "name": "Revenue cut-off report",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "key_report": true,
+   "ca_procedure": "Sample of invoices agreed to the billing platform",
+   "itgc_in_scope": true,
+   "report_type": "customised",
+   "owner_person_id": "ae5bae63-8d91-49ce-8526-67bc79de3986",
+   "data_fields": null,
+   "controls": [
+    "REV-CUT-06"
+   ]
+  }
+ ],
+ "interfaces": [
+  {
+   "id": "337bebd4-224c-406f-8087-a65b797c317b",
+   "ref": "IF-003",
+   "name": "Bank statement feed",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "source_system_id": null,
+   "target_system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "source_outside": "Bank",
+   "control_id": "e1ab0e31-88aa-4d13-8799-a8314a19cc67",
+   "frequency": "daily",
+   "nature": "Automated batch",
+   "controls": [
+    "TR-BANK-07",
+    "AR-CASH-08"
+   ],
+   "data_fields": null
+  },
+  {
+   "id": "3117ac34-03bb-4e07-8848-729761c68605",
+   "ref": "IF-012",
+   "name": "FX rates feed",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "source_system_id": null,
+   "target_system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "source_outside": "FX rate provider",
+   "control_id": "62e44be7-6690-4efd-814e-f0703cc4e94d",
+   "frequency": "daily",
+   "nature": "Automated batch",
+   "controls": [
+    "FX-REV-09"
+   ],
+   "data_fields": null
+  },
+  {
+   "id": "7b18b0ba-7ad5-410a-8ca9-1eef96f8e2a8",
+   "ref": "IF-007",
+   "name": "Payroll journal interface",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "source_system_id": "7c5de24e-902d-4a90-86ac-3f52c8f4b7a5",
+   "target_system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "source_outside": null,
+   "control_id": null,
+   "frequency": "monthly",
+   "nature": "Automated batch",
+   "controls": [],
+   "data_fields": null
+  },
+  {
+   "id": "b5f21993-3855-4c9f-883c-8eb048aaa8c2",
+   "ref": "IF-005",
+   "name": "Customer invoices from billing",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "source_system_id": "31f95c68-1299-49fa-85ad-6db6768abed3",
+   "target_system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "source_outside": null,
+   "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+   "frequency": "real time",
+   "nature": "Automated real time",
+   "controls": [
+    "REV-CUT-06"
+   ],
+   "data_fields": null
+  },
+  {
+   "id": "b0f18671-6054-4bed-8e7c-6600fb0e0ea0",
+   "ref": "IF-009",
+   "name": "Manual journal upload",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "source_system_id": "096fc6b5-487f-4b2c-84f9-e8b7917def53",
+   "target_system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "source_outside": null,
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "frequency": "When a journal is uploaded",
+   "nature": "Manual",
+   "controls": [
+    "GL-JE-05"
+   ],
+   "data_fields": null
+  },
+  {
+   "id": "5bfd90d3-af39-43f2-8ab3-31e7c8e5116c",
+   "ref": "IF-010",
+   "name": "Balances to the reconciliation tool",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "source_system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "target_system_id": "7597ddb2-6692-4785-8da4-9d5647ba2a22",
+   "source_outside": null,
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "frequency": "nightly",
+   "nature": "Automated batch",
+   "controls": [
+    "AR-REC-01"
+   ],
+   "data_fields": null
+  },
+  {
+   "id": "0dbd7f83-8c1c-4899-8450-17d7f985fda3",
+   "ref": "IF-014",
+   "name": "Ledger extract to the warehouse",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "source_system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "target_system_id": "98204702-c1da-401a-8b01-f9618bfc0d4d",
+   "source_outside": null,
+   "control_id": null,
+   "frequency": "nightly",
+   "nature": "Automated batch",
+   "controls": [],
+   "data_fields": null
+  },
+  {
+   "id": "256bee10-59f3-4b29-8cb6-40429492980b",
+   "ref": "IF-015",
+   "name": "Warehouse to reporting",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "source_system_id": "98204702-c1da-401a-8b01-f9618bfc0d4d",
+   "target_system_id": "5b884b0f-137a-408c-875f-12d99ccf92f0",
+   "source_outside": null,
+   "control_id": null,
+   "frequency": "daily",
+   "nature": "Automated batch",
+   "controls": [],
+   "data_fields": null
+  }
+ ],
+ "serviceOrgs": [
+  {
+   "id": "62192f3b-9bce-49c4-8aa0-b173b578bad6",
+   "ref": "SO-001",
+   "name": "Cloud ERP vendor",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "soc_report": "SOC 1 Type 2",
+   "soc_period_start": "2025-10-01",
+   "soc_period_end": "2026-09-30",
+   "bridge_letter_until": "2026-12-31",
+   "opinion": "Unqualified",
+   "exceptions": "1 exception (a late user removal), no effect on the company's controls",
+   "services": "Hosts and runs the ERP (SYS-ERP): infrastructure, the vendor’s releases, back-ups and its own access to the system.",
+   "subservice_orgs": "Cloud hosting provider · carved out, its own SOC 2 reviewed",
+   "where_used": "Retail; GB10, IE10",
+   "controls_in_place": null,
+   "relationship_owner_person_id": "67133cbd-5659-4c22-8904-e5bbbbb20fa5",
+   "controls": [
+    "TR-BANK-07",
+    "GL-JE-05",
+    "FA-DEP-04",
+    "REV-CUT-06",
+    "AR-REC-01",
+    "AR-CASH-08",
+    "FX-REV-09",
+    "IC-REC-10"
+   ]
+  }
+ ],
+ "cuecs": [
+  {
+   "id": "cf3cf6e5-33fa-4615-8468-31424d64b442",
+   "ref": "CUEC-1",
+   "description": "User access to the ERP is approved and reviewed by the company",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "service_org_id": "62192f3b-9bce-49c4-8aa0-b173b578bad6",
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67"
+  },
+  {
+   "id": "8a17848f-8ad3-4288-8d1e-e9e67b40e06b",
+   "ref": "CUEC-2",
+   "description": "Data sent to the ERP is complete and accurate",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "service_org_id": "62192f3b-9bce-49c4-8aa0-b173b578bad6",
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10"
+  },
+  {
+   "id": "ffef921d-51ce-4e8e-8b98-3d5b834d55e8",
+   "ref": "CUEC-3",
+   "description": "Reports used from the ERP are checked by the company",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "service_org_id": "62192f3b-9bce-49c4-8aa0-b173b578bad6",
+   "control_id": "e9989cb0-3d92-4a5a-83c9-a51c8bb1f2ee"
+  },
+  {
+   "id": "1ca9bda9-bfa2-4b10-8824-38acf5c6915a",
+   "ref": "CUEC-4",
+   "description": "The company reviews the vendor’s release notes before each release",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "service_org_id": "62192f3b-9bce-49c4-8aa0-b173b578bad6",
+   "control_id": "e1ab0e31-88aa-4d13-8799-a8314a19cc67"
+  }
+ ],
+ "aiUses": [
+  {
+   "id": "a71db790-53e0-4194-8765-d4704103681a",
+   "ref": "AI-003",
+   "name": "Difference explainer",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "owner_person_id": "57062c97-dc66-4686-87b0-2ecd85fc46d8",
+   "documentation_url": null,
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "kind": "Assisted step",
+   "data_fields": null
+  },
+  {
+   "id": "b229dc67-bb31-458c-8cb8-095467756f0c",
+   "ref": "AGT-007",
+   "name": "Cash matching agent",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "owner_person_id": "c4fea022-f7f1-41ee-8d1f-843da49fd49b",
+   "documentation_url": null,
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "kind": "Agent",
+   "data_fields": null
+  }
+ ],
+ "controlPeople": [
+  {
+   "control_id": "e1ab0e31-88aa-4d13-8799-a8314a19cc67",
+   "role": "preparer",
+   "person_id": "f846bbe8-6817-468b-8973-420318c32b53",
+   "person_ref": "Sam Ortiz"
+  },
+  {
+   "control_id": "e1ab0e31-88aa-4d13-8799-a8314a19cc67",
+   "role": "reviewer",
+   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
+   "person_ref": "Maya Reed"
+  },
+  {
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "role": "preparer",
+   "person_id": "f846bbe8-6817-468b-8973-420318c32b53",
+   "person_ref": "Sam Ortiz"
+  },
+  {
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "role": "reviewer",
+   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
+   "person_ref": "Maya Reed"
+  },
+  {
+   "control_id": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
+   "role": "preparer",
+   "person_id": "ae5bae63-8d91-49ce-8526-67bc79de3986",
+   "person_ref": "Priya Shah"
+  },
+  {
+   "control_id": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
+   "role": "reviewer",
+   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
+   "person_ref": "Maya Reed"
+  },
+  {
+   "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+   "role": "preparer",
+   "person_id": "ae5bae63-8d91-49ce-8526-67bc79de3986",
+   "person_ref": "Priya Shah"
+  },
+  {
+   "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+   "role": "reviewer",
+   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
+   "person_ref": "Maya Reed"
+  },
+  {
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "role": "preparer",
+   "person_id": "57062c97-dc66-4686-87b0-2ecd85fc46d8",
+   "person_ref": "Alex Patel"
+  },
+  {
+   "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
+   "role": "reviewer",
+   "person_id": "56ee40c4-99a6-494d-88c3-c84a47135a47",
+   "person_ref": "Tom Hale"
+  },
+  {
+   "control_id": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
+   "role": "preparer",
+   "person_id": "c4fea022-f7f1-41ee-8d1f-843da49fd49b",
+   "person_ref": "Nina Kaur"
+  },
+  {
+   "control_id": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
+   "role": "reviewer",
+   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
+   "person_ref": "Maya Reed"
+  },
+  {
+   "control_id": "62e44be7-6690-4efd-814e-f0703cc4e94d",
+   "role": "preparer",
+   "person_id": "2f4c607a-acdc-4f82-874d-0b22369addc4",
+   "person_ref": "Jordan Lee"
+  },
+  {
+   "control_id": "62e44be7-6690-4efd-814e-f0703cc4e94d",
+   "role": "reviewer",
+   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
+   "person_ref": "Maya Reed"
+  },
+  {
+   "control_id": "e9989cb0-3d92-4a5a-83c9-a51c8bb1f2ee",
+   "role": "preparer",
+   "person_id": "2f4c607a-acdc-4f82-874d-0b22369addc4",
+   "person_ref": "Jordan Lee"
+  },
+  {
+   "control_id": "e9989cb0-3d92-4a5a-83c9-a51c8bb1f2ee",
+   "role": "reviewer",
+   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
+   "person_ref": "Maya Reed"
+  }
+ ],
+ "automatedControls": [
+  {
+   "id": "3efd7bc2-71bb-4d4d-8a3a-c64ee70d1a6e",
+   "ref": "AC-020",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "technical_name": "Journal approval workflow",
+   "data_fields": null
+  },
+  {
+   "id": "4e206808-4428-45a0-8cd6-8cf9f77a6628",
+   "ref": "AC-031",
+   "status": "approved",
+   "approved_at": "2026-04-30T10:00:00Z",
+   "sod_waived": false,
+   "control_id": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
+   "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+   "technical_name": "Depreciation run",
+   "data_fields": null
+  }
+ ],
+ "uid": {
+  "100000": "48a61d5d-1bc8-4ada-8b01-aff295e46c08",
+  "120000": "e1f8c0bf-dd7f-41f4-8545-af93ac261e8e",
+  "120900": "fd3486e5-e512-446d-8d1b-d5c46a02cd33",
+  "130000": "64ad05dd-e1c9-4d6d-8e1f-998aa04a8e25",
+  "160000": "ab181f25-b683-464b-805e-29bbb3602ea8",
+  "169000": "76cd6897-4cfe-4138-8f67-66f299c20942",
+  "400000": "ae13e970-b526-41d5-8eb1-f9bd934ce997",
+  "790000": "624aea3d-b4fc-4518-8bdb-14d775e5436f",
+  "GRP": "f581470d-1b43-4d71-8c55-30d5dd82166d",
+  "GB10": "ea4db941-a0c2-462d-8ea2-af5a3092f390",
+  "IE10": "90f84d32-ac9a-44ee-8089-ac187e32f8b0",
+  "F-cash-cash-equivalents": "0a1db8fb-670d-48d7-8943-d0fa08c4b675",
+  "F-trade-receivables": "b8d475a2-8b3f-404c-824e-0b816f6df725",
+  "F-intercompany-balances": "f2e9ca3f-4538-40a7-836b-b54c90c2dd58",
+  "F-property-plant-equipment": "1771ca89-a027-4c6b-85d6-752e7eed6305",
+  "F-revenue": "2ce984ed-b256-446e-887f-e0f4fe898987",
+  "F-foreign-exchange": "b67abcee-039e-43d3-8726-c45effe34f5a",
+  "TRS": "e3efbb1b-36cb-423f-8b53-a73299e9c0bf",
+  "OTC": "9d09f43a-8fb4-4d6d-8c28-9f10a2b16226",
+  "RTR": "0513cb21-229e-443c-85bf-78c974eecda2",
+  "FA": "817e7af3-5dfd-4a8b-8f2a-4290f0e6a21e",
+  "ELC": "7e601add-1e9e-4856-8696-e5f788205584",
+  "ITGC": "8ecc0140-e7f1-476b-8a65-4885370bb122",
+  "E101": "e1631965-661a-48bc-8dee-c4f4c373ae66",
+  "E102": "56ee40c4-99a6-494d-88c3-c84a47135a47",
+  "E110": "f846bbe8-6817-468b-8973-420318c32b53",
+  "E111": "ae5bae63-8d91-49ce-8526-67bc79de3986",
+  "E112": "57062c97-dc66-4686-87b0-2ecd85fc46d8",
+  "E113": "2f4c607a-acdc-4f82-874d-0b22369addc4",
+  "E114": "c4fea022-f7f1-41ee-8d1f-843da49fd49b",
+  "E201": "67133cbd-5659-4c22-8904-e5bbbbb20fa5",
+  "E301": "45357e8c-8f42-485c-8567-99d8339c3d61",
+  "TR-BANK-07": "e1ab0e31-88aa-4d13-8799-a8314a19cc67",
+  "SYS-ERP": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
+  "GL-JE-05": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
+  "FA-DEP-04": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
+  "REV-CUT-06": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
+  "AR-REC-01": "d8929084-a725-4436-8e43-a8e01d6acb10",
+  "AR-CASH-08": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
+  "FX-REV-09": "62e44be7-6690-4efd-814e-f0703cc4e94d",
+  "IC-REC-10": "e9989cb0-3d92-4a5a-83c9-a51c8bb1f2ee",
+  "F-property": "1074113e-7de9-4cf5-86d6-d9d974e6d0cc",
+  "F-plant-equipment": "4a799d83-7547-40fc-8fb3-7c6f0c2630de",
+  "SYS-REC": "7597ddb2-6692-4785-8da4-9d5647ba2a22",
+  "EUC-001": "096fc6b5-487f-4b2c-84f9-e8b7917def53",
+  "SYS-003": "31f95c68-1299-49fa-85ad-6db6768abed3",
+  "RPT-014": "71899ffb-22f8-4660-80e4-fb1c8bdd95a9",
+  "RPT-015": "23f6cf81-2689-4487-8b08-3e8d7faa527c",
+  "RPT-021": "95fb43c1-fbe7-4e0d-8fdc-556f03434836",
+  "RPT-030": "9b54a3b8-0382-4767-8b50-a12c62cffea7",
+  "IF-003": "337bebd4-224c-406f-8087-a65b797c317b",
+  "IF-012": "3117ac34-03bb-4e07-8848-729761c68605",
+  "IF-005": "b5f21993-3855-4c9f-883c-8eb048aaa8c2",
+  "IF-009": "b0f18671-6054-4bed-8e7c-6600fb0e0ea0",
+  "IF-010": "5bfd90d3-af39-43f2-8ab3-31e7c8e5116c",
+  "SO-001": "62192f3b-9bce-49c4-8aa0-b173b578bad6",
+  "AI-003": "a71db790-53e0-4194-8765-d4704103681a",
+  "AGT-007": "b229dc67-bb31-458c-8cb8-095467756f0c",
+  "FC-019": "d40bbdbf-c470-401f-8af5-dce2f94e3e3b",
+  "WF-AR-REC-01": "68355000-64c0-4c7d-8ad7-cefcc7dec076",
+  "SYS-004": "7c5de24e-902d-4a90-86ac-3f52c8f4b7a5",
+  "SYS-005": "98204702-c1da-401a-8b01-f9618bfc0d4d",
+  "SYS-006": "5b884b0f-137a-408c-875f-12d99ccf92f0",
+  "IF-007": "7b18b0ba-7ad5-410a-8ca9-1eef96f8e2a8",
+  "IF-014": "0dbd7f83-8c1c-4899-8450-17d7f985fda3",
+  "IF-015": "256bee10-59f3-4b29-8cb6-40429492980b",
+  "CUEC-1": "cf3cf6e5-33fa-4615-8468-31424d64b442",
+  "CUEC-2": "8a17848f-8ad3-4288-8d1e-e9e67b40e06b",
+  "CUEC-3": "ffef921d-51ce-4e8e-8b98-3d5b834d55e8",
+  "CUEC-4": "1ca9bda9-bfa2-4b10-8824-38acf5c6915a",
+  "AC-020": "3efd7bc2-71bb-4d4d-8a3a-c64ee70d1a6e",
+  "AC-031": "4e206808-4428-45a0-8cd6-8cf9f77a6628"
+ },
+ "name": "Example Retail Group",
+ "fiscalYear": 2026,
+ "scopeAccounts": [],
+ "datasets": [],
+ "filedFslis": [
+  {
+   "name": "Cash & cash equivalents",
+   "filing": "Annual report"
+  },
+  {
+   "name": "Trade receivables",
+   "filing": "Annual report"
+  },
+  {
+   "name": "Intercompany balances",
+   "filing": "Annual report"
+  },
+  {
+   "name": "Property, plant & equipment",
+   "filing": "Annual report"
+  },
+  {
+   "name": "Revenue",
+   "filing": "Annual report"
+  },
+  {
+   "name": "Foreign exchange",
+   "filing": "Annual report"
+  }
+ ],
+ "signoffs": [],
+ "bots": []
+}

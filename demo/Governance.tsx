@@ -11,7 +11,7 @@ const COLOUR: Record<string, [string, string]> = {
 }
 const group = Object.fromEntries(GOV_GROUPS)
 const areas: Record<string, MapArea> = Object.fromEntries(GOV_AREAS.map(a => [a.id, {
-  name: a.name, group: group[a.group], color: COLOUR[a.id][0], tint: COLOUR[a.id][1], desc: a.about, items: a.inside, href: null, icon: a.icon }]))
+  name: a.name, group: group[a.group], color: COLOUR[a.id][0], tint: COLOUR[a.id][1], desc: a.about, items: a.inside, href: '#' + a.path, icon: a.icon }]))
 
 export const GovernanceHome = () => <CentreMap cfg={{
   eyebrow: 'OVERSEES EVERY CENTRE', title: 'Governance Centre', headIcon: SHIELD, core: 'Oversight', coreIcon: SHIELD,
