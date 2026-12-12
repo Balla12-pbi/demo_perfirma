@@ -44,7 +44,7 @@ export const JOURNEY: Record<'owner' | 'reviewer' | 'second', { title: string, t
 export const ACCESS: { what: string, first: string, second: string }[] = [
   { what: 'Their own controls, deadlines and tasks', first: 'Yes, on their home page', second: 'Yes' },
   { what: 'Other people’s controls and records', first: 'Can look them up; cannot confirm a control they don’t own', second: 'Yes, and may confirm for the owner' },
-  { what: 'Documentation Centre and Control Execution', first: 'Yes', second: 'Yes' },
+  { what: 'Documentation Centre and Controls Centre', first: 'Yes', second: 'Yes' },
   { what: 'GuideMate, and asking the 2nd line', first: 'Yes', second: 'Yes' },
   { what: 'Approve records', first: 'No', second: 'Yes, if someone else prepared them' },
   { what: 'Governance Centre and Analytics & Strategy', first: 'No', second: 'Yes' },

@@ -5,7 +5,7 @@ import { CentreWheel } from '@/components/CentreWheel'
 
 const CAL = '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 9h16M9 15l2 2 4-4"/>'
 
-// Control Execution's home: its sub-centres on a wheel, as the Documentation Centre's, each with where it stands.
+// Controls Centre's home: its sub-centres on a wheel, as the Documentation Centre's, each with where it stands.
 export default async function ExecutionHome ({ params }: { params: Promise<{ orgId: string }> }) {
   const { orgId } = await params
   const c = await orgContext(orgId)
@@ -17,7 +17,7 @@ export default async function ExecutionHome ({ params }: { params: Promise<{ org
     exe_deadlines: `${t.dueSoon} due in the next 14 days`
   } : {}
   return <CentreWheel orgId={orgId} cfg={{
-    eyebrow: 'Do the controls', title: 'Control Execution', icon: CAL, core: 'Each period', coreIcon: CAL, tone: 'exe',
+    eyebrow: 'Do the controls', title: 'Controls Centre', icon: CAL, core: 'Each period', coreIcon: CAL, tone: 'exe',
     lead: 'Each period, control owners confirm their controls were performed on time, link the evidence and flag anything that has changed.',
     groups: EXE_GROUPS, insideLabel: 'What you do here', connections: EXE_CONNECTIONS,
     areas: EXE_AREAS.map(a => ({ ...a, figure: fig[a.id] }))

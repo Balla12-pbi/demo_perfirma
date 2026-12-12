@@ -57,7 +57,7 @@ export default async function Monitoring ({ params }: { params: Promise<{ orgId:
     card('dependencies', DOC, 'IT dependencies', '/it-dependencies', deps.done, deps.total, `Validated reports, BOTs and automated controls. ${waitLine(deps, 'record')}`),
     ...(on('ai_controls') ? [card('ai', DOC, 'AI in controls', AI_PATH, ai.done, ai.total, waitLine(ai, 'AI use'))] : []),
     ...(on('service_orgs') ? [card('service-orgs', DOC, 'Service organisations', '/it-dependencies/service-orgs', so.done, so.total, waitLine(so, 'service organisation'))] : []),
-    card('execution', 'Control Execution', 'Control Execution', '/execution/dashboard', ranDone, ranDone + r.total.overdue + r.total.upcoming,
+    card('execution', 'Controls Centre', 'Controls Centre', '/execution/dashboard', ranDone, ranDone + r.total.overdue + r.total.upcoming,
       r.total.overdue ? `${plural(r.total.overdue, 'run')} overdue; ${r.total.upcoming} still to come this year.` : `None overdue; ${r.total.upcoming} still to come this year.`, r.total.overdue > 0),
     card('analytics', 'Analytics & Strategy', 'Data integrity', '/analytics/integrity', null, null,
       iv.total ? `${plural(iv.total, 'exception')} from the integrity checks, ${iv.blocking} blocking.` : 'The integrity checks find no exceptions.', iv.blocking > 0),

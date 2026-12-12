@@ -1,4 +1,4 @@
-// Control Execution's home, drawn like the other centres': its areas round "Each period", each line what two
+// Controls Centre's home, drawn like the other centres': its areas round "Each period", each line what two
 // areas share. The areas and links are the platform's own (centreWheels); the figures are the example company's periods (exampleRuns).
 import { CentreMap, type MapArea } from './Documentation'
 import { EXE_FIG, EXE_DASH } from './Execution'
@@ -17,11 +17,11 @@ const areas: Record<string, MapArea> = Object.fromEntries(EXE_AREAS.map(a => [a.
   desc: a.about, items: a.inside, icon: a.icon }]))
 
 export const ExecutionCentre = () => <CentreMap cfg={{
-  eyebrow: 'DO THE CONTROLS', title: 'Control Execution', headIcon: CAL, core: 'Each period', coreIcon: CAL,
+  eyebrow: 'DO THE CONTROLS', title: 'Controls Centre', headIcon: CAL, core: 'Each period', coreIcon: CAL,
   lead: 'Each period, control owners confirm their controls were performed on time, link the evidence and flag anything that has changed.',
   coreColor: '#2D5F8A', coreRing: '#E1EAF3', groups: EXE_GROUPS.map(g => g[1]), insideLabel: 'What you do here',
   order: EXE_AREAS.map(a => a.id), areas, links: EXE_CONNECTIONS.map(c => [c.from, c.to, c.how]) }} />
 
-/** Control Execution's dashboard: the platform's own page, on the example company's periods. */
+/** Controls Centre's dashboard: the platform's own page, on the example company's periods. */
 export const ExecutionDash = () => <ExecutionDashboard orgId="demo" d={EXE_DASH}
   tabs={<nav className="db-tabs" aria-label="Dashboard view"><a href="#exec-dashboard" className="on" aria-current="page">Standard</a><a href="#/execution/dashboard/mine">Build your own</a></nav>} />

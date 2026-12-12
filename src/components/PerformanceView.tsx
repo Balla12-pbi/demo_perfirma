@@ -24,7 +24,7 @@ export function PerformanceView ({ orgId, p }: { orgId: string, p: P }) {
   </section>
   return <div className="stack">
     <div className="top"><div><h1>Control performance</h1><p className="lead">How each control is actually run, period after period: prepared on time, reviewed, sent back, and the time it takes against its workflow.</p></div>
-      <div className="row"><Link className="btn" href={`/app/${orgId}/controls/runs`}>Confirm controls</Link><Link className="btn" href={`/app/${orgId}/due`}>Upcoming deadlines</Link></div></div>
+      <div className="row"><Link className="btn" href={`/app/${orgId}/controls/runs`}>Control execution</Link><Link className="btn" href={`/app/${orgId}/due`}>Upcoming deadlines</Link></div></div>
     {!t.runs && <div className="notice">No control runs are recorded yet. Performance builds up as each period’s runs are prepared and reviewed under <Link href={`/app/${orgId}/controls/runs`}>Confirm controls</Link>; until then, what is shown is whether each control is ready to run.</div>}
     <div className="pf-kpis">
       <div className={'pf-kpi ' + tone(t.onTimeRate)}><span>Prepared on time</span><b>{pct(t.onTimeRate)}</b><small>{t.onTime} of {t.onTime + t.late + t.overdue} runs due</small></div>
