@@ -84,10 +84,6 @@ export function CentreMap ({ cfg }: { cfg: MapConfig }) {
   const conns = sel ? links.filter(l => l.from === sel || l.to === sel).map(l => ({ o: l.from === sel ? l.to : l.from, how: l.how })) : []
   return <div className="dc">
     <section className="dc-head">
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-        <a href="#start" className="back"><Ic s={18} d='<path d="M19 12H5M11 6l-6 6 6 6"/>' />Back to home</a>
-        <button type="button" className="back" style={{ padding: '0 16px' }} onClick={() => open(null, 'How the areas connect')}>How the areas connect <span aria-hidden="true">→</span></button>
-      </div>
       <div className="dc-title"><span style={{ background: cfg.coreColor, boxShadow: `0 0 0 8px ${cfg.coreRing}` }}><Ic s={30} d={cfg.headIcon} /></span>
         <div><small style={{ color: cfg.coreColor }}>{cfg.eyebrow}</small><h1>{cfg.title}</h1><p className="dc-lead">{cfg.lead}</p></div></div>
     </section>
