@@ -2,6 +2,7 @@
 // filter by frequency), and for the one chosen its periods on a line, the chosen submission and all of them.
 // Illustrative data; AR-REC-01 is the control the rest of the demo follows, and its October period opens in full.
 import { useState } from 'react'
+import { executionDashboard } from '@/lib/domain/executionDashboard'
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const D = (s: string) => { const p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])) }
@@ -51,6 +52,17 @@ const KPI = { ok: 0, late: 0, over: 0, due: 0 } as Record<string, number>
 Object.values(ALL).flat().forEach(p => { if (p.key in KPI) KPI[p.key]++ })
 const subs = Object.values(ALL).flat()
 const done = subs.filter(p => p.ch === 'o' || p.ch === 'l').length
+const iso = (d: Date) => d.toISOString().slice(0, 10)
+/** The same periods as the platform's own runs, for the dashboard: confirmed ones prepared (waiting for the reviewer) or
+ * reviewed, the rest open. The owner's role stands in for their team. */
+export const EXE_DASH = executionDashboard(
+  CT.map(c => ({ id: c.id, ref: c.id, name: c.name, owner: c.owner, team: c.role })),
+  CT.flatMap(c => build(c).map((p, i) => {
+    const due = PER[c.freq][i][2], sub = p.submitted === '—' ? null : iso(p.ch === 'o' ? add(D(due), -(2 + (i % 3))) : add(D(due), c.late[i] || 3))
+    return { id: c.id + '-' + p.short, control_id: c.id, period: p.period, due_on: due, prepared_at: sub && sub + 'T16:30:00Z',
+      status: !sub ? 'open' : p.signoff.startsWith('Awaiting') ? 'prepared' : 'reviewed' }
+  })), iso(TODAY))
+
 /** Where confirming the controls stands, for the centre's home. */
 export const EXE_FIG = {
   dashboard: `${KPI.over} overdue · ${done ? Math.round(KPI.ok / done * 100) + '% on time this year' : 'nothing confirmed yet this year'}`,

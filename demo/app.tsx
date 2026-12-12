@@ -20,7 +20,7 @@ import { Home } from './Home'
 import { DocumentationHome } from './Documentation'
 import { GovernanceHome } from './Governance'
 import { ExecutionHome } from './Execution'
-import { ExecutionCentre } from './ExecutionCentre'
+import { ExecutionCentre, ExecutionDash } from './ExecutionCentre'
 import { FlowchartInventory, FlowchartGuide, FlowchartBuilder } from './Flowcharts'
 import { FIRST_LINE, SECOND_LINE, type Design } from './designs'
 
@@ -59,6 +59,7 @@ function View ({ page }: { page: Page }) {
     case 'documentation': return <DocumentationHome />
     case 'governance': return <GovernanceHome />
     case 'execution': return <ExecutionCentre />
+    case 'exec-dashboard': return <ExecutionDash />
     case 'confirm': return <ExecutionHome />
     case 'first-line': return <Designs line="1st line" list={FIRST_LINE} />
     case 'second-line': return <Designs line="2nd line" list={SECOND_LINE} />
