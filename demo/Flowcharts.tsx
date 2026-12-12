@@ -10,28 +10,8 @@ const Badge = ({ children, size = 58 }: { children: ReactNode, size?: number }) 
 
 /* ---------------- Flowchart inventory ---------------- */
 const R = [
-  ['FC-001', 'Order to cash – UK', 'Industrial', 'Industrial Solutions', 'UK Trading Ltd', 'Europe', 'United Kingdom', 'Order to cash', 'Revenue', 'Controllership', 'Sophie Turner', 'v3.2', 'Current'],
-  ['FC-002', 'Procure to pay – France', 'Industrial', 'Industrial Solutions', 'FR Industrie SAS', 'Europe', 'France', 'Procure to pay', 'Trade payables', 'SSC', 'Julien Bernard', 'v2.4', 'Review due'],
-  ['FC-003', 'Payroll – US', 'Corporate', 'Group Functions', 'US Holdings Inc', 'North America', 'United States', 'Hire to retire', 'Payroll expense', 'HR', 'Emily Davis', 'v1.8', 'Current'],
-  ['FC-004', 'Revenue recognition – Germany', 'Consumer', 'Consumer Products', 'DE Consumer GmbH', 'Europe', 'Germany', 'Order to cash', 'Revenue', 'Controllership', 'Lena Fischer', 'v2.0', 'Current'],
-  ['FC-005', 'Payment run – Germany', 'Consumer', 'Consumer Products', 'DE Consumer GmbH', 'Europe', 'Germany', 'Procure to pay', 'Cash', 'SSC', 'Lena Fischer', 'v1.5', 'Current'],
-  ['FC-006', 'Contract review and approval', 'Corporate', 'Group Functions', 'Group', 'Global', 'Multiple', 'Legal & contracts', 'Provisions', 'Legal', 'Hannah Klein', 'v1.1', 'Review due'],
-  ['FC-007', 'Month-end close', 'Corporate', 'Group Functions', 'Group', 'Global', 'Multiple', 'Financial close & reporting', 'Multiple', 'Controllership', 'Claire Martin', 'v4.0', 'Current'],
-  ['FC-008', 'Tax provision', 'Corporate', 'Group Functions', 'Group', 'Global', 'Multiple', 'Tax', 'Income tax', 'Tax', 'Priya Shah', 'v2.2', 'Current'],
-  ['FC-009', 'Inventory count and valuation – US', 'Industrial', 'Industrial Solutions', 'US Manufacturing Inc', 'North America', 'United States', 'Inventory', 'Inventory', 'Controllership', 'Michael Chen', 'v1.6', 'Current'],
-  ['FC-010', 'Fixed assets – UK', 'Industrial', 'Industrial Solutions', 'UK Trading Ltd', 'Europe', 'United Kingdom', 'Fixed assets', 'PP&E', 'SSC', 'James Hall', 'v1.3', 'Review due'],
-  ['FC-011', 'Cash management', 'Corporate', 'Group Functions', 'Group', 'Global', 'Multiple', 'Treasury', 'Cash', 'Treasury', 'Ravi Patel', 'v2.1', 'Current'],
-  ['FC-012', 'Order to cash – Singapore', 'Consumer', 'Consumer Products', 'SG Consumer Pte Ltd', 'Asia Pacific', 'Singapore', 'Order to cash', 'Trade receivables', 'SSC', 'Wei Ling Tan', 'v1.0', 'Draft'],
-  ['FC-013', 'Procure to pay – US', 'Industrial', 'Industrial Solutions', 'US Manufacturing Inc', 'North America', 'United States', 'Procure to pay', 'Trade payables', 'SSC', 'Michael Chen', 'v2.7', 'Current'],
-  ['FC-014', 'Payroll – UK', 'Industrial', 'Industrial Solutions', 'UK Trading Ltd', 'Europe', 'United Kingdom', 'Hire to retire', 'Payroll expense', 'HR', 'Oliver Brown', 'v1.4', 'Current'],
-  ['FC-015', 'User access management', 'Corporate', 'Group Functions', 'Group', 'Global', 'Multiple', 'IT general controls', 'Multiple', 'IT', 'Tom Wilson', 'v3.1', 'Current'],
-  ['FC-016', 'Goodwill impairment', 'Corporate', 'Group Functions', 'Group', 'Global', 'Multiple', 'Financial close & reporting', 'Goodwill', 'Controllership', 'Claire Martin', 'v1.9', 'Current'],
-  ['FC-017', 'Credit notes – France', 'Industrial', 'Industrial Solutions', 'FR Industrie SAS', 'Europe', 'France', 'Order to cash', 'Revenue', 'Controllership', 'Marie Laurent', 'v1.2', 'Review due'],
-  ['FC-018', 'Vendor master data – France', 'Industrial', 'Industrial Solutions', 'FR Industrie SAS', 'Europe', 'France', 'Procure to pay', 'Trade payables', 'SSC', 'Julien Bernard', 'v2.0', 'Current'],
   ['FC-019', 'Receivables reconciliation', 'Corporate', 'Group Functions', 'Group', 'Global', 'Multiple', 'Order to cash', 'Trade receivables', 'Accounts receivable', 'Alex Patel', 'v0.2', 'Draft']
 ]
-// The one flowchart that opens: the demo's AR example (AR-REC-01), added to the design's 18.
-const AR_ROW = 'FC-019'
 const KEYS = ['seg', 'bu', 'ent', 'reg', 'cty', 'proc', 'fsli', 'team', 'owner'] as const
 type K = typeof KEYS[number]
 const LABELS: Record<K, string> = { seg: 'Segment', bu: 'Business unit', ent: 'Entity', reg: 'Region', cty: 'Country', proc: 'Business process', fsli: 'FSLI', team: 'Team', owner: 'Owner' }
@@ -148,9 +128,7 @@ export function FlowchartInventory () {
           <thead><tr><th scope="col">Flowchart</th><th scope="col">Segment</th><th scope="col">Business unit</th><th scope="col">Entity</th><th scope="col">Region</th><th scope="col">Country</th><th scope="col">Business process</th><th scope="col">FSLI</th><th scope="col">Team</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col"><span style={hide}>Open</span></th></tr></thead>
           <tbody>{rows.map(r => <tr key={r.id}><td><span className="mono" style={{ fontSize: 11.5, color: '#4F5B58' }}>{r.id} · {r.ver}</span><br /><strong style={{ fontWeight: 600 }}>{r.title}</strong></td>
             <td>{r.seg}</td><td>{r.bu}</td><td>{r.ent}</td><td>{r.reg}</td><td>{r.cty}</td><td>{r.proc}</td><td>{r.fsli}</td><td>{r.team}</td><td>{r.owner}</td>
-            <td><span className={r.cls}>{r.status}</span></td><td>{r.id === AR_ROW
-              ? <a href="#flowchart" className="open">Open <span aria-hidden="true">↗</span></a>
-              : <a href="#flowcharts" className="open" onClick={e => { e.preventDefault(); dispatchEvent(new CustomEvent('demo-miss', { detail: 'In the demo, only the AR flowchart (FC-019) opens.' })) }}>Open <span aria-hidden="true">↗</span></a>}</td></tr>)}</tbody>
+            <td><span className={r.cls}>{r.status}</span></td><td><a href="#flowchart" className="open">Open <span aria-hidden="true">↗</span></a></td></tr>)}</tbody>
         </table>
       </div>
       {rows.length === 0 && <p style={{ margin: 0, fontSize: 14, color: '#4F5B58' }}>No flowchart matches these filters. <button type="button" className="ghost" onClick={clearAll} style={{ marginLeft: 8 }}>Clear all filters</button></p>}
