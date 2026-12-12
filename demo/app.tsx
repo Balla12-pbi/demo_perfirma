@@ -20,9 +20,7 @@ import { PAGES, here, type Page, type View } from './routes'
 import { Nav } from '@/components/Nav'
 import { Home } from './Home'
 import { DocumentationHome } from './Documentation'
-import { CentreWheel } from '@/components/CentreWheel'
-import { GOV_AREAS, GOV_CONNECTIONS, GOV_GROUPS } from '@/lib/domain/govCentre'
-const SHIELD = '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>'
+import { GovernanceHome } from './Governance'
 import { FIRST_LINE, SECOND_LINE, type Design } from './designs'
 
 const O = 'demo'
@@ -55,11 +53,7 @@ function View ({ page }: { page: Page }) {
     case 'periods': return <div className="stack"><ExecutionView orgId={O} example={{ data: EX_EXEC, today: EX_EXEC_TODAY, stepped: EX_EXEC_STEPPED } as any} /></div>
     case 'run': return <div className="fl"><ExampleRun orgId={O} /></div>
     case 'documentation': return <DocumentationHome />
-    case 'governance': return <CentreWheel orgId={O} cfg={{
-      eyebrow: 'Oversees every centre', title: 'Governance Centre', icon: SHIELD, core: 'Oversight', coreIcon: SHIELD,
-      lead: 'Keeps the platform healthy: the data every centre relies on, who can do what, how the 1st and 2nd line talk, and a record of every change.',
-      tone: 'gov', groups: GOV_GROUPS, insideLabel: 'What you do here', areas: GOV_AREAS, connections: GOV_CONNECTIONS
-    } as any} />
+    case 'governance': return <GovernanceHome />
     case 'first-line': return <Designs line="1st line" list={FIRST_LINE} />
     case 'second-line': return <Designs line="2nd line" list={SECOND_LINE} />
     default: return <Start />

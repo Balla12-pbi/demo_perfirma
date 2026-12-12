@@ -3,19 +3,22 @@
 import { useState } from 'react'
 
 type A = 'fl' | 'so' | 'ct' | 'ai' | 'sy' | 'dp' | 'da'
-const AREA: Record<A, { name: string, group: string, color: string, tint: string, desc: string, items: string[], href: string | null, at: [string, string], icon: string }> = {
-  fl: { name: 'Flowcharts', group: 'Process', color: '#2E7A6E', tint: '#E2EFEC', href: '#flowchart', at: ['50%', '13.6%'], desc: 'Flowcharts for each in-scope process, showing where risks arise and where controls, systems and service organisations come in.', items: ['Process flowcharts', 'Risk points', 'Control points', 'System touchpoints', 'Version history', 'Sign-off by owner'], icon: '<rect x="3" y="3" width="8" height="5" rx="1"/><rect x="13" y="16" width="8" height="5" rx="1"/><path d="M7 8v4.5h10V16"/>' },
-  so: { name: 'Service Organisations', group: 'Process', color: '#8C6A1E', tint: '#F4ECD9', href: null, at: ['89%', '58.1%'], desc: 'The service organisations behind outsourced processes, the complementary user entity controls (CUECs) and any subservice organisations they rely on.', items: ['Service organisation inventory', 'CUECs', 'Subservice organisations'], icon: '<path d="M4 21V5l8-2v18"/><path d="M12 9l8 2v10"/><path d="M2 21h20"/>' },
-  ct: { name: 'Controls', group: 'Controls', color: '#2D5F8A', tint: '#E1EAF3', href: '#control', at: ['81.3%', '27.3%'], desc: 'The documented control set: what each control does, who performs it, how often, and the evidence it produces.', items: ['Risk & Control Matrix', 'Owners, preparers & reviewers', 'Control workflows', 'Version control'], icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>' },
-  ai: { name: 'AI in Controls', group: 'Controls', color: '#6F5A9E', tint: '#ECE8F4', href: '#ai', at: ['18.7%', '27.3%'], desc: 'Every AI agent or model used in control execution, and who owns it.', items: ['AI inventory', 'Owners'], icon: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>' },
-  sy: { name: 'IT Systems', group: 'Technology', color: '#3F6C9E', tint: '#E4ECF6', href: '#landscape', at: ['32.6%', '82.8%'], desc: 'The applications behind financial reporting, the interfaces between them and how they fit together.', items: ['IT systems inventory', 'Interfaces', 'IT systems flowchart'], icon: '<rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/>' },
-  dp: { name: 'IT Dependencies', group: 'Technology', color: '#4E6683', tint: '#E4E9EF', href: '#erp', at: ['67.4%', '82.8%'], desc: 'What controls rely on in IT: reports (IPE), automated controls and BOTs.', items: ['Reports (IPE)', 'Automated controls', 'BOTs'], icon: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>' },
-  da: { name: 'Data Architecture', group: 'Technology', color: '#A0563B', tint: '#F5E6DF', href: null, at: ['11%', '58.1%'], desc: 'What financial data exists, where it comes from and what each data element means.', items: ['Data inventory', 'Data sources', 'Data dictionary'], icon: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/>' }
+export type MapArea = { name: string, group: string, color: string, tint: string, desc: string, items: string[], href: string | null, icon: string, pt?: [number, number] }
+// A link: the two areas, what they share, and optionally its hand-drawn curve and where its label sits.
+export type MapLink = [string, string, string, string?, number?, number?]
+const AREA: Record<A, MapArea> = {
+  fl: { name: 'Flowcharts', group: 'Process', color: '#2E7A6E', tint: '#E2EFEC', href: '#flowchart', desc: 'Flowcharts for each in-scope process, showing where risks arise and where controls, systems and service organisations come in.', items: ['Process flowcharts', 'Risk points', 'Control points', 'System touchpoints', 'Version history', 'Sign-off by owner'], icon: '<rect x="3" y="3" width="8" height="5" rx="1"/><rect x="13" y="16" width="8" height="5" rx="1"/><path d="M7 8v4.5h10V16"/>' },
+  so: { name: 'Service Organisations', group: 'Process', color: '#8C6A1E', tint: '#F4ECD9', href: null, desc: 'The service organisations behind outsourced processes, the complementary user entity controls (CUECs) and any subservice organisations they rely on.', items: ['Service organisation inventory', 'CUECs', 'Subservice organisations'], icon: '<path d="M4 21V5l8-2v18"/><path d="M12 9l8 2v10"/><path d="M2 21h20"/>' },
+  ct: { name: 'Controls', group: 'Controls', color: '#2D5F8A', tint: '#E1EAF3', href: '#control', desc: 'The documented control set: what each control does, who performs it, how often, and the evidence it produces.', items: ['Risk & Control Matrix', 'Owners, preparers & reviewers', 'Control workflows', 'Version control'], icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>' },
+  ai: { name: 'AI in Controls', group: 'Controls', color: '#6F5A9E', tint: '#ECE8F4', href: '#ai', desc: 'Every AI agent or model used in control execution, and who owns it.', items: ['AI inventory', 'Owners'], icon: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>' },
+  sy: { name: 'IT Systems', group: 'Technology', color: '#3F6C9E', tint: '#E4ECF6', href: '#landscape', desc: 'The applications behind financial reporting, the interfaces between them and how they fit together.', items: ['IT systems inventory', 'Interfaces', 'IT systems flowchart'], icon: '<rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/>' },
+  dp: { name: 'IT Dependencies', group: 'Technology', color: '#4E6683', tint: '#E4E9EF', href: '#erp', desc: 'What controls rely on in IT: reports (IPE), automated controls and BOTs.', items: ['Reports (IPE)', 'Automated controls', 'BOTs'], icon: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>' },
+  da: { name: 'Data Architecture', group: 'Technology', color: '#A0563B', tint: '#F5E6DF', href: null, desc: 'What financial data exists, where it comes from and what each data element means.', items: ['Data inventory', 'Data sources', 'Data dictionary'], icon: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/>' }
 }
 const ORDER: A[] = ['fl', 'so', 'ct', 'ai', 'sy', 'dp', 'da']
 const PT: Record<A, [number, number]> = { fl: [500, 60], ct: [812.7, 120.2], so: [890, 255.6], dp: [673.6, 364.2], sy: [326.4, 364.2], da: [110, 255.6], ai: [187.3, 120.2] }
 // Each link: the two areas, what they share, the curve between them, and where its label sits.
-const LINKS: [A, A, string, string, number, number][] = [
+const LINKS: MapLink[] = [
   ['fl', 'ct', 'controls placed on each process step', 'M500.0 60.0 Q742.8 18.3 812.7 120.2', 70.0, 12.3],
   ['fl', 'sy', 'systems behind each process step', 'M500.0 60.0 Q196.8 192.3 326.4 364.2', 30.5, 46.0],
   ['ct', 'dp', 'reports and automated controls each control relies on', 'M812.7 120.2 Q865.2 253.3 673.6 364.2', 80.4, 56.3],
@@ -36,44 +39,74 @@ const Ic = ({ d, s = 22 }: { d: string, s?: number }) => <svg className="ic" wid
 const DOC = '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>'
 const open = (href: string | null, name: string) => { if (href) location.hash = href.slice(1); else dispatchEvent(new CustomEvent('demo-miss', { detail: `${name} isn’t part of the demo.` })) }
 
-export function DocumentationHome () {
-  const [sel, setSel] = useState<A | null>(null)
+for (const a of ORDER) AREA[a].pt = PT[a]
+
+export type MapConfig = {
+  eyebrow: string, title: string, lead: string, headIcon: string, core: string, coreIcon: string, coreColor: string, coreRing: string,
+  groups: string[], insideLabel: string, order: string[], areas: Record<string, MapArea>, links: MapLink[]
+}
+
+// Where each area sits: its own point if it has one, otherwise evenly round the ellipse, clockwise from the top.
+const CX = 500, CY = 220
+function layout (cfg: MapConfig) {
+  const pt: Record<string, [number, number]> = {}
+  cfg.order.forEach((id, i) => {
+    const a = cfg.areas[id], t = (-90 + i * 360 / cfg.order.length) * Math.PI / 180
+    pt[id] = a.pt ?? [+(CX + 390 * Math.cos(t)).toFixed(1), +(CY + 165 * Math.sin(t)).toFixed(1)]
+  })
+  // A link's curve bows away from the centre, so it goes round the core rather than through it.
+  const links = cfg.links.map(l => {
+    const [ax, ay] = pt[l[0]], [bx, by] = pt[l[1]]
+    if (l[3]) return { from: l[0], to: l[1], how: l[2], d: l[3], px: l[4] ?? 50, py: l[5] ?? 50 }
+    const mx = (ax + bx) / 2, my = (ay + by) / 2
+    let dx = mx - CX, dy = my - CY, len = Math.hypot(dx, dy)
+    if (len < 70) { dx = -(by - ay); dy = bx - ax; len = Math.hypot(dx, dy) }
+    const push = Math.max(60, len * 0.35)
+    const cx = mx + dx / len * push, cy = my + dy / len * push
+    const qx = 0.25 * ax + 0.5 * cx + 0.25 * bx, qy = 0.25 * ay + 0.5 * cy + 0.25 * by
+    return { from: l[0], to: l[1], how: l[2], d: `M${ax} ${ay} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${bx} ${by}`, px: qx / 10, py: qy / 4.4 }
+  })
+  return { pt, links }
+}
+
+export function CentreMap ({ cfg }: { cfg: MapConfig }) {
+  const { pt, links } = layout(cfg)
+  const AR = cfg.areas
+  const [sel, setSel] = useState<string | null>(null)
   const [hov, setHov] = useState<number | null>(null)
   const focus = hov !== null || !!sel
-  const isOn = (i: number) => hov !== null ? hov === i : !!sel && (LINKS[i][0] === sel || LINKS[i][1] === sel)
-  const linked = new Set<A>(); LINKS.forEach((l, i) => { if (isOn(i)) { linked.add(l[0]); linked.add(l[1]) } })
+  const isOn = (i: number) => hov !== null ? hov === i : !!sel && (links[i].from === sel || links[i].to === sel)
+  const linked = new Set<string>(); links.forEach((l, i) => { if (isOn(i)) { linked.add(l.from); linked.add(l.to) } })
   const cls = (i: number) => isOn(i) ? ' on' : focus ? ' dim' : ''
-  const pick = (a: A) => { setHov(null); setSel(sel === a ? null : a) }
-  const pills = hov === null ? [] : LINKS.map((l, i) => ({ l, i })).filter(x => isOn(x.i)).map(({ l }) => ({
-    x: Math.min(91, Math.max(9, l[4])) + '%', y: l[5] + '%', text: l[2],
-    head: hov !== null ? `${AREA[l[0]].name} ↔ ${AREA[l[1]].name}:` : `${(l[0] === sel ? AREA[l[1]] : AREA[l[0]]).name}:` }))
-  const ar = sel ? AREA[sel] : null
-  const conns = sel ? LINKS.filter(l => l[0] === sel || l[1] === sel).map(l => { const o = l[0] === sel ? l[1] : l[0]; return { o, how: l[2] } }) : []
+  const pick = (a: string) => { setHov(null); setSel(sel === a ? null : a) }
+  const pills = hov === null ? [] : [links[hov]].map(l => ({ x: Math.min(91, Math.max(9, l.px)) + '%', y: l.py + '%', text: l.how, head: `${AR[l.from].name} ↔ ${AR[l.to].name}:` }))
+  const ar = sel ? AR[sel] : null
+  const conns = sel ? links.filter(l => l.from === sel || l.to === sel).map(l => ({ o: l.from === sel ? l.to : l.from, how: l.how })) : []
   return <div className="dc">
     <section className="dc-head">
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
         <a href="#start" className="back"><Ic s={18} d='<path d="M19 12H5M11 6l-6 6 6 6"/>' />Back to home</a>
         <button type="button" className="back" style={{ padding: '0 16px' }} onClick={() => open(null, 'How the areas connect')}>How the areas connect <span aria-hidden="true">→</span></button>
       </div>
-      <div className="dc-title"><span><Ic s={28} d='<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>' /></span>
-        <div><small>SOURCE OF TRUTH</small><h1>Documentation Centre</h1></div></div>
-      <p className="dc-lead">Connected areas describe how processes run, which controls cover them and the technology and data behind them.</p>
+      <div className="dc-title"><span style={{ background: cfg.coreColor, boxShadow: `0 0 0 7px ${cfg.coreRing}` }}><Ic s={28} d={cfg.headIcon} /></span>
+        <div><small style={{ color: cfg.coreColor }}>{cfg.eyebrow}</small><h1>{cfg.title}</h1></div></div>
+      <p className="dc-lead">{cfg.lead}</p>
     </section>
 
-    <section className="dc-body" aria-label="Documentation network">
+    <section className="dc-body" aria-label={cfg.title + ' map'}>
       <div className="stage">
-        <div className="mn-legend"><span>Process</span><span>Controls</span><span>Technology</span><span className="mn-hint">Hover a line · click an area</span></div>
+        <div className="mn-legend">{cfg.groups.map(g => <span key={g}>{g}</span>)}<span className="mn-hint">Hover a line · click an area</span></div>
         <div className="mn" onMouseLeave={() => setHov(null)}>
           <svg className="mn-svg" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            {ORDER.map(a => <line key={a} className={'mspk' + (focus ? (sel === a ? ' on' : ' dim') : '')} x1="500" y1="220" x2={PT[a][0]} y2={PT[a][1]} />)}
-            {LINKS.map((l, i) => <path key={'l' + i} className={'mlk' + cls(i)} d={l[3]} />)}
-            {LINKS.map((l, i) => <path key={'p' + i} className={'mpl' + cls(i)} pathLength={100} d={l[3]} style={{ animationDelay: `-${(i < 12 ? i * 0.3 : (i - 10) * 3).toFixed(1)}s` }} />)}
-            {LINKS.map((l, i) => <path key={'h' + i} className="mn-hit" d={l[3]} onMouseEnter={() => setHov(i)} />)}
+            {cfg.order.map(a => <line key={a} className={'mspk' + (focus ? (sel === a ? ' on' : ' dim') : '')} x1={CX} y1={CY} x2={pt[a][0]} y2={pt[a][1]} />)}
+            {links.map((l, i) => <path key={'l' + i} className={'mlk' + cls(i)} d={l.d} />)}
+            {links.map((l, i) => <path key={'p' + i} className={'mpl' + cls(i)} pathLength={100} d={l.d} style={{ animationDelay: `-${(i < 12 ? i * 0.3 : (i - 10) * 3).toFixed(1)}s` }} />)}
+            {links.map((l, i) => <path key={'h' + i} className="mn-hit" d={l.d} onMouseEnter={() => setHov(i)} />)}
           </svg>
-          <button type="button" className="mcore" onClick={() => { setSel(null); setHov(null) }}><Ic s={20} d={DOC} /><span>Source of truth</span></button>
-          {ORDER.map(a => { const x = AREA[a]
+          <button type="button" className="mcore" style={{ background: cfg.coreColor, boxShadow: `0 0 0 9px ${cfg.coreRing}, 0 0 0 18px ${cfg.coreRing}66` }} onClick={() => { setSel(null); setHov(null) }}><Ic s={20} d={cfg.coreIcon} /><span>{cfg.core}</span></button>
+          {cfg.order.map(a => { const x = AR[a]
             return <button key={a} type="button" className={'mnode' + (sel === a ? ' on' : focus ? (linked.has(a) ? ' lk' : ' dim') : '')} onClick={() => pick(a)}
-              style={{ left: x.at[0], top: x.at[1], ['--ac' as any]: x.color, ['--tint' as any]: x.tint }}>
+              style={{ left: pt[a][0] / 10 + '%', top: pt[a][1] / 4.4 + '%', ['--ac' as any]: x.color, ['--tint' as any]: x.tint }}>
               <span className="mn-orb"><Ic d={x.icon} /></span><span className="mn-name">{x.name}</span><span className="mn-grp">{x.group}</span></button> })}
           {pills.map((p, i) => <span key={i} className="mn-pill" style={{ left: p.x, top: p.y }}><b>{p.head}</b> {p.text}</span>)}
         </div>
@@ -82,9 +115,9 @@ export function DocumentationHome () {
       <aside className="panel" aria-live="polite">
         {!ar && <>
           <span className="lbl">Areas</span>
-          {ORDER.map(a => <button key={a} type="button" className="mbtn" onClick={() => pick(a)}>
-            <span style={{ display: 'flex', gap: 12, alignItems: 'center' }}><span className="dot" style={{ background: AREA[a].color, width: 14, height: 14 }} />
-              <span><strong style={{ fontWeight: 600 }}>{AREA[a].name}</strong><span style={{ display: 'block', fontSize: 12, color: '#66726F', marginTop: 2 }}>{AREA[a].group}</span></span></span>
+          {cfg.order.map(a => <button key={a} type="button" className="mbtn" onClick={() => pick(a)}>
+            <span style={{ display: 'flex', gap: 12, alignItems: 'center' }}><span className="dot" style={{ background: AR[a].color, width: 14, height: 14 }} />
+              <span><strong style={{ fontWeight: 600 }}>{AR[a].name}</strong><span style={{ display: 'block', fontSize: 12, color: '#66726F', marginTop: 2 }}>{AR[a].group}</span></span></span>
             <span aria-hidden="true" style={{ color: '#8A9592' }}>→</span></button>)}
         </>}
         {ar && <>
@@ -93,12 +126,12 @@ export function DocumentationHome () {
             <button type="button" className="ghost" onClick={() => setSel(null)}>All areas</button></div>
           <h2 style={{ margin: 0, fontSize: 28, fontWeight: 600, lineHeight: 1.15, letterSpacing: '-.01em' }}>{ar.name}</h2>
           <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.6, color: '#2A3634' }}>{ar.desc}</p>
-          <h3 className="lbl">What is documented here</h3>
+          <h3 className="lbl">{cfg.insideLabel}</h3>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>{ar.items.map(m => <span key={m} className="item">{m}</span>)}</div>
-          <h3 className="lbl">Linked areas</h3>
+          {conns.length > 0 && <h3 className="lbl">Linked areas</h3>}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>{conns.map(c => <button key={c.o + c.how} type="button" className="mbtn" onClick={() => pick(c.o)}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span className="dot" style={{ background: AREA[c.o].color }} />
-              <span><strong style={{ fontWeight: 600 }}>{AREA[c.o].name}</strong><span style={{ display: 'block', fontSize: 13, color: '#4F5B58', marginTop: 2 }}>{c.how}</span></span></span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span className="dot" style={{ background: AR[c.o].color }} />
+              <span><strong style={{ fontWeight: 600 }}>{AR[c.o].name}</strong><span style={{ display: 'block', fontSize: 13, color: '#4F5B58', marginTop: 2 }}>{c.how}</span></span></span>
             <span aria-hidden="true" style={{ color: '#8A9592' }}>→</span></button>)}</div>
           <button type="button" className="cta" style={{ background: ar.color }} onClick={() => open(ar.href, ar.name)}>Open {ar.name} →</button>
         </>}
@@ -106,3 +139,9 @@ export function DocumentationHome () {
     </section>
   </div>
 }
+
+export const DocumentationHome = () => <CentreMap cfg={{
+  eyebrow: 'SOURCE OF TRUTH', title: 'Documentation Centre', headIcon: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
+  lead: 'Connected areas describe how processes run, which controls cover them and the technology and data behind them.',
+  core: 'Source of truth', coreIcon: DOC, coreColor: '#4E6683', coreRing: '#DCE3EC',
+  groups: ['Process', 'Controls', 'Technology'], insideLabel: 'What is documented here', order: ORDER, areas: AREA, links: LINKS }} />
