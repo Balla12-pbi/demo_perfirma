@@ -29,7 +29,7 @@ export const SECTIONS: Section[] = [
     { name: 'Dashboard', path: '/documentation/dashboard' }, { name: 'Controls', path: '/controls' }, { name: 'Flowcharts', path: '/flowcharts' }, { name: 'IT systems & interfaces', path: '/it-systems' },
     { name: 'IT dependencies', path: '/it-dependencies' }, { name: 'AI in controls', path: AI_PATH }, { name: 'Service organisations', path: '/it-dependencies/service-orgs' }, { name: 'Data', path: '/data' }] },
   { key: 'execution', name: 'Controls Centre', path: '/execution', items: [
-    { name: 'Dashboard', path: '/execution/dashboard' }, { name: 'Control execution', path: '/controls/runs' }, { name: 'Upcoming deadlines', path: '/due' }] },
+    { name: 'Dashboard', path: '/execution/dashboard' }, { name: 'Control execution', path: '/controls/runs' }] },
   { key: 'analytics', name: 'Analytics & Strategy', path: '/analytics', items: [
     { name: 'Dashboard', path: '/analytics/dashboard' }, { name: 'Data integrity', path: '/analytics/integrity' }, { name: 'Efficiency analytics', path: '/analytics/efficiency' },
     { name: 'Risks to consider', path: '/analytics/risk' }, { name: 'Scenario', path: '/analytics/scenario' }, { name: 'Control performance', path: '/analytics/performance' }] }

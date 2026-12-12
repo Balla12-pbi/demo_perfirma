@@ -13,8 +13,7 @@ export default async function ExecutionHome ({ params }: { params: Promise<{ org
   const t = d?.totals
   const fig: Record<string, string | undefined> = t ? {
     exe_dashboard: `${t.overdue} overdue · ${t.onTimeRate === null ? 'nothing confirmed yet this year' : `${t.onTimeRate}% on time this year`}`,
-    exe_confirm: `${t.overdue + t.dueSoon} to confirm now · ${t.inReview} waiting for a reviewer`,
-    exe_deadlines: `${t.dueSoon} due in the next 14 days`
+    exe_confirm: `${t.overdue + t.dueSoon} to confirm now · ${t.inReview} waiting for a reviewer`
   } : {}
   return <CentreWheel orgId={orgId} cfg={{
     eyebrow: 'Do the controls', title: 'Controls Centre', icon: CAL, core: 'Each period', coreIcon: CAL, tone: 'exe',
