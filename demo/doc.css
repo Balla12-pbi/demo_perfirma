@@ -67,3 +67,16 @@
 .dc .flowrow:hover strong{text-decoration:underline}
 .dc .flowrow .arr{flex:none;font-weight:700;width:20px;text-align:center}
 .dc .flowrow .w{color:#66726F}
+/* With an area chosen, the map shrinks so the map and the panel fit on the screen together; the panel keeps to a
+   few lines: highlights in one row, links in columns. */
+.dc-body.sel .mn{max-width:max(440px,calc((100vh - 670px) * 1000 / 440));margin:2px auto}
+.dc-body.sel .stage{padding:18px 24px;gap:6px}
+.dc .panel.wide{padding:22px 30px}
+.dc .panel.wide .two > div:last-child{flex:1.7 1 420px;gap:10px}
+.dc .panel.wide .two > div:first-child{gap:12px}
+.dc .panel.wide .h2{font-size:26px}
+.dc .panel.wide .ptxt{font-size:15px;line-height:1.55}
+.dc .panel.wide .hl{display:flex;flex-wrap:wrap;gap:10px 14px;max-width:none}
+.dc .panel.wide .hli{width:108px;font-size:13px;gap:7px}
+.dc .panel.wide .hlc{width:48px;height:48px}
+.dc .fl2{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2px 22px}

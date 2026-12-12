@@ -104,7 +104,7 @@ export function CentreMap ({ cfg }: { cfg: MapConfig }) {
         <div><small style={{ color: cfg.coreColor }}>{cfg.eyebrow}</small><h1>{cfg.title}</h1><p className="dc-lead">{cfg.lead}</p></div></div>
     </section>
 
-    <section className="dc-body" aria-label={cfg.title + ' map'}>
+    <section className={'dc-body' + (ar ? ' sel' : '')} aria-label={cfg.title + ' map'}>
       <div className="stage">
         <div className="mn-legend">{cfg.groups.map(g => <span key={g}>{g}</span>)}<span className="mn-hint">Hover a line · click an area</span></div>
         <div className="mn" onMouseLeave={() => setHov(null)}>
@@ -145,8 +145,8 @@ export function CentreMap ({ cfg }: { cfg: MapConfig }) {
             <h3 className="lbl mono">Highlights</h3>
             <div className="hl" style={{ ['--g' as any]: ar.color }}>{ar.items.map(m => <span key={m} className="hli"><span className="hlc"><Ic d={hlIcon(m)} /></span>{m}</span>)}</div>
             {conns.length > 0 && <h3 className="lbl mono">Connects to</h3>}
-            {conns.map(c => <button key={c.o + c.how} type="button" className="flowrow" onClick={() => pick(c.o)}>
-              <span className="arr" style={{ color: AR[c.o].color }}>{c.arrow}</span><span><strong style={{ fontWeight: 600 }}>{AR[c.o].name}</strong> <span className="w">{c.how}</span></span></button>)}
+            <div className="fl2">{conns.map(c => <button key={c.o + c.how} type="button" className="flowrow" onClick={() => pick(c.o)}>
+              <span className="arr" style={{ color: AR[c.o].color }}>{c.arrow}</span><span><strong style={{ fontWeight: 600 }}>{AR[c.o].name}</strong> <span className="w">{c.how}</span></span></button>)}</div>
           </div>
         </div>}
       </aside>
