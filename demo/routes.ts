@@ -15,6 +15,7 @@ export const PAGES = [
   { hash: 'landscape', title: 'Its system', first: '/my/it', second: '/it-systems' },
   { hash: 'erp', title: 'The ERP record', first: '/my/it', second: '/it-systems' },
   { hash: 'ai', title: 'Its AI', first: '/my/it/ai', second: '/ai-in-controls' },
+  { hash: 'analytics', title: 'Analytics & Strategy', first: '', second: '/analytics' },
   { hash: 'execution', title: 'Control Execution', first: '/my/execution', second: '/execution' },
   { hash: 'exec-dashboard', title: 'Control Execution dashboard', first: '/my/execution', second: '/execution/dashboard' },
   { hash: 'confirm', title: 'Confirm controls', first: '/my/execution', second: '/controls/runs' },
@@ -29,7 +30,7 @@ export type Page = typeof PAGES[number]['hash']
 const ID: Record<string, string> = (org as any).uid
 // Most specific first. A path with no page here shows "That page isn't part of the demo".
 const MAP: [RegExp, Page][] = [
-  [/^$/, 'start'], [/^\/governance$/, 'governance'],
+  [/^$/, 'start'], [/^\/governance$/, 'governance'], [/^\/analytics$/, 'analytics'],
   [/^\/it-systems\/example\/erp$/, 'erp'], [new RegExp('^/it-systems/' + ID['SYS-ERP'] + '$'), 'erp'],
   [/^\/ai-in-controls(\/example)?$/, 'ai'], [new RegExp('^/ai-in-controls/' + ID['AI-003'] + '$'), 'ai'],
   [/^\/it-systems(\/example|\/systems)?$/, 'landscape'],

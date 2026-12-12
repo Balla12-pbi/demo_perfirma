@@ -17,7 +17,6 @@ export function MyExecution ({ orgId, runs }: { orgId: string, runs: MyRun[] }) 
   const list = scoped.filter(r => tabOf(r) === tab).sort((a, b) => tab === 'done' ? (b.done ?? '').localeCompare(a.done ?? '') : (a.due ?? '9').localeCompare(b.due ?? '9'))
   const hasTeam = runs.some(r => r.team)
   return <>
-    <Link className="mx-ex" href={`/app/${orgId}/my/execution/example`}><span className="mx-tick" aria-hidden="true">✓</span><span><b>See one control completed</b><small>A reconciliation done from start to finish: each step, the evidence kept, and the reviewer’s sign-off.</small></span><span className="go">Open the example →</span></Link>
     <div className="mx-tabs" role="tablist">{TABS.map(([k, l, sub]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={k} onClick={() => setTab(k)}><b>{scoped.filter(r => tabOf(r) === k).length}</b><span>{l}</span><small>{sub}</small></button>)}</div>
     {hasTeam && <div className="ci-views" role="group" aria-label="Whose controls">{([['all', 'All'], ['mine', 'Mine'], ['team', 'My team’s']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={whose === k} onClick={() => setWhose(k)}>{l}</button>)}</div>}
     {!runs.length ? <p className="muted" style={{ margin: 0 }}>No period has been opened for your controls yet. The second line opens each one; until then, the example shows what you will do.</p>

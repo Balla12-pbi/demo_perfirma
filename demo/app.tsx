@@ -21,6 +21,7 @@ import { DocumentationHome } from './Documentation'
 import { GovernanceHome } from './Governance'
 import { ExecutionHome } from './Execution'
 import { ExecutionCentre, ExecutionDash } from './ExecutionCentre'
+import { AnalyticsCentre } from './AnalyticsCentre'
 import { FlowchartInventory, FlowchartGuide, FlowchartBuilder } from './Flowcharts'
 import { FIRST_LINE, SECOND_LINE, type Design } from './designs'
 import { RealPage } from './real'
@@ -65,6 +66,7 @@ function View ({ page }: { page: Page }) {
     case 'flowchart-builder': return <FlowchartBuilder />
     case 'documentation': return <DocumentationHome />
     case 'governance': return <GovernanceHome />
+    case 'analytics': return <AnalyticsCentre />
     case 'execution': return <ExecutionCentre />
     case 'exec-dashboard': return <ExecutionDash />
     case 'confirm': return <ExecutionHome />
@@ -74,11 +76,13 @@ function View ({ page }: { page: Page }) {
   }
 }
 
-// People to see the demo as: the example's control owner, preparers and reviewers.
-const PEOPLE = [
-  { id: 'mr', name: 'Maya Reed', team: 'Financial control', group: 'Control owners' }, { id: 'so', name: 'Sam Ortiz', team: 'General ledger', group: 'Control owners' },
-  { id: 'ap', name: 'Alex Patel', team: 'Accounts receivable', group: 'Preparers and reviewers' }, { id: 'th', name: 'Tom Hale', team: 'Financial control', group: 'Preparers and reviewers' },
-  { id: 'nk', name: 'Nina Kaur', team: 'Accounts receivable', group: 'Preparers and reviewers' }, { id: 'ps', name: 'Priya Shah', team: 'Revenue', group: 'Everyone else in the directory' }]
+// Everyone in the example company you can sign in as. The 2nd line (the controls team) opens in the 2nd line view,
+// everyone else in the 1st line; Lee Carter, the SOX lead, is "Myself".
+const PEOPLE: { id: string, name: string, team: string, line: View }[] = [
+  { id: 'mr', name: 'Maya Reed', team: 'Financial control', line: 'second' }, { id: 'th', name: 'Tom Hale', team: 'Financial control', line: 'second' },
+  { id: 'ap', name: 'Alex Patel', team: 'Accounts receivable', line: 'first' }, { id: 'nk', name: 'Nina Kaur', team: 'Accounts receivable', line: 'first' },
+  { id: 'so', name: 'Sam Ortiz', team: 'General ledger', line: 'first' }, { id: 'ps', name: 'Priya Shah', team: 'Revenue and fixed assets', line: 'first' },
+  { id: 'jl', name: 'Jordan Lee', team: 'Group reporting', line: 'first' }, { id: 'db', name: 'Dana Brooks', team: 'IT, finance systems', line: 'first' }]
 const store = (k: string, v?: string) => { try { if (v === undefined) return localStorage.getItem('pf-demo-' + k); localStorage.setItem('pf-demo-' + k, v) } catch {} return null }
 
 function App () {
@@ -97,8 +101,8 @@ function App () {
   }, [])
   const home = () => { if (location.hash === '#start') setPage('start'); else location.hash = 'start' }
   // The 1st line opens as Alex Patel, who prepares AR-REC-01; "See it as" picks anyone else, or yourself.
-  const pickView = (v: View) => { setView(v); store('view', v); const to = v === 'second' ? '' : as || 'ap'; setAs(to); store('as', to); home() }
-  const pickAs = (id: string) => { setAs(id); store('as', id); if (id) { setView('first'); store('view', 'first') } home() }
+  const pickView = (v: View) => { setView(v); store('view', v); const cur = PEOPLE.find(x => x.id === as), to = cur && cur.line !== v && v === 'second' ? '' : as || (v === 'first' ? 'ap' : ''); setAs(to); store('as', to); home() }
+  const pickAs = (id: string) => { setAs(id); store('as', id); const line: View = PEOPLE.find(x => x.id === id)?.line ?? 'second'; setView(line); store('view', line); home() }
   const person = PEOPLE.find(p => p.id === as)
   const designs = PAGES.find(p => p.hash === (view === 'first' ? 'first-line' : 'second-line'))!
   return <div className="shell">
@@ -110,8 +114,8 @@ function App () {
           <option value="second">2nd line · Compliance</option><option value="first">1st line · Control owner</option></select></label>
       <label className="viewswitch"><span>See it as</span>
         <select value={as} onChange={e => pickAs(e.target.value)} aria-label="See the app as someone else">
-          <option value="">Myself</option>
-          {['Control owners', 'Preparers and reviewers', 'Everyone else in the directory'].map(g => <optgroup key={g} label={g}>{PEOPLE.filter(p => p.group === g).map(p => <option key={p.id} value={p.id}>{p.name} · {p.team}</option>)}</optgroup>)}
+          <option value="">Myself · Lee Carter, SOX lead</option>
+          {([['second', '2nd line'], ['first', '1st line']] as const).map(([k, g]) => <optgroup key={k} label={g}>{PEOPLE.filter(p => p.line === k).map(p => <option key={p.id} value={p.id}>{p.name} · {p.team}</option>)}</optgroup>)}
         </select></label>
       <Nav key={view + page + path} orgId={O} addOns={[]} showTasks view={view} oversight />
       <div className="group" style={{ fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ink-3)', padding: '12px 8px 4px' }}>Designs</div>
@@ -119,7 +123,7 @@ function App () {
       <div style={{ marginTop: 'auto', padding: '8px 10px' }}><button type="button" className="btn sm" onClick={() => dispatchEvent(new CustomEvent('demo-miss', { detail: 'There’s nothing to sign out of in the demo.' }))}>Sign out</button></div>
     </aside>
     <main className="main">
-      {person && view === 'first' && <div className="viewas-banner" role="status"><span>You are signed in as <b>{person.name}</b>, {person.team}. Anything you do lasts until the page reloads.</span>
+      {person && <div className="viewas-banner" role="status"><span>You are signed in as <b>{person.name}</b>, {person.team}. Anything you do lasts until the page reloads.</span>
         <button type="button" className="btn sm" onClick={() => pickAs('')}>Back to my view</button></div>}
       {path ? <RealPage key={path + view + as} path={path} />
         // The 1st line's home is the platform's own: their controls, their week and what is waiting on them.

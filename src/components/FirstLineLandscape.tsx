@@ -30,7 +30,6 @@ export async function Landscape ({ orgId, tab }: { orgId: string, tab: string })
         <span className="fl-eyebrow">{line} · IT landscape</span>
         <h1>{t.title}</h1><p>{t.lead}</p>
       </div></header>
-      {t.kind === 'system' && <Link className="mx-ex" href={at('/it-systems/example/erp')}><span className="mx-tick" aria-hidden="true">✓</span><span><b>See a completed IT system</b><small>The ERP the example control AR-REC-01 runs in: its owners, ITGC scope, service organisation and the controls that rely on it.</small></span><span className="go">Open the example →</span></Link>}
       {!v.who ? <div className="notice">You are not in the company directory yet, so nothing is linked to you.</div>
         : !items.length ? <p className="muted">{t.none}</p>
         : <ul className="fl-cards">{items.map(x => <li key={x.id} className="fl-card">

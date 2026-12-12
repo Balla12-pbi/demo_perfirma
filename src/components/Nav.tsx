@@ -80,7 +80,7 @@ export function Nav ({ orgId, addOns, showTasks, view, oversight = true }: { org
     const areas: { name: string, path: string, match: string[], items: [string, string][] }[] = [
       // Control documentation and control performance are apart: what each control is and how it is done, then when it is due and done.
       { name: 'Control documentation', path: '/my/controls', match: ['/my/controls', '/my/flowcharts', '/my/assistant', '/control/', '/workflow/', '/chart/'], items: [['My controls', '/my/controls'], ['Flowcharts', '/my/flowcharts'], ['Build with the assistant', '/my/assistant']] },
-      { name: 'Control execution', path: '/my/execution', match: ['/my/execution', '/due', '/controls/runs'], items: [['Confirm controls', '/my/execution'], ['Upcoming deadlines', '/due'], ['A completed example', '/my/execution/example']] },
+      { name: 'Control execution', path: '/my/execution', match: ['/my/execution', '/due', '/controls/runs'], items: [['Confirm controls', '/my/execution'], ['Upcoming deadlines', '/due']] },
       { name: 'IT landscape', path: '/my/it', match: ['/my/it'], items: [['IT systems', '/my/it'], ['Reports', '/my/it/reports'], ['AI agents', '/my/it/ai']] },
       { name: 'Tasks', path: '/my/tasks', match: ['/my/tasks'], items: [] },
       { name: 'GuideMate', path: '/guide', match: ['/guide'], items: [['Ask GuideMate', '/guide'], ['The basics', '/guide/basics'], ['Consult the second line', '/guide/consult']] }

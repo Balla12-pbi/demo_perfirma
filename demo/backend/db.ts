@@ -25,9 +25,9 @@ const people: any[] = o.people.map((p: any) => ({ ...p, manager_employee_id: p.m
 const users = people.map(p => ({ user_id: p.id, email: p.email, full_name: p.full_name }))
 const who = (first: string) => users.find(u => u.full_name.startsWith(first + ' '))!.user_id
 export const ME = { id: who('Lee'), email: 'lee.carter@retail.example' }
-/** Who is signed in: Lee, or in the 1st line the person picked under "See it as" (Alex Patel to begin with), so the
- * pages let you act as them: confirm a period, sign a lane, answer a question. */
-const signedIn = () => { const u = here.view === 'first' && here.as ? users.find(x => x.full_name === here.as) : null; return u ? { id: u.user_id, email: u.email } : ME }
+/** Who is signed in: Lee, or the person picked under "See it as" (in the 1st line, Alex Patel to begin with), so the
+ * pages show what they see and let you act as them: confirm a period, sign a lane, answer a question. */
+const signedIn = () => { const u = here.as ? users.find(x => x.full_name === here.as) : null; return u ? { id: u.user_id, email: u.email } : ME }
 const role = (e: string) => e.startsWith('lee.') ? 'admin' : e.startsWith('maya.') || e.startsWith('tom.') ? 'second_line' : 'preparer'
 
 const threads = [
