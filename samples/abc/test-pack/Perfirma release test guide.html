@@ -1,0 +1,308 @@
+<title>Perfirma Release Test Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one reading column; a sticky progress bar; the Demo list's rows mapped to areas, then each area a numbered section of tick-off checks, each tagged with the Demo list row it proves. */
+:root {
+  --bg: #f5f7f6; --paper: #ffffff; --ink: #16201d; --ink-2: #4a5754; --line: #dbe2df; --accent: #1f6f5c; --accent-soft: #e3f1ec;
+  --file: #2e4f86; --file-soft: #e8eef9; --warn: #9a5a0a; --warn-soft: #fbf0df; --done: #2f7a3f; --tag: #6b4a8a; --tag-soft: #f1ebf7;
+  --display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif; --body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1513; --paper: #17201d; --ink: #e6ede9; --ink-2: #a4b3ae; --line: #2a3632; --accent: #5cc3a3; --accent-soft: #173029;
+  --file: #9db8ec; --file-soft: #1c2638; --warn: #e8b264; --warn-soft: #2e2416; --done: #7fd18f; --tag: #c9a9e8; --tag-soft: #261d30; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1513; --paper: #17201d; --ink: #e6ede9; --ink-2: #a4b3ae; --line: #2a3632; --accent: #5cc3a3; --accent-soft: #173029;
+  --file: #9db8ec; --file-soft: #1c2638; --warn: #e8b264; --warn-soft: #2e2416; --done: #7fd18f; --tag: #c9a9e8; --tag-soft: #261d30; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 32px 64px; display: flex; flex-direction: column; gap: 28px }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0 }
+h1 { font-size: 34px; line-height: 1.15 } h2 { font-size: 22px } h3 { font-size: 16px }
+p { margin: 0 } .lead { color: var(--ink-2); max-width: 68ch }
+.eyebrow { font: 600 12px/1.4 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent) }
+header { display: flex; flex-direction: column; gap: 10px }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+.track { flex: 1; height: 8px; border-radius: 8px; background: var(--line); overflow: hidden } .track i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s }
+.count { font: 600 13px var(--body); font-variant-numeric: tabular-nums; white-space: nowrap }
+.reset { font: inherit; font-size: 13px; background: none; border: 1px solid var(--line); color: var(--ink-2); border-radius: 8px; padding: 4px 10px; cursor: pointer }
+.box { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.files ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px }
+.files li { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline }
+.files li small { grid-column: 2; color: var(--ink-2) }
+.f { display: inline-block; font: 500 12.5px/1.4 var(--body); background: var(--file-soft); color: var(--file); border-radius: 6px; padding: 1px 7px; white-space: nowrap }
+.u { display: inline-block; font: 500 12.5px/1.4 var(--body); background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 1px 7px; white-space: nowrap }
+.path { font: 12.5px/1.5 ui-monospace, Consolas, monospace; color: var(--ink-2); overflow-wrap: anywhere }
+.map { overflow-x: auto } .map table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px }
+.map th, .map td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line) } .map th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2) }
+.map td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums } .map a { color: var(--accent); font-weight: 600; text-decoration: none }
+.map tr.grp td { background: var(--accent-soft); font-weight: 600; color: var(--accent); font-size: 12.5px; letter-spacing: .04em }
+section.area { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 60px }
+.area-h { display: flex; align-items: baseline; gap: 12px } .area-h .n { font: 700 15px var(--display); color: var(--accent); min-width: 28px }
+.area-h .meta { margin-left: auto; font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap }
+.where { font-size: 13.5px; color: var(--ink-2) }
+.checks { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 14px }
+.checks li { border-bottom: 1px solid var(--line) } .checks li:last-child { border-bottom: 0 }
+.checks label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding: 14px 16px; cursor: pointer }
+.checks input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent) }
+.do { font-weight: 500 } .see { display: block; color: var(--ink-2); font-size: 14px; margin-top: 4px } .see b { color: var(--ink); font-weight: 600 }
+.tag { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 500; color: var(--tag); background: var(--tag-soft); border-radius: 6px; padding: 1px 8px }
+.checks li.on .do { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--line) }
+.note { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 14px; font-size: 13.5px } .note b { font-weight: 600 }
+.setup { background: var(--accent-soft); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px }
+.setup ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px }
+.report { background: var(--paper); border: 1px dashed var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px } .report ul { margin: 0; padding-left: 20px }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+@media (max-width: 520px) { h1 { font-size: 27px } .area-h { flex-wrap: wrap } .area-h .meta { margin-left: 40px } }
+@media (prefers-reduced-motion: reduce) { .track i { transition: none } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Perfirma · ABC plc demo · against “Demo list Live File” (26 Nov)</span>
+    <h1>Test each change on the Demo list</h1>
+    <p class="lead">Every row of the Demo list that needed a change is below, with the checks that prove it. Each check says what to do and what you should see, and its purple tag names the Demo list row. Tick a check when it works: ticks stay in this browser only. Anything that does not match, note the page, what you did and a screenshot (see the end).</p>
+  </header>
+
+  <div class="bar" aria-live="polite"><div class="track" aria-hidden="true"><i id="fill"></i></div><span class="count" id="count">0 of 0 checked</span><button class="reset" id="reset" type="button">Clear ticks</button></div>
+
+  <div class="setup">
+    <h3>Before you start</h3>
+    <ol>
+      <li>Migrations up to <b>0022</b> are applied.</li>
+      <li>Use the <b>ABC plc</b> company with the demo loaded (<span class="path">samples/abc/ABC plc demo.sql</span>): it has the runs, consultations, flowchart and CON-06 workflow the checks refer to. Area 0 builds a second company from the upload files instead.</li>
+      <li><b>Drafting with AI</b> is on under Command Centre → Settings, for the narrative and document drafting.</li>
+      <li>Vercel shows the latest deployment as Ready; reload the app.</li>
+    </ol>
+  </div>
+
+  <div class="box files">
+    <h3>The files</h3>
+    <p class="where">In <span class="path">Downloads\Perfirma test pack</span> (and <span class="path">perfirma\samples\abc</span>). All fictional, all ABC plc: the same people, teams, controls CON-01 to CON-06, systems and reports.</p>
+    <ul>
+      <li><span class="f">01</span><span>ABC plc – Consumer order-to-cash narrative</span><small>Draft the OTC flowchart from it. Your original “ABC plc – Order-to-Cash Process Narrative.docx” works too.</small></li>
+      <li><span class="f">02</span><span>CON-06 AR reconciliation – desk procedure</span><small>The right document for CON-06’s guided workflow.</small></li>
+      <li><span class="f">03</span><span>CON-05 cash application desk note</span><small>The wrong document for CON-06.</small></li>
+      <li><span class="f">04</span><span>CON-02 AI-assisted credit note review – procedure</span><small>For CON-02’s guided workflow (the chatbox the Demo list comments on).</small></li>
+      <li><span class="u">Upload files</span><span>Group structure, FSLI matrix, Active Directory, RCM extract, Scoping FY2026, FSLIs as filed</span><small>In the “Upload files” folder: ABC plc in the platform’s upload formats (area 0).</small></li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>The Demo list, row by row</h3>
+    <div class="map"><table>
+      <thead><tr><th>Demo list row (26 Nov)</th><th>What changed</th><th>Checks</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="3">2nd line view</td></tr>
+        <tr><td>Home page · add icons on the centre list on the left</td><td>An icon on every sidebar entry</td><td><a href="#a1">1</a></td></tr>
+        <tr><td>Home page · details on the right like the presentation (Home tab)</td><td>The centres wheel with Governance in the middle, and the centre panel</td><td><a href="#a1">1</a></td></tr>
+        <tr><td>Controls Centre · OTC flowchart drafted from the narrative</td><td>Draft from a narrative; inventories filled from it</td><td><a href="#a3">3</a></td></tr>
+        <tr><td>Flowchart · next team starts from the left</td><td>Each team’s steps start at the left of its lane</td><td><a href="#a3">3</a></td></tr>
+        <tr><td>Flowchart · teams from the Team master data</td><td>Lanes and the editor use people’s teams</td><td><a href="#a3">3</a></td></tr>
+        <tr><td>Flowchart · find a control or step (CON-06)</td><td>Find box</td><td><a href="#a3">3</a></td></tr>
+        <tr><td>Flowchart · like the previous version, controls and risks visible (Flowchart tab)</td><td>Systems above steps, controls, risks and reports below, start and end, key</td><td><a href="#a3">3</a></td></tr>
+        <tr><td>Flowchart · icons for CON-02 (AI agent) and CON-06 (report); sign-off by teams</td><td>Shown on the drawing; team sign-off</td><td><a href="#a3">3</a></td></tr>
+        <tr><td>Control information + workflow · CON-06 like the artifact</td><td>Perfirma’s library workflow for a sub-ledger to GL reconciliation</td><td><a href="#a5">5</a></td></tr>
+        <tr><td>Control workflows · wrong narrative not recognised</td><td>Document checked before any question</td><td><a href="#a4">4</a></td></tr>
+        <tr><td>Owners · controls by team; team from the org chart</td><td>Teams from the directory’s Department</td><td><a href="#a2">2</a>, <a href="#a0">0</a></td></tr>
+        <tr><td>Chatbox (CON-02) · plain terms and where it sits in the process</td><td>New questions; the “How it works” diagram uses them</td><td><a href="#a4">4</a>, <a href="#a5">5</a></td></tr>
+        <tr><td>Chatbox · guide from GuideMate; good example; company policies box</td><td>Guide, good example and policy questions; Company policies box</td><td><a href="#a4">4</a>, <a href="#a5">5</a></td></tr>
+        <tr><td>Chatbox · report and system not in How to perform it; report parameters, key fields, extraction</td><td>Tags on each step; report question updates the report record</td><td><a href="#a4">4</a>, <a href="#a5">5</a></td></tr>
+        <tr><td>Chatbox · sub-steps and warnings not editable; edit button; screenshots (Workflow tab)</td><td>Editable in the chat and from each step</td><td><a href="#a4">4</a>, <a href="#a5">5</a></td></tr>
+        <tr><td>Controls Centre · sub-centre for control performance</td><td>Control performance page</td><td><a href="#a6">6</a></td></tr>
+        <tr><td>IT Dependencies · GL report example (Key report record v2)</td><td>RPT-C16 key report record</td><td><a href="#a8">8</a></td></tr>
+        <tr><td>AI in controls · agent in the flowchart but no draft in the inventory</td><td>Drafting from a narrative fills the inventories</td><td><a href="#a3">3</a></td></tr>
+        <tr><td>AI in controls · CON-02’s AI agent page (AI agent record)</td><td>AI-01 record</td><td><a href="#a8">8</a></td></tr>
+        <tr><td>IT Systems · systems flowchart; system page</td><td>Landscape drawn without AI by default; system record</td><td><a href="#a8">8</a></td></tr>
+        <tr><td>Command Centre · Monitoring application error</td><td>Monitoring opens even when one check fails</td><td><a href="#a2">2</a></td></tr>
+        <tr><td>Command Centre · Consultation centre</td><td>Requests from the 1st line, answered by the 2nd</td><td><a href="#a2">2</a></td></tr>
+        <tr><td>Analytics &amp; Strategy · data integrity, efficiency, risk, scenario chat</td><td>Data integrity in Monitoring; the analytics tabs; scenario questions</td><td><a href="#a9">9</a></td></tr>
+        <tr class="grp"><td colspan="3">1st line view</td></tr>
+        <tr><td>Home view · summary for each centre and a button to report a change</td><td>1st line home</td><td><a href="#a10">10</a></td></tr>
+        <tr><td>Controls · IT landscape · Tasks (own and team)</td><td>My controls, My IT landscape, My tasks</td><td><a href="#a10">10</a></td></tr>
+        <tr><td>GuideMate · basics, chat box, consultation (Controls Help Hub artifact)</td><td>Home, Basics, Ask a question and Consultation tabs</td><td><a href="#a7">7</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <section class="area" id="a0" data-area>
+    <div class="area-h"><span class="n">0</span><h2>Optional: build ABC plc from the upload files</h2><span class="meta"></span></div>
+    <p class="where">A new company, for example “ABC plc (uploads)”. Uploading into the demo company would replace its lists. Upload files are in <span class="path">Downloads\Perfirma test pack\Upload files</span>.</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="c-up-1"><span><span class="do">Master data → Load or replace a whole list from a file: <span class="u">01 Group structure</span>, then <span class="u">02 FSLI matrix</span>, then <span class="u">03 Active Directory</span>. Check each file first, then load it.</span><span class="see">3 entities (ABC, RUK, BEU); 18 matrix rows; 37 people. Each check shows no errors.</span><span class="tag">Owners · team from the org chart</span></span></label></li>
+      <li><label><input type="checkbox" id="c-up-2"><span><span class="do">Load <span class="u">04 RCM extract</span>.</span><span class="see">6 controls. The IT systems, 17 reports and the bank statement interface appear as drafts under IT Dependencies, each linked to its control; CON-03 gets an automated control; CON-02, CON-04 and CON-06 get a risk assessment.</span><span class="tag">Controls Centre · RCM</span></span></label></li>
+      <li><label><input type="checkbox" id="c-up-3"><span><span class="do">Load <span class="u">05 Scoping FY2026</span> (Scope and risk add-on) and type the FSLIs from <span class="u">06 FSLIs as filed</span>.</span><span class="see">Revenue, trade receivables, accruals and cash in scope at RUK and BEU.</span><span class="tag">What is in scope this year</span></span></label></li>
+    </ul>
+    <p class="note"><b>Not in any upload</b>, as with a real client: the AI agents’ details, BOT-01, BlackLine as a service organisation, the flowchart, the workflows, control runs and consultations. The remaining areas use the demo company, which has all of them.</p>
+  </section>
+
+  <section class="area" id="a1" data-area>
+    <div class="area-h"><span class="n">1</span><h2>Home (2nd line) and the sidebar</h2><span class="meta"></span></div>
+    <p class="where">Home, in the 2nd line view</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="c-home-1"><span><span class="do">Look at the sidebar.</span><span class="see">Every entry has an icon: Home, My tasks, Set-up, each centre and its pages.</span><span class="tag">Home page · icons on the centre list</span></span></label></li>
+      <li><label><input type="checkbox" id="c-hub-1"><span><span class="do">Open Home.</span><span class="see">“Welcome to Perfirma”, the search box and four quick links. The wheel: <b>Governance</b> in the middle (“Oversees all centres”) and seven centres around it with their phase: Scoping &amp; Risk (Plan), Documentation (Document), Data &amp; Dependencies (Connect), Control Execution (Operate), Testing &amp; Deficiencies (Test), Ad-hoc Projects (Assess), Analytics &amp; Strategy (Improve).</span><span class="tag">Home page · like the presentation</span></span></label></li>
+      <li><label><input type="checkbox" id="c-hub-2"><span><span class="do">Look at the panel on the right.</span><span class="see">Control Execution &amp; Enablement: OPERATE, what it does, <b>Inside this centre</b> (Control performance, GuideMate, Control runs, When controls are due), <b>Key connections</b> and <b>Enter Control Execution →</b>.</span><span class="tag">Home tab · details on the right</span></span></label></li>
+      <li><label><input type="checkbox" id="c-hub-3"><span><span class="do">Click Documentation on the wheel.</span><span class="see">Its connecting lines are highlighted. The panel shows its tiles with counts (for example “Control inventory · 6 controls”) and its key connections; clicking one opens that centre.</span><span class="tag">Home tab · details on the right</span></span></label></li>
+      <li><label><input type="checkbox" id="c-hub-4"><span><span class="do">Click Governance, then Testing &amp; Deficiencies.</span><span class="see">Governance shows Master data, Monitoring, Consultation and Settings. Testing &amp; Deficiencies has a dashed circle and says <b>Coming soon</b>.</span><span class="tag">Home page · presenting the centres</span></span></label></li>
+      <li><label><input type="checkbox" id="c-hub-5"><span><span class="do">Search for <b>CON-06</b>; then click <b>Which controls are due this week?</b></span><span class="see">CON-06 is found and opens. The quick link opens When controls are due.</span><span class="tag">Home page · search</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="area" id="a2" data-area>
+    <div class="area-h"><span class="n">2</span><h2>Command Centre and owners</h2><span class="meta"></span></div>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="c-mon-1"><span><span class="do">Open Command Centre → Monitoring centre.</span><span class="see">It opens, with no “application error”. If one part cannot be read, a red notice names it and the rest still shows.</span><span class="tag">Monitoring Centre · application error</span></span></label></li>
+      <li><label><input type="checkbox" id="c-mon-2"><span><span class="do">Open its Data integrity tab.</span><span class="see">The checks list loads. A check that fails on the data is skipped instead of stopping the page.</span><span class="tag">Analytics · Data integrity links to Monitoring</span></span></label></li>
+      <li><label><input type="checkbox" id="c-cc-1"><span><span class="do">Open Command Centre → Consultation centre.</span><span class="see">The 1st line’s requests (CNS-0001 to 0004 in the demo, plus any you send in area 7), each to answer and close with an outcome.</span><span class="tag">Command Centre · Consultation centre</span></span></label></li>
+      <li><label><input type="checkbox" id="c-own-1"><span><span class="do">Controls Centre → Control owners; pick the team <b>Consumer Finance</b>, then <b>Commercial Finance</b>.</span><span class="see">James Holloway with the controls he owns (CON-02, CON-05, CON-06); then Sarah Whitfield’s team with CON-01 and CON-04. Each person’s team comes from the Department in the directory, and the chart follows their managers.</span><span class="tag">Owners · controls by team, team from the org chart</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="area" id="a3" data-area>
+    <div class="area-h"><span class="n">3</span><h2>Flowcharts</h2><span class="meta"></span></div>
+    <p class="where">Controls Centre → Flowcharts. Uses <span class="f">01</span>.</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="c-fc-1"><span><span class="do">Click <b>✦ Draft from a narrative</b>, upload <span class="f">01</span>, then <b>Read it and draw</b>.</span><span class="see">After up to a minute: about 15 steps in 5 lanes, CON-01 to CON-06 placed from the RCM, and what the narrative leaves open.</span><span class="tag">Controls Centre · OTC flowchart from the narrative</span></span></label></li>
+      <li><label><input type="checkbox" id="c-fc-2"><span><span class="do">Check the lane names in the summary.</span><span class="see">The company’s teams: <b>Commercial Finance, Revenue Accounting, Credit Control, Accounts Receivable</b>. “Warehouse and logistics” stays as written: no one has that team.</span><span class="tag">Flowchart · teams from the Team master data</span></span></label></li>
+      <li><label><input type="checkbox" id="c-fc-3"><span><span class="do">Click <b>Create the draft flowchart</b>, then open IT Dependencies → AI in controls.</span><span class="see">Any AI agent, system or report the narrative names that was not in an inventory is now there as a draft (in the demo AI-01 and AI-02 exist, so nothing is duplicated). “What it adds to the inventories” has nothing left to add.</span><span class="tag">AI in controls · agent in the flowchart but no draft</span></span></label></li>
+      <li><label><input type="checkbox" id="c-fc-4"><span><span class="do">Look at the drawing.</span><span class="see">Each team’s steps <b>start at the left of its lane</b>. Arrows between teams are solid; only loops back are dashed.</span><span class="tag">Flowchart · next team starts from the left</span></span></label></li>
+      <li><label><input type="checkbox" id="c-fc-5"><span><span class="do">Look at the reconciliation step in Accounts Receivable.</span><span class="see">Systems as chips above the step (BlackLine, SAP), joined by a dotted line. Below it: the control mark CON-06 (“Key · IT-dependent”), the risk triangle R-CON-07 and the report mark RPT-C15, each with its reference.</span><span class="tag">Flowchart · like the previous version; CON-06 with a report</span></span></label></li>
+      <li><label><input type="checkbox" id="c-fc-11"><span><span class="do">Look at the credit note step in Credit Control.</span><span class="see">The AI agent chip (Credit note review agent) above it, and CON-02 and its risk below. Click the CON-02 mark: its details open (owner, workflow, what it relies on, last run).</span><span class="tag">Flowchart · CON-02 with an AI agent</span></span></label></li>
+      <li><label><input type="checkbox" id="c-fc-6"><span><span class="do">Find the start, the end and the decision.</span><span class="see">Start and end are circles with captions; the credit note decision is a diamond with Yes and No. A step with a risk is tinted red.</span><span class="tag">Flowchart tab · see controls and risks directly</span></span></label></li>
+      <li><label><input type="checkbox" id="c-fc-7"><span><span class="do">Type <b>CON-06</b> in the find box above the drawing.</span><span class="see">“1 found”, a list with the match, the step outlined in amber and the rest faded. Enter, or ‹ ›, moves between matches and scrolls to them.</span><span class="tag">Flowchart · find a control (CON-6)</span></span></label></li>
+      <li><label><input type="checkbox" id="c-fc-8"><span><span class="do">Open <b>Key: Show what each mark means</b> under the drawing.</span><span class="see">Three groups: How it runs, Who and where, Risks and controls.</span><span class="tag">Flowchart · like the previous version</span></span></label></li>
+      <li><label><input type="checkbox" id="c-fc-9"><span><span class="do">Click a team chip at the top (Credit Control).</span><span class="see">Only that team’s steps, joined by dashed “via other teams” arrows.</span><span class="tag">Flowchart · click a team to see its steps</span></span></label></li>
+      <li><label><input type="checkbox" id="c-fc-12"><span><span class="do">Open the demo’s FC-OTC-01 and look at “Sign-off by team”.</span><span class="see">Four of five teams have signed; Accounts Receivable is waiting. Each team signs its own lane.</span><span class="tag">Flowchart · sign-off from different teams</span></span></label></li>
+      <li><label><input type="checkbox" id="c-fc-10"><span><span class="do">Click <b>Edit flowchart</b> and click into a team name.</span><span class="see">The company’s teams are offered as you type; a lane that is not a company team is named under the list in amber.</span><span class="tag">Flowchart · teams from the Team master data</span></span></label></li>
+    </ul>
+    <p class="note"><b>No AI?</b> Drafting from a narrative needs AI switched on. Without it, use FC-OTC-01: every other check works on it.</p>
+  </section>
+
+  <section class="area" id="a4" data-area>
+    <div class="area-h"><span class="n">4</span><h2>The workflow chatbox (CON-06, then CON-02)</h2><span class="meta"></span></div>
+    <p class="where">Controls Centre → Control workflows → CON-06 → Build and sign off → <b>Build it as a conversation: Start</b>. Uses <span class="f">03</span> then <span class="f">02</span>.</p>
+    <p class="note"><b>If the workflow is approved</b>, the Start button is hidden: add <b>/guided</b> to the end of the workflow’s address. Sending it at the end puts the workflow back to review, as expected.</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="c-wf-1"><span><span class="do">At “Which should I draft the steps from?”, add <span class="f">03</span>, select only it and draft.</span><span class="see">Before any question: “This document may not be about CON-06… <b>It names CON-05, not CON-06</b>”, with Leave it out, Add the right one, and It is the right one.</span><span class="tag">Control workflows · wrong narrative not recognised</span></span></label></li>
+      <li><label><input type="checkbox" id="c-wf-2"><span><span class="do">Leave it out, add <span class="f">02</span> and draft from it.</span><span class="see">No warning; six steps are drafted.</span><span class="tag">Control workflows · checks before asking questions</span></span></label></li>
+      <li><label><input type="checkbox" id="c-wf-3"><span><span class="do">Answer “Why it exists”.</span><span class="see">Three questions follow: <b>In plain terms</b>, <b>What happens just before it</b> and <b>what follows it</b>. If a flowchart shows CON-06 they say “From the flowchart” and name its step.</span><span class="tag">Chatbox · plain terms, where the control sits in the process</span></span></label></li>
+      <li><label><input type="checkbox" id="c-wf-4"><span><span class="do">Go on to “Before you start”.</span><span class="see"><b>Guides from GuideMate</b> to confirm (RPT-C15, RPT-C16, what a report or IPE is, control evidence); a <b>company policy</b> link (paste <span class="path">https://intranet.abc.example/finance/policies/balance-sheet-reconciliations</span>); <b>what a good period looks like</b> and an example link.</span><span class="tag">Chatbox · guide from GuideMate; good example; company policies</span></span></label></li>
+      <li><label><input type="checkbox" id="c-wf-5"><span><span class="do">At the steps, open “What to do, warnings and a screenshot” on step 1.</span><span class="see">Edit the sub-steps, the warning (Watch out), what fails and the evidence; add a screenshot, which can be blurred before it is kept.</span><span class="tag">Chatbox · sub-steps and warnings editable; screenshots</span></span></label></li>
+      <li><label><input type="checkbox" id="c-wf-6"><span><span class="do">At “Tell me about the report you run”, pick <b>RPT-C15</b> and fill it in from <span class="f">02</span>.</span><span class="see">Technical name S_ALR_87012178; parameters; key fields; PDF Yes, total Yes, row count Yes. The summary reads “RPT-C15 · parameters given · 5 key fields · Extracted to PDF…”.</span><span class="tag">Chatbox · report parameters, key fields, extraction</span></span></label></li>
+      <li><label><input type="checkbox" id="c-wf-7"><span><span class="do">Finish, tick the declaration and send it to Ben Cartwright. Then open IT Dependencies → Reports → RPT-C15.</span><span class="see">“Sent to Ben Cartwright”. RPT-C15’s parameters and extraction answers match what you gave and the key fields are marked key; <b>its existing field details are still there</b>.</span><span class="tag">Chatbox · update the key report view automatically</span></span></label></li>
+      <li><label><input type="checkbox" id="c-wp-6"><span><span class="do">Repeat the conversation for <b>CON-02</b> with <span class="f">04</span>.</span><span class="see">The guides offered include <b>Using AI-01 Credit note review agent</b> and “Using AI in a control”. Uploading <span class="f">04</span> to CON-06 instead would be caught (“It names CON-02, not CON-06”).</span><span class="tag">Chatbox used for CON-02</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="area" id="a5" data-area>
+    <div class="area-h"><span class="n">5</span><h2>The workflow page</h2><span class="meta"></span></div>
+    <p class="where">Control workflows → CON-06</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="c-wp-1"><span><span class="do">Open <b>Why it exists</b>.</span><span class="see">“How it works, in plain terms” shows <b>Before it:</b> and <b>After it:</b> from your answers, and “This control:” in plain words.</span><span class="tag">Workflow tab · explain why in plain English</span></span></label></li>
+      <li><label><input type="checkbox" id="c-wp-2"><span><span class="do">Open <b>What you need</b>.</span><span class="see">A <b>Company policies</b> box with the policy link, beside Access, Guides (the GuideMate links), Templates, Good example and Evidence location.</span><span class="tag">Chatbox · box for links to company policies</span></span></label></li>
+      <li><label><input type="checkbox" id="c-wp-3"><span><span class="do">Open <b>How to perform it</b> and select step 1.</span><span class="see">The step carries its system (SAP S/4HANA) and report (S_ALR_87012178, RPT-C15) tags; the detail lists Parameters, Key fields and Extraction.</span><span class="tag">How to perform · report and system reflected</span></span></label></li>
+      <li><label><input type="checkbox" id="c-wp-4"><span><span class="do">Under Build and sign off, open a step and click <b>Edit the steps</b>.</span><span class="see">The step editor opens with What to do, If a check fails and Common mistake for each step.</span><span class="tag">Workflow tab · edit button for the control owner</span></span></label></li>
+      <li><label><input type="checkbox" id="c-wp-5"><span><span class="do">In the step editor, click <b>Use the library’s steps</b>.</span><span class="see">For CON-06, Perfirma offers its six-step workflow for a sub-ledger to GL reconciliation, written from the artifact: extract the sub-ledger, extract the GL and check both reports, compare (within threshold?), investigate, submit, review. Nothing changes until you Save.</span><span class="tag">Control information + workflow · CON-06 like the artifact</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="area" id="a6" data-area>
+    <div class="area-h"><span class="n">6</span><h2>Control performance</h2><span class="meta"></span></div>
+    <p class="where">Controls Centre → Control performance (sidebar, and a button on the Controls Centre page)</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="c-cp-1"><span><span class="do">Open it.</span><span class="see">Prepared on time, overdue now, waiting for review, sent back, time to review, ready to run. With the demo’s runs: <b>1 overdue</b> (CON-04, October), <b>1 waiting for review</b> (CON-02, October); two runs were late, so on time is below 100%.</span><span class="tag">Controls Centre · sub-centre for control performance</span></span></label></li>
+      <li><label><input type="checkbox" id="c-cp-2"><span><span class="do">Click a team under “On time, by team”.</span><span class="see">The table shows only that team’s controls.</span><span class="tag">Control performance · by team</span></span></label></li>
+      <li><label><input type="checkbox" id="c-cp-3"><span><span class="do">Tick <b>Needing attention</b>.</span><span class="see">Only controls with something to look at, worst first, each with a plain list (for example “1 overdue · workflow not approved”).</span><span class="tag">Control performance</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="area" id="a7" data-area>
+    <div class="area-h"><span class="n">7</span><h2>GuideMate (Controls Help Hub artifact)</h2><span class="meta"></span></div>
+    <p class="where">In the 1st line view, or from Home → Control Execution → GuideMate. Tabs: Home · The basics · Ask a question · Consult the second line.</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="c-gm-1"><span><span class="do">Open GuideMate’s <b>Home</b>.</span><span class="see">The three numbered cards (Basics, Ask, Consult), “Not sure? Start with a question”, Popular in the basics with reading times, Your consultations with status, and Coming up.</span><span class="tag">GuideMate · Help Hub home</span></span></label></li>
+      <li><label><input type="checkbox" id="c-gb-1"><span><span class="do">Open <b>The basics</b>.</span><span class="see">Guide cards on the left (icon, title, one line, reading time); the open guide on the right with its reading time and category, <b>In this guide</b>, the text, <b>Related</b>, and “Still unsure? Ask a question / Save”.</span><span class="tag">GuideMate · Basics (SOX, IPE, evidence, audits, phases, CD/SD/MW)</span></span></label></li>
+      <li><label><input type="checkbox" id="c-gb-2"><span><span class="do">Click the <b>Audit</b> filter and open <b>CD, SD and MW explained</b>; click a section under In this guide.</span><span class="see">Only audit guides show; the page jumps to that section. <b>Types of audit</b> covers group, statutory, regulatory and SOC; <b>Audit phases</b> covers planning, controls and substantive testing, final.</span><span class="tag">GuideMate · Basics: audits, phases, CD, SD and MW</span></span></label></li>
+      <li><label><input type="checkbox" id="c-gb-3"><span><span class="do">Click <b>Save</b> on a guide.</span><span class="see">It turns to “Saved” and a <b>Saved (1)</b> filter appears.</span><span class="tag">GuideMate · Basics</span></span></label></li>
+      <li><label><input type="checkbox" id="c-ga-1"><span><span class="do">Open <b>Ask a question</b>.</span><span class="see">Left: <b>New question</b>, Recent, <b>Answers draw on</b> (Basics guides, Control narratives, Report inventory, AI inventory). Right: the <b>Controls assistant</b>, “Answers from approved guidance”, with a Question / Report / AI tool switch.</span><span class="tag">GuideMate · chat box</span></span></label></li>
+      <li><label><input type="checkbox" id="c-gm-2"><span><span class="do">Ask: <b>What is a material weakness?</b></span><span class="see">The answer as a ticked list quoting the basics, a source chip “CD, SD and MW explained”, and “You could also ask”. The question appears under Recent.</span><span class="tag">GuideMate · chat box</span></span></label></li>
+      <li><label><input type="checkbox" id="c-gm-3"><span><span class="do">Ask: <b>Can I use the SAP aged debtors report for my AR reconciliation instead of the BlackLine extract?</b></span><span class="see">Points from the CON-06 workflow and the IPE guide, chips “CON-06 workflow” and “What is a report / IPE?”, and “⚠ This is a decision for the controls team. <b>Raise a consultation</b>”. Needs you to own, prepare or review CON-06, or be in its team.</span><span class="tag">GuideMate · chat box: can I use a report, what to document</span></span></label></li>
+      <li><label><input type="checkbox" id="c-gm-5"><span><span class="do">Switch to <b>Report</b> and ask about <b>RPT-C16</b>; then click <b>New question</b>.</span><span class="see">Whether RPT-C16 can be relied on and what to keep. New question clears the conversation; Recent keeps your questions.</span><span class="tag">GuideMate · use a specific report</span></span></label></li>
+      <li><label><input type="checkbox" id="c-gc-1"><span><span class="do">Open <b>Consult the second line</b>.</span><span class="see">The four steps (Describe, Review what to consider, Send to controls team, Get advice), <b>Your request</b>, <b>Before you send, consider</b>, <b>Where your request goes</b> (typical reply 3 working days) and <b>My requests</b>.</span><span class="tag">GuideMate · Consultation: if you are unsure, consult</span></span></label></li>
+      <li><label><input type="checkbox" id="c-gc-2"><span><span class="do">Pick <b>Change to a control</b>, then <b>Report / IPE</b>.</span><span class="see">The four “consider” questions change with it (for a change: still addresses the risk? controls relying on it? documents to update? does the auditor need to know?).</span><span class="tag">Consultation · what to consider</span></span></label></li>
+      <li><label><input type="checkbox" id="c-gc-3"><span><span class="do">Send one: Change to a control, CON-06, from “January 2027 close”, “We’d like to raise the threshold for unexplained differences from £1,000 to £5,000, because most are small timing items. Can we do this?”, Before period end, and attach <span class="f">02</span>.</span><span class="see">“Sent to the controls team · CNS-…”; it tops My requests (In review, one bar of progress).</span><span class="tag">Consultation · can I change something to a control</span></span></label></li>
+      <li><label><input type="checkbox" id="c-gc-4"><span><span class="do">Open it from My requests; then as the 2nd line, in Command Centre → Consultation centre.</span><span class="see">The question, “From when”, “How urgent: Before period end” and <b>Open the file ↗</b>, which downloads <span class="f">02</span>.</span><span class="tag">Consultation · advice from the second line</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="area" id="a8" data-area>
+    <div class="area-h"><span class="n">8</span><h2>IT Systems and IT Dependencies examples</h2><span class="meta"></span></div>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="c-it-1"><span><span class="do">IT Dependencies → Reports (IPE) → <b>RPT-C16 GL account balance</b>.</span><span class="see">The key report record, as in “Key report record v2”: what it is for, FAGLB03 in SAP S/4HANA, the parameters (company codes 1100 and 2100, account 140000, ledger 0L), extraction, and each key field with its source and the controls ensuring it is right.</span><span class="tag">IT Dependencies · GL report example (Key report record v2)</span></span></label></li>
+      <li><label><input type="checkbox" id="c-it-2"><span><span class="do">IT Dependencies → AI in controls → <b>AI-01 Credit note review agent</b>.</span><span class="see">The AI agent record, as in “AI agent record”: what it does for CON-02 (never approves or posts), its inputs and outputs, the version relied on, how it was validated and is monitored, guardrails and logging.</span><span class="tag">AI in controls · CON-02’s AI agent page</span></span></label></li>
+      <li><label><input type="checkbox" id="c-ea-1"><span><span class="do">IT Systems: the landscape, then <b>Suggest connections</b> (no AI).</span><span class="see">The systems drawn from sources through SAP to the tools; suggested interfaces (for example Banking portal → RPA platform, SAP → BlackLine) with the controls relying on each, to correct and keep.</span><span class="tag">IT Systems · systems flowchart</span></span></label></li>
+      <li><label><input type="checkbox" id="c-it-3"><span><span class="do">Open <b>SAP S/4HANA</b> (Open record).</span><span class="see">The system page: owners, hosting, version, ITGC scope, and the controls, reports and interfaces that rely on it.</span><span class="tag">IT Systems · system page</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="area" id="a9" data-area>
+    <div class="area-h"><span class="n">9</span><h2>Analytics &amp; Strategy</h2><span class="meta"></span></div>
+    <p class="where">Analytics &amp; Strategy (data integrity is in Monitoring, area 2)</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="c-ea-3"><span><span class="do">Open the Summary, Efficiency and Risk tabs.</span><span class="see">Each opens without an error, with the efficiency charts (steps by control family, reviewers, hours saved) and the risk view, using illustrative data where the company’s is thin.</span><span class="tag">Analytics · efficiency and risk analysis</span></span></label></li>
+      <li><label><input type="checkbox" id="c-an-1"><span><span class="do">Open <b>Scenario</b> and pick or type: <b>What if BlackLine fails at month end?</b>; then a report one, for example <b>What if RPT-C16 GL account balance is wrong?</b></span><span class="see">In a chat: the controls and IT dependencies affected (for BlackLine, CON-06 and its reconciliation report), and what to do.</span><span class="tag">Analytics · Scenario as a chat box</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="area" id="a10" data-area>
+    <div class="area-h"><span class="n">10</span><h2>1st line view</h2><span class="meta"></span></div>
+    <p class="where">Switch to the 1st line view (as James Holloway, or yourself if you own a control)</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="c-fl-1"><span><span class="do">Open Home.</span><span class="see">A summary for each area (controls, flowcharts, IT landscape, tasks, GuideMate) and a <b>Report a change</b> button.</span><span class="tag">1st line · Home view</span></span></label></li>
+      <li><label><input type="checkbox" id="c-ea-4"><span><span class="do">Open My controls, then When controls are due.</span><span class="see">The controls you own and your team’s, the flowcharts you are in or signed, and the due calendar (no 404).</span><span class="tag">1st line · Controls</span></span></label></li>
+      <li><label><input type="checkbox" id="c-fl-2"><span><span class="do">Open My IT landscape and My tasks.</span><span class="see">IT systems, reports and AI agents you or your team own; tasks awaiting sign-off, yours and your team’s.</span><span class="tag">1st line · IT landscape, Tasks</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="area" id="a11" data-area>
+    <div class="area-h"><span class="n">11</span><h2>Also in these releases</h2><span class="meta"></span></div>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="c-ea-2"><span><span class="do">Master data: download a load file.</span><span class="see">The file downloads with its current contents.</span><span class="tag">Master data · load file downloads</span></span></label></li>
+    </ul>
+  </section>
+
+  <div class="report">
+    <h3>If something does not work</h3>
+    <p>Send these, so it can be fixed in one go:</p>
+    <ul><li>the check and its Demo list tag;</li><li>the page’s address, what you did and what you saw instead;</li><li>a screenshot, and for an “application error” the code under the message (the “digest”).</li></ul>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'perfirma-test-26nov'
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.checks input[type=checkbox]'))
+  var saved = {}
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch (e) { saved = {} }
+  function save () { try { localStorage.setItem(KEY, JSON.stringify(saved)) } catch (e) {} }
+  function render () {
+    var done = 0
+    boxes.forEach(function (b) { b.closest('li').classList.toggle('on', b.checked); if (b.checked) done++ })
+    document.getElementById('count').textContent = done + ' of ' + boxes.length + ' checked'
+    document.getElementById('fill').style.width = (boxes.length ? done / boxes.length * 100 : 0) + '%'
+    document.querySelectorAll('[data-area]').forEach(function (s) {
+      var bs = s.querySelectorAll('.checks input'); var d = 0
+      bs.forEach(function (b) { if (b.checked) d++ })
+      s.querySelector('.meta').textContent = d + ' / ' + bs.length + (d === bs.length && bs.length ? ' ✓' : '')
+    })
+  }
+  boxes.forEach(function (b) { b.checked = !!saved[b.id]; b.addEventListener('change', function () { saved[b.id] = b.checked; save(); render() }) })
+  var resetBtn = document.getElementById('reset'); var armed = false
+  resetBtn.addEventListener('click', function () {
+    if (!armed) { armed = true; resetBtn.textContent = 'Click again to clear'; setTimeout(function () { armed = false; resetBtn.textContent = 'Clear ticks' }, 3000); return }
+    saved = {}; save(); boxes.forEach(function (b) { b.checked = false }); armed = false; resetBtn.textContent = 'Clear ticks'; render()
+  })
+  render()
+})()
+</script>

@@ -1,0 +1,114 @@
+﻿Account number,Account name,Account type,FSLI
+1000,Cash at bank – XOF operating,Asset,Cash & cash equivalents
+1010,Cash at bank – EUR operating,Asset,Cash & cash equivalents
+1020,Cash at bank – USD operating,Asset,Cash & cash equivalents
+1030,Petty cash,Asset,Cash & cash equivalents
+1040,Cash in transit,Asset,Cash & cash equivalents
+1050,Money market deposits (< 3 months),Asset,Cash & cash equivalents
+1100,Term deposits (3–12 months),Asset,Short-term investments / marketable securities
+1110,Marketable securities at fair value,Asset,Short-term investments / marketable securities
+1200,Trade receivables – third parties,Asset,"Accounts receivable, net (incl. allowance)"
+1205,Trade receivables – intercompany,Asset,"Accounts receivable, net (incl. allowance)"
+1210,Unbilled receivables / accrued income,Asset,"Accounts receivable, net (incl. allowance)"
+1220,Credit notes to be issued,Asset,"Accounts receivable, net (incl. allowance)"
+1230,Allowance for expected credit losses,Asset,"Accounts receivable, net (incl. allowance)"
+1240,Unapplied cash receipts,Asset,"Accounts receivable, net (incl. allowance)"
+1300,Raw materials,Asset,"Inventory, net (incl. reserves)"
+1310,Work in progress,Asset,"Inventory, net (incl. reserves)"
+1320,Finished goods,Asset,"Inventory, net (incl. reserves)"
+1330,Goods in transit,Asset,"Inventory, net (incl. reserves)"
+1340,Inventory provision – obsolete and slow-moving,Asset,"Inventory, net (incl. reserves)"
+1350,GRNI – goods received not invoiced (inventory),Asset,"Inventory, net (incl. reserves)"
+1400,Prepaid expenses,Asset,Prepaid expenses & other current assets
+1410,VAT receivable,Asset,Prepaid expenses & other current assets
+1420,Supplier advances and deposits,Asset,Prepaid expenses & other current assets
+1430,Other receivables,Asset,Prepaid expenses & other current assets
+1500,Land and buildings – cost,Asset,"Property, plant & equipment, net"
+1510,Plant and machinery – cost,Asset,"Property, plant & equipment, net"
+1520,"Fixtures, fittings and IT equipment – cost",Asset,"Property, plant & equipment, net"
+1530,Assets under construction,Asset,"Property, plant & equipment, net"
+1540,Accumulated depreciation – PP&E,Asset,"Property, plant & equipment, net"
+1550,Right-of-use assets – property leases,Asset,Right-of-use assets
+1555,Right-of-use assets – vehicles and equipment,Asset,Right-of-use assets
+1560,Accumulated depreciation – right-of-use assets,Asset,Right-of-use assets
+1600,Goodwill,Asset,Goodwill
+1610,Capitalised software development,Asset,"Intangible assets, net (incl. capitalised software)"
+1620,Customer relationships and brands,Asset,"Intangible assets, net (incl. capitalised software)"
+1630,Accumulated amortisation – intangibles,Asset,"Intangible assets, net (incl. capitalised software)"
+1700,Long-term deposits,Asset,Other long-term assets
+1710,Investments in associates,Asset,Other long-term assets
+1800,Deferred tax asset,Asset,Deferred tax assets & liabilities (incl. VA)
+1810,Valuation allowance on deferred tax assets,Asset,Deferred tax assets & liabilities (incl. VA)
+1900,Corporation tax receivable,Asset,Income taxes payable / receivable
+2000,Trade payables – third parties,Liability,Accounts payable
+2005,Trade payables – intercompany,Liability,Accounts payable
+2010,GRNI – goods received not invoiced,Liability,Accounts payable
+2020,Payment run clearing,Liability,Accounts payable
+2100,Accrued expenses,Liability,Accrued liabilities
+2110,Accrued customer rebates and discounts,Liability,Accrued liabilities
+2120,Accrued audit and professional fees,Liability,Accrued liabilities
+2130,VAT payable,Liability,Accrued liabilities
+2200,Accrued wages and salaries,Liability,Accrued compensation & benefits
+2210,Accrued bonus,Liability,Accrued compensation & benefits
+2220,Holiday pay accrual,Liability,Accrued compensation & benefits
+2230,PAYE and social security payable,Liability,Accrued compensation & benefits
+2240,Pension contributions payable,Liability,Accrued compensation & benefits
+2300,Deferred revenue – billed in advance,Liability,Deferred revenue / contract liabilities
+2310,Customer deposits,Liability,Deferred revenue / contract liabilities
+2320,Refund liability – expected returns,Liability,Deferred revenue / contract liabilities
+2400,Lease liabilities – current,Liability,Lease liabilities
+2410,Lease liabilities – non-current,Liability,Lease liabilities
+2500,Revolving credit facility,Liability,Borrowings / debt (current & non-current)
+2510,Term loan – current portion,Liability,Borrowings / debt (current & non-current)
+2520,Term loan – non-current,Liability,Borrowings / debt (current & non-current)
+2530,Accrued interest payable,Liability,Borrowings / debt (current & non-current)
+2600,Corporation tax payable,Liability,Income taxes payable / receivable
+2650,Deferred tax liability,Liability,Deferred tax assets & liabilities (incl. VA)
+2700,Warranty provision,Liability,"Provisions, reserves & contingencies"
+2710,Restructuring provision,Liability,"Provisions, reserves & contingencies"
+2720,Legal claims provision,Liability,"Provisions, reserves & contingencies"
+2730,Dilapidations provision,Liability,"Provisions, reserves & contingencies"
+3000,Share capital,Equity,"Equity (share capital, APIC, RE, AOCI)"
+3010,Share premium (APIC),Equity,"Equity (share capital, APIC, RE, AOCI)"
+3020,Retained earnings,Equity,"Equity (share capital, APIC, RE, AOCI)"
+3030,Translation reserve (AOCI),Equity,"Equity (share capital, APIC, RE, AOCI)"
+3040,Share-based payment reserve,Equity,"Equity (share capital, APIC, RE, AOCI)"
+3050,Dividends paid,Equity,"Equity (share capital, APIC, RE, AOCI)"
+4000,Sales revenue – goods,Revenue,Revenue
+4010,Sales revenue – services,Revenue,Revenue
+4020,Sales revenue – intercompany,Revenue,Revenue
+4030,Promotional discounts and rebates,Revenue,Revenue
+4040,Sales returns and credit notes,Revenue,Revenue
+4050,Revenue cut-off adjustments,Revenue,Revenue
+5000,Cost of goods sold,Expense,Cost of sales
+5010,Freight and distribution costs,Expense,Cost of sales
+5020,Inventory write-downs,Expense,Cost of sales
+5030,Purchase price variances,Expense,Cost of sales
+5040,Warranty costs,Expense,Cost of sales
+6000,"Rent, rates and facilities",Expense,"Selling, general & administrative expenses"
+6010,Marketing and advertising,Expense,"Selling, general & administrative expenses"
+6020,Travel and entertainment,Expense,"Selling, general & administrative expenses"
+6030,Professional and audit fees,Expense,"Selling, general & administrative expenses"
+6040,IT and software subscriptions,Expense,"Selling, general & administrative expenses"
+6050,Bad debt expense,Expense,"Selling, general & administrative expenses"
+6060,Insurance,Expense,"Selling, general & administrative expenses"
+6100,Research costs,Expense,Research & development expenses
+6110,Development costs not capitalised,Expense,Research & development expenses
+6200,Salaries and wages,Expense,Compensation & benefits expense
+6210,Employer social security,Expense,Compensation & benefits expense
+6220,Pension costs,Expense,Compensation & benefits expense
+6230,Bonus expense,Expense,Compensation & benefits expense
+6300,Share-based payment expense,Expense,Stock-based compensation expense
+6400,Depreciation – PP&E,Expense,Depreciation & amortisation
+6410,Depreciation – right-of-use assets,Expense,Depreciation & amortisation
+6420,Amortisation – intangibles,Expense,Depreciation & amortisation
+6500,Impairment of goodwill and intangibles,Expense,Impairment charges
+6510,Impairment of PP&E,Expense,Impairment charges
+7000,Interest income,Income,Interest income / expense
+7010,Interest expense – borrowings,Expense,Interest income / expense
+7020,Interest expense – leases,Expense,Interest income / expense
+7100,Realised FX gains and losses,Expense,FX gains/losses & derivatives
+7110,Unrealised FX gains and losses,Expense,FX gains/losses & derivatives
+7120,Fair value movements on derivatives,Expense,FX gains/losses & derivatives
+8000,Current tax expense,Expense,Income tax expense / provision
+8010,Deferred tax expense,Expense,Income tax expense / provision

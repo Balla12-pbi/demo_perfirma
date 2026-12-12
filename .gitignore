@@ -1,0 +1,23 @@
+# Secrets never leave this machine: they live in Vercel's environment settings.
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.next/
+coverage/
+
+# Vercel's local link
+.vercel/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+next-env.d.ts
+*.tsbuildinfo

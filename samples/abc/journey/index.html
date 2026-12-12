@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABC plc Customer Journey</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<style>
+/* VOICE work: a journey map shown to colleagues, clear and exact
+   IDEA a metro map: the year is one line of stations, each person their own coloured line
+   PICTURE five person lines across ten stations; a dot where they act, a ring where they sign off
+   COLOUR white ground, black ink; one line colour per person (blue, red, green, amber, violet)
+   TYPE Figtree 800 for titles and station names, Figtree for text
+   LAYOUT title and team across the top, the map full width beneath, then one band per station */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#e9edf2);--mute:light-dark(#5a636e,#9aa4b1);--line:light-dark(#e3e7ec,#262c35);--soft:light-dark(#f5f7fa,#151a21);
+--amelia:light-dark(#0a5cff,#5b93ff);--james:light-dark(#e6261f,#ff6b63);--sofia:light-dark(#00a05a,#3fcf8c);--marc:light-dark(#d99400,#ffc23d);--helen:light-dark(#7a3fd6,#b48cff);
+--live:light-dark(#00804a,#3fcf8c);--addon:light-dark(#0a5cff,#5b93ff);--planned:light-dark(#8a6400,#ffc23d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(24px,2.6vw,32px)}h3{font-size:17px;letter-spacing:-.01em}
+p{margin:0}.mute{color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.lead{font-size:17px;max-width:62ch;margin-top:12px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.who{appearance:none;font:inherit;text-align:left;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:44px}
+.who b{font-size:15.5px}.who span{font-size:13.5px;color:var(--mute);line-height:1.45}
+.who i{display:block;height:5px;border-radius:3px;margin-bottom:6px;background:var(--c)}
+.who[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.who:focus-visible,.st:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mapwrap{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.fig{position:relative;height:470px;min-width:1120px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--mute);padding-top:12px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;border:3px solid var(--mute);background:var(--bg)}.ring{width:14px;height:14px;border-radius:50%;border:3px solid var(--ink);background:var(--bg)}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 10px;border:1.5px solid currentColor;white-space:nowrap}
+.chip.live{color:var(--live)}.chip.addon{color:var(--addon)}.chip.planned{color:var(--planned)}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--ink);margin-top:18px}
+.loop div{padding:14px 20px 0 0;display:flex;flex-direction:column;gap:4px}.loop b{display:block;font-size:15.5px}.loop span{font-size:14.5px;line-height:1.5;color:var(--mute)}
+.stations{display:flex;flex-direction:column}
+.st{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;padding-block:34px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.st:first-child{border-top:0}
+.when{display:flex;flex-direction:column;gap:6px}
+.num{width:44px;height:44px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--bg)}
+.when small{font-size:13.5px;color:var(--mute);line-height:1.5}
+.body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 40px}
+.body h2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}
+.pre{grid-column:1/-1;font-size:16px;line-height:1.6;max-width:78ch}
+.acts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.acts li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;line-height:1.6}
+.acts li.off{opacity:.25}
+.tag{justify-self:start;font-size:12.5px;font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:2px 8px;white-space:nowrap;margin-top:3px}
+.so{font-weight:600}.so::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;border:2.5px solid var(--ink);margin-right:6px;vertical-align:-1px}
+.side{display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.55;padding:16px 18px;border-radius:12px;background:var(--soft);align-self:start}
+.side dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.side dt{font-weight:700;margin-top:8px}.side dt:first-child{margin-top:0}.side dd{margin:0;color:var(--mute)}
+.screens{font-size:13.5px;color:var(--mute)}.screens b{color:var(--ink);font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.rules div{border-top:3px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:6px}.rules b{display:block}.rules span{font-size:14.5px;line-height:1.55;color:var(--mute)}
+.soft{background:var(--soft)}
+@media (max-width:900px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}.body{grid-template-columns:1fr}.rules,.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}.st{grid-template-columns:1fr;gap:12px}.when{flex-direction:row;align-items:center;gap:12px}.rules,.loop{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in top">
+    <div>
+      <h1>ABC plc’s year on Perfirma</h1>
+      <p class="lead">How a team of five takes ABC plc’s SOX controls from a spreadsheet RCM to a documented, performed and analysed control environment, following the platform blueprint: Governance oversees, the Documentation Centre builds, Control Execution runs, Analytics &amp; Strategy improves.</p>
+      <p class="note">ABC plc and its people are fictional, the same as the Perfirma demo company. Pick a person to follow their line.</p>
+    </div>
+    <div class="team" id="team" role="group" aria-label="Follow one person"></div>
+  </div>
+  <div class="in mapwrap">
+    <div class="scroll" role="region" aria-label="The journey as a metro map, scroll sideways on small screens" tabindex="0"><div class="fig"><svg id="map" role="img" aria-label="Ten stations from set-up to year end, with each team member’s line"></svg></div></div>
+  </div>
+  <div class="in key"><span><i class="dot"></i>Acts at this station</span><span><i class="ring"></i>Signs off here</span><span><span class="chip live">Live</span> in Perfirma today</span><span><span class="chip addon">Add-on</span> switched on per company</span><span><span class="chip planned">Planned</span> in the blueprint, not built yet</span></div>
+</header>
+
+<section class="band soft">
+  <div class="in">
+    <h2>Every station works the same way</h2>
+    <div class="loop">
+      <div><b>Perfirma pre-fills</b><span>From master data, the company’s documents and the stations before it.</span></div>
+      <div><b>The owner fills the gaps</b><span>Guided by the assisted chat, one question at a time.</span></div>
+      <div><b>Review</b><span>The chat points out gaps and anything that doesn’t agree.</span></div>
+      <div><b>Sign-off</b><span>By a named person, logged, every item linked to its source.</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="band"><div class="in stations" id="stations"></div></main>
+
+<section class="band soft">
+  <div class="in">
+    <h2>What holds all year</h2>
+    <div class="rules" style="margin-top:18px">
+      <div><b>Works by fiscal year</b><span>Everything runs on ABC plc’s fiscal year, FY2026.</span></div>
+      <div><b>Archived each year</b><span>At year end FY2026 is closed and kept read-only. <span class="chip planned">Planned</span></span></div>
+      <div><b>Logs as audit trail</b><span>Every change and sign-off is in the audit log. <span class="chip live">Live</span></span></div>
+      <div><b>Traceability</b><span>Every record Perfirma creates links to where it came from. <span class="chip live">Live</span></span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const P=[
+ {id:'amelia',name:'Amelia Ross',role:'Head of Internal Controls · 2nd line, administrator'},
+ {id:'james',name:'James Holloway',role:'Financial Controller, Consumer · owns CON-02, 05, 06'},
+ {id:'sofia',name:'Sofia Martins',role:'AR Analyst · prepares CON-05, 06'},
+ {id:'marc',name:'Marc de Vries',role:'ERP Application Owner · IT'},
+ {id:'helen',name:'Helen Marsh',role:'Group CFO · executive'}];
+// Each station: when, centre, status, what Perfirma pre-fills, what each person does (so = signs off), what it produces, where in Perfirma.
+const S=[
+ {short:'Set up',name:'Set up the company',when:'',centre:'Governance',status:'live',
+  pre:'Amelia creates ABC plc, sets the fiscal year (FY2026, ending December) and invites the other four, each with the role that decides what they may open and sign.',
+  acts:[['amelia','Creates the company, picks the centres and add-ons, and invites the team with their roles.',true],['helen','Accepts the invitation as an executive: read-only, with the overview.'],['james','Accepts as a control owner.'],['sofia','Accepts as a preparer.'],['marc','Accepts as IT.']],
+  out:'Five people with roles; nothing else yet.',where:'Settings · Members'},
+ {short:'Master data',name:'Load the master data',when:'',centre:'Documentation · input',status:'live',
+  pre:'Each upload is checked before it is loaded. The integrity checks then look across them: an owner not in the directory, a control with no entity, an FSLI in scope with no control.',
+  acts:[['amelia','Uploads the group structure, the FSLI × business process and × chart of accounts matrices, the Active Directory with reporting lines, and the RCM from the GRC.',true],['marc','Sends the existing IT system and report inventories, so the systems and reports start from what IT already keeps.']],
+  out:'One agreed taxonomy: entities, FSLIs, accounts, processes, people and teams, controls.',where:'Master data · Monitoring centre',later:'Uploads today; live connections to the GRC and the directory later.'},
+ {short:'Inventory',name:'Confirm the control inventory',when:'',centre:'Documentation',status:'live',
+  pre:'The inventory is filled from the RCM and checked, then each control goes to its owner. Perfirma reads each description and asks what it suggests: CON-02 mentions an AI agent, CON-05 a BOT, CON-02 and CON-06 a threshold.',
+  acts:[['james','Confirms he owns CON-02, CON-05 and CON-06, names the AI agent and the BOT, confirms the thresholds, and reports that AR moves to the shared service centre in March.',true],['amelia','Follows who has confirmed, chases the rest, and reassigns a disputed control.']],
+  out:'The inventory with owner, team and company structure, and flags for automated, AI, BOT and interface controls.',where:'Control inventory · My tasks'},
+ {short:'Workflows',name:'Write each control’s workflow',when:'',centre:'Documentation',status:'live',
+  pre:'Manual controls only. From the documents the owner uploads, the RCM and Perfirma’s library: CON-06 starts from the six-step sub-ledger to GL reconciliation. A document about another control is caught before any question is asked.',
+  acts:[['sofia','Uploads the CON-06 desk procedure and answers the assisted chat: why it exists in plain terms, where it sits in the process, the report’s parameters and key fields, the company policy, a good example, screenshots for each step.'],['james','Reviews the workflow as written and sends it back once with a comment.',true],['amelia','Approves it for the second line.',true]],
+  out:'Each control as a list of tasks, with who does each, how long it takes and what kind of task it is.',where:'Control workflows · Build it as a conversation'},
+ {short:'Dependencies',name:'IT dependencies, AI in controls and service organisations',when:'',centre:'Documentation',status:'live',
+  pre:'Each report, AI agent and BOT a workflow names is drafted and linked to its control and its system. Three sections, three people, in order.',
+  acts:[['james','Owner section: how CON-06 uses RPT-C15 and RPT-C16. Signed automatically, as the workflow’s preparation and review covered it.',true],['marc','IT section: technical names, key fields, last change, ITGC scope; the version of AI-01 relied on; BlackLine as a SaaS service organisation.',true],['amelia','Compliance section: validates the scope, the SOC 1 report and its bridge letter.',true]],
+  out:'Report (IPE), AI and service organisation inventories, each with an IT and a business owner.',where:'IT Dependencies'},
+ {short:'Systems',name:'IT systems, interfaces and data',when:'',centre:'Documentation',status:'live',
+  pre:'The systems come from the dependencies and AI uses; Perfirma suggests the interfaces between them from the controls that rely on several systems. A system run by a service organisation links to it.',
+  acts:[['marc','Confirms the nine systems and their owners, keeps the suggested interfaces that are right and corrects the rest.',true],['amelia','Signs the compliance section of each interface.',true],['sofia','Names the input data CON-06 uses, for the data architecture.']],
+  out:'The IT systems and interface inventory with the landscape drawn; the input data with its lineage.',where:'IT Systems · Input data',addon:'Data architecture is the Input data add-on.'},
+ {short:'Flowcharts',name:'Draw the process flowcharts',when:'',centre:'Documentation',status:'live',
+  pre:'Drafted from the order-to-cash narrative and everything above: steps by team, each control, risk, system, report and AI agent on its step, lanes named after the company’s teams.',
+  acts:[['amelia','Drafts the OTC flowchart from the narrative and corrects two steps.'],['james','Signs off the Consumer Finance lane.',true],['sofia','Signs off the Accounts Receivable lane.',true]],
+  out:'The flowchart repository, each one signed by every team in it.',where:'Flowcharts'},
+ {short:'Perform',name:'Perform the controls, every period',when:'Every month',centre:'Control Execution',status:'live',
+  pre:'Each owner and preparer sees what is due for them, with the workflow to follow and GuideMate beside it.',
+  acts:[['sofia','Prepares CON-06 by working day 4: runs the reports, reconciles, attaches the evidence. Asks GuideMate whether the aged debtors report can replace the BlackLine extract.'],['james','Reviews by working day 5 and signs off; confirms the control was performed with a link to the evidence.',true],['amelia','Answers the consultation on raising the CON-06 threshold, and follows Control performance: on time, late, sent back.']],
+  out:'Each control confirmed every period, with its evidence; changes reported as they happen.',where:'Control runs · Control performance · GuideMate'},
+ {short:'Analyse',name:'Analyse and improve',when:'Every quarter',centre:'Analytics & Strategy',status:'live',
+  pre:'From everything the Documentation Centre holds and every run: data integrity, where the time goes, and the risk if a system or report fails.',
+  acts:[['amelia','Reviews integrity, efficiency and risk, and proposes standardising the reconciliations.'],['helen','Asks what happens if BlackLine fails at year end, and agrees which controls to automate next year.']],
+  out:'What to fix, simplify or automate, with the hours it saves.',where:'Analytics & Strategy · Monitoring centre'},
+ {short:'Year end',name:'Close the year',when:'At year end',centre:'Governance',status:'planned',
+  pre:'The year’s documentation, sign-offs and runs are the evidence for the auditors and for management’s assessment.',
+  acts:[['helen','Reviews where every centre stands before signing management’s assessment.',true],['amelia','Gives the auditors the evidence, with every record’s sign-offs and the audit log, then archives FY2026 and rolls the controls into FY2027.',true]],
+  out:'FY2026 archived; FY2027 starts from the same, already documented, controls.',where:'Governance · audit log',later:'Archiving a year and rolling it forward are planned.'}];
+
+const team=document.getElementById('team'),map=document.getElementById('map'),list=document.getElementById('stations');
+let pick=null;
+const col=id=>`var(--${id})`;
+team.innerHTML=P.map(p=>`<button class="who" type="button" id="who-${p.id}" data-id="${p.id}" aria-pressed="false" style="--c:${col(p.id)}"><i></i><b>${p.name}</b><span>${p.role}</span></button>`).join('');
+const statusChip=s=>`<span class="chip ${s}">${s==='live'?'Live':s==='addon'?'Add-on':'Planned'}</span>`;
+list.innerHTML=S.map((s,i)=>`<article class="st" id="station-${i+1}"><div class="when"><span class="num">${i+1}</span><small>${s.when?`<b>${s.when}</b><br>`:''}${s.centre}</small></div>
+<div class="body"><h2>${s.name} ${statusChip(s.status)}</h2><p class="pre">${s.pre}</p>
+<ul class="acts">${s.acts.map(([w,t,so])=>{const p=P.find(x=>x.id===w);return `<li data-w="${w}"><span class="tag" style="--c:${col(w)}">${p.name.split(' ')[0]}</span><span>${so?'<span class="so">Signs off.</span> ':''}${t}</span></li>`}).join('')}</ul>
+<div class="side"><dl><dt>Output</dt><dd>${s.out}</dd><dt>In Perfirma</dt><dd>${s.where}</dd>${s.later?`<dt>Later</dt><dd>${s.later}</dd>`:''}${s.addon?`<dt>Add-on</dt><dd>${s.addon}</dd>`:''}</dl></div></div></article>`).join('');
+
+// The map: stations along the line, one row per person, a dot where they act and a ring where they sign off.
+const draw=()=>{const W=map.clientWidth,H=map.clientHeight;if(!W)return;
+ const L=160,R=50,T=96,B=34,rowH=(H-T-B)/P.length,x=i=>L+i*(W-L-R)/(S.length-1);
+ let g='';
+ S.forEach((s,i)=>{g+=`<line x1="${x(i)}" y1="${T-18}" x2="${x(i)}" y2="${H-B+6}" stroke="var(--line)" stroke-width="1.5"/>`;
+  g+=`<g class="stn" data-i="${i}" style="cursor:pointer"><circle cx="${x(i)}" cy="${T-34}" r="15" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/><text x="${x(i)}" y="${T-29}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">${i+1}</text>
+  <text x="${x(i)}" y="${T-(i%2?78:58)}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${s.short}</text></g>`});
+ P.forEach((p,r)=>{const y=T+rowH*(r+.5),on=!pick||pick===p.id,o=on?1:.15;
+  const idx=S.map((s,i)=>s.acts.find(a=>a[0]===p.id)?i:-1).filter(i=>i>=0);
+  g+=`<g opacity="${o}"><text x="16" y="${y+5}" font-size="14" font-weight="700" fill="${col(p.id)}">${p.name}</text>`;
+  g+=`<line x1="${L-14}" y1="${y}" x2="${W-R}" y2="${y}" stroke="${col(p.id)}" stroke-width="3" stroke-opacity=".22" stroke-linecap="round"/>`;
+  // Thick between the first and last station they act at: their part of the year.
+  if(idx.length)g+=`<line x1="${x(idx[0])}" y1="${y}" x2="${x(idx[idx.length-1])}" y2="${y}" stroke="${col(p.id)}" stroke-width="9" stroke-linecap="round"/>`;
+  S.forEach((s,i)=>{const a=s.acts.find(a=>a[0]===p.id);if(!a)return;
+   g+=a[2]?`<circle cx="${x(i)}" cy="${y}" r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>`:`<circle cx="${x(i)}" cy="${y}" r="6.5" fill="var(--bg)" stroke="${col(p.id)}" stroke-width="3.5"/>`});
+  g+='</g>'});
+ map.innerHTML=g;
+ map.querySelectorAll('.stn').forEach(n=>n.addEventListener('click',()=>document.getElementById('station-'+(+n.dataset.i+1)).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})));
+};
+const ro=new ResizeObserver(draw);ro.observe(map);
+const setPick=id=>{pick=pick===id?null:id;
+ team.querySelectorAll('.who').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===pick)));
+ list.querySelectorAll('.acts li').forEach(li=>li.classList.toggle('off',!!pick&&li.dataset.w!==pick));
+ draw()};
+team.addEventListener('click',e=>{const b=e.target.closest('.who');if(b)setPick(b.dataset.id)});
+draw();
+}
+</script>
+</body>
+</html>

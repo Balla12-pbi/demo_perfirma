@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprint Customer Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: the blueprint as it was (header, legend, map, completion steps, sign-offs, principles, connections),
+   with the customer journey laid on it: numbered pins on the map, and a journey section after the map, one card per part. */
+:root{
+  --bg:#F4F6F3; --surface:#FFFFFF; --ink:#18231C; --muted:#5B665F; --line:#D6DDD7;
+  --centre:#1E5A34; --centre-tx:#FFFFFF;
+  --input:#1572B0; --input-tx:#FFFFFF; --input-sub:#DCEEFA;
+  --sub-bg:#E1F4E5; --sub-st:#3E8A57;
+  --out-bg:#F9DFCC; --out-st:#C46E36; --out-tx:#5A2E12;
+  --flow:#1D5C85; --fc:#DD6F2A; --an:#3D9733; --link:#8B3AA3;
+  --pin:#18231C; --pin-tx:#FFFFFF;
+  --amelia:#0a5cff; --james:#d42a22; --sofia:#00894d; --marc:#b87d00; --helen:#7a3fd6;
+  --live:#00804a; --addon:#0a5cff; --planned:#8a6400;
+  --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111613; --surface:#18201B; --ink:#E5ECE7; --muted:#9AA7A0; --line:#2B3630;
+  --centre:#2E7A4B; --centre-tx:#F3FBF5; --input:#1F6FA6; --input-tx:#FFFFFF; --input-sub:#D6EAF8;
+  --sub-bg:#17301F; --sub-st:#62BE82; --out-bg:#3A2416; --out-st:#E39461; --out-tx:#F6D7C2;
+  --flow:#7FB6DE; --fc:#F08C4A; --an:#76C76A; --link:#C88BE0; --pin:#E5ECE7; --pin-tx:#111613;
+  --amelia:#5b93ff; --james:#ff6b63; --sofia:#3fcf8c; --marc:#ffc23d; --helen:#b48cff; --live:#3fcf8c; --addon:#5b93ff; --planned:#ffc23d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111613; --surface:#18201B; --ink:#E5ECE7; --muted:#9AA7A0; --line:#2B3630;
+  --centre:#2E7A4B; --centre-tx:#F3FBF5; --input:#1F6FA6; --input-tx:#FFFFFF; --input-sub:#D6EAF8;
+  --sub-bg:#17301F; --sub-st:#62BE82; --out-bg:#3A2416; --out-st:#E39461; --out-tx:#F6D7C2;
+  --flow:#7FB6DE; --fc:#F08C4A; --an:#76C76A; --link:#C88BE0; --pin:#E5ECE7; --pin-tx:#111613;
+  --amelia:#5b93ff; --james:#ff6b63; --sofia:#3fcf8c; --marc:#ffc23d; --helen:#b48cff; --live:#3fcf8c; --addon:#5b93ff; --planned:#ffc23d; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1300px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:24px}
+.wrap>*{min-width:0}
+header{display:grid;gap:6px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,4vw,38px);line-height:1.12;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:22px;margin:0;text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:72ch}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:18px;height:12px;border-radius:3px;border:1.5px solid}
+.sw.c{background:var(--centre);border-color:var(--centre)}.sw.i{background:var(--input);border-color:var(--input)}
+.sw.s{background:var(--sub-bg);border-color:var(--sub-st)}.sw.o{background:var(--out-bg);border-color:var(--out-st)}
+.lk{width:26px;height:0;border-top:2.5px solid}
+.lk.gov{border-color:var(--centre);border-top-style:dashed}.so{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--centre);border:1.2px solid var(--centre);border-radius:999px;padding:0 8px;background:var(--surface)}
+.lk.flow{border-color:var(--flow)}.lk.fc{border-color:var(--fc)}.lk.an{border-color:var(--an)}.lk.link{border-color:var(--link)}
+.pinkey{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pin);color:var(--pin-tx);font-family:var(--mono);font-size:11px}
+.mapbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow-x:auto;padding:8px}
+.mapbox svg{display:block;width:100%;min-width:1120px;height:auto}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px;min-width:0}
+.flowsteps{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:none}
+.flowsteps li{background:var(--sub-bg);border:1.4px solid var(--sub-st);border-radius:14px;padding:14px 16px;min-width:0;position:relative}
+.flowsteps.three li:first-child{border-style:dashed}
+.flowsteps h3{margin:6px 0 4px;font-family:var(--display);font-size:16px;font-weight:700}
+.flowsteps p{margin:0;font-size:14px;color:var(--muted)}
+.flowsteps .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--centre);color:var(--centre-tx);font-family:var(--mono);font-size:12px}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.pr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.pr h3{margin:0 0 4px;font-family:var(--display);font-size:16px;font-weight:700;color:var(--centre)}
+.pr p{margin:0;color:var(--muted);font-size:14px}
+.tablebox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+th{text-align:left;font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line)}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover,tbody tr.on{background:var(--bg)}
+.from,.to{font-weight:600}.arrow{color:var(--muted)}
+.ty{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle}
+.ty.gov{border-color:var(--centre);border-top-style:dashed}.ty.flow{border-color:var(--flow)}.ty.fc{border-color:var(--fc)}.ty.an{border-color:var(--an)}.ty.link{border-color:var(--link)}
+/* svg */
+.k-centre{fill:var(--centre)}
+.tx-centre{font-family:var(--display);font-weight:700;font-size:16px;fill:var(--centre-tx)}
+.k-sub{fill:var(--sub-bg);stroke:var(--sub-st);stroke-width:1.4}
+.k-out{fill:var(--out-bg);stroke:var(--out-st);stroke-width:1.3}
+.k-in{fill:var(--input)}
+.tx-subname{font-family:var(--body);font-weight:600;font-size:13.5px;fill:var(--ink)}
+.tx-subtitle{font-family:var(--display);font-weight:700;font-size:15px;fill:var(--ink)}
+.tx-body{font-family:var(--body);font-size:12px;fill:var(--ink)}
+.tx-body.b{font-weight:600}
+.tx-out{font-family:var(--body);font-size:12px;font-weight:500;fill:var(--out-tx)}
+.tx-intitle{font-family:var(--body);font-weight:600;font-size:13.5px;fill:var(--input-tx)}
+.tx-inbody{font-family:var(--body);font-size:12px;fill:var(--input-sub)}
+.tx-lbl{font-family:var(--body);font-size:12px;font-weight:600}
+.lbl-flow{fill:var(--flow)}
+.ln{fill:none;stroke-width:1.8}
+.ln-flow{stroke:var(--flow)}.ln-fc{stroke:var(--fc)}.ln-an{stroke:var(--an)}.ln-link{stroke:var(--link)}
+.ln-gov{stroke:var(--centre);stroke-dasharray:7 5}.mk-gov{fill:var(--centre)}
+.tag-so{fill:var(--surface);stroke:var(--centre);stroke-width:1.2}
+.tagtx-so{font-family:var(--mono);font-size:10.5px;fill:var(--centre)}
+.seg{fill:var(--surface);stroke:var(--sub-st);stroke-width:1.2}
+.segtx{font-family:var(--body);font-size:11px;font-weight:600;fill:var(--ink)}
+.chev{fill:none;stroke:var(--sub-st);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mk-flow{fill:var(--flow)}.mk-fc{fill:var(--fc)}.mk-an{fill:var(--an)}.mk-link{fill:var(--link)}
+.conn{transition:opacity .15s}
+svg.focus .conn{opacity:.12}svg.focus .conn.on{opacity:1}
+svg.focus .conn.on .ln{stroke-width:3.2}
+/* the journey on the map: a numbered pin on each part */
+.pin{cursor:pointer;transition:opacity .15s}.pin circle{fill:var(--pin);stroke:var(--surface);stroke-width:3}
+.pin text{font-family:var(--mono);font-size:12px;font-weight:500;fill:var(--pin-tx);text-anchor:middle}
+.pin:hover circle,.pin:focus-visible circle{stroke:var(--fc)}.pin.dim{opacity:.18}.pin:focus{outline:none}
+/* the journey section */
+.jhead{display:grid;gap:8px}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.who{appearance:none;font:inherit;text-align:left;color:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:44px;min-width:0}
+.who i{display:block;height:5px;border-radius:3px;margin-bottom:4px;background:var(--c)}
+.who b{font-size:15px}.who span{font-size:13.5px;color:var(--muted);line-height:1.45}
+.who[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.who:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:16px;transition:box-shadow .2s}
+.card.hit{box-shadow:0 0 0 3px var(--fc)}
+.ch{display:flex;gap:12px;align-items:flex-start}
+.cn{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pin);color:var(--pin-tx);font-family:var(--mono);font-size:13px}
+.ch h3{margin:2px 0 0;font-family:var(--display);font-size:18px;font-weight:700;line-height:1.25}
+.ch small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;border:1.5px solid currentColor;white-space:nowrap;margin-left:6px;vertical-align:2px}
+.chip.live{color:var(--live)}.chip.partly{color:var(--planned)}.chip.addon{color:var(--addon)}.chip.planned{color:var(--planned)}
+.pre{margin:0;font-size:15px;line-height:1.6}
+.acts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.acts li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;line-height:1.6;font-size:14.5px;transition:opacity .15s}
+.acts li.off{opacity:.25}
+.tag{justify-self:start;align-self:start;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:6px;padding:2px 8px;white-space:nowrap;margin-top:3px}
+.sgn{font-weight:600}
+.meta{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 18px;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:14px;line-height:1.5}
+.meta dt{font-weight:600}.meta dd{margin:2px 0 0;color:var(--muted)}
+.later{font-size:13.5px;color:var(--muted);margin:0}
+@media (max-width:900px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:1fr}}
+@media (max-width:560px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}.meta{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.conn,tbody tr,.pin,.card,.acts li{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Controls platform · blueprint</div>
+    <h1>Controls Platform Blueprint</h1>
+    <p class="lede">Four centres. Inside the Documentation Centre, client master data builds the control inventory, which drives control workflows, then the dependencies, systems and data behind each control, and finally the flowcharts. The platform pre-fills every sub-centre; people complete, review and sign it off with an assistant. Hover a connection below to trace it on the map.</p>
+    <p class="lede">With the customer journey laid on top: the numbered pins follow ABC plc’s team of five through each part. Click a pin to read that part of their journey.</p>
+  </header>
+
+  <div class="legend">
+    <span><i class="sw c"></i>Centre</span>
+    <span><i class="sw i"></i>Input</span>
+    <span><i class="sw s"></i>Sub-centre</span>
+    <span><i class="sw o"></i>Output</span>
+    <span><i class="lk flow"></i>Data flow</span>
+    <span><i class="lk fc"></i>Feeds the flowcharts</span>
+    <span><i class="lk an"></i>Feeds analytics</span>
+    <span><i class="lk link"></i>System run by a service organisation</span>
+    <span><i class="lk gov"></i>Governance oversight</span>
+    <span><i class="so">Sign-off</i>Human review and sign-off</span>
+    <span><i class="pinkey">1</i>Customer journey step</span>
+  </div>
+
+  <div class="mapbox" role="region" aria-label="Platform map, scroll sideways on small screens" tabindex="0"><svg viewBox="0 0 1400 1400" role="img" aria-labelledby="mt md"><title id="mt">Platform map</title><desc id="md">Governance Centre at the top. Control Execution on the left, Documentation Centre in the middle, Analytics and Strategy on the right. Inside Documentation, master data feeds the control inventory, then control workflows, then IT dependencies, AI in controls and service organisations, then IT systems and interfaces and data architecture, and all sub-centres feed the flowcharts. Company documentation is an input at several steps. Numbered pins mark the customer journey.</desc>
+<defs>
+<marker id="m-flow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="mk-flow"/></marker>
+<marker id="m-fc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="mk-fc"/></marker>
+<marker id="m-an" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="mk-an"/></marker>
+<marker id="m-link" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="mk-link"/></marker>
+<marker id="m-gov" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" class="mk-gov"/></marker>
+</defs>
+<g class="conn" data-c="C2">
+<path d="M475 458 H400 V326 A6 6 0 0 0 400 314 V245 H384" class="ln ln-flow" marker-end="url(#m-flow)"/>
+<text x="392" y="404" text-anchor="end" class="tx-lbl lbl-flow">Flag controls</text>
+<text x="392" y="420" text-anchor="end" class="tx-lbl lbl-flow">to confirm</text>
+</g>
+<g class="conn" data-c="C3">
+<path d="M200 285 V320 H473" class="ln ln-flow" marker-end="url(#m-flow)"/>
+<text x="300" y="311" text-anchor="middle" class="tx-lbl lbl-flow">Report changes</text>
+</g>
+<g class="conn" data-c="C1">
+<path d="M725 380 V418" class="ln ln-flow" marker-end="url(#m-flow)"/>
+</g>
+<g class="conn" data-c="C4">
+<path d="M725 549 V563" class="ln ln-flow" marker-end="url(#m-flow)"/>
+</g>
+<g class="conn" data-c="C5">
+<path d="M240 600 H473" class="ln ln-flow" marker-end="url(#m-flow)"/>
+</g>
+<g class="conn" data-c="C6">
+<path d="M725 669 V700" class="ln ln-flow" marker-end="url(#m-flow)"/>
+<path d="M435 700 H1015" class="ln ln-flow"/>
+<path d="M435 700 V728" class="ln ln-flow" marker-end="url(#m-flow)"/>
+<path d="M725 700 V728" class="ln ln-flow" marker-end="url(#m-flow)"/>
+<path d="M1015 700 V728" class="ln ln-flow" marker-end="url(#m-flow)"/>
+</g>
+<g class="conn" data-c="C7">
+<path d="M240 795 H249 A6 6 0 0 1 261 795 H298" class="ln ln-flow" marker-end="url(#m-flow)"/>
+</g>
+<g class="conn" data-c="C8">
+<path d="M435 989 V1015" class="ln ln-flow" marker-end="url(#m-flow)"/>
+<path d="M725 989 V1015" class="ln ln-flow"/>
+<path d="M1015 989 V1015" class="ln ln-flow"/>
+<path d="M435 1015 H1015" class="ln ln-flow"/>
+<path d="M470 1015 V1046" class="ln ln-flow" marker-end="url(#m-flow)"/>
+<path d="M980 1015 V1046" class="ln ln-flow" marker-end="url(#m-flow)"/>
+</g>
+<g class="conn" data-c="C9">
+<path d="M240 1100 H249 A6 6 0 0 1 261 1100 H274 A6 6 0 0 1 286 1100 H298" class="ln ln-flow" marker-end="url(#m-flow)"/>
+</g>
+<g class="conn" data-c="C10">
+<path d="M642 1100 H808" class="ln ln-flow" marker-start="url(#m-flow)" marker-end="url(#m-flow)"/>
+</g>
+<g class="conn" data-c="C11">
+<path d="M600 1046 V1032 H870 V1021 A6 6 0 0 0 870 1009 V846 H878" class="ln ln-link" marker-end="url(#m-link)"/>
+</g>
+<g class="conn" data-c="C12">
+<path d="M975 528 H1185 V1310 H947" class="ln ln-fc" marker-end="url(#m-fc)"/>
+<path d="M975 655 H1185" class="ln ln-fc"/>
+<path d="M1150 967 H1185" class="ln ln-fc"/>
+<path d="M300 967 H280 V1300 H503" class="ln ln-fc" marker-end="url(#m-fc)"/>
+<path d="M620 989 V1003 H441 A6 6 0 0 0 429 1003 H280" class="ln ln-fc"/>
+<path d="M470 1204 V1238 H640 V1266" class="ln ln-fc" marker-end="url(#m-fc)"/>
+</g>
+<g class="conn" data-c="C13">
+<path d="M240 622 H255 V1330 H503" class="ln ln-flow" marker-end="url(#m-flow)"/>
+</g>
+<g class="conn" data-c="C14">
+<path d="M975 170 H1005 V349 H1028" class="ln ln-an" marker-end="url(#m-an)"/>
+<path d="M1005 229 H1028" class="ln ln-an" marker-end="url(#m-an)"/>
+<path d="M1005 289 H1028" class="ln ln-an" marker-end="url(#m-an)"/>
+</g>
+<g class="conn" data-c="C15">
+<path d="M240 40 H205 V148" class="ln ln-gov" marker-end="url(#m-gov)"/>
+<path d="M725 112 V148" class="ln ln-gov" marker-end="url(#m-gov)"/>
+<path d="M1160 40 H1200 V148" class="ln ln-gov" marker-end="url(#m-gov)"/>
+</g>
+<g class="conn" data-c="C16">
+<path d="M475 222 H384" class="ln ln-flow" marker-end="url(#m-flow)"/>
+<text x="429" y="215" text-anchor="middle" class="tx-lbl lbl-flow">AD owners</text>
+</g>
+<rect x="240" y="20" width="920" height="40" rx="10" class="k-centre"/>
+<text x="700.0" y="46" text-anchor="middle" class="tx-centre">Governance Centre</text>
+<rect x="240.0" y="72" width="174.4" height="40" rx="10" class="k-sub"/>
+<text x="327.2" y="97.0" text-anchor="middle" class="tx-subname">Master data maintenance</text>
+<rect x="426.4" y="72" width="174.4" height="40" rx="10" class="k-sub"/>
+<text x="513.6" y="97.0" text-anchor="middle" class="tx-subname">User access management</text>
+<rect x="612.8" y="72" width="174.4" height="40" rx="10" class="k-sub"/>
+<text x="700.0" y="97.0" text-anchor="middle" class="tx-subname">Cross-centre monitoring</text>
+<rect x="799.2" y="72" width="174.4" height="40" rx="10" class="k-sub"/>
+<text x="886.4000000000001" y="97.0" text-anchor="middle" class="tx-subname">Logs</text>
+<rect x="985.6" y="72" width="174.4" height="40" rx="10" class="k-sub"/>
+<text x="1072.8" y="97.0" text-anchor="middle" class="tx-subname">GuideMate</text>
+<rect x="30" y="150" width="350" height="40" rx="10" class="k-centre"/>
+<text x="205.0" y="176" text-anchor="middle" class="tx-centre">Control Execution</text>
+<rect x="30" y="205" width="352" height="80" rx="14" class="k-sub"/>
+<text x="44" y="229" class="tx-subtitle">Performance confirmation</text>
+<text x="44" y="251" class="tx-body">Each control confirmed, with a link to evidence;</text>
+<text x="44" y="266" class="tx-body">changes to controls or processes reported.</text>
+<rect x="1030" y="150" width="340" height="40" rx="10" class="k-centre"/>
+<text x="1200.0" y="176" text-anchor="middle" class="tx-centre">Analytics &amp; Strategy</text>
+<rect x="1030" y="207" width="340" height="44" rx="10" class="k-sub"/>
+<text x="1200.0" y="234.0" text-anchor="middle" class="tx-subname">Integrity analytics</text>
+<rect x="1030" y="267" width="340" height="44" rx="10" class="k-sub"/>
+<text x="1200.0" y="294.0" text-anchor="middle" class="tx-subname">Efficiency analytics</text>
+<rect x="1030" y="327" width="340" height="44" rx="10" class="k-sub"/>
+<text x="1200.0" y="354.0" text-anchor="middle" class="tx-subname">Risk analytics</text>
+<rect x="475" y="150" width="500" height="40" rx="10" class="k-centre"/>
+<text x="725.0" y="176" text-anchor="middle" class="tx-centre">Documentation Centre</text>
+<rect x="475" y="205" width="500" height="175" rx="16" class="k-in"/>
+<text x="493" y="232" class="tx-intitle" style="font-size:15px">Master data · agreed taxonomy (client data)</text>
+<text x="493" y="258" class="tx-inbody" style="font-size:12.5px">• RCM: manual upload; API with GRC in a later phase</text>
+<text x="493" y="277" class="tx-inbody" style="font-size:12.5px">• FSLI × business process: manual upload</text>
+<text x="493" y="296" class="tx-inbody" style="font-size:12.5px">• FSLI × chart of accounts: manual upload</text>
+<text x="493" y="315" class="tx-inbody" style="font-size:12.5px">• Company structure (entities, segment, region, BU): manual upload</text>
+<text x="493" y="334" class="tx-inbody" style="font-size:12.5px">• Active Directory with reporting lines by group structure: manual</text>
+<text x="493" y="353" class="tx-inbody" style="font-size:12.5px">   upload; later an API with the company&#x27;s live directory</text>
+<rect x="475" y="420" width="500" height="92" rx="14" class="k-sub"/>
+<text x="489" y="444" class="tx-subtitle">Control inventory</text>
+<text x="489" y="466" class="tx-body">Auto-populated from master data and integrity-checked, then sent to</text>
+<text x="489" y="481" class="tx-body">each control owner to confirm ownership. Once confirmed, the</text>
+<text x="489" y="496" class="tx-body">owner creates a workflow.</text>
+<rect x="896.6" y="430" width="68.4" height="18" rx="9" class="tag-so"/>
+<text x="930.8" y="442.5" text-anchor="middle" class="tagtx-so">Sign-off</text>
+<rect x="475" y="507" width="500" height="42" rx="9" class="k-out"/>
+<text x="725.0" y="524" text-anchor="middle" class="tx-out">Output: control inventory with owner, teams, company structure,</text>
+<text x="725.0" y="539" text-anchor="middle" class="tx-out">and flags for automated and interface controls</text>
+<rect x="475" y="565" width="500" height="78" rx="14" class="k-sub"/>
+<text x="489" y="589" class="tx-subtitle">Control workflows · manual controls only</text>
+<text x="489" y="611" class="tx-body">Auto-populated from documents uploaded by each control owner,</text>
+<text x="489" y="626" class="tx-body">master data and Perfirma data (categorisation, GuideMate mapping).</text>
+<rect x="896.6" y="575" width="68.4" height="18" rx="9" class="tag-so"/>
+<text x="930.8" y="587.5" text-anchor="middle" class="tagtx-so">Sign-off</text>
+<rect x="475" y="643" width="500" height="26" rx="9" class="k-out"/>
+<text x="725.0" y="660" text-anchor="middle" class="tx-out">Output: each control with its list of tasks, mapped by category and time</text>
+<rect x="300" y="730" width="270" height="220" rx="14" class="k-sub"/>
+<text x="314" y="754" class="tx-subtitle">IT dependencies</text>
+<text x="314" y="776" class="tx-body">Reports / IPE: from control workflows,</text>
+<text x="314" y="791" class="tx-body">company data (e.g. report inventory)</text>
+<text x="314" y="806" class="tx-body">or the control inventory.</text>
+<text x="314" y="821" class="tx-body">Automated controls: RCM classification.</text>
+<text x="314" y="836" class="tx-body">BOTs: from documents, master data,</text>
+<text x="314" y="851" class="tx-body">Perfirma data or the control inventory.</text>
+<text x="314" y="866" class="tx-body b">Each links to at least one control</text>
+<text x="314" y="881" class="tx-body b">and at least one IT system.</text>
+<rect x="314.0" y="902" width="72.66666666666667" height="26" rx="7" class="seg"/>
+<text x="350.3333333333333" y="919" text-anchor="middle" class="segtx">Owner</text>
+<path d="M389.6666666666667 911 l5 4 l-5 4" class="chev"/>
+<rect x="398.6666666666667" y="902" width="72.66666666666667" height="26" rx="7" class="seg"/>
+<text x="435.0" y="919" text-anchor="middle" class="segtx">IT</text>
+<path d="M474.33333333333337 911 l5 4 l-5 4" class="chev"/>
+<rect x="483.33333333333337" y="902" width="72.66666666666667" height="26" rx="7" class="seg"/>
+<text x="519.6666666666667" y="919" text-anchor="middle" class="segtx">Compliance</text>
+<rect x="472.7" y="740" width="87.3" height="18" rx="9" class="tag-so"/>
+<text x="516.35" y="752.5" text-anchor="middle" class="tagtx-so">3 sign-offs</text>
+<rect x="300" y="947" width="270" height="42" rx="9" class="k-out"/>
+<text x="435.0" y="964" text-anchor="middle" class="tx-out">Output: IT dependencies inventory</text>
+<text x="435.0" y="979" text-anchor="middle" class="tx-out">with IT and business owner</text>
+<rect x="590" y="730" width="270" height="220" rx="14" class="k-sub"/>
+<text x="604" y="754" class="tx-subtitle">AI in controls</text>
+<text x="604" y="776" class="tx-body">Auto-populated from control workflows</text>
+<text x="604" y="791" class="tx-body">and the control inventory (control</text>
+<text x="604" y="806" class="tx-body">description).</text>
+<text x="604" y="821" class="tx-body"></text>
+<text x="604" y="836" class="tx-body b">Each AI use links to at least one</text>
+<text x="604" y="851" class="tx-body b">control and one IT system.</text>
+<rect x="604.0" y="902" width="72.66666666666667" height="26" rx="7" class="seg"/>
+<text x="640.3333333333334" y="919" text-anchor="middle" class="segtx">Owner</text>
+<path d="M679.6666666666666 911 l5 4 l-5 4" class="chev"/>
+<rect x="688.6666666666666" y="902" width="72.66666666666667" height="26" rx="7" class="seg"/>
+<text x="725.0" y="919" text-anchor="middle" class="segtx">IT</text>
+<path d="M764.3333333333333 911 l5 4 l-5 4" class="chev"/>
+<rect x="773.3333333333334" y="902" width="72.66666666666667" height="26" rx="7" class="seg"/>
+<text x="809.6666666666667" y="919" text-anchor="middle" class="segtx">Compliance</text>
+<rect x="762.7" y="740" width="87.3" height="18" rx="9" class="tag-so"/>
+<text x="806.35" y="752.5" text-anchor="middle" class="tagtx-so">3 sign-offs</text>
+<rect x="590" y="947" width="270" height="42" rx="9" class="k-out"/>
+<text x="725.0" y="964" text-anchor="middle" class="tx-out">Output: AI inventory with IT</text>
+<text x="725.0" y="979" text-anchor="middle" class="tx-out">and business owner</text>
+<rect x="880" y="730" width="270" height="220" rx="14" class="k-sub"/>
+<text x="894" y="754" class="tx-subtitle">Service organisation</text>
+<text x="894" y="776" class="tx-body">Auto-populated from the control inventory,</text>
+<text x="894" y="791" class="tx-body">workflows and IT systems.</text>
+<text x="894" y="806" class="tx-body"></text>
+<text x="894" y="821" class="tx-body">Either a service organisation performing</text>
+<text x="894" y="836" class="tx-body">controls the company relies on (e.g.</text>
+<text x="894" y="851" class="tx-body">payroll) or one hosting IT systems</text>
+<text x="894" y="866" class="tx-body">(e.g. SaaS).</text>
+<rect x="1071.6" y="740" width="68.4" height="18" rx="9" class="tag-so"/>
+<text x="1105.8" y="752.5" text-anchor="middle" class="tagtx-so">Sign-off</text>
+<rect x="880" y="947" width="270" height="42" rx="9" class="k-out"/>
+<text x="1015.0" y="964" text-anchor="middle" class="tx-out">Output: service organisation</text>
+<text x="1015.0" y="979" text-anchor="middle" class="tx-out">inventory with owner</text>
+<rect x="300" y="1048" width="340" height="118" rx="14" class="k-sub"/>
+<text x="314" y="1072" class="tx-subtitle">IT systems &amp; interfaces</text>
+<text x="314" y="1094" class="tx-body">IT systems: auto-populated from IT</text>
+<text x="314" y="1109" class="tx-body">dependencies and AI in controls. Systems run</text>
+<text x="314" y="1124" class="tx-body">by a service organisation link to that centre.</text>
+<text x="314" y="1139" class="tx-body">Interfaces: flagged in the control inventory;</text>
+<text x="314" y="1154" class="tx-body">3 sign-offs (owner, IT, compliance).</text>
+<rect x="561.6" y="1058" width="68.4" height="18" rx="9" class="tag-so"/>
+<text x="595.8" y="1070.5" text-anchor="middle" class="tagtx-so">Sign-off</text>
+<rect x="300" y="1162" width="340" height="42" rx="9" class="k-out"/>
+<text x="470.0" y="1179" text-anchor="middle" class="tx-out">Output: IT systems and interface inventory</text>
+<text x="470.0" y="1194" text-anchor="middle" class="tx-out">with IT and business owner</text>
+<rect x="810" y="1048" width="340" height="118" rx="14" class="k-sub"/>
+<text x="824" y="1072" class="tx-subtitle">Data architecture</text>
+<text x="824" y="1094" class="tx-body">Auto-populated from IT dependencies and AI in</text>
+<text x="824" y="1109" class="tx-body">controls: the input data used when a control</text>
+<text x="824" y="1124" class="tx-body">is performed. Always linked to at least one</text>
+<text x="824" y="1139" class="tx-body">IT system.</text>
+<rect x="1071.6" y="1058" width="68.4" height="18" rx="9" class="tag-so"/>
+<text x="1105.8" y="1070.5" text-anchor="middle" class="tagtx-so">Sign-off</text>
+<rect x="810" y="1162" width="340" height="42" rx="9" class="k-out"/>
+<text x="980.0" y="1179" text-anchor="middle" class="tx-out">Output: input data inventory, description</text>
+<text x="980.0" y="1194" text-anchor="middle" class="tx-out">and lineage</text>
+<rect x="505" y="1268" width="440" height="74" rx="14" class="k-sub"/>
+<text x="519" y="1292" class="tx-subtitle">Flowcharts</text>
+<text x="519" y="1314" class="tx-body">Auto-populated from the other sub-centres and the company&#x27;s</text>
+<text x="519" y="1329" class="tx-body">existing flowcharts and narratives, mapped to master data (e.g. teams).</text>
+<rect x="866.6" y="1278" width="68.4" height="18" rx="9" class="tag-so"/>
+<text x="900.8" y="1290.5" text-anchor="middle" class="tagtx-so">Sign-off</text>
+<rect x="505" y="1342" width="440" height="26" rx="9" class="k-out"/>
+<text x="725.0" y="1359" text-anchor="middle" class="tx-out">Output: flowchart repository</text>
+<rect x="20" y="572" width="220" height="64" rx="12" class="k-in"/>
+<text x="32" y="594" class="tx-intitle">Company documentation</text>
+<text x="32" y="612" class="tx-inbody">Narratives, SOPs, flowcharts</text>
+<rect x="20" y="765" width="220" height="64" rx="12" class="k-in"/>
+<text x="32" y="787" class="tx-intitle">Company documentation</text>
+<text x="32" y="805" class="tx-inbody">Existing report inventory</text>
+<rect x="20" y="1070" width="220" height="64" rx="12" class="k-in"/>
+<text x="32" y="1092" class="tx-intitle">Company documentation</text>
+<text x="32" y="1110" class="tx-inbody">Existing IT system inventory</text>
+<g id="pins"></g>
+</svg></div>
+
+  <section class="jhead" aria-labelledby="cj-h">
+    <h2 id="cj-h">Customer journey: ABC plc’s team of five</h2>
+    <p class="lede">The same order as the map, followed by the people who do it. Pick a person to see only their part; the pins where they don’t act fade. ABC plc and its people are fictional, the same as the Perfirma demo company. Each part says whether Perfirma does it today. Updated for the customers’ comments of 4 December.</p>
+    <div class="team" id="team" role="group" aria-label="Follow one person"></div>
+  </section>
+  <section class="panel" aria-labelledby="co-h"><h2 id="co-h">Working together: comments on every record</h2><p class="lede" style="font-size:15px">Each record is signed off by different people, so each carries its own comments. When IT has a question about a report the control operator uses, Marc asks it on the record itself (RPT-C16: “Which ledger do you run it for?”), Sofia answers there, and the answer stays with the record for the next reviewer and the auditors. <span class="chip live">Live</span></p></section>
+  <div class="cards" id="cards"></div>
+
+  <section class="panel" aria-labelledby="rv-h">
+    <h2 id="rv-h">How each sub-centre is completed</h2>
+    <p class="lede" style="font-size:14px">Applies to every control, control workflow, IT dependency, AI use, service organisation, IT system, interface, data architecture item and flowchart.</p>
+    <ol class="flowsteps">
+      <li><span class="n">1</span><h3>Platform pre-fills</h3><p>Auto-populated from master data, company documents and the other sub-centres.</p></li>
+      <li><span class="n">2</span><h3>Owner fills the gaps</h3><p>Usually the owner adds what is missing, guided by the assisted chat.</p></li>
+      <li><span class="n">3</span><h3>Review</h3><p>The owner checks the content; the chat points out gaps and inconsistencies.</p></li>
+      <li><span class="n">4</span><h3>Sign-off</h3><p>Signed off by a named person and logged, with every item linked to its source.</p></li>
+    </ol>
+  </section>
+
+  <section class="panel" aria-labelledby="ts-h">
+    <h2 id="ts-h">Three sign-offs for IT dependencies, AI in controls and interfaces</h2>
+    <p class="lede" style="font-size:14px">Each item has three sections, signed off by three different people, in order.</p>
+    <ol class="flowsteps three">
+      <li><span class="n">1</span><h3>Control owner</h3><p>Confirms how the control uses the item. If the item was identified through a control workflow, this section is covered by the workflow's preparation and review and is signed off automatically.</p></li>
+      <li><span class="n">2</span><h3>IT</h3><p>Opens once the control owner section is complete. IT completes the system, ownership and technical details.</p></li>
+      <li><span class="n">3</span><h3>Compliance</h3><p>Final review to validate the scope.</p></li>
+    </ol>
+  </section>
+
+  <section class="principles" aria-label="Platform principles">
+    <div class="pr"><h3>Works by fiscal year</h3><p>All centres run on the client's fiscal year.</p></div>
+    <div class="pr"><h3>Archived each year</h3><p>Each fiscal year is archived at year end.</p></div>
+    <div class="pr"><h3>Logs as audit trail</h3><p>Logs in the Governance Centre record every change.</p></div>
+    <div class="pr"><h3>Traceability</h3><p>Every output the platform creates is linked to its source.</p></div>
+  </section>
+
+  <section style="display:grid;gap:12px">
+    <h2>Connections</h2>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Type</th><th>From → to</th><th>What happens</th></tr></thead>
+        <tbody>
+<tr data-c="C15"><td><i class="ty gov"></i></td><td><span class="from">Governance Centre</span> <span class="arrow">→</span> <span class="to">All centres</span></td><td>Oversees Control Execution, Documentation and Analytics: master data, access, cross-centre monitoring, logs and GuideMate.</td></tr>
+<tr data-c="C16"><td><i class="ty flow"></i></td><td><span class="from">Master data (Active Directory)</span> <span class="arrow">→</span> <span class="to">Performance confirmation</span></td><td>Owners and reporting lines from Active Directory decide who confirms each control.</td></tr>
+<tr data-c="C1"><td><i class="ty flow"></i></td><td><span class="from">Master data</span> <span class="arrow">→</span> <span class="to">Control inventory</span></td><td>The inventory is auto-populated from master data and integrity-checked.</td></tr>
+<tr data-c="C2"><td><i class="ty flow"></i></td><td><span class="from">Control inventory</span> <span class="arrow">→</span> <span class="to">Control Execution</span></td><td>Flags the controls each owner needs to confirm.</td></tr>
+<tr data-c="C3"><td><i class="ty flow"></i></td><td><span class="from">Control Execution</span> <span class="arrow">→</span> <span class="to">Master data</span></td><td>Owners report changes to controls or processes.</td></tr>
+<tr data-c="C4"><td><i class="ty flow"></i></td><td><span class="from">Control inventory</span> <span class="arrow">→</span> <span class="to">Control workflows</span></td><td>Once ownership is confirmed, the owner creates a workflow.</td></tr>
+<tr data-c="C5"><td><i class="ty flow"></i></td><td><span class="from">Company documentation</span> <span class="arrow">→</span> <span class="to">Control workflows</span></td><td>Narratives, SOPs and flowcharts populate the workflows.</td></tr>
+<tr data-c="C6"><td><i class="ty flow"></i></td><td><span class="from">Control workflows</span> <span class="arrow">→</span> <span class="to">IT dependencies, AI in controls, service organisation</span></td><td>Each control's tasks identify what it relies on.</td></tr>
+<tr data-c="C7"><td><i class="ty flow"></i></td><td><span class="from">Company documentation</span> <span class="arrow">→</span> <span class="to">IT dependencies</span></td><td>An existing report inventory helps identify IPE.</td></tr>
+<tr data-c="C8"><td><i class="ty flow"></i></td><td><span class="from">IT dependencies, AI in controls, service organisation</span> <span class="arrow">→</span> <span class="to">IT systems &amp; interfaces, data architecture</span></td><td>Systems and input data are auto-populated from the dependencies and AI use.</td></tr>
+<tr data-c="C9"><td><i class="ty flow"></i></td><td><span class="from">Company documentation</span> <span class="arrow">→</span> <span class="to">IT systems &amp; interfaces</span></td><td>An existing IT system inventory pre-loads the systems.</td></tr>
+<tr data-c="C10"><td><i class="ty flow"></i></td><td><span class="from">IT systems &amp; interfaces</span> <span class="arrow">↔</span> <span class="to">Data architecture</span></td><td>Each input data item is linked to at least one IT system.</td></tr>
+<tr data-c="C11"><td><i class="ty link"></i></td><td><span class="from">IT systems &amp; interfaces</span> <span class="arrow">→</span> <span class="to">Service organisation</span></td><td>A system run by a service organisation links to that centre.</td></tr>
+<tr data-c="C12"><td><i class="ty fc"></i></td><td><span class="from">Every sub-centre</span> <span class="arrow">→</span> <span class="to">Flowcharts</span></td><td>Control inventory, workflows, IT dependencies, AI, service organisations and IT systems are drawn on the flowcharts.</td></tr>
+<tr data-c="C13"><td><i class="ty flow"></i></td><td><span class="from">Company documentation</span> <span class="arrow">→</span> <span class="to">Flowcharts</span></td><td>Existing flowcharts and narratives are used where available.</td></tr>
+<tr data-c="C14"><td><i class="ty an"></i></td><td><span class="from">Documentation Centre</span> <span class="arrow">→</span> <span class="to">Analytics &amp; Strategy</span></td><td>Feeds integrity, efficiency and risk analytics.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  var svg=document.querySelector('.mapbox svg');
+  var conns=svg.querySelectorAll('.conn');
+  function show(id){var hit=false;conns.forEach(function(g){var on=g.getAttribute('data-c')===id;g.classList.toggle('on',on);if(on)hit=true});svg.classList.toggle('focus',hit)}
+  function clear(){svg.classList.remove('focus');conns.forEach(function(g){g.classList.remove('on')});document.querySelectorAll('tbody tr.on').forEach(function(r){r.classList.remove('on')})}
+  document.querySelectorAll('tbody tr[data-c]').forEach(function(tr){
+    tr.addEventListener('mouseenter',function(){show(tr.getAttribute('data-c'))});
+    tr.addEventListener('mouseleave',clear);
+    tr.addEventListener('click',function(){show(tr.getAttribute('data-c'))});
+  });
+  conns.forEach(function(g){
+    g.style.cursor='pointer';
+    g.addEventListener('mouseenter',function(){var id=g.getAttribute('data-c');show(id);var r=document.querySelector('tbody tr[data-c="'+id+'"]');if(r)r.classList.add('on')});
+    g.addEventListener('mouseleave',clear);
+  });
+})();
+</script>
+<script>
+{
+// The customer journey, laid on the blueprint: ABC plc's team of five, part by part.
+const P=[
+ {id:'amelia',name:'Amelia Ross',role:'Head of Internal Controls · 2nd line, administrator'},
+ {id:'james',name:'James Holloway',role:'Financial Controller, Consumer · owns CON-02, 05, 06'},
+ {id:'sofia',name:'Sofia Martins',role:'AR Analyst · prepares CON-05, 06'},
+ {id:'marc',name:'Marc de Vries',role:'ERP Application Owner · IT'},
+ {id:'helen',name:'Helen Marsh',role:'Group CFO · executive'}];
+// x, y: where the pin sits on the map (the part's top-left corner).
+const J=[
+ {x:240,y:20,name:'Governance Centre',sub:'Set up, access, overall status, logs',status:'live',
+  pre:'Amelia sets up ABC plc on its fiscal year (FY2026) and invites the other four, each with the role that decides what they may open and sign.',
+  acts:[['amelia','Creates the company and invites the team with their roles. The Monitoring centre shows her where each centre stands; for the detail she goes into the centre itself.'],['helen','Joins as an executive: read-only, with the overview of every centre.']],
+  out:'Five people with roles; the audit log records every change from here on.',where:'Settings · Members · Monitoring centre · audit log',today:'User access is invitations and roles; finer access management is planned.'},
+ {x:475,y:205,name:'Master data',sub:'Agreed taxonomy (client data)',status:'live',
+  pre:'Each upload is checked before it is loaded; the integrity checks then look across them. Only the company’s own taxonomy is loaded here: the IT, AI, service organisation and system inventories come in later, at their own steps.',
+  acts:[['amelia','Uploads the group structure, the FSLI × business process and × chart of accounts matrices, the Active Directory with reporting lines, and the RCM from the GRC.',true]],
+  out:'Entities, FSLIs, accounts, processes, people and teams, controls: one taxonomy every centre picks from.',where:'Master data',today:'Uploads today; live connections to the GRC and the directory later.'},
+ {x:475,y:420,name:'Control inventory',sub:'Owners confirm their controls',status:'live',
+  pre:'Filled from the RCM, integrity-checked, and sent to each owner. Perfirma reads each description: CON-02 mentions an AI agent, CON-05 a BOT and an interface, CON-02 and CON-06 a threshold; CON-03 is automated.',
+  acts:[['james','Confirms he owns CON-02, CON-05 and CON-06, names the AI agent and the BOT, and confirms the thresholds.',true],['amelia','Follows who has confirmed, chases the rest, and reassigns a disputed control.']],
+  out:'The inventory with owner, team and company structure, and flags for automated, AI, BOT and interface controls.',where:'Control inventory · My tasks'},
+ {x:475,y:565,name:'Control workflows',sub:'Manual controls only',status:'partly',
+  pre:'Only manual controls get a workflow, drafted from the owner’s documents, master data and Perfirma’s library. An automated control has its own page in IT dependencies instead. Automated with an interface: it is in both inventories, automated controls and interfaces. Manual with an interface: it gets a workflow and is in the interfaces inventory.',
+  acts:[['sofia','Uploads the CON-06 desk procedure and answers the assisted chat, which also validates what the control relies on: RPT-C15 and RPT-C16 with their parameters and key fields, and for CON-05 the bank statement interface and BOT-01.'],['james','Reviews the workflow, including those reports, AI and interfaces; his review is the owner’s sign-off for each of them. He also says whether the control is confirmed each period in Control Execution.',true],['amelia','Approves it for the second line.',true]],
+  out:'Each manual control as tasks (who, how long, which category), with its reports, AI and interfaces validated.',where:'Control workflows · Build it as a conversation',today:'The chat already checks each report’s parameters, key fields and extraction, and updates the report. Not yet: validating AI uses and interfaces in the workflow, and the review counting as the owner’s sign-off on them.'},
+ {x:300,y:730,name:'IT dependencies',sub:'Reports (IPE), automated controls, BOTs',status:'partly',
+  pre:'Each report and BOT a workflow names is drafted and linked to its control and its system; each automated control gets its own page from the RCM classification. If IT already keeps a report inventory, it is uploaded here and Perfirma suggests how each report maps to the controls and segments, and pre-fills what it can.',
+  acts:[['marc','Uploads IT’s existing report inventory and accepts or corrects the suggested mapping.'],['james','Owner section: already signed through CON-06’s workflow review.',true],['marc','IT section: technical names, key fields, last change and ITGC scope; asks Sofia in a comment on RPT-C16 which ledger she runs it for, before signing.',true],['sofia','Answers Marc’s comment on the record.'],['amelia','Compliance section: validates the scope.',true]],
+  out:'The IT dependencies inventory, each with an IT and a business owner, and a page for each automated control.',where:'IT Dependencies',today:'Live: the drafts from the RCM and workflows, the three sections, comments on each record. Not yet: uploading an existing inventory with suggested mapping, and the owner section signing itself from the workflow.'},
+ {x:590,y:730,name:'AI in controls',sub:'A sub-centre of its own',status:'partly',
+  pre:'Drafted from the control description and workflow: AI-01 for CON-02, AI-02 for CON-04. An existing AI inventory can be uploaded here, with mapping to controls and segments suggested.',
+  acts:[['james','Owner section: covered by CON-02’s workflow preparation and review, as for IT dependencies.',true],['marc','IT section: the version relied on, how it was validated, its guardrails and logging.',true],['amelia','Compliance section: validates it for use in a key control.',true]],
+  out:'The AI inventory with IT and business owner.',where:'AI in controls (its own sub-centre)',today:'Today AI in controls sits inside IT Dependencies; it moves to its own sub-centre. Uploading an existing AI inventory with mapping is not built yet.'},
+ {x:880,y:730,name:'Service organisation',sub:'An inventory of third-party providers',status:'partly',
+  pre:'An inventory, not a SOC review: each provider, where it is used (for example the Consumer segment), the service it provides, whether there is a SOC report, and if not, the controls in place. An existing supplier inventory can be uploaded, with mapping suggested.',
+  acts:[['james','Owns the relationship with BlackLine: records where it is used and what it does, that it has a SOC 1 report, and signs off first.',true],['amelia','Reviews it for scoping, as the second line.',true]],
+  out:'The service organisation inventory with its owner.',where:'Service organisations',today:'The record holds the SOC details; the sign-off order (relationship owner, then the second line) and the upload with mapping are not built yet.'},
+ {x:300,y:1048,name:'IT systems & interfaces',sub:'The business first, then IT',status:'partly',
+  pre:'The systems come from the dependencies and AI uses; Perfirma suggests the interfaces from the controls that rely on several systems. An existing IT system inventory can be uploaded, with mapping suggested. A system run by a service organisation links to it.',
+  acts:[['james','Signs first, as the business: the systems and the bank statement interface his controls use, so IT knows which system is meant.',true],['marc','Then IT: confirms the nine systems and their owners, keeps the suggested interfaces that are right and corrects the rest.',true],['amelia','Compliance section of each interface.',true]],
+  out:'The IT systems and interface inventory, with the landscape drawn.',where:'IT Systems · Interfaces',today:'Owners confirm the systems before IT validates them, and interfaces are suggested. Not yet: uploading an existing system inventory with mapping.'},
+ {x:810,y:1048,name:'Data architecture',sub:'Input data and its lineage',status:'addon',
+  pre:'From the dependencies, the AI uses and the interfaces (data moving from one system to another): the input data each control uses, linked to its system.',
+  acts:[['sofia','Names the input data CON-06 uses: customer open items and the GL balance.'],['marc','Confirms where each comes from, including the bank statement file the interface carries, and signs it off.',true]],
+  out:'The input data inventory, description and lineage.',where:'Input data (add-on)'},
+ {x:505,y:1268,name:'Flowcharts',sub:'From every sub-centre and the narratives',status:'live',
+  pre:'Drafted from the order-to-cash narrative and everything above: steps by team, each control, risk, system, report and AI agent on its step, lanes named after the company’s teams.',
+  acts:[['amelia','Drafts the OTC flowchart from the narrative and corrects two steps.'],['james','Signs off the Consumer Finance lane.',true],['sofia','Signs off the Accounts Receivable lane.',true]],
+  out:'The flowchart repository, each one signed by every team in it.',where:'Flowcharts'},
+ {x:30,y:205,name:'Control Execution',sub:'Performance confirmation, every period',status:'partly',
+  pre:'Only manual controls, and not those performed by many people (journal entries, purchase orders): the second line, or the owner when creating the workflow, chooses which. Reminders go out, and each due date is worked out from the control’s frequency and deadline. The evidence stays in the company’s environment: Perfirma keeps a link to it.',
+  acts:[['sofia','Prepares CON-06 by working day 4 and adds the link to the evidence folder.'],['james','Confirms by working day 5: nothing changed; it took longer than the 1 h 30 estimated, on the investigation step. The confirmation lists what the reviewer checks, from the workflow, and he fills in the reviewer checklist it pre-filled.',true],['james','Reports, outside any confirmation, that AR moves to the shared service centre in March.'],['helen','Follows her teams’ progress and confirmations.'],['amelia','Chooses which controls are confirmed each period, and answers the consultation on raising the CON-06 threshold.']],
+  out:'Each chosen control confirmed every period, with a link to its evidence and the time it really took.',where:'Control runs · Control performance · When controls are due · GuideMate',today:'Live: due dates, reminders, the workflow’s steps to tick, changes reported at any time, the team view in Control performance. Not yet: choosing which controls (and leaving out many-people ones), a link in place of uploaded files, time against the estimate at confirmation, the pre-filled reviewer checklist; checking the evidence before review is coming soon.'},
+ {x:1030,y:150,name:'Analytics & Strategy',sub:'Integrity, efficiency, risk',status:'partly',
+  pre:'From everything the Documentation Centre holds and every run. The analysis lives here only; the Monitoring centre just shows each centre’s overall status.',
+  acts:[['amelia','Reviews integrity, efficiency and risk; proposes standardising the reconciliations.'],['helen','Asks what happens if BlackLine fails at year end, and agrees which controls to automate next year.']],
+  out:'What to fix, simplify or automate, with the hours it saves.',where:'Analytics & Strategy',today:'Today the data integrity detail is also in the Monitoring centre; it moves into Analytics & Strategy, leaving Monitoring with the overall status.'},
+ {name:'Year end',sub:'The principles, at work',status:'planned',
+  pre:'The year’s documentation, sign-offs and confirmations are the evidence for the auditors and for management’s assessment.',
+  acts:[['helen','Reviews where every centre stands before signing management’s assessment.',true],['amelia','Gives the auditors the evidence with every sign-off and the audit log, then archives FY2026 and rolls the controls into FY2027.',true]],
+  out:'FY2026 archived; FY2027 starts from controls already documented.',where:'Governance · audit log',today:'Archiving a year and rolling it forward are planned; the audit log is live.'}];
+
+const col=id=>`var(--${id})`;
+const team=document.getElementById('team'),cards=document.getElementById('cards'),pins=document.getElementById('pins');
+const NS='http://www.w3.org/2000/svg';
+let pick=null;
+team.innerHTML=P.map(p=>`<button class="who" type="button" id="who-${p.id}" data-id="${p.id}" aria-pressed="false" style="--c:${col(p.id)}"><i></i><b>${p.name}</b><span>${p.role}</span></button>`).join('');
+const chip=s=>`<span class="chip ${s}">${({live:'Live',partly:'Partly built',addon:'Add-on',planned:'Planned'})[s]}</span>`;
+cards.innerHTML=J.map((j,i)=>`<article class="card" id="step-${i+1}"><div class="ch"><span class="cn">${i+1}</span><div><h3>${j.name}${chip(j.status)}</h3><small>${j.sub}</small></div></div>
+<p class="pre">${j.pre}</p>
+<ul class="acts">${j.acts.map(([w,t,so])=>`<li data-w="${w}"><span class="tag" style="--c:${col(w)}">${P.find(p=>p.id===w).name.split(' ')[0]}</span><span>${so?'<span class="sgn">Signs off.</span> ':''}${t}</span></li>`).join('')}</ul>
+<dl class="meta"><div><dt>Output</dt><dd>${j.out}</dd></div><div><dt>In Perfirma</dt><dd>${j.where}</dd></div></dl>${j.today?`<p class="later"><b>Perfirma today:</b> ${j.today}</p>`:''}</article>`).join('');
+// A numbered pin on each part of the map; the year-end card has none, as it is the principles at work.
+J.forEach((j,i)=>{if(j.x==null)return;
+ const g=document.createElementNS(NS,'g');g.setAttribute('class','pin');g.setAttribute('tabindex','0');g.setAttribute('role','link');g.setAttribute('aria-label',`Journey step ${i+1}: ${j.name}`);g.dataset.i=i;
+ g.innerHTML=`<circle cx="${j.x}" cy="${j.y}" r="14"/><text x="${j.x}" y="${j.y+4.5}">${i+1}</text>`;
+ const go=()=>{const c=document.getElementById('step-'+(i+1));c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),1600)};
+ g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+ pins.appendChild(g)});
+const setPick=id=>{pick=pick===id?null:id;
+ team.querySelectorAll('.who').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===pick)));
+ cards.querySelectorAll('.acts li').forEach(li=>li.classList.toggle('off',!!pick&&li.dataset.w!==pick));
+ pins.querySelectorAll('.pin').forEach(g=>g.classList.toggle('dim',!!pick&&!J[+g.dataset.i].acts.some(a=>a[0]===pick)))};
+team.addEventListener('click',e=>{const b=e.target.closest('.who');if(b)setPick(b.dataset.id)});
+}
+</script>
+</body>
+</html>

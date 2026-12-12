@@ -1,0 +1,10 @@
+Halden Group – TRS-01 Monthly bank reconciliation – standard operating procedure (fictional)
+
+1. On working day 3, run the GL account balance report (RPT-0142) in SAP for the month and each legal entity, and save it as a PDF.
+2. Download the month-end statement for each bank account from the banking portal.
+3. Agree the closing balance of each cash account in the report to the bank statement.
+4. List every difference on the reconciliation template, with its date and reason.
+5. Investigate any reconciling item older than 30 days and record the action taken.
+6. Attach the report PDF, the statements and the template to the evidence folder.
+7. The Treasury Manager signs the reconciliation as preparer by working day 5.
+8. The Group Treasurer reviews the reconciliation and the old items, and signs off or sends it back with questions.

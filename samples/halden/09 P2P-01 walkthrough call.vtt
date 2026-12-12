@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:08.000
+<v Joseph Adeyemi>Thanks Ravi. Can you walk me through how a supplier bank change is handled?
+
+00:00:09.000 --> 00:00:15.000
+<v Ravi Patel>Sure. The request comes in by email or the supplier portal. We never act on the email alone.
+
+00:00:16.000 --> 00:00:22.000
+<v Ravi Patel>First we call the supplier back on the number we already hold in SAP, not the one in the email.
+
+00:00:24.000 --> 00:00:30.000
+<v Ravi Patel>If they confirm, the AP clerk enters the change in SAP and attaches the call-back note.
+
+00:00:31.000 --> 00:00:37.000
+<v Ravi Patel>Then someone other than the clerk approves the change in the workflow. Usually me.
+
+00:00:38.000 --> 00:00:44.000
+<v Joseph Adeyemi>And is there a check after the fact?
+
+00:00:42.000 --> 00:00:48.000
+<v Ravi Patel>Yes, at month end I run the vendor master change report and tick every change to its call-back note.
+
+00:00:50.000 --> 00:00:56.000
+<v Ravi Patel>Anything without a note I escalate to Daniel and we block the supplier until it is cleared.
+
+00:00:57.000 --> 00:00:59.000
+<v Joseph Adeyemi>Where is the evidence kept?
+
+00:01:01.000 --> 00:01:07.000
+<v Ravi Patel>The signed report and the call-back notes go in the P2P-01 folder on SharePoint.

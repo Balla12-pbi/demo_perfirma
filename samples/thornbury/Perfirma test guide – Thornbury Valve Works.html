@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perfirma test guide – Thornbury Valve Works</title>
+<style>
+/* Perfirma's own colours (globals.css). One reading column: the files, who to be, the comments mapped to
+   checks, then each area with its comments and a numbered list of checks to tick. */
+:root {
+  --brand-ink: #244C48; --brand: #2E5F5A; --brand-2: #3F7F78; --brand-4: #CFE5E1; --brand-50: #EEF4F3;
+  --ink: #1F2A2E; --ink-2: #4D5D5B; --ink-3: #7A8A88; --line: #E1E8E7; --bg: #F6F8F8; --card: #FFFFFF;
+  --steel-ink: #2C4357; --steel-bg: #EBF0F5; --ochre-ink: #6E561C; --ochre-line: #E4D6AE; --ochre-bg: #F8F3E6;
+  --rust-ink: #7D3B26; --rust-bg: #F8EEEA; --good-ink: #05603A; --good-bg: #ECFDF3; --warn-ink: #93370D; --warn-bg: #FFFAEB;
+  --slate-ink: #3A4555; --slate-bg: #EEF0F3;
+  --font: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; --mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.6 var(--font); padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)) }
+.wrap { max-width: 960px; margin: 0 auto; padding-block: 32px 64px; display: flex; flex-direction: column; gap: 26px }
+h1, h2, h3 { margin: 0; color: var(--brand-ink); text-wrap: balance } h1 { font-size: 30px; font-weight: 600; line-height: 1.2 } h2 { font-size: 20px; font-weight: 600 } h3 { font-size: 14px; font-weight: 600 }
+p { margin: 0 } .lead { color: var(--ink-2); max-width: 72ch }
+.eye { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-2) }
+header { display: flex; flex-direction: column; gap: 10px }
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-block: 10px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line) }
+.track { flex: 1; height: 8px; border-radius: 8px; background: var(--line); overflow: hidden } .track i { display: block; height: 100%; width: 0; background: var(--brand); transition: width .3s }
+.count { font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap }
+.reset { font: inherit; font-size: 13px; background: var(--card); border: 1px solid var(--line); color: var(--ink-2); border-radius: 8px; padding: 4px 10px; cursor: pointer }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px } .tile b { display: block; font-size: 24px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums } .tile span { font-size: 12.5px; color: var(--ink-2) }
+.st { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap }
+.st.live { background: var(--good-bg); color: var(--good-ink) } .st.partly { background: var(--ochre-bg); color: var(--ochre-ink) } .st.notyet { background: var(--rust-bg); color: var(--rust-ink) } .st.discuss { background: var(--slate-bg); color: var(--slate-ink) }
+.f { display: inline; font-size: 12.5px; font-weight: 500; background: var(--steel-bg); color: var(--steel-ink); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere }
+.u { display: inline; font-size: 12.5px; font-weight: 500; background: var(--brand-50); color: var(--brand); border-radius: 6px; padding: 1px 6px; white-space: nowrap }
+.files ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px }
+.files li { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 0 12px } .files li small { grid-column: 2; color: var(--ink-2) } .dir { font: 12px var(--mono); color: var(--ink-3); padding-top: 2px }
+.tbl { overflow-x: auto } table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line) } th { font-size: 12px; font-weight: 600; color: var(--ink-2) }
+tr:last-child td { border-bottom: 0 } td a { color: var(--brand); font-weight: 600; text-decoration: none } td.id { font: 12.5px var(--mono); color: var(--ink-2); white-space: nowrap }
+section.area { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 60px }
+.area-h { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap } .area-h .n { font-size: 15px; font-weight: 700; color: var(--brand-2); min-width: 24px } .area-h .meta { margin-left: auto; font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums }
+.where { font-size: 13px; color: var(--ink-2) }
+.cm { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px }
+.cm li { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--line); border-radius: 10px; padding: 10px 14px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 10px }
+.cm li.live { border-left-color: #12B76A } .cm li.partly { border-left-color: #8F7228 } .cm li.notyet { border-left-color: #9A4E34 } .cm li.discuss { border-left-color: #7B8696 }
+.cm .id { font: 12.5px var(--mono); color: var(--ink-2); padding-top: 2px } .cm .say { font-weight: 500 } .cm .today { grid-column: 2; font-size: 13.5px; color: var(--ink-2) }
+.checks { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px }
+.checks li { border-bottom: 1px solid var(--line) } .checks li:last-child { border-bottom: 0 }
+.checks label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding: 13px 16px; cursor: pointer }
+.checks input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--brand) }
+.who { display: inline-block; font-size: 12px; font-weight: 600; color: var(--brand-ink); background: var(--brand-50); border-radius: 6px; padding: 0 7px; margin-right: 6px }
+.do { font-weight: 500 } .see { display: block; color: var(--ink-2); font-size: 13.5px; margin-top: 4px } .see b { color: var(--warn-ink); font-weight: 600 }
+.tags { margin-top: 6px; display: flex; gap: 6px } .tag { font: 11.5px var(--mono); color: var(--ink-2); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px }
+.checks li.on .do { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--line) }
+.none { font-size: 13.5px; color: var(--ink-2); font-style: italic }
+.setup { background: var(--brand-50); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px } .setup ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px }
+.report { background: var(--card); border: 1px dashed var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px } .report ul { margin: 0; padding-left: 20px }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px }
+@media (max-width: 640px) { h1 { font-size: 25px } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) } .files li { grid-template-columns: 1fr } .files li small { grid-column: 1 } }
+@media (prefers-reduced-motion: reduce) { .track i { transition: none } }
+@media print { .bar, .reset { display: none } body { background: #fff } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eye">Perfirma · test guide · a new company · 6 December 2026</span>
+    <h1>A new company, from a standing start: does Perfirma work the way the platform map and the 4 December comments say it should?</h1>
+    <p class="lead">Thornbury Valve Works plc is a new company to set up from nothing, with its procure-to-pay controls. The sections follow the platform map: start the company, upload its master data and its own documentation, then check what the uploads fed into each centre, through to the year end. Each comment from 4 December and each item on the platform map says whether Perfirma does it today, and the checks test it with the Thornbury files. Thornbury and its people are fictional; every email ends in @thornbury.example.</p>
+  </header>
+
+  <div class="tiles" role="list" aria-label="The comments, by status">
+    <div class="tile" role="listitem"><b>35</b><span>comments</span></div>
+    <div class="tile" role="listitem"><b>35</b><span><span class="st live">Live</span></span></div>
+    <div class="tile" role="listitem"><b>0</b><span><span class="st partly">Partly built</span></span></div>
+    <div class="tile" role="listitem"><b>0</b><span><span class="st notyet">Not built yet</span> or to discuss</span></div>
+  </div>
+
+  <div class="bar"><div class="track" aria-hidden="true"><i id="fill"></i></div><span class="count" id="count" aria-live="polite">0 of 45 checks</span><button class="reset" id="reset" type="button">Clear ticks</button></div>
+
+  <div class="setup">
+    <h2>Before you start</h2>
+    <ol>
+      <li>Work through the sections in order, as the platform map does: start the company, upload its master data (01 to 06: the RCM, FSLI matrix, group structure and Active Directory, plus scoping), then its own documentation (the inventories 07 to 11b, and the procedures 14 to 20 as each workflow needs them; the input data is drafted from the records, so 13 is only to compare), then everything else is built from what the uploads put in. No section asks you to retype what a file already holds.</li>
+      <li>Sign in as the 2nd line or an administrator. To act as someone else, use <span class="u">See it as</span> in the sidebar: it changes what you see, not what you may do.</li>
+      <li>Keep the files in <span class="f">samples/thornbury</span> open beside the app. The inventories (07 to 13) are in Thornbury's own IDs and column names on purpose: that is what the upload with mapping has to cope with.</li>
+    </ol>
+  </div>
+
+  <section class="box">
+    <h2>Who you will be</h2>
+    <div class="tbl"><table><thead><tr><th>Person</th><th>Role at Thornbury</th><th>In these checks</th></tr></thead><tbody>
+      <tr><td><b>Grace Holt</b></td><td>Head of Risk &amp; Controls</td><td>the 2nd line: yourself, with your own role</td></tr>
+      <tr><td><b>Nadia Kowalski</b></td><td>Accounts Payable Manager</td><td>control owner of P2P-01, P2P-02, P2P-03; relationship owner of CaptureIQ</td></tr>
+      <tr><td><b>Owen Pryce</b></td><td>Group Financial Controller</td><td>control owner of P2P-04, P2P-05, P2P-06; relationship owner of ReconCloud</td></tr>
+      <tr><td><b>Marta Silva</b></td><td>AP Analyst</td><td>prepares P2P-04, the payment run</td></tr>
+      <tr><td><b>Liam Foster</b></td><td>AP Analyst</td><td>prepares P2P-03, invoice capture</td></tr>
+      <tr><td><b>Sophie Laurent</b></td><td>GL Accountant</td><td>prepares P2P-05 and P2P-06</td></tr>
+      <tr><td><b>Victor Hahn</b></td><td>Finance Manager – Germany</td><td>reviews P2P-05 and P2P-06</td></tr>
+      <tr><td><b>Ian Whitlock</b></td><td>Head of IT Applications</td><td>IT owner of Oracle, StoreTrack, ReconCloud and SupplierHub</td></tr>
+      <tr><td><b>Megan Carter</b></td><td>Automation &amp; AI Lead</td><td>IT owner of CaptureIQ, the RPA platform and the AI register</td></tr>
+      <tr><td><b>Erin McAllister</b></td><td>Chief Financial Officer</td><td>the manager who follows her teams</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="box files">
+    <h2>The files</h2>
+    <p class="small where">In <span class="f">samples/thornbury</span>. Rebuild them with <span class="f">node samples/thornbury/generate.js</span>.</p>
+    <ul>
+      <li><span class="dir">thornbury/</span><span class="f">01 Group structure.xlsx</span><small>Three entities: the group, TVU (UK) and TFG (Germany).</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">02 FSLI matrix.xlsx</span><small>6 FSLIs and their accounts, procure to pay and the other processes.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">03 Active Directory.xlsx</span><small>21 people, with their teams and managers.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">04 RCM extract.xlsx</span><small>P2P-01 to P2P-07, with systems, reports (IPE) and interfaces.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">05 Scoping FY2026.xlsx</span><small>What is in scope at TVU and TFG.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">06 FSLIs as filed.xlsx</span><small>The FSLIs as filed, to type in.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">07 IT application inventory.xlsx</span><small>IT's own list: 8 applications used by P2P controls, 2 not.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">08 IT interface register.xlsx</span><small>7 interfaces: automated with an interface, manual with an interface, one the RCM misses, one unused.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">09 IT report inventory.xlsx</span><small>IT's 11 reports under its own names; 10 are the RCM's.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">10 AI register.xlsx</span><small>3 AI uses: one in P2P-03, one used in the payment run the RCM does not name, one in no control.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">11 Third-party provider register.xlsx</span><small>6 providers: covered, a gap with a qualified opinion, SOC 2 only, two with controls in place, one outside P2P; CUECs.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">11a BOT register.xlsx</span><small>The automation team's BOTs: one in P2P-04, one in no control.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">11b Automated controls list.xlsx</span><small>IT's automated controls: P2P-02 three-way match, and one in no control.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">12 Finance data dictionary.xlsx</span><small>Key data: one field defined twice, one with no owner, two that come through interfaces.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">13 Input datasets.xlsx</span><small>Thornbury's own list of six input datasets, to compare with the ones Perfirma drafts from the records.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">14 Thornbury – procure-to-pay process narrative (for the flowchart).docx</span><small>For drafting the flowchart.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">15 P2P-01 supplier master data change review – desk procedure.docx</span><small>For P2P-01's workflow.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">16 P2P-02 three-way match – automated control description (IT).docx</span><small>For P2P-02, the automated control.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">17 P2P-04 payment run – desk procedure (manual control with a BOT, an AI model and an interface).docx</span><small>For P2P-04's workflow.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">18 P2P-03 invoice capture – AI-assisted procedure.docx</span><small>For P2P-03's workflow with AI.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">19 P2P-05 GRNI accrual review – desk procedure.docx</span><small>For P2P-05's workflow.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">20 P2P-06 AP reconciliation – desk procedure.docx</span><small>For P2P-06's workflow.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">21 ReconCloud – service organisation relationship note.docx</span><small>What Owen records and signs for ReconCloud.</small></li>
+      <li><span class="dir">thornbury/</span><span class="f">22 P2P-06 November 2026 – evidence location and confirmation notes.docx</span><small>What Sophie enters when confirming P2P-06.</small></li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2>Every comment, and where it is tested</h2>
+    <div class="tbl"><table><thead><tr><th>#</th><th>Area</th><th>The comment, in short</th><th>Today</th><th>Checks</th></tr></thead><tbody>
+      <tr><td class="id">B8</td><td>Upload the master data</td><td>Platform map: master data is the RCM, FSLI × business process, FSLI × chart of accounts, company structure (entities, segment, region, BU) and Active Directory with reporting lines, each a manual upload.</td><td><span class="st live">Live</span></td><td><a href="#master">2 →</a></td></tr>
+      <tr><td class="id">D1</td><td>Upload the company documentation</td><td>A company with its own inventory uploads it; Perfirma suggests the mapping to controls and pre-fills.</td><td><span class="st live">Live</span></td><td><a href="#docs">6 →</a></td></tr>
+      <tr><td class="id">I1</td><td>Upload the company documentation</td><td>Upload an existing system inventory with suggested mapping.</td><td><span class="st live">Live</span></td><td><a href="#docs">2 →</a></td></tr>
+      <tr><td class="id">A3</td><td>Upload the company documentation</td><td>Upload an existing AI inventory with suggested mapping.</td><td><span class="st live">Live</span></td><td><a href="#docs">1 →</a></td></tr>
+      <tr><td class="id">S3</td><td>Upload the company documentation</td><td>Upload an existing service organisation inventory with suggested mapping.</td><td><span class="st live">Live</span></td><td><a href="#docs">1 →</a></td></tr>
+      <tr><td class="id">I2</td><td>Owners confirm their controls and systems</td><td>The business signs off first, so IT knows which system is meant.</td><td><span class="st live">Live</span></td><td><a href="#owners">2 →</a></td></tr>
+      <tr><td class="id">B7</td><td>Owners confirm their controls and systems</td><td>Platform map: interfaces sit with the IT systems.</td><td><span class="st live">Live</span></td><td><a href="#owners">1 →</a></td></tr>
+      <tr><td class="id">W1</td><td>Control workflows</td><td>The workflow validates the IT dependencies, AI and interfaces the control uses, with their key fields.</td><td><span class="st live">Live</span></td><td><a href="#workflows">3 →</a></td></tr>
+      <tr><td class="id">W2</td><td>Control workflows</td><td>Workflows are for manual controls only.</td><td><span class="st live">Live</span></td><td><a href="#workflows">1 →</a></td></tr>
+      <tr><td class="id">W3</td><td>Control workflows</td><td>An automated control has its own page in IT dependencies.</td><td><span class="st live">Live</span></td><td><a href="#workflows">1 →</a></td></tr>
+      <tr><td class="id">W4</td><td>Control workflows</td><td>Automated with an interface: in both inventories.</td><td><span class="st live">Live</span></td><td><a href="#workflows">1 →</a></td></tr>
+      <tr><td class="id">W5</td><td>Control workflows</td><td>Manual with an interface: a workflow, and in the interfaces inventory.</td><td><span class="st live">Live</span></td><td><a href="#workflows">1 →</a></td></tr>
+      <tr><td class="id">B5</td><td>Control workflows</td><td>Platform map: the preparer adds, from the workflow, something the control relies on that is not listed.</td><td><span class="st live">Live</span></td><td><a href="#workflows">2 →</a></td></tr>
+      <tr><td class="id">B1</td><td>Control workflows</td><td>Platform map: a suggested link shows when the control's workflow covers it.</td><td><span class="st live">Live</span></td><td><a href="#workflows">2 →</a></td></tr>
+      <tr><td class="id">A1</td><td>AI in controls</td><td>The owner's validation of an AI use is covered by the workflow preparation.</td><td><span class="st live">Live</span></td><td><a href="#ai">1 →</a></td></tr>
+      <tr><td class="id">A2</td><td>AI in controls</td><td>AI in controls is its own sub-centre, not inside IT dependencies.</td><td><span class="st live">Live</span></td><td><a href="#ai">1 →</a></td></tr>
+      <tr><td class="id">S1</td><td>Service organisations</td><td>An inventory: each provider, where used, the service, whether there is a SOC report and, if not, the controls in place. No SOC review.</td><td><span class="st live">Live</span></td><td><a href="#svc">1 →</a></td></tr>
+      <tr><td class="id">S2</td><td>Service organisations</td><td>Signed off first by the relationship owner, then reviewed by the 2nd line for scoping.</td><td><span class="st live">Live</span></td><td><a href="#svc">1 →</a></td></tr>
+      <tr><td class="id">DA1</td><td>Data architecture</td><td>Input data can also come from interfaces.</td><td><span class="st live">Live</span></td><td><a href="#data">2 →</a></td></tr>
+      <tr><td class="id">B6</td><td>Data architecture</td><td>Platform map: data lineage and sign-off.</td><td><span class="st live">Live</span></td><td><a href="#data">2 →</a></td></tr>
+      <tr><td class="id">B9</td><td>Data architecture</td><td>Platform map: input data auto-populated from IT dependencies and AI in controls, always linked to at least one IT system.</td><td><span class="st live">Live</span></td><td><a href="#data">2 →</a></td></tr>
+      <tr><td class="id">B10</td><td>Flowcharts</td><td>Platform map: flowcharts auto-populated from the other sub-centres and the company's existing flowcharts and narratives.</td><td><span class="st live">Live</span></td><td><a href="#flow">3 →</a></td></tr>
+      <tr><td class="id">E1</td><td>Control Execution</td><td>Only manual controls, leaving out those performed by many people; the 2nd line or the owner chooses.</td><td><span class="st live">Live</span></td><td><a href="#exec">3 →</a></td></tr>
+      <tr><td class="id">E2</td><td>Control Execution</td><td>Reminders, and the date each control is due.</td><td><span class="st live">Live</span></td><td><a href="#exec">1 →</a></td></tr>
+      <tr><td class="id">E3</td><td>Control Execution</td><td>A link to the evidence, not the file.</td><td><span class="st live">Live</span></td><td><a href="#exec">1 →</a></td></tr>
+      <tr><td class="id">E4</td><td>Control Execution</td><td>At confirmation: did it take longer or less than estimated, and on which tasks.</td><td><span class="st live">Live</span></td><td><a href="#exec">1 →</a></td></tr>
+      <tr><td class="id">E5</td><td>Control Execution</td><td>Changes can be reported outside a confirmation.</td><td><span class="st live">Live</span></td><td><a href="#exec">1 →</a></td></tr>
+      <tr><td class="id">E6</td><td>Control Execution</td><td>What the reviewer checks, a pre-filled checklist, and "pre-check the evidence" (coming soon).</td><td><span class="st live">Live</span></td><td><a href="#exec">1 →</a></td></tr>
+      <tr><td class="id">E7</td><td>Control Execution</td><td>Managers see their teams' progress.</td><td><span class="st live">Live</span></td><td><a href="#exec">1 →</a></td></tr>
+      <tr><td class="id">AS1</td><td>Monitoring and Analytics &amp; Strategy</td><td>Analysis only in Analytics &amp; Strategy; Monitoring shows each centre's status.</td><td><span class="st live">Live</span></td><td><a href="#analytics">1 →</a></td></tr>
+      <tr><td class="id">B2</td><td>Monitoring and Analytics &amp; Strategy</td><td>Platform map: analytics on the company's own data.</td><td><span class="st live">Live</span></td><td><a href="#analytics">1 →</a></td></tr>
+      <tr><td class="id">B11</td><td>Monitoring and Analytics &amp; Strategy</td><td>Platform map: each IT dependency and AI use links to at least one control and one IT system.</td><td><span class="st live">Live</span></td><td><a href="#analytics">1 →</a></td></tr>
+      <tr><td class="id">O1</td><td>Working together, logs and the year end</td><td>Comments on records, so the people signing off different parts can ask each other.</td><td><span class="st live">Live</span></td><td><a href="#governance">1 →</a></td></tr>
+      <tr><td class="id">B4</td><td>Working together, logs and the year end</td><td>Platform map: a log of every change, and each record's history.</td><td><span class="st live">Live</span></td><td><a href="#governance">1 →</a></td></tr>
+      <tr><td class="id">B3</td><td>Working together, logs and the year end</td><td>Platform map: a year-end archive.</td><td><span class="st live">Live</span></td><td><a href="#governance">1 →</a></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="area" id="start">
+    <div class="area-h"><span class="n">1</span><h2>Start the company</h2><span class="meta">1 check</span></div>
+    <p class="where">Where: Perfirma → New company · Settings</p>
+    <ul class="cm">
+
+    </ul>
+    <ol class="checks">
+      <li><label><input type="checkbox" data-k="c1"><span><span class="who">Grace Holt</span><span class="do">Create the company "Thornbury Valve Works plc (test)", fiscal year ending in December. In Settings, turn on flowcharts, AI in controls, service organisations and input data.</span><span class="see">An empty company with you as its administrator, and the centres in the menu. Nothing in any inventory yet.</span><span class="tags"></span></span></label></li>
+    </ol>
+  </section>
+
+  <section class="area" id="master">
+    <div class="area-h"><span class="n">2</span><h2>Upload the master data</h2><span class="meta">3 checks</span></div>
+    <p class="where">Where: Governance → Master data maintenance · Scope and risk</p>
+    <ul class="cm">
+      <li class="live"><span class="id">B8</span><span class="say">Platform map: master data is the RCM, FSLI × business process, FSLI × chart of accounts, company structure (entities, segment, region, BU) and Active Directory with reporting lines, each a manual upload. <span class="st live">Live</span></span><span class="today">Today: All five load under Master data. The FSLI matrix carries both the processes and the accounts. The group structure carries a business unit for each entity, which the control form and the owners page offer. The links to a GRC tool and to the live directory are for a later phase.</span></li>
+    </ul>
+    <ol class="checks">
+      <li><label><input type="checkbox" data-k="c2"><span><span class="who">Grace Holt</span><span class="do">Under <span class="u">Master data → Load or replace a whole list from a file</span>, load <span class="f">01 Group structure.xlsx</span>, <span class="f">02 FSLI matrix.xlsx</span> and <span class="f">03 Active Directory.xlsx</span>, in that order. Check each file, then load it.</span><span class="see">3 entities, each with its segment, business unit and region; 6 FSLIs with their accounts and processes; 21 people in their teams, with their managers.</span><span class="tags"><span class="tag">B8</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c3"><span><span class="who">Grace Holt</span><span class="do">Load <span class="f">04 RCM extract.xlsx</span> the same way.</span><span class="see">7 controls, each with its owner, preparer and reviewer. Drafted from it: 8 IT systems, RPT-P01 to P10, 5 interfaces, an automated control for P2P-02, a risk assessment each for P2P-04, P2P-05 and P2P-06.</span><span class="tags"><span class="tag">B8</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c4"><span><span class="who">Grace Holt</span><span class="do">Load <span class="f">05 Scoping FY2026.xlsx</span> (Scope and risk → Scoping summary, FY2026) and type the FSLIs from <span class="f">06 FSLIs as filed.xlsx</span>.</span><span class="see">Trade payables, accrued liabilities and cost of sales in scope at TVU and TFG; operating expenses out of scope at TFG.</span><span class="tags"></span></span></label></li>
+    </ol>
+  </section>
+
+  <section class="area" id="docs">
+    <div class="area-h"><span class="n">3</span><h2>Upload the company documentation</h2><span class="meta">7 checks</span></div>
+    <p class="where">Where: Each inventory → Upload your inventory · Input data</p>
+    <ul class="cm">
+      <li class="live"><span class="id">D1</span><span class="say">A company with its own inventory uploads it; Perfirma suggests the mapping to controls and pre-fills. <span class="st live">Live</span></span><span class="today">Today: "Upload your inventory" on IT systems, interfaces, reports, AI in controls and service organisations: columns, the matching record and the controls each row names are suggested. A matched record only has its blanks filled; links to controls are suggestions for their owners. BOTs and automated controls can be uploaded too.</span></li>
+      <li class="live"><span class="id">I1</span><span class="say">Upload an existing system inventory with suggested mapping. <span class="st live">Live</span></span><span class="today">Today: The same upload, on IT systems &amp; interfaces.</span></li>
+      <li class="live"><span class="id">A3</span><span class="say">Upload an existing AI inventory with suggested mapping. <span class="st live">Live</span></span><span class="today">Today: The same upload, on AI in controls.</span></li>
+      <li class="live"><span class="id">S3</span><span class="say">Upload an existing service organisation inventory with suggested mapping. <span class="st live">Live</span></span><span class="today">Today: The same upload, on Service organisations.</span></li>
+    </ul>
+    <ol class="checks">
+      <li><label><input type="checkbox" data-k="c5"><span><span class="who">Grace Holt</span><span class="do">In <span class="u">IT systems &amp; interfaces</span>, Upload your inventory: <span class="f">07 IT application inventory.xlsx</span>. Apply.</span><span class="see">All 8 matched to the systems from the RCM ("Oracle Fusion ERP (production)" to Oracle ERP Cloud, "StoreTrack" to StoreTrack WMS); the HR system and the expenses app left out. Vendor, hosting, owners and ITGC scope filled in.</span><span class="tags"><span class="tag">I1</span><span class="tag">D1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c6"><span><span class="who">Grace Holt</span><span class="do">In <span class="u">IT systems &amp; interfaces → Interfaces</span>, upload <span class="f">08 IT interface register.xlsx</span>. Apply.</span><span class="see">IFC-01 to IFC-05 matched to the five drafts from the RCM; IFC-06 added (the RCM misses it); IFC-09 left out. Source, target, owners and the data each carries filled in.</span><span class="tags"><span class="tag">I1</span><span class="tag">D1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c7"><span><span class="who">Grace Holt</span><span class="do">In <span class="u">IT dependencies → Reports</span>, upload <span class="f">09 IT report inventory.xlsx</span>. Apply.</span><span class="see">Ten matched under IT's own names (ORA-RPT-118 to RPT-P01, DWH-FIN-07 to RPT-P06, ORA-RPT-061 to RPT-P09); ORA-RPT-090 left out. Type, program, last change and key fields filled in.</span><span class="tags"><span class="tag">D1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c8"><span><span class="who">Grace Holt</span><span class="do">In <span class="u">AI in controls</span>, upload <span class="f">10 AI register.xlsx</span>. Apply.</span><span class="see">AIR-03 added and suggested for P2P-03, with its platform, version (model 4.2), validation date and key data. AIR-05 and AIR-09 left out: their rows name no control (AIR-05 comes in later, from the P2P-04 workflow).</span><span class="tags"><span class="tag">A3</span><span class="tag">D1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c9"><span><span class="who">Grace Holt</span><span class="do">In <span class="u">IT dependencies → BOTs</span>, upload <span class="f">11a BOT register.xlsx</span>; then in <span class="u">IT dependencies → Automated controls</span>, upload <span class="f">11b Automated controls list.xlsx</span>. Apply each.</span><span class="see">RB-001 Payment proposal BOT added and suggested for P2P-04, with its platform and owners; RB-004 left out (no control). ITAC-01 matched to the automated control the RCM drafted for P2P-02 (same control): technical name, how it works, inputs, outputs and exceptions filled in. ITAC-07 left out.</span><span class="tags"><span class="tag">D1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c10"><span><span class="who">Grace Holt</span><span class="do">In <span class="u">Service organisations</span>, upload <span class="f">11 Third-party provider register.xlsx</span>. Apply. Add the CUECs from its CUECs tab.</span><span class="see">Five providers added with relationship owners and the controls relying on them; the payroll bureau left out.</span><span class="tags"><span class="tag">S3</span><span class="tag">D1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c11"><span><span class="who">Grace Holt</span><span class="do">Keep <span class="f">12 Finance data dictionary.xlsx</span> and <span class="f">13 Input datasets.xlsx</span> to hand: nothing to key. Perfirma drafts the input data from the records later, on the Data page.</span><span class="see">No input datasets yet: they come from the records the controls rely on.</span><span class="tags"></span></span></label></li>
+    </ol>
+  </section>
+
+  <section class="area" id="owners">
+    <div class="area-h"><span class="n">4</span><h2>Owners confirm their controls and systems</h2><span class="meta">3 checks</span></div>
+    <p class="where">Where: My tasks · IT systems &amp; interfaces</p>
+    <ul class="cm">
+      <li class="live"><span class="id">I2</span><span class="say">The business signs off first, so IT knows which system is meant. <span class="st live">Live</span></span><span class="today">Today: The business owner confirms a system before IT validates it; IT sees what the business confirmed.</span></li>
+      <li class="live"><span class="id">B7</span><span class="say">Platform map: interfaces sit with the IT systems. <span class="st live">Live</span></span><span class="today">Today: Interfaces have their own page under IT systems &amp; interfaces, not in IT dependencies.</span></li>
+    </ul>
+    <ol class="checks">
+      <li><label><input type="checkbox" data-k="c12"><span><span class="who">Nadia Kowalski, then Owen Pryce</span><span class="do">From <span class="u">My tasks</span>, each confirms the controls they own. When Owen confirms P2P-04, RB-001 Payment proposal BOT is already linked to it, from the BOT upload.</span><span class="see">Each control Confirmed by owner, with the data from the uploads already filled in.</span><span class="tags"><span class="tag">I2</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c13"><span><span class="who">Owen Pryce, then Ian Whitlock</span><span class="do">Owen confirms Oracle ERP Cloud as business owner; Ian then validates it as IT.</span><span class="see">Ian sees what Owen confirmed first, and the details from the IT upload already in place.</span><span class="tags"><span class="tag">I2</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c14"><span><span class="who">Grace Holt</span><span class="do">Open <span class="u">IT systems &amp; interfaces</span>, then Interfaces.</span><span class="see">The interfaces under IT systems, each from and to its systems, with the map. None in IT dependencies.</span><span class="tags"><span class="tag">B7</span></span></span></label></li>
+    </ol>
+  </section>
+
+  <section class="area" id="workflows">
+    <div class="area-h"><span class="n">5</span><h2>Control workflows</h2><span class="meta">5 checks</span></div>
+    <p class="where">Where: Documentation Centre → Control workflows</p>
+    <ul class="cm">
+      <li class="live"><span class="id">W1</span><span class="say">The workflow validates the IT dependencies, AI and interfaces the control uses, with their key fields. <span class="st live">Live</span></span><span class="today">Today: The chat checks each report, then each AI use, interface and BOT the control relies on: which step, how, key fields, and for AI the version and validation. Approving the workflow confirms each for the owner. It opens with what each record already holds (from the uploads or IT): the report parameters, key fields and extraction, the AI version and validation, the interface key fields, for the preparer to confirm or correct.</span></li>
+      <li class="live"><span class="id">W2</span><span class="say">Workflows are for manual controls only. <span class="st live">Live</span></span><span class="today">Today: An automated control gets no steps: its page in IT dependencies asks how the automation works.</span></li>
+      <li class="live"><span class="id">W3</span><span class="say">An automated control has its own page in IT dependencies. <span class="st live">Live</span></span><span class="today">Today: Control workflows sends an automated control to its own page, with "How the automation works".</span></li>
+      <li class="live"><span class="id">W4</span><span class="say">Automated with an interface: in both inventories. <span class="st live">Live</span></span><span class="today">Today: The RCM drafts the automated control and the interface, both linked to the control.</span></li>
+      <li class="live"><span class="id">W5</span><span class="say">Manual with an interface: a workflow, and in the interfaces inventory. <span class="st live">Live</span></span><span class="today">Today: The control gets a workflow; its interface is drafted from the RCM, linked to it.</span></li>
+      <li class="live"><span class="id">B5</span><span class="say">Platform map: the preparer adds, from the workflow, something the control relies on that is not listed. <span class="st live">Live</span></span><span class="today">Today: "Anything else" in the chat: an AI tool, interface, BOT or service organisation, found by its ID or added as a draft, linked as suggested.</span></li>
+      <li class="live"><span class="id">B1</span><span class="say">Platform map: a suggested link shows when the control's workflow covers it. <span class="st live">Live</span></span><span class="today">Today: On the record, each control still to confirm says whether its workflow checks it: draft, in review or approved.</span></li>
+    </ul>
+    <ol class="checks">
+      <li><label><input type="checkbox" data-k="c15"><span><span class="who">Nadia Kowalski</span><span class="do">Find P2P-02 Automated three-way match in <span class="u">Control workflows</span> and open its automated control. Compare <b>How the automation works</b> with <span class="f">16 P2P-02 three-way match – automated control description (IT).docx</span>.</span><span class="see">P2P-02 listed as automated, linked to its own page in IT dependencies: no steps, no chat. How the automation works is already filled in from <span class="f">11b Automated controls list.xlsx</span>. Its interface IFC-01, from the uploads, is in the interfaces inventory too.</span><span class="tags"><span class="tag">W2</span><span class="tag">W3</span><span class="tag">W4</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c16"><span><span class="who">Marta Silva</span><span class="do">Build P2P-04's workflow from <span class="f">17 P2P-04 payment run – desk procedure (manual control with a BOT, an AI model and an interface).docx</span>. At <b>Anything else</b>, add an AI tool with ID AIR-05, name "Duplicate payment detection". Send it to Daniel Price.</span><span class="see">Five steps with their times; RPT-P05 opens with its program and key fields from the upload, marked to confirm or correct; RB-001 and IFC-03 each asked about, IFC-03 opening with its key fields from the upload. After AIR-05 is added, a question for it appears too.</span><span class="tags"><span class="tag">W1</span><span class="tag">W5</span><span class="tag">B5</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c17"><span><span class="who">Grace Holt</span><span class="do">Open <span class="u">AI in controls</span> and find AIR-05.</span><span class="see">AIR-05 is a draft. P2P-04 is listed under it as Suggested, "checked in its workflow, in review: confirmed when approved". Uploading <span class="f">10 AI register.xlsx</span> again now fills in its blanks, matched by its ID.</span><span class="tags"><span class="tag">B5</span><span class="tag">B1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c18"><span><span class="who">Grace Holt</span><span class="do">Approve P2P-04's workflow. Open RB-001, AIR-05 and IFC-03 again.</span><span class="see">Each shows P2P-04 Confirmed, "by its approved workflow". Owen is not asked again.</span><span class="tags"><span class="tag">W1</span><span class="tag">B1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c19"><span><span class="who">Sophie Laurent</span><span class="do">Build P2P-05's workflow from <span class="f">19 P2P-05 GRNI accrual review – desk procedure.docx</span> and P2P-06's from <span class="f">20 P2P-06 AP reconciliation – desk procedure.docx</span>. Reviewer: Victor Hahn.</span><span class="see">Each with its reports and interface (IFC-04, IFC-05), from the uploads. The reviewer cannot be Owen, the control owner.</span><span class="tags"><span class="tag">W1</span></span></span></label></li>
+    </ol>
+  </section>
+
+  <section class="area" id="ai">
+    <div class="area-h"><span class="n">6</span><h2>AI in controls</h2><span class="meta">2 checks</span></div>
+    <p class="where">Where: Documentation Centre → AI in controls</p>
+    <ul class="cm">
+      <li class="live"><span class="id">A1</span><span class="say">The owner's validation of an AI use is covered by the workflow preparation. <span class="st live">Live</span></span><span class="today">Today: Approving a workflow that checked the AI use confirms the control owner's part of its review.</span></li>
+      <li class="live"><span class="id">A2</span><span class="say">AI in controls is its own sub-centre, not inside IT dependencies. <span class="st live">Live</span></span><span class="today">Today: Its own menu entry, address (/ai-in-controls) and record pages.</span></li>
+    </ul>
+    <ol class="checks">
+      <li><label><input type="checkbox" data-k="c20"><span><span class="who">Grace Holt</span><span class="do">Open <span class="u">Documentation Centre</span> → AI in controls.</span><span class="see">Its own page at /ai-in-controls, with AIR-03 from the upload and AIR-05 from the workflow. IT dependencies has no AI card.</span><span class="tags"><span class="tag">A2</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c21"><span><span class="who">Liam Foster, then Grace Holt</span><span class="do">Liam builds P2P-03's workflow from <span class="f">18 P2P-03 invoice capture – AI-assisted procedure.docx</span>; Grace approves it.</span><span class="see">On AIR-03, P2P-03 Confirmed, by its approved workflow. Nadia is not asked again.</span><span class="tags"><span class="tag">A1</span></span></span></label></li>
+    </ol>
+  </section>
+
+  <section class="area" id="svc">
+    <div class="area-h"><span class="n">7</span><h2>Service organisations</h2><span class="meta">2 checks</span></div>
+    <p class="where">Where: Documentation Centre → Service organisations</p>
+    <ul class="cm">
+      <li class="live"><span class="id">S1</span><span class="say">An inventory: each provider, where used, the service, whether there is a SOC report and, if not, the controls in place. No SOC review. <span class="st live">Live</span></span><span class="today">Today: SOC 1 or SOC 2, how far a SOC 1 covers the year, and the controls in place when there is none. A SOC 2 is not counted as coverage.</span></li>
+      <li class="live"><span class="id">S2</span><span class="say">Signed off first by the relationship owner, then reviewed by the 2nd line for scoping. <span class="st live">Live</span></span><span class="today">Today: The relationship owner signs off first (in My tasks); the 2nd line then reviews it for scoping and approves.</span></li>
+    </ul>
+    <ol class="checks">
+      <li><label><input type="checkbox" data-k="c22"><span><span class="who">Grace Holt</span><span class="do">Open <span class="u">Service organisations</span> and read the FY2026 coverage.</span><span class="see">From the upload: ReconCloud covered with a bridge letter; CaptureIQ a gap to the year end, with its qualified opinion; the RPA vendor SOC 2 only, so no SOC 1; Carrow Logistics and the bank with their controls in place. CaptureIQ's CUEC-02 shows with no control.</span><span class="tags"><span class="tag">S1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c23"><span><span class="who">Owen Pryce, then Grace Holt</span><span class="do">As Owen, open ReconCloud from <span class="u">My tasks</span> and sign off as relationship owner using <span class="f">21 ReconCloud – service organisation relationship note.docx</span>. As Grace, review it for scoping.</span><span class="see">Grace cannot review before Owen has signed. Then "Reviewed for scoping: approve" approves it, with no procedures to write.</span><span class="tags"><span class="tag">S2</span></span></span></label></li>
+    </ol>
+  </section>
+
+  <section class="area" id="data">
+    <div class="area-h"><span class="n">8</span><h2>Data architecture</h2><span class="meta">5 checks</span></div>
+    <p class="where">Where: Documentation Centre → Data</p>
+    <ul class="cm">
+      <li class="live"><span class="id">DA1</span><span class="say">Input data can also come from interfaces. <span class="st live">Live</span></span><span class="today">Today: The data inventory gathers the key fields from reports, interfaces, automated controls and AI uses, and flags what is undefined, defined differently, without a source or without a control.</span></li>
+      <li class="live"><span class="id">B6</span><span class="say">Platform map: data lineage and sign-off. <span class="st live">Live</span></span><span class="today">Today: Each data element shows its path from the system it starts in, through any interface, to the record and the controls; and how many input datasets are signed off.</span></li>
+      <li class="live"><span class="id">B9</span><span class="say">Platform map: input data auto-populated from IT dependencies and AI in controls, always linked to at least one IT system. <span class="st live">Live</span></span><span class="today">Today: Data → "Draft the input data from the records": one draft dataset for each report, interface, automated control and AI use a control relies on, coming from that record and so from its IT system, linked to those controls. A dataset whose record names no IT system is flagged.</span></li>
+    </ul>
+    <ol class="checks">
+      <li><label><input type="checkbox" data-k="c24"><span><span class="who">Grace Holt</span><span class="do">Open <span class="u">Data</span> (nothing to type: the key fields came with the uploads). Open GRNI amount.</span><span class="see">Its lineage: Oracle ERP Cloud → IFC-04 → Finance data warehouse → RPT-P06 → P2P-05. Supplier ID, invoice amount and the others listed too, each with the records that use it.</span><span class="tags"><span class="tag">DA1</span><span class="tag">B6</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c25"><span><span class="who">Grace Holt</span><span class="do">Give "Supplier ID" the Oracle definition on RPT-P01 and the SupplierHub definition on IFC-06, both from <span class="f">12 Finance data dictionary.xlsx</span>.</span><span class="see"><span class="u">Data</span> flags Supplier ID as defined differently in two places.</span><span class="tags"><span class="tag">DA1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c26"><span><span class="who">Grace Holt</span><span class="do">After the workflows, on <span class="u">Data</span>, click <b>Draft the input data from the records</b>. Look at the list, then <b>Add them as drafts</b>.</span><span class="see">A list first, nothing saved: one dataset for each RPT-P report, IFC interface, ITAC-01 and AIR-03 / AIR-05 that a control relies on, each with its IT system and how many controls use it; RPT-P06 GRNI comes from the Finance data warehouse. Once added, each control lists its dataset as a suggestion. Running it again adds nothing new.</span><span class="tags"><span class="tag">B9</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c27"><span><span class="who">Grace Holt</span><span class="do">Compare the drafts with <span class="f">13 Input datasets.xlsx</span>.</span><span class="see">Thornbury's six should each match a draft, under the record it comes from: DS-01 RPT-P01, DS-02 IFC-01, DS-03 AIR-03, DS-05 RPT-P06, DS-06 ITAC-01, and DS-04 the payment proposal report P2P-04 uses. Note any that does not: that is a gap to report. Rename the drafts to Thornbury's names if you like.</span><span class="tags"><span class="tag">B9</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c28"><span><span class="who">Grace Holt</span><span class="do">Approve four of the drafted input datasets.</span><span class="see">The Data page: "4 of N signed off", with the others still waiting listed.</span><span class="tags"><span class="tag">B6</span></span></span></label></li>
+    </ol>
+  </section>
+
+  <section class="area" id="flow">
+    <div class="area-h"><span class="n">9</span><h2>Flowcharts</h2><span class="meta">3 checks</span></div>
+    <p class="where">Where: Documentation Centre → Flowcharts</p>
+    <ul class="cm">
+      <li class="live"><span class="id">B10</span><span class="say">Platform map: flowcharts auto-populated from the other sub-centres and the company's existing flowcharts and narratives. <span class="st live">Live</span></span><span class="today">Today: Flowcharts → "Draft from the records": a lane for each team that owns a control, a step for each control, and on each step its risk and the systems, reports, interfaces, AI uses and service organisations it relies on. No AI. Or "Draft from a narrative" with AI. Either opens as a draft for each team to sign off its lane.</span></li>
+    </ul>
+    <ol class="checks">
+      <li><label><input type="checkbox" data-k="c29"><span><span class="who">Grace Holt</span><span class="do">In <span class="u">Flowcharts</span>, click <b>Draft from the records</b>, pick Procure to pay and <b>Draw it</b>.</span><span class="see">Nothing saved yet: lanes for the teams that own the controls (Accounts Payable, Procurement and so on), P2P-01 to P2P-07 in RCM order, with P2P-04 showing how many steps its workflow has, and on each control its systems, reports, interfaces (IFC-03 on P2P-04), AI (AIR-03 on P2P-03) and service organisations. A note says to put the steps in the order the process runs.</span><span class="tags"><span class="tag">B10</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c30"><span><span class="who">Grace Holt</span><span class="do"><b>Create the draft flowchart</b> and open it.</span><span class="see">A draft flowchart, the RCM controls on it linked; each team signs off its own lane.</span><span class="tags"><span class="tag">B10</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c31"><span><span class="who">Grace Holt</span><span class="do">With AI drafting on in Settings, <b>Draft from a narrative</b> with <span class="f">14 Thornbury – procure-to-pay process narrative (for the flowchart).docx</span> and compare.</span><span class="see">The narrative adds the steps between the controls and the decisions; the records give the same controls and what they rely on.</span><span class="tags"><span class="tag">B10</span></span></span></label></li>
+    </ol>
+  </section>
+
+  <section class="area" id="exec">
+    <div class="area-h"><span class="n">10</span><h2>Control Execution</h2><span class="meta">8 checks</span></div>
+    <p class="where">Where: Control Execution</p>
+    <ul class="cm">
+      <li class="live"><span class="id">E1</span><span class="say">Only manual controls, leaving out those performed by many people; the 2nd line or the owner chooses. <span class="st live">Live</span></span><span class="today">Today: Automated and event-driven controls are off by default, and Perfirma suggests leaving out those performed by many people. The control owner can also choose while the workflow is built: In Control Execution, on the workflow review.</span></li>
+      <li class="live"><span class="id">E2</span><span class="say">Reminders, and the date each control is due. <span class="st live">Live</span></span><span class="today">Today: Due working day per control (from the RCM's "Due by", else by frequency), and reminders.</span></li>
+      <li class="live"><span class="id">E3</span><span class="say">A link to the evidence, not the file. <span class="st live">Live</span></span><span class="today">Today: "Link to the evidence".</span></li>
+      <li class="live"><span class="id">E4</span><span class="say">At confirmation: did it take longer or less than estimated, and on which tasks. <span class="st live">Live</span></span><span class="today">Today: "Did it take as long as estimated?" with the workflow's estimate.</span></li>
+      <li class="live"><span class="id">E5</span><span class="say">Changes can be reported outside a confirmation. <span class="st live">Live</span></span><span class="today">Today: "Report the change" from the control at any time.</span></li>
+      <li class="live"><span class="id">E6</span><span class="say">What the reviewer checks, a pre-filled checklist, and "pre-check the evidence" (coming soon). <span class="st live">Live</span></span><span class="today">Today: All three; "Pre-check the evidence" is marked Coming soon.</span></li>
+      <li class="live"><span class="id">E7</span><span class="say">Managers see their teams' progress. <span class="st live">Live</span></span><span class="today">Today: All / Mine / My team, from the directory's reporting lines.</span></li>
+    </ul>
+    <ol class="checks">
+      <li><label><input type="checkbox" data-k="c32"><span><span class="who">Grace Holt</span><span class="do">Open <span class="u">Control Execution</span> → Which controls are confirmed each period.</span><span class="see">P2P-02 (automated) and P2P-07 (purchase orders, approved by many people) are off, each with its reason, from the RCM upload.</span><span class="tags"><span class="tag">E1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c33"><span><span class="who">Liam Foster, then Nadia Kowalski</span><span class="do">As Liam, open the P2P-03 workflow chat and go to its review. Then see it as Nadia, the control owner, open the same review and click <b>Leave it out</b>, then <b>Back to the default</b>.</span><span class="see">The review shows an <b>In Control Execution</b> card: "Confirmed each period (default)". Liam, the preparer, sees the choice but no buttons ("The control owner, Nadia Kowalski, or the 2nd line chooses this"). Nadia has the buttons: after Leave it out, P2P-03 shows as off in <span class="u">Control Execution</span> → Which controls are confirmed each period, marked Chosen; Back to the default turns it on again.</span><span class="tags"><span class="tag">E1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c34"><span><span class="who">Marta Silva</span><span class="do">Open the P2P-07 purchase order approval workflow chat and go to its review.</span><span class="see">The In Control Execution card says Perfirma suggests leaving it out: performed by many people, item by item (such as journal entries or purchase orders).</span><span class="tags"><span class="tag">E1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c35"><span><span class="who">Grace Holt</span><span class="do">Check P2P-06 is due on working day 5 (from the RCM's Due by) and set reminders to 2 days before. Open November 2026.</span><span class="see">P2P-06 due on 7 December 2026.</span><span class="tags"><span class="tag">E2</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c36"><span><span class="who">Sophie Laurent</span><span class="do">Confirm P2P-06 for November with <span class="f">22 P2P-06 November 2026 – evidence location and confirmation notes.docx</span>: the link, longer than estimated, explaining the differences 45 minutes longer.</span><span class="see">The workflow's estimate is shown; the run goes to Victor.</span><span class="tags"><span class="tag">E3</span><span class="tag">E4</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c37"><span><span class="who">Victor Hahn</span><span class="do">Open the same run as reviewer.</span><span class="see">"What the reviewer checks" from the workflow; "Pre-fill the reviewer checklist" fills it; "Pre-check the evidence" greyed out, Coming soon. Sign off.</span><span class="tags"><span class="tag">E6</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c38"><span><span class="who">Owen Pryce</span><span class="do">From P2P-06, report a change: "From January 2027 TFG's payables move to the UK AP team; Chloe Brennan reviews instead of Victor Hahn."</span><span class="see">The change goes to the 2nd line.</span><span class="tags"><span class="tag">E5</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c39"><span><span class="who">Erin McAllister</span><span class="do">See it as Erin, open <span class="u">Control Execution</span> → My team.</span><span class="see">The controls of everyone under her, from the directory's reporting lines; P2P-06 confirmed for November.</span><span class="tags"><span class="tag">E7</span></span></span></label></li>
+    </ol>
+  </section>
+
+  <section class="area" id="analytics">
+    <div class="area-h"><span class="n">11</span><h2>Monitoring and Analytics &amp; Strategy</h2><span class="meta">3 checks</span></div>
+    <p class="where">Where: Governance → Monitoring centre · Analytics &amp; Strategy</p>
+    <ul class="cm">
+      <li class="live"><span class="id">AS1</span><span class="say">Analysis only in Analytics &amp; Strategy; Monitoring shows each centre's status. <span class="st live">Live</span></span><span class="today">Today: Monitoring: the readiness ring and one status card per centre. The integrity checks are in Analytics &amp; Strategy → Data integrity.</span></li>
+      <li class="live"><span class="id">B2</span><span class="say">Platform map: analytics on the company's own data. <span class="st live">Live</span></span><span class="today">Today: Efficiency and Risk use the timed workflows, reviewers, reports, risks and runs on record, and say what is still needed.</span></li>
+      <li class="live"><span class="id">B11</span><span class="say">Platform map: each IT dependency and AI use links to at least one control and one IT system. <span class="st live">Live</span></span><span class="today">Today: Data integrity warns about a report no control relies on, an automated control not linked to its control, a BOT or an AI use without a control or an IT system, and an interface that does not name its systems.</span></li>
+    </ul>
+    <ol class="checks">
+      <li><label><input type="checkbox" data-k="c40"><span><span class="who">Grace Holt</span><span class="do">Open <span class="u">Governance → Monitoring centre</span>, then click a centre card and Data integrity.</span><span class="see">A card per centre with its status, counted from the uploaded records, each opening its centre. Data integrity holds the checks, exceptions and reports.</span><span class="tags"><span class="tag">AS1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c41"><span><span class="who">Grace Holt</span><span class="do">In <span class="u">Analytics &amp; Strategy</span> → Data integrity, run the checks and look under IT landscape and AI in controls.</span><span class="see">Any report, BOT, AI use, automated control or interface missing a control or an IT system is listed, saying which is missing (AIR-09 and RB-004 were left out of the uploads, so they are not there). Fill in the missing link on one and run again: it clears.</span><span class="tags"><span class="tag">B11</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c42"><span><span class="who">Grace Holt</span><span class="do">Open <span class="u">Analytics &amp; Strategy</span> → Efficiency, then Risk.</span><span class="see">Figures from Thornbury's own workflows, reviewers, risks and runs; where data is missing, it says what is needed rather than showing an example.</span><span class="tags"><span class="tag">B2</span></span></span></label></li>
+    </ol>
+  </section>
+
+  <section class="area" id="governance">
+    <div class="area-h"><span class="n">12</span><h2>Working together, logs and the year end</h2><span class="meta">3 checks</span></div>
+    <p class="where">Where: Any record · Governance → Logs · Settings</p>
+    <ul class="cm">
+      <li class="live"><span class="id">O1</span><span class="say">Comments on records, so the people signing off different parts can ask each other. <span class="st live">Live</span></span><span class="today">Today: Each record's review panel has "Ask a question"; the answer stays on the record.</span></li>
+      <li class="live"><span class="id">B4</span><span class="say">Platform map: a log of every change, and each record's history. <span class="st live">Live</span></span><span class="today">Today: Governance → Logs, filtered by inventory, person and date; each record shows its own history.</span></li>
+      <li class="live"><span class="id">B3</span><span class="say">Platform map: a year-end archive. <span class="st live">Live</span></span><span class="today">Today: Settings → Year-end archive: from the first day of the year's last month, the 2nd line freezes the year once; it downloads as a workbook.</span></li>
+    </ul>
+    <ol class="checks">
+      <li><label><input type="checkbox" data-k="c43"><span><span class="who">Ian Whitlock</span><span class="do">On RPT-P06 GRNI by supplier and PO, ask Sophie Laurent: "Do you check the warehouse load finished before running it?"</span><span class="see">The question shows on the record and in Sophie's <span class="u">My tasks</span>; her answer stays on RPT-P06.</span><span class="tags"><span class="tag">O1</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c44"><span><span class="who">Grace Holt</span><span class="do">Open <span class="u">Governance → Logs</span> and pick the Reports inventory; then open RPT-P06 and scroll to its history.</span><span class="see">Its history from when the RCM upload created it, then the IT report upload filling it in, and each change since, with who and when; the same on RPT-P06 itself.</span><span class="tags"><span class="tag">B4</span></span></span></label></li>
+      <li><label><input type="checkbox" data-k="c45"><span><span class="who">Grace Holt</span><span class="do">Open Settings → Year-end archive and archive FY2026.</span><span class="see">Do this only in the test company: an archive is kept for good. Allowed from 1 December 2026; the archive downloads as a workbook; a second archive of FY2026 is refused.</span><span class="tags"><span class="tag">B3</span></span></span></label></li>
+    </ol>
+  </section>
+
+  <section class="report">
+    <h2>What to send back</h2>
+    <ul>
+      <li>For each check that did not show what it says: the check's number and comment ID, who you were, and what you saw.</li>
+      <li>For each <b>Note</b>: whether the gap matters for the next client demo.</li>
+    </ul>
+  </section>
+</div>
+<script>
+// Ticks are kept on this device only.
+const KEY = 'pf-test-thornbury'; const boxes = [...document.querySelectorAll('.checks input')]
+// Ticks are kept in this browser only; where storage is blocked the guide still works, without remembering.
+const store = { get () { try { return JSON.parse(localStorage.getItem(KEY) || '{}') } catch { return {} } }, set (v) { try { localStorage.setItem(KEY, v) } catch {} } }
+const saved = store.get()
+const show = () => { const n = boxes.filter(b => b.checked).length; document.getElementById('count').textContent = n + ' of ' + boxes.length + ' checks'; document.getElementById('fill').style.width = (100 * n / boxes.length) + '%'; boxes.forEach(b => b.closest('li').classList.toggle('on', b.checked)) }
+boxes.forEach(b => { b.checked = !!saved[b.dataset.k]; b.addEventListener('change', () => { saved[b.dataset.k] = b.checked; store.set(JSON.stringify(saved)); show() }) })
+document.getElementById('reset').addEventListener('click', () => { boxes.forEach(b => { b.checked = false; delete saved[b.dataset.k] }); store.set('{}'); show() })
+show()
+</script>
+</body>
+</html>

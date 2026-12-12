@@ -1,0 +1,37 @@
+Name,Email,Title,Department,Manager
+Aminata Diallo,,Group CFO,Group finance,
+Moussa Ndiaye,,Financial Controller – Consumer,Consumer,Aminata Diallo
+Ibrahima Sow,,Segment CFO – Industrial,Industrial,Aminata Diallo
+Fatou Sarr,,Head of Finance – Financial services,Financial services,Aminata Diallo
+Cheikh Fall,,Group Head of IT Applications,Group IT,Aminata Diallo
+Awa Diop,,Head of Commercial Finance,Consumer,Moussa Ndiaye
+Mariama Ba,,Revenue Accounting Lead,Consumer,Moussa Ndiaye
+Ousmane Faye,,Credit Control Manager,Consumer,Moussa Ndiaye
+Khady Gueye,,Pricing Manager,Consumer,Awa Diop
+Pape Seck,,Pricing Analyst,Consumer,Khady Gueye
+Abdoulaye Kane,,Commercial Finance Manager,Consumer,Awa Diop
+Ndeye Thiam,,Commercial Finance Analyst,Consumer,Abdoulaye Kane
+Coumba Mbaye,,Credit Control Analyst,Consumer,Ousmane Faye
+Mamadou Cisse,,AR Supervisor,Consumer,Ousmane Faye
+Astou Ndour,,AR Analyst,Consumer,Mamadou Cisse
+Rokhaya Sy,,Financial Controller – Industrial,Industrial,Ibrahima Sow
+Babacar Gaye,,Revenue Controller,Industrial,Rokhaya Sy
+Aissatou Camara,,Credit Manager,Industrial,Rokhaya Sy
+Seynabou Toure,,Master Data Lead,Industrial,Rokhaya Sy
+Yacine Badji,,Revenue Accountant,Industrial,Babacar Gaye
+Modou Lo,,Billing Supervisor,Industrial,Babacar Gaye
+Bineta Sall,,Credit Risk Analyst,Industrial,Aissatou Camara
+Alioune Mendy,,Master Data Specialist,Industrial,Seynabou Toure
+Adama Coulibaly,,Head of Lending Finance,Financial services,Fatou Sarr
+Marie Sagna,,CFO – Senegal Corp Assurances,Financial services,Fatou Sarr
+Lamine Diatta,,Operational Risk Manager,Financial services,Fatou Sarr
+Serigne Mbacke,,Cash Operations Supervisor,Financial services,Fatou Sarr
+Omar Kante,,Credit Accounting Manager,Financial services,Adama Coulibaly
+Dieynaba Barry,,Credit Accountant,Financial services,Omar Kante
+Nafissatou Dia,,Insurance Finance Manager,Financial services,Marie Sagna
+Jean-Pierre Gomis,,Insurance Finance Analyst,Financial services,Nafissatou Dia
+Ramatoulaye Niang,,Operational Risk Analyst,Financial services,Lamine Diatta
+Sokhna Diouf,,Cash Operations Analyst,Financial services,Serigne Mbacke
+Thierno Bah,,ERP Application Owner (IT),Group IT,Cheikh Fall
+Malick Sene,,ERP Application Owner (IT),Group IT,Cheikh Fall
+Daouda Konate,,Loan System Owner (IT),Group IT,Cheikh Fall
