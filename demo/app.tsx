@@ -16,7 +16,8 @@ import { EX_ERP, EX_ERP_RECORD, EX_INTERFACES, EX_SYSTEMS } from '@/lib/domain/e
 import { layout } from '@/lib/domain/systemRecord'
 import { EX_AI_RECORD } from '@/lib/domain/exampleAi'
 import { EX_EXEC, EX_EXEC_STEPPED, EX_EXEC_TODAY } from '@/lib/domain/exampleExecution'
-import { PAGES, type Page } from './routes'
+import { PAGES, here, type Page, type View } from './routes'
+import { Nav } from '@/components/Nav'
 import { FIRST_LINE, SECOND_LINE, type Design } from './designs'
 
 const O = 'demo'
@@ -60,25 +61,53 @@ function View ({ page }: { page: Page }) {
   }
 }
 
+// People to see the demo as: the example's control owner, preparers and reviewers.
+const PEOPLE = [
+  { id: 'mr', name: 'Maya Reed', team: 'Financial control', group: 'Control owners' }, { id: 'so', name: 'Sam Ortiz', team: 'General ledger', group: 'Control owners' },
+  { id: 'ap', name: 'Alex Patel', team: 'Accounts receivable', group: 'Preparers and reviewers' }, { id: 'th', name: 'Tom Hale', team: 'Financial control', group: 'Preparers and reviewers' },
+  { id: 'nk', name: 'Nina Kaur', team: 'Accounts receivable', group: 'Preparers and reviewers' }, { id: 'ps', name: 'Priya Shah', team: 'Revenue', group: 'Everyone else in the directory' }]
+const store = (k: string, v?: string) => { try { if (v === undefined) return localStorage.getItem('pf-demo-' + k); localStorage.setItem('pf-demo-' + k, v) } catch {} return null }
+
 function App () {
   const [page, setPage] = useState<Page>(read)
-  const [miss, setMiss] = useState(false)
+  const [view, setView] = useState<View>(() => store('view') === 'first' ? 'first' : 'second')
+  const [as, setAs] = useState<string>(() => store('as') ?? '')
+  const [miss, setMiss] = useState('')
+  here.view = view; here.page = page
   useEffect(() => {
     const on = () => { setPage(read()); scrollTo(0, 0) }
-    const m = () => { setMiss(true); setTimeout(() => setMiss(false), 2600) }
+    const m = (e: any) => { setMiss(e.detail ?? 'That page isn’t part of the demo.'); setTimeout(() => setMiss(''), 2600) }
     addEventListener('hashchange', on); addEventListener('demo-miss', m)
     return () => { removeEventListener('hashchange', on); removeEventListener('demo-miss', m) }
   }, [])
+  const home = () => { if (location.hash === '#start') setPage('start'); else location.hash = 'start' }
+  const pickView = (v: View) => { setView(v); store('view', v); if (v === 'second') { setAs(''); store('as', '') } home() }
+  const pickAs = (id: string) => { setAs(id); store('as', id); if (id) { setView('first'); store('view', 'first') } home() }
+  const person = PEOPLE.find(p => p.id === as)
+  const designs = PAGES.find(p => p.hash === (view === 'first' ? 'first-line' : 'second-line'))!
   return <div className="shell">
-    <aside className="side" aria-label="Demo pages">
+    <aside className="side" aria-label="Navigation">
       <a className="brand" href="#start"><Mark /> perfirma</a>
-      <div className="small muted" style={{ padding: '0 10px 6px' }}>Demo · made-up data</div>
-      <nav style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>{PAGES.filter(p => !p.hash.endsWith('line')).map(p => <a key={p.hash} href={'#' + p.hash} aria-current={p.hash === page ? 'page' : undefined} className={p.hash === page ? 'on' : ''}>{p.title}</a>)}</nav>
-      <div className="small muted" style={{ padding: '14px 10px 4px' }}>Designs</div>
-      <nav style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>{PAGES.filter(p => p.hash.endsWith('line')).map(p => <a key={p.hash} href={'#' + p.hash} aria-current={p.hash === page ? 'page' : undefined} className={p.hash === page ? 'on' : ''}>{p.title}</a>)}</nav>
+      <div className="small muted" style={{ padding: '0 10px 6px' }}>Demo · admin</div>
+      <label className="viewswitch"><span>View</span>
+        <select value={view} onChange={e => pickView(e.target.value as View)} aria-label="Which view">
+          <option value="second">2nd line · Compliance</option><option value="first">1st line · Control owner</option></select></label>
+      <label className="viewswitch"><span>See it as</span>
+        <select value={as} onChange={e => pickAs(e.target.value)} aria-label="See the app as someone else">
+          <option value="">Myself</option>
+          {['Control owners', 'Preparers and reviewers', 'Everyone else in the directory'].map(g => <optgroup key={g} label={g}>{PEOPLE.filter(p => p.group === g).map(p => <option key={p.id} value={p.id}>{p.name} · {p.team}</option>)}</optgroup>)}
+        </select></label>
+      <Nav key={view + page} orgId={O} addOns={[]} showTasks view={view} oversight />
+      <div className="group" style={{ fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ink-3)', padding: '12px 8px 4px' }}>Designs</div>
+      <a href={'#' + designs.hash} className={page === designs.hash ? 'on' : ''}>{designs.title}</a>
+      <div style={{ marginTop: 'auto', padding: '8px 10px' }}><button type="button" className="btn sm" onClick={() => dispatchEvent(new CustomEvent('demo-miss', { detail: 'There’s nothing to sign out of in the demo.' }))}>Sign out</button></div>
     </aside>
-    <main className="main"><View key={page} page={page} /></main>
-    {miss && <div role="status" className="demo-toast">That page isn’t part of the demo.</div>}
+    <main className="main">
+      {person && view === 'first' && <div className="viewas-banner" role="status"><span>You are seeing what <b>{person.name}</b> sees. Anything you do still uses your own access.</span>
+        <button type="button" className="btn sm" onClick={() => pickAs('')}>Back to my view</button></div>}
+      <View key={page} page={page} />
+    </main>
+    {miss && <div role="status" className="demo-toast">{miss}</div>}
   </div>
 }
 
