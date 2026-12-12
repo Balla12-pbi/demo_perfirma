@@ -6,7 +6,6 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { api } from '@/lib/ui/api'
-import { ExampleLinks } from './ExampleLinks'
 import { counts, daysLate, runState, STATE_LABEL, suggestLeaveOut, workingDay, type RunState } from '@/lib/domain/execution'
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -59,7 +58,6 @@ export function ExecutionView ({ orgId, example }: { orgId: string, example?: { 
       </div>
     </header>
     {msg && <div className="notice good">{msg}</div>}{err && <div className="notice bad">{err}</div>}
-    {example && <ExampleLinks orgId={orgId} here="period" />}
     {setup && d.can_open && <SetUp orgId={orgId} d={d} busy={busy} run={run} setMsg={setMsg} />}
 
     <section className="ex-kpis" aria-label="This year">

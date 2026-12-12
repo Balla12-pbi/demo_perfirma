@@ -2,7 +2,6 @@
 import { createRoot } from 'react-dom/client'
 import { useEffect, useState } from 'react'
 import { Mark } from '@/components/Mark'
-import { ExampleLinks } from '@/components/ExampleLinks'
 import { ControlOverview } from '@/components/ControlOverview'
 import { FlowchartView } from '@/components/FlowchartView'
 import { SystemLandscape } from '@/components/SystemLandscape'
@@ -43,15 +42,15 @@ function Designs ({ line, list }: { line: string, list: Design[] }) {
 
 function View ({ page }: { page: Page }) {
   switch (page) {
-    case 'control': return <div className="stack"><ExampleLinks orgId={O} here="control" /><ControlOverview orgId={O} d={EX_RECORD} example />
+    case 'control': return <div className="stack"><ControlOverview orgId={O} d={EX_RECORD} example />
       <section className="co-card"><h3>The last six months</h3><ul className="cx-runs">{EX_RUNS.map(([m, r]) => <li key={m} className={r === 'On time' ? '' : 'late'}><i aria-hidden="true">✓</i><b>{m}</b><small>{r}</small></li>)}</ul></section></div>
     case 'flowchart': return <FlowchartView orgId={O} id="example" canEdit={false} demo={{ chart: EX_FLOW, ctx: EX_FLOW_CTX, lanes: EX_LANES, signer: { gl: 'Sam Ortiz', ar: 'Alex Patel', fc: 'Tom Hale' }, talk: EX_TALK } as any} />
     case 'workflow': return <iframe className="demo-frame" src="workflow.html" title="Control workflow: AR-REC-01" />
     case 'landscape': return <div className="stack"><div className="top"><div><h1>System landscape, a completed example</h1>
       <p className="lead">How data moves between the systems, left to right: sources, the ERP, then the tools and reporting that take from it. Open the ERP to see its record.</p></div></div>
-      <ExampleLinks orgId={O} here="system" /><SystemLandscape orgId={O} map={layout(EX_SYSTEMS, EX_INTERFACES)} open={{ [EX_ERP]: '#erp' }} /></div>
-    case 'erp': return <div className="stack"><ExampleLinks orgId={O} here="system" /><SystemRecord orgId={O} d={EX_ERP_RECORD} backHref="#landscape" backLabel="System landscape" example /></div>
-    case 'ai': return <div className="stack"><ExampleLinks orgId={O} here="ai" /><KeyRecord orgId={O} type="ai-uses" d={EX_AI_RECORD} backHref="#start" backLabel="Start" example /></div>
+      <SystemLandscape orgId={O} map={layout(EX_SYSTEMS, EX_INTERFACES)} open={{ [EX_ERP]: '#erp' }} /></div>
+    case 'erp': return <div className="stack"><SystemRecord orgId={O} d={EX_ERP_RECORD} backHref="#landscape" backLabel="System landscape" example /></div>
+    case 'ai': return <div className="stack"><KeyRecord orgId={O} type="ai-uses" d={EX_AI_RECORD} backHref="#start" backLabel="Start" example /></div>
     case 'periods': return <div className="stack"><ExecutionView orgId={O} example={{ data: EX_EXEC, today: EX_EXEC_TODAY, stepped: EX_EXEC_STEPPED } as any} /></div>
     case 'run': return <div className="fl"><ExampleRun orgId={O} /></div>
     case 'flowcharts': return <FlowchartInventory />

@@ -3,7 +3,6 @@
 // as a real workflow, with made-up people and figures, and a sample of the evidence for each step.
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { ExampleLinks } from './ExampleLinks'
 import { ControlWorkflowGuide, PARTS, type GuidePart } from './ControlWorkflowGuide'
 import { EX, EX_STEPS } from '@/lib/domain/example'
 import { EX_WORKFLOW } from '@/lib/domain/exampleWorkflow'
@@ -34,7 +33,6 @@ export function ExampleWorkflow ({ orgId }: { orgId: string }) {
       <div className="row" style={{ gap: 8 }}>{chip('Frequency', EX_WORKFLOW.frequency_note || 'Monthly')}{chip('Systems', 'ERP · Reconciliation tool')}{chip('Owner', EX.owner)}{chip('Preparer', EX.preparer)}{chip('Reviewer', EX.reviewer)}{chip('About', `${hours(total)} a month`)}</div>
       <div className="row"><span className="badge approved">Approved</span><span className="badge in_review">Example, with made-up people and figures</span></div>
     </header>
-    <ExampleLinks orgId={orgId} here="workflow" />
     <ControlWorkflowGuide orgId={orgId} controlId="example" d={d} part={part} onPart={setPart} onStep={() => {}} example={{ samples }} />
   </div>
 }
