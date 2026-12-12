@@ -7,6 +7,7 @@ const read = (file, sheet) => { const r = X.utils.sheet_to_json(X.readFile(path.
   const h = r.findIndex(x => x.filter(c => c !== '').length >= 2); return r.slice(h + 1).map(x => Object.fromEntries(r[h].map((k, i) => [k, typeof x[i] === 'string' ? x[i].trim() : x[i]]))) }
 const list = s => String(s || '').split(/[;,]/).map(x => x.trim()).filter(Boolean)
 const yes = s => /^y/i.test(String(s))
+const DF = require('./dataFields')
 const APPROVED = { status: 'approved', approved_at: '2026-04-30T10:00:00Z', sod_waived: false }
 
 const entities = read('01 Group structure.xlsx', 'Group structure').map(e => ({ id: e['Entity code'], code: e['Entity code'], name: e['Entity name'], segment: e.Segment,
@@ -43,14 +44,14 @@ const systems = read('07 IT systems inventory.xlsx', 'Systems').map(s => ({ id: 
 const sysId = n => systems.find(s => s.name === n || s.ref === n)?.id ?? null
 const reports = read('09 Report inventory.xlsx', 'Reports').map(r => ({ id: r['Report ID'], ref: r['Report ID'], name: r.Report, ...APPROVED, system_id: sysId(r['Source system']),
   key_report: yes(r['Key report']), ca_procedure: r['Completeness and accuracy procedure'] || 'Total agreed to the GL; parameters screenshot kept', itgc_in_scope: yes(r['In scope for ITGCs']),
-  report_type: r['Type of report'].toLowerCase(), owner_person_id: byName(r['Business owner']), data_fields: null, controls: list(r['Controls that use it']) }))
+  report_type: r['Type of report'].toLowerCase(), owner_person_id: byName(r['Business owner']), data_fields: DF[r['Report ID']] ?? null, controls: list(r['Controls that use it']) }))
 const interfaces = read('08 Interface register.xlsx', 'Interfaces').map(i => ({ id: i['Interface ID'], ref: i['Interface ID'], name: i.Interface, ...APPROVED,
   source_system_id: sysId(i['From system']), target_system_id: sysId(i['To system']), source_outside: i['From outside the inventory (e.g. the bank)'] || null,
-  control_id: list(i['Controls that use it'])[0] ?? null, frequency: i.Frequency, nature: i['Nature of the interface'], controls: list(i['Controls that use it']), data_fields: null }))
+  control_id: list(i['Controls that use it'])[0] ?? null, frequency: i.Frequency, nature: i['Nature of the interface'], controls: list(i['Controls that use it']), data_fields: DF[i['Interface ID']] ?? null }))
 const automatedControls = read('10 Automated controls.xlsx', 'Automated controls').map(a => ({ id: a['Control ID'], ref: a['Control ID'], ...APPROVED, control_id: a['Control in the RCM'],
-  system_id: sysId(a['Source system']), technical_name: a['Technical name'], data_fields: null }))
+  system_id: sysId(a['Source system']), technical_name: a['Technical name'], data_fields: DF[a['Control ID']] ?? null }))
 const aiUses = read('11 AI register.xlsx', 'AI register').map(a => ({ id: a['AI ID'], ref: a['AI ID'], name: a.Name, ...APPROVED, owner_person_id: byName(a.Owner),
-  documentation_url: null, system_id: 'SYS-ERP', kind: a['Type of AI use'], data_fields: null }))
+  documentation_url: null, system_id: 'SYS-ERP', kind: a['Type of AI use'], data_fields: DF[a['AI ID']] ?? null }))
 const so = read('12 Service organisations.xlsx', 'Providers')
 const serviceOrgs = so.map(s => ({ id: s['Vendor ID'], ref: s['Vendor ID'], name: s['Service organisation'], ...APPROVED, soc_report: s['SOC report'], soc_period_start: s['SOC period start'],
   soc_period_end: s['SOC period end'], bridge_letter_until: s['Bridge letter covers to'], opinion: s.Opinion, exceptions: s['Exceptions noted'], services: s['Services provided'],

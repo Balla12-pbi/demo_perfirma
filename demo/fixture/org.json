@@ -1118,7 +1118,88 @@
    "itgc_in_scope": true,
    "report_type": "standard",
    "owner_person_id": "57062c97-dc66-4686-87b0-2ecd85fc46d8",
-   "data_fields": null,
+   "data_fields": [
+    {
+     "field": "Customer number",
+     "key": true,
+     "type": "raw",
+     "definition": "Code of each customer in the customer master",
+     "source": "ERP · CUSTOMERS",
+     "controls": "AR-CASH-08"
+    },
+    {
+     "field": "Customer name",
+     "key": false,
+     "type": "raw",
+     "definition": "Name of the customer, for reading only",
+     "source": "ERP · CUSTOMERS",
+     "controls": ""
+    },
+    {
+     "field": "Company code",
+     "key": true,
+     "type": "raw",
+     "definition": "GB10 Retail UK or IE10 Retail Ireland",
+     "source": "ERP · COMPANY_CODES",
+     "controls": ""
+    },
+    {
+     "field": "Invoice number",
+     "key": true,
+     "type": "raw",
+     "definition": "The invoice or credit note, as numbered by the ERP",
+     "source": "ERP · AR_OPEN_ITEMS",
+     "controls": ""
+    },
+    {
+     "field": "Document date",
+     "key": false,
+     "type": "raw",
+     "definition": "Date the invoice or credit was raised",
+     "source": "ERP · AR_OPEN_ITEMS",
+     "controls": ""
+    },
+    {
+     "field": "Due date",
+     "key": false,
+     "type": "raw",
+     "definition": "From the customer’s payment terms",
+     "source": "ERP · AR_OPEN_ITEMS",
+     "controls": ""
+    },
+    {
+     "field": "Open amount",
+     "key": true,
+     "type": "raw",
+     "definition": "What is still owed on each item",
+     "source": "ERP · AR_OPEN_ITEMS",
+     "controls": ""
+    },
+    {
+     "field": "Currency",
+     "key": false,
+     "type": "raw",
+     "definition": "Currency the amount is in",
+     "source": "ERP · AR_OPEN_ITEMS",
+     "controls": ""
+    },
+    {
+     "field": "Ageing bucket",
+     "key": false,
+     "type": "calculated",
+     "definition": "Days past due at the key date, in 30-day bands",
+     "source": "Report logic",
+     "controls": "AR-CASH-08"
+    },
+    {
+     "field": "Run date and parameters",
+     "key": true,
+     "type": "system",
+     "definition": "When the report ran, by whom, with which parameters",
+     "source": "ERP at run time",
+     "controls": ""
+    }
+   ],
    "controls": [
     "AR-REC-01",
     "AR-CASH-08"
@@ -1137,7 +1218,88 @@
    "itgc_in_scope": true,
    "report_type": "standard",
    "owner_person_id": "f846bbe8-6817-468b-8973-420318c32b53",
-   "data_fields": null,
+   "data_fields": [
+    {
+     "field": "Account number",
+     "key": true,
+     "type": "raw",
+     "definition": "Code of each account in the chart of accounts",
+     "source": "ERP · GL_ACCOUNTS",
+     "controls": ""
+    },
+    {
+     "field": "Account description",
+     "key": false,
+     "type": "raw",
+     "definition": "Name of the account, for reading only",
+     "source": "ERP · GL_ACCOUNTS",
+     "controls": ""
+    },
+    {
+     "field": "Company code",
+     "key": true,
+     "type": "raw",
+     "definition": "GB10 Retail UK or IE10 Retail Ireland",
+     "source": "ERP · COMPANY_CODES",
+     "controls": ""
+    },
+    {
+     "field": "Period",
+     "key": true,
+     "type": "raw",
+     "definition": "Month the balance relates to",
+     "source": "ERP · GL_PERIODS",
+     "controls": ""
+    },
+    {
+     "field": "Currency",
+     "key": false,
+     "type": "raw",
+     "definition": "Currency the amount is in",
+     "source": "ERP · GL_BALANCES",
+     "controls": ""
+    },
+    {
+     "field": "FX rate",
+     "key": false,
+     "type": "raw",
+     "definition": "Month-end rate to group currency",
+     "source": "Rate provider, daily feed (IF-012)",
+     "controls": "FX-REV-09"
+    },
+    {
+     "field": "Opening balance",
+     "key": false,
+     "type": "raw",
+     "definition": "Closing balance of the prior month",
+     "source": "ERP · GL_BALANCES",
+     "controls": ""
+    },
+    {
+     "field": "Period activity",
+     "key": false,
+     "type": "calculated",
+     "definition": "Sum of the journals posted in the month",
+     "source": "ERP · GL_BALANCES",
+     "controls": "GL-JE-05"
+    },
+    {
+     "field": "Closing balance",
+     "key": true,
+     "type": "calculated",
+     "definition": "Opening balance plus period activity",
+     "source": "Report logic",
+     "controls": ""
+    },
+    {
+     "field": "Run date and parameters",
+     "key": true,
+     "type": "system",
+     "definition": "When the report ran, by whom, with which parameters",
+     "source": "ERP at run time",
+     "controls": ""
+    }
+   ],
    "controls": [
     "AR-REC-01",
     "FX-REV-09",
@@ -1157,7 +1319,88 @@
    "itgc_in_scope": true,
    "report_type": "standard",
    "owner_person_id": "f846bbe8-6817-468b-8973-420318c32b53",
-   "data_fields": null,
+   "data_fields": [
+    {
+     "field": "Journal number",
+     "key": true,
+     "type": "raw",
+     "definition": "The journal, as numbered by the ERP",
+     "source": "ERP · JOURNAL_HEADERS",
+     "controls": ""
+    },
+    {
+     "field": "Journal type",
+     "key": false,
+     "type": "raw",
+     "definition": "Manual, recurring or system journal",
+     "source": "ERP · JOURNAL_HEADERS",
+     "controls": ""
+    },
+    {
+     "field": "Posting date",
+     "key": false,
+     "type": "raw",
+     "definition": "Date the journal was posted",
+     "source": "ERP · JOURNAL_HEADERS",
+     "controls": ""
+    },
+    {
+     "field": "Period",
+     "key": false,
+     "type": "raw",
+     "definition": "Month the balance relates to",
+     "source": "ERP · GL_PERIODS",
+     "controls": ""
+    },
+    {
+     "field": "Account number",
+     "key": true,
+     "type": "raw",
+     "definition": "Code of each account in the chart of accounts",
+     "source": "ERP · GL_ACCOUNTS",
+     "controls": ""
+    },
+    {
+     "field": "Amount",
+     "key": true,
+     "type": "raw",
+     "definition": "Debit or credit on each journal line",
+     "source": "ERP · JOURNAL_LINES",
+     "controls": ""
+    },
+    {
+     "field": "Posted by",
+     "key": true,
+     "type": "raw",
+     "definition": "User who posted the journal",
+     "source": "ERP · USERS",
+     "controls": ""
+    },
+    {
+     "field": "Approved by",
+     "key": false,
+     "type": "raw",
+     "definition": "User who approved the journal",
+     "source": "ERP · USERS",
+     "controls": "AC-020"
+    },
+    {
+     "field": "Manual flag",
+     "key": false,
+     "type": "calculated",
+     "definition": "Journal not created by a system process",
+     "source": "Report logic",
+     "controls": ""
+    },
+    {
+     "field": "Run date and parameters",
+     "key": true,
+     "type": "system",
+     "definition": "When the report ran, by whom, with which parameters",
+     "source": "ERP at run time",
+     "controls": ""
+    }
+   ],
    "controls": [
     "GL-JE-05"
    ]
@@ -1175,7 +1418,88 @@
    "itgc_in_scope": true,
    "report_type": "customised",
    "owner_person_id": "ae5bae63-8d91-49ce-8526-67bc79de3986",
-   "data_fields": null,
+   "data_fields": [
+    {
+     "field": "Customer number",
+     "key": true,
+     "type": "raw",
+     "definition": "Code of each customer in the customer master",
+     "source": "ERP · CUSTOMERS",
+     "controls": ""
+    },
+    {
+     "field": "Customer name",
+     "key": false,
+     "type": "raw",
+     "definition": "Name of the customer, for reading only",
+     "source": "ERP · CUSTOMERS",
+     "controls": ""
+    },
+    {
+     "field": "Invoice number",
+     "key": true,
+     "type": "raw",
+     "definition": "The invoice or credit note, as numbered by the ERP",
+     "source": "ERP · BILLING_DOCS",
+     "controls": ""
+    },
+    {
+     "field": "Invoice date",
+     "key": false,
+     "type": "raw",
+     "definition": "Date the invoice was raised",
+     "source": "ERP · BILLING_DOCS",
+     "controls": ""
+    },
+    {
+     "field": "Delivery date",
+     "key": true,
+     "type": "raw",
+     "definition": "Date the goods were issued",
+     "source": "ERP · DELIVERIES",
+     "controls": ""
+    },
+    {
+     "field": "Net amount",
+     "key": true,
+     "type": "raw",
+     "definition": "Invoice value before tax",
+     "source": "ERP · BILLING_DOCS",
+     "controls": ""
+    },
+    {
+     "field": "Currency",
+     "key": false,
+     "type": "raw",
+     "definition": "Currency the amount is in",
+     "source": "ERP · BILLING_DOCS",
+     "controls": ""
+    },
+    {
+     "field": "Days invoice to delivery",
+     "key": false,
+     "type": "calculated",
+     "definition": "Delivery date less invoice date",
+     "source": "Report logic",
+     "controls": ""
+    },
+    {
+     "field": "Cut-off flag",
+     "key": false,
+     "type": "calculated",
+     "definition": "Invoice and delivery fall in different periods",
+     "source": "Report logic",
+     "controls": ""
+    },
+    {
+     "field": "Run date and parameters",
+     "key": true,
+     "type": "system",
+     "definition": "When the report ran, by whom, with which parameters",
+     "source": "ERP at run time",
+     "controls": ""
+    }
+   ],
    "controls": [
     "REV-CUT-06"
    ]
@@ -1199,7 +1523,48 @@
     "TR-BANK-07",
     "AR-CASH-08"
    ],
-   "data_fields": null
+   "data_fields": [
+    {
+     "field": "Bank account",
+     "key": true,
+     "type": "raw",
+     "definition": "The company’s account the statement is for",
+     "source": "Bank statement file",
+     "controls": ""
+    },
+    {
+     "field": "Statement date",
+     "key": true,
+     "type": "raw",
+     "definition": "Day the statement covers",
+     "source": "Bank statement file",
+     "controls": ""
+    },
+    {
+     "field": "Transaction amount",
+     "key": true,
+     "type": "raw",
+     "definition": "Each receipt or payment on the statement",
+     "source": "Bank statement file",
+     "controls": "TR-BANK-07"
+    },
+    {
+     "field": "Payer reference",
+     "key": false,
+     "type": "raw",
+     "definition": "Reference the customer gave with the payment",
+     "source": "Bank statement file",
+     "controls": "AR-CASH-08"
+    },
+    {
+     "field": "Statement balance",
+     "key": true,
+     "type": "raw",
+     "definition": "Balance at the end of the statement day",
+     "source": "Bank statement file",
+     "controls": "TR-BANK-07"
+    }
+   ]
   },
   {
    "id": "3117ac34-03bb-4e07-8848-729761c68605",
@@ -1217,7 +1582,32 @@
    "controls": [
     "FX-REV-09"
    ],
-   "data_fields": null
+   "data_fields": [
+    {
+     "field": "Source currency",
+     "key": true,
+     "type": "raw",
+     "definition": "Currency the rate converts from",
+     "source": "Rate provider, daily feed",
+     "controls": ""
+    },
+    {
+     "field": "FX rate",
+     "key": true,
+     "type": "raw",
+     "definition": "Month-end rate to group currency",
+     "source": "Rate provider, daily feed",
+     "controls": ""
+    },
+    {
+     "field": "Rate date",
+     "key": true,
+     "type": "raw",
+     "definition": "Day the rate applies to",
+     "source": "Rate provider, daily feed",
+     "controls": ""
+    }
+   ]
   },
   {
    "id": "7b18b0ba-7ad5-410a-8ca9-1eef96f8e2a8",
@@ -1233,7 +1623,40 @@
    "frequency": "monthly",
    "nature": "Automated batch",
    "controls": [],
-   "data_fields": null
+   "data_fields": [
+    {
+     "field": "Employee number",
+     "key": true,
+     "type": "raw",
+     "definition": "Employee the cost belongs to",
+     "source": "Payroll provider",
+     "controls": ""
+    },
+    {
+     "field": "Cost centre",
+     "key": true,
+     "type": "raw",
+     "definition": "Where the cost is charged",
+     "source": "Payroll provider",
+     "controls": ""
+    },
+    {
+     "field": "Gross pay",
+     "key": true,
+     "type": "raw",
+     "definition": "Pay before deductions, per employee",
+     "source": "Payroll provider",
+     "controls": ""
+    },
+    {
+     "field": "Period",
+     "key": true,
+     "type": "raw",
+     "definition": "Month the balance relates to",
+     "source": "Payroll provider",
+     "controls": ""
+    }
+   ]
   },
   {
    "id": "b5f21993-3855-4c9f-883c-8eb048aaa8c2",
@@ -1251,7 +1674,48 @@
    "controls": [
     "REV-CUT-06"
    ],
-   "data_fields": null
+   "data_fields": [
+    {
+     "field": "Invoice number",
+     "key": true,
+     "type": "raw",
+     "definition": "The invoice or credit note, as numbered by the ERP",
+     "source": "Billing platform",
+     "controls": ""
+    },
+    {
+     "field": "Customer number",
+     "key": true,
+     "type": "raw",
+     "definition": "Code of each customer in the customer master",
+     "source": "Billing platform",
+     "controls": ""
+    },
+    {
+     "field": "Invoice date",
+     "key": true,
+     "type": "raw",
+     "definition": "Date the invoice was raised",
+     "source": "Billing platform",
+     "controls": ""
+    },
+    {
+     "field": "Net amount",
+     "key": true,
+     "type": "raw",
+     "definition": "Invoice value before tax",
+     "source": "Billing platform",
+     "controls": ""
+    },
+    {
+     "field": "Tax amount",
+     "key": false,
+     "type": "raw",
+     "definition": "VAT on the invoice",
+     "source": "Billing platform",
+     "controls": ""
+    }
+   ]
   },
   {
    "id": "b0f18671-6054-4bed-8e7c-6600fb0e0ea0",
@@ -1269,7 +1733,40 @@
    "controls": [
     "GL-JE-05"
    ],
-   "data_fields": null
+   "data_fields": [
+    {
+     "field": "Journal number",
+     "key": true,
+     "type": "raw",
+     "definition": "The journal, as numbered by the ERP",
+     "source": "Upload template",
+     "controls": ""
+    },
+    {
+     "field": "Account number",
+     "key": true,
+     "type": "raw",
+     "definition": "Code of each account in the chart of accounts",
+     "source": "Upload template",
+     "controls": ""
+    },
+    {
+     "field": "Amount",
+     "key": true,
+     "type": "raw",
+     "definition": "Debit or credit on each journal line",
+     "source": "Upload template",
+     "controls": ""
+    },
+    {
+     "field": "Posted by",
+     "key": true,
+     "type": "raw",
+     "definition": "User who uploaded the journal",
+     "source": "ERP · USERS",
+     "controls": ""
+    }
+   ]
   },
   {
    "id": "5bfd90d3-af39-43f2-8ab3-31e7c8e5116c",
@@ -1287,7 +1784,48 @@
    "controls": [
     "AR-REC-01"
    ],
-   "data_fields": null
+   "data_fields": [
+    {
+     "field": "Account number",
+     "key": true,
+     "type": "raw",
+     "definition": "Code of each account in the chart of accounts",
+     "source": "ERP · GL_ACCOUNTS",
+     "controls": ""
+    },
+    {
+     "field": "Company code",
+     "key": true,
+     "type": "raw",
+     "definition": "GB10 Retail UK or IE10 Retail Ireland",
+     "source": "ERP · COMPANY_CODES",
+     "controls": ""
+    },
+    {
+     "field": "Closing balance",
+     "key": true,
+     "type": "calculated",
+     "definition": "Opening balance plus period activity",
+     "source": "ERP · GL_BALANCES",
+     "controls": ""
+    },
+    {
+     "field": "Open amount",
+     "key": true,
+     "type": "raw",
+     "definition": "What is still owed on each item",
+     "source": "ERP · AR_OPEN_ITEMS",
+     "controls": ""
+    },
+    {
+     "field": "Period",
+     "key": true,
+     "type": "raw",
+     "definition": "Month the balance relates to",
+     "source": "ERP · GL_PERIODS",
+     "controls": ""
+    }
+   ]
   },
   {
    "id": "0dbd7f83-8c1c-4899-8450-17d7f985fda3",
@@ -1303,7 +1841,32 @@
    "frequency": "nightly",
    "nature": "Automated batch",
    "controls": [],
-   "data_fields": null
+   "data_fields": [
+    {
+     "field": "Account number",
+     "key": true,
+     "type": "raw",
+     "definition": "Code of each account in the chart of accounts",
+     "source": "ERP · GL_ACCOUNTS",
+     "controls": ""
+    },
+    {
+     "field": "Closing balance",
+     "key": true,
+     "type": "calculated",
+     "definition": "Opening balance plus period activity",
+     "source": "ERP · GL_BALANCES",
+     "controls": ""
+    },
+    {
+     "field": "Period",
+     "key": true,
+     "type": "raw",
+     "definition": "Month the balance relates to",
+     "source": "ERP · GL_PERIODS",
+     "controls": ""
+    }
+   ]
   },
   {
    "id": "256bee10-59f3-4b29-8cb6-40429492980b",
@@ -1319,7 +1882,24 @@
    "frequency": "daily",
    "nature": "Automated batch",
    "controls": [],
-   "data_fields": null
+   "data_fields": [
+    {
+     "field": "Closing balance",
+     "key": true,
+     "type": "calculated",
+     "definition": "Opening balance plus period activity",
+     "source": "Data warehouse",
+     "controls": ""
+    },
+    {
+     "field": "Reporting line",
+     "key": false,
+     "type": "calculated",
+     "definition": "Financial statement line the account maps to",
+     "source": "Data warehouse mapping",
+     "controls": ""
+    }
+   ]
   }
  ],
  "serviceOrgs": [
@@ -1407,7 +1987,32 @@
    "documentation_url": null,
    "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
    "kind": "Assisted step",
-   "data_fields": null
+   "data_fields": [
+    {
+     "field": "Closing balance",
+     "key": true,
+     "type": "calculated",
+     "definition": "Opening balance plus period activity",
+     "source": "Reconciliation tool (IF-010)",
+     "controls": ""
+    },
+    {
+     "field": "Open amount",
+     "key": true,
+     "type": "raw",
+     "definition": "What is still owed on each item",
+     "source": "Reconciliation tool (IF-010)",
+     "controls": ""
+    },
+    {
+     "field": "Difference explanation",
+     "key": false,
+     "type": "calculated",
+     "definition": "Suggested reason for each reconciling difference, checked by the preparer",
+     "source": "AI-003 output",
+     "controls": ""
+    }
+   ]
   },
   {
    "id": "b229dc67-bb31-458c-8cb8-095467756f0c",
@@ -1420,7 +2025,40 @@
    "documentation_url": null,
    "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
    "kind": "Agent",
-   "data_fields": null
+   "data_fields": [
+    {
+     "field": "Transaction amount",
+     "key": true,
+     "type": "raw",
+     "definition": "Each receipt or payment on the statement",
+     "source": "Bank statement feed (IF-003)",
+     "controls": ""
+    },
+    {
+     "field": "Payer reference",
+     "key": true,
+     "type": "raw",
+     "definition": "Reference the customer gave with the payment",
+     "source": "Bank statement feed (IF-003)",
+     "controls": ""
+    },
+    {
+     "field": "Invoice number",
+     "key": true,
+     "type": "raw",
+     "definition": "The invoice or credit note, as numbered by the ERP",
+     "source": "ERP · AR_OPEN_ITEMS",
+     "controls": ""
+    },
+    {
+     "field": "Match proposed",
+     "key": false,
+     "type": "calculated",
+     "definition": "Invoice the agent proposes the cash is applied to",
+     "source": "AGT-007 output",
+     "controls": "AR-CASH-08"
+    }
+   ]
   }
  ],
  "controlPeople": [
@@ -1531,7 +2169,32 @@
    "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
    "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
    "technical_name": "Journal approval workflow",
-   "data_fields": null
+   "data_fields": [
+    {
+     "field": "Approved by",
+     "key": true,
+     "type": "raw",
+     "definition": "User who approved the journal",
+     "source": "ERP · USERS",
+     "controls": ""
+    },
+    {
+     "field": "Posted by",
+     "key": true,
+     "type": "raw",
+     "definition": "User who posted the journal",
+     "source": "ERP · USERS",
+     "controls": ""
+    },
+    {
+     "field": "Approval limit",
+     "key": true,
+     "type": "raw",
+     "definition": "Most each approver may approve",
+     "source": "ERP · workflow settings",
+     "controls": ""
+    }
+   ]
   },
   {
    "id": "4e206808-4428-45a0-8cd6-8cf9f77a6628",
@@ -1542,7 +2205,32 @@
    "control_id": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
    "system_id": "a2b609a8-940e-4bf7-8692-cf3bd68e04f4",
    "technical_name": "Depreciation run",
-   "data_fields": null
+   "data_fields": [
+    {
+     "field": "Asset number",
+     "key": true,
+     "type": "raw",
+     "definition": "Each asset in the fixed asset register",
+     "source": "ERP · ASSETS",
+     "controls": ""
+    },
+    {
+     "field": "Useful life",
+     "key": true,
+     "type": "raw",
+     "definition": "Months the asset is depreciated over",
+     "source": "ERP · ASSETS",
+     "controls": ""
+    },
+    {
+     "field": "Depreciation charge",
+     "key": true,
+     "type": "calculated",
+     "definition": "Cost over useful life, for the month",
+     "source": "ERP · depreciation run",
+     "controls": ""
+    }
+   ]
   }
  ],
  "uid": {

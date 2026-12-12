@@ -10,3 +10,6 @@
 
 /* The platform's own "See it as" picker: in the demo, the sidebar's picker signs you in as that person instead. */
 .fl-as { display: none !important; }
+/* The key report record (reportRecord.js): the design's page-wide rules, kept to the record. */
+.rr a{color:#2350C8}.rr a:hover{color:#1A3D9A}.rr button{font-family:inherit}
+.rr h1,.rr h2,.rr h3{font-family:inherit;color:inherit;letter-spacing:normal}

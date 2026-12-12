@@ -1,6 +1,6 @@
 // Perfirma, a clickable demo: the completed AR-REC-01 example pages, with made-up data, no login and no database.
 import { createRoot } from 'react-dom/client'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Mark } from '@/components/Mark'
 import { ControlOverview } from '@/components/ControlOverview'
 import { FlowchartView } from '@/components/FlowchartView'
@@ -25,7 +25,9 @@ import { AnalyticsCentre } from './AnalyticsCentre'
 import { FlowchartInventory, FlowchartGuide, FlowchartBuilder } from './Flowcharts'
 import { FIRST_LINE, SECOND_LINE, type Design } from './designs'
 import { RealPage } from './real'
-// A report in the Report (IPE) inventory opens the key report record design, filled with that report (report.html?id=).
+import { mountReport } from './reportRecord'
+import REPORT_TEMPLATE from './reportRecord.html'
+// A report in the Report (IPE) inventory opens the key report record design, filled with that report (reportRecord).
 const REPORT = /^\/it-dependencies\/reports\/[0-9a-f-]{36}$/
 import { apiFetch } from './backend/api'
 
@@ -87,6 +89,13 @@ const PEOPLE: { id: string, name: string, team: string, line: View }[] = [
   { id: 'jl', name: 'Jordan Lee', team: 'Group reporting', line: 'first' }, { id: 'db', name: 'Dana Brooks', team: 'IT, finance systems', line: 'first' }]
 const store = (k: string, v?: string) => { try { if (v === undefined) return localStorage.getItem('pf-demo-' + k); localStorage.setItem('pf-demo-' + k, v) } catch {} return null }
 
+/** The key report record for one report, drawn by reportRecord.js. */
+function ReportRecord ({ id }: { id: string }) {
+  const el = useRef<HTMLDivElement>(null)
+  useEffect(() => { if (el.current) mountReport(el.current, REPORT_TEMPLATE, id, (to: string) => { location.hash = to }) }, [id])
+  return <div className="rr" ref={el} />
+}
+
 function App () {
   const [page, setPage] = useState<Page>(read)
   const [path, setPath] = useState<string | null>(readPath)
@@ -127,7 +136,7 @@ function App () {
     <main className="main">
       {person && <div className="viewas-banner" role="status"><span>You are signed in as <b>{person.name}</b>, {person.team}. Anything you do lasts until the page reloads.</span>
         <button type="button" className="btn sm" onClick={() => pickAs('')}>Back to my view</button></div>}
-      {path && REPORT.test(path) ? <iframe key={path} className="demo-frame" style={{ background: '#FFFFFF' }} src={'report.html?id=' + path.split('/').pop()} title="Key report record" />
+      {path && REPORT.test(path) ? <ReportRecord key={path} id={path.split('/').pop()!} />
         : path ? <RealPage key={path + view + as} path={path} />
         // The 1st line's home is the platform's own: their controls, their week and what is waiting on them.
         : view === 'first' && page === 'start' ? <RealPage key={'home' + as} path='' /> : <View key={page} page={page} />}
