@@ -1,4 +1,4 @@
-.demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink,#17202b);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:50}
+.demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink,#243A34);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:50}
 .demo-designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .demo-design{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
 .demo-design:hover{border-color:var(--brand);text-decoration:none}
@@ -11,7 +11,7 @@
 /* The platform's own "See it as" picker: in the demo, the sidebar's picker signs you in as that person instead. */
 .fl-as { display: none !important; }
 /* The key report record (reportRecord.js): the design's page-wide rules, kept to the record. */
-.rr a{color:#2350C8}.rr a:hover{color:#1A3D9A}.rr button{font-family:inherit}
+.rr a{color:#4D6A61}.rr a:hover{color:#2F4A43}.rr button{font-family:inherit}
 .rr h1,.rr h2,.rr h3{font-family:inherit;color:inherit;letter-spacing:normal}
 /* Room for the scrollbar is kept, so nothing moves or resizes when a page grows long enough to scroll. */
 html{scrollbar-gutter:stable}

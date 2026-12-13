@@ -7,12 +7,12 @@ export type MapArea = { name: string, group: string, color: string, tint: string
 // A link: the two areas, what they share, and optionally its hand-drawn curve and where its label sits.
 export type MapLink = [string, string, string, string?, number?, number?]
 const AREA: Record<A, MapArea> = {
-  fl: { name: 'Flowcharts', group: 'Process', color: '#2E7A6E', tint: '#E2EFEC', href: '#flowcharts', desc: 'Flowcharts for each in-scope process, showing where risks arise and where controls, systems and service organisations come in.', items: ['Process flowcharts', 'Risk points', 'Control points', 'System touchpoints', 'Version history', 'Sign-off by owner'], icon: '<rect x="3" y="3" width="8" height="5" rx="1"/><rect x="13" y="16" width="8" height="5" rx="1"/><path d="M7 8v4.5h10V16"/>' },
+  fl: { name: 'Flowcharts', group: 'Process', color: '#2F4A43', tint: '#E6DECE', href: '#flowcharts', desc: 'Flowcharts for each in-scope process, showing where risks arise and where controls, systems and service organisations come in.', items: ['Process flowcharts', 'Risk points', 'Control points', 'System touchpoints', 'Version history', 'Sign-off by owner'], icon: '<rect x="3" y="3" width="8" height="5" rx="1"/><rect x="13" y="16" width="8" height="5" rx="1"/><path d="M7 8v4.5h10V16"/>' },
   so: { name: 'Service Organisations', group: 'Process', color: '#8C6A1E', tint: '#F4ECD9', href: '#/it-dependencies/service-orgs', desc: 'The service organisations behind outsourced processes, the complementary user entity controls (CUECs) and any subservice organisations they rely on.', items: ['Service organisation inventory', 'CUECs', 'Subservice organisations'], icon: '<path d="M4 21V5l8-2v18"/><path d="M12 9l8 2v10"/><path d="M2 21h20"/>' },
-  ct: { name: 'Controls', group: 'Controls', color: '#2D5F8A', tint: '#E1EAF3', href: '#control', desc: 'The documented control set: what each control does, who performs it, how often, and the evidence it produces.', items: ['Risk & Control Matrix', 'Owners, preparers & reviewers', 'Control workflows', 'Version control'], icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>' },
-  ai: { name: 'AI in Controls', group: 'Controls', color: '#6F5A9E', tint: '#ECE8F4', href: '#ai', desc: 'Every AI agent or model used in control execution, and who owns it.', items: ['AI inventory', 'Owners'], icon: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>' },
-  sy: { name: 'IT Systems', group: 'Technology', color: '#3F6C9E', tint: '#E4ECF6', href: '#landscape', desc: 'The applications behind financial reporting, the interfaces between them and how they fit together.', items: ['IT systems inventory', 'Interfaces', 'IT systems flowchart'], icon: '<rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/>' },
-  dp: { name: 'IT Dependencies', group: 'Technology', color: '#4E6683', tint: '#E4E9EF', href: '#erp', desc: 'What controls rely on in IT: reports (IPE), automated controls and BOTs.', items: ['Reports (IPE)', 'Automated controls', 'BOTs'], icon: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>' },
+  ct: { name: 'Controls', group: 'Controls', color: '#2F4A43', tint: '#DFE6D8', href: '#control', desc: 'The documented control set: what each control does, who performs it, how often, and the evidence it produces.', items: ['Risk & Control Matrix', 'Owners, preparers & reviewers', 'Control workflows', 'Version control'], icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>' },
+  ai: { name: 'AI in Controls', group: 'Controls', color: '#6E8A7E', tint: '#EEF1E8', href: '#ai', desc: 'Every AI agent or model used in control execution, and who owns it.', items: ['AI inventory', 'Owners'], icon: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>' },
+  sy: { name: 'IT Systems', group: 'Technology', color: '#4D6A61', tint: '#EEF1E8', href: '#landscape', desc: 'The applications behind financial reporting, the interfaces between them and how they fit together.', items: ['IT systems inventory', 'Interfaces', 'IT systems flowchart'], icon: '<rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/>' },
+  dp: { name: 'IT Dependencies', group: 'Technology', color: '#4D6A61', tint: '#E6DECE', href: '#erp', desc: 'What controls rely on in IT: reports (IPE), automated controls and BOTs.', items: ['Reports (IPE)', 'Automated controls', 'BOTs'], icon: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>' },
   da: { name: 'Data Architecture', group: 'Technology', color: '#A0563B', tint: '#F5E6DF', href: '#/data', desc: 'What financial data exists, where it comes from and what each data element means.', items: ['Data inventory', 'Data sources', 'Data dictionary'], icon: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/>' }
 }
 const ORDER: A[] = ['fl', 'so', 'ct', 'ai', 'sy', 'dp', 'da']
@@ -146,8 +146,8 @@ export function CentreMap ({ cfg }: { cfg: MapConfig }) {
           <span className="lbl">Areas</span>
           {cfg.order.map(a => <button key={a} type="button" className={'mbtn' + (sel === a ? ' on' : '')} aria-pressed={sel === a} onClick={() => pick(a)}>
             <span style={{ display: 'flex', gap: 12, alignItems: 'center' }}><span className="dot" style={{ background: AR[a].color, width: 14, height: 14 }} />
-              <span><strong style={{ fontWeight: 600 }}>{AR[a].name}</strong><span style={{ display: 'block', fontSize: 12, color: '#66726F', marginTop: 2 }}>{AR[a].group}{AR[a].figure ? ` · ${AR[a].figure}` : ''}</span></span></span>
-            <span aria-hidden="true" style={{ color: '#8A9592' }}>→</span></button>)}
+              <span><strong style={{ fontWeight: 600 }}>{AR[a].name}</strong><span style={{ display: 'block', fontSize: 12, color: '#57544B', marginTop: 2 }}>{AR[a].group}{AR[a].figure ? ` · ${AR[a].figure}` : ''}</span></span></span>
+            <span aria-hidden="true" style={{ color: '#847F72' }}>→</span></button>)}
         </>
       </aside>
     </section>
@@ -157,5 +157,5 @@ export function CentreMap ({ cfg }: { cfg: MapConfig }) {
 export const DocumentationHome = () => <CentreMap cfg={{
   eyebrow: 'SOURCE OF TRUTH', title: 'Documentation Centre', headIcon: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
   lead: 'Connected areas describe how processes run, which controls cover them and the technology and data behind them.',
-  core: 'Source of truth', coreIcon: DOC, coreColor: '#4E6683', coreRing: '#DCE3EC',
+  core: 'Source of truth', coreIcon: DOC, coreColor: '#4D6A61', coreRing: '#DFE6D8',
   groups: ['Process', 'Controls', 'Technology'], insideLabel: 'What is documented here', order: ORDER, areas: AREA, links: LINKS }} />

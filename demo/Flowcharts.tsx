@@ -7,7 +7,7 @@ const Spark = ({ s = 16 }: { s?: number }) => <svg className="ic" width={s} heig
 const FlowIcon = ({ s = 28 }: { s?: number }) => <svg className="ic" width={s} height={s} viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="5" rx="1" /><rect x="13" y="16" width="8" height="5" rx="1" /><path d="M7 8v4.5h10V16" /></svg>
 const hide = { position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' } as const
 const Badge = ({ children, size = 58 }: { children: ReactNode, size?: number }) =>
-  <span style={{ flex: 'none', width: size, height: size, borderRadius: '50%', background: '#2E7A6E', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 0 7px #E2EFEC' }}>{children}</span>
+  <span style={{ flex: 'none', width: size, height: size, borderRadius: '50%', background: '#2F4A43', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 0 7px #E6DECE' }}>{children}</span>
 
 /* ---------------- Flowchart inventory ---------------- */
 const R = [
@@ -79,12 +79,12 @@ export function FlowchartInventory () {
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <Badge><FlowIcon /></Badge>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-            <span className="mono" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', color: '#22604F' }}>DOCUMENTATION CENTRE · PROCESS</span>
+            <span className="mono" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', color: '#2F4A43' }}>DOCUMENTATION CENTRE · PROCESS</span>
             <h1 className="sg" style={{ margin: 0, fontSize: 'clamp(30px, 3.6vw, 44px)', lineHeight: 1.08, letterSpacing: '-0.02em', fontWeight: 600 }}>Flowchart inventory</h1>
           </div>
         </div>
         <form className="ask" onSubmit={ask} aria-label="Ask the inventory">
-          <span style={{ color: '#2E7A6E', flex: 'none', display: 'flex' }}><Spark s={20} /></span>
+          <span style={{ color: '#2F4A43', flex: 'none', display: 'flex' }}><Spark s={20} /></span>
           <label htmlFor="fq" style={hide}>What flowchart are you looking for?</label>
           <input id="fq" name="q" className="askin" type="text" placeholder="What are you looking for? e.g. order to cash flowcharts" />
           <button type="submit" className="askbtn">Ask <svg className="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
@@ -116,10 +116,10 @@ export function FlowchartInventory () {
 
     <section className="card" style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 10 }} aria-label="Flowcharts">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}><span className="lbl">Flowcharts</span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}><span style={{ fontSize: 13, color: '#66726F' }}>{rows.length} of {ROWS.length} shown</span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}><span style={{ fontSize: 13, color: '#57544B' }}>{rows.length} of {ROWS.length} shown</span>
           <a href="#flowchart-guide" style={{ fontSize: 13.5, fontWeight: 600 }}>How to create a flowchart</a>
           <a href="#flowchart-builder" className="newbtn"><svg className="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Create a new flowchart</a></span></div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 22px', padding: '10px 14px', borderRadius: 16, background: '#F7F9F8', border: '1px solid #E8EDEB', fontSize: 13, color: '#4F5B58' }} aria-label="Status legend">
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 22px', padding: '10px 14px', borderRadius: 16, background: '#F1EBDF', border: '1px solid #E6DECE', fontSize: 13, color: '#3A3832' }} aria-label="Status legend">
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><span className="st ok">Current</span>Reviewed and approved in the last 12 months</span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><span className="st due">Review due</span>Annual review date passed, or a change was reported</span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><span className="st draft">Draft</span>New flowchart, not yet approved</span>
@@ -127,12 +127,12 @@ export function FlowchartInventory () {
       <div style={{ overflowX: 'auto' }}>
         <table className="tbl">
           <thead><tr><th scope="col">Flowchart</th><th scope="col">Segment</th><th scope="col">Business unit</th><th scope="col">Entity</th><th scope="col">Region</th><th scope="col">Country</th><th scope="col">Business process</th><th scope="col">FSLI</th><th scope="col">Team</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col"><span style={hide}>Open</span></th></tr></thead>
-          <tbody>{rows.map(r => <tr key={r.id}><td><span className="mono" style={{ fontSize: 11.5, color: '#4F5B58' }}>{r.id} · {r.ver}</span><br /><strong style={{ fontWeight: 600 }}>{r.title}</strong></td>
+          <tbody>{rows.map(r => <tr key={r.id}><td><span className="mono" style={{ fontSize: 11.5, color: '#3A3832' }}>{r.id} · {r.ver}</span><br /><strong style={{ fontWeight: 600 }}>{r.title}</strong></td>
             <td>{r.seg}</td><td>{r.bu}</td><td>{r.ent}</td><td>{r.reg}</td><td>{r.cty}</td><td>{r.proc}</td><td>{r.fsli}</td><td>{r.team}</td><td>{r.owner}</td>
             <td><span className={r.cls}>{r.status}</span></td><td><a href="#flowchart" className="open">Open <span aria-hidden="true">↗</span></a></td></tr>)}</tbody>
         </table>
       </div>
-      {rows.length === 0 && <p style={{ margin: 0, fontSize: 14, color: '#4F5B58' }}>No flowchart matches these filters. <button type="button" className="ghost" onClick={clearAll} style={{ marginLeft: 8 }}>Clear all filters</button></p>}
+      {rows.length === 0 && <p style={{ margin: 0, fontSize: 14, color: '#3A3832' }}>No flowchart matches these filters. <button type="button" className="ghost" onClick={clearAll} style={{ marginLeft: 8 }}>Clear all filters</button></p>}
     </section>
   </div>
 }
@@ -175,13 +175,13 @@ const S = [
     outs: ['Published flowchart v1.0', 'Active inventory records'] }
 ]
 const SUBS = [
-  { l: 'a', t: 'Process, segment and entity', d: 'Map the whole flowchart to a business process, a segment and an entity.', c: '#2E7A6E', tint: '#E2EFEC', k: '#174A3D', creates: '' },
-  { l: 'b', t: 'Teams', d: 'Map each step to the team that performs it, such as Controllership, SSC, HR or Legal.', c: '#4F5B58', tint: '#EEF2F1', k: '#2A3634', creates: '' },
-  { l: 'c', t: 'Risks', d: 'Identify the risks at each step and map them to the risks in the RCM.', c: '#9B3B2E', tint: '#FBEAE7', k: '#9B3B2E', creates: '' },
-  { l: 'd', t: 'Controls', d: 'Identify each control and map it to a control in the RCM.', c: '#2D5F8A', tint: '#E1EAF3', k: '#2D5F8A', creates: '' },
-  { l: 'e', t: 'IT dependencies', d: 'In each control, identify the IT dependencies (reports, automated controls, BOTs) and map them to the control.', c: '#4E6683', tint: '#E4E9EF', k: '#3C5270', creates: 'Creates a draft in the IT dependencies inventory · e.g. RPT-014' },
-  { l: 'f', t: 'AI use', d: 'Identify any use of AI in the process and its controls: prompts, LLMs, agents and similar.', c: '#6F5A9E', tint: '#ECE8F4', k: '#5B4887', creates: 'Creates a draft in the AI in controls inventory · e.g. AI-003' },
-  { l: 'g', t: 'IT systems', d: 'Identify the IT systems behind the IT dependencies and AI uses. Each system must be mapped to at least one of them.', c: '#3F6C9E', tint: '#E4ECF6', k: '#335A85', creates: 'Creates a draft in the IT systems inventory · e.g. SYS-REC' }
+  { l: 'a', t: 'Process, segment and entity', d: 'Map the whole flowchart to a business process, a segment and an entity.', c: '#2F4A43', tint: '#E6DECE', k: '#243A34', creates: '' },
+  { l: 'b', t: 'Teams', d: 'Map each step to the team that performs it, such as Controllership, SSC, HR or Legal.', c: '#3A3832', tint: '#F1EBDF', k: '#2B2A26', creates: '' },
+  { l: 'c', t: 'Risks', d: 'Identify the risks at each step and map them to the risks in the RCM.', c: '#9B3B2E', tint: '#F1EBDF', k: '#9B3B2E', creates: '' },
+  { l: 'd', t: 'Controls', d: 'Identify each control and map it to a control in the RCM.', c: '#2F4A43', tint: '#DFE6D8', k: '#2F4A43', creates: '' },
+  { l: 'e', t: 'IT dependencies', d: 'In each control, identify the IT dependencies (reports, automated controls, BOTs) and map them to the control.', c: '#4D6A61', tint: '#E6DECE', k: '#2F4A43', creates: 'Creates a draft in the IT dependencies inventory · e.g. RPT-014' },
+  { l: 'f', t: 'AI use', d: 'Identify any use of AI in the process and its controls: prompts, LLMs, agents and similar.', c: '#6E8A7E', tint: '#EEF1E8', k: '#4D6A61', creates: 'Creates a draft in the AI in controls inventory · e.g. AI-003' },
+  { l: 'g', t: 'IT systems', d: 'Identify the IT systems behind the IT dependencies and AI uses. Each system must be mapped to at least one of them.', c: '#4D6A61', tint: '#EEF1E8', k: '#4D6A61', creates: 'Creates a draft in the IT systems inventory · e.g. SYS-REC' }
 ]
 const CHECKS = [
   'All sensitive data has been removed from the sources.',
@@ -213,18 +213,18 @@ export function FlowchartGuide () {
     <section style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
       <Badge size={60}><FlowIcon /></Badge>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: '1 1 400px' }}>
-        <span className="mono" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', color: '#22604F' }}>DOCUMENTATION CENTRE · FLOWCHARTS · GUIDE</span>
+        <span className="mono" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', color: '#2F4A43' }}>DOCUMENTATION CENTRE · FLOWCHARTS · GUIDE</span>
         <h1 className="sg" style={{ margin: 0, fontSize: 'clamp(30px, 3.6vw, 44px)', lineHeight: 1.08, letterSpacing: '-0.02em', fontWeight: 600 }}>How to create a flowchart</h1>
-        <p style={{ margin: '2px 0 0', fontSize: 15.5, color: '#4F5B58' }}>From your existing documents to a signed-off flowchart linked to the RCM and the inventories, in nine steps.</p>
+        <p style={{ margin: '2px 0 0', fontSize: 15.5, color: '#3A3832' }}>From your existing documents to a signed-off flowchart linked to the RCM and the inventories, in nine steps.</p>
       </div>
     </section>
 
     <section className={card} style={{ padding: '22px 24px 18px' }} aria-label="Steps overview">
       <div className="rail">
-        <span className="ph" style={{ gridColumn: '1 / 3', background: '#E2EFEC', color: '#174A3D' }}>Prepare</span>
-        <span className="ph" style={{ gridColumn: '3 / 4', background: '#E1EAF3', color: '#2D5F8A' }}>Map</span>
+        <span className="ph" style={{ gridColumn: '1 / 3', background: '#E6DECE', color: '#243A34' }}>Prepare</span>
+        <span className="ph" style={{ gridColumn: '3 / 4', background: '#DFE6D8', color: '#2F4A43' }}>Map</span>
         <span className="ph" style={{ gridColumn: '4 / 7', background: '#F4ECD9', color: '#6E5214' }}>Draft &amp; check</span>
-        <span className="ph" style={{ gridColumn: '7 / 10', background: '#E3EFEC', color: '#2D5F5B' }}>Sign-off</span>
+        <span className="ph" style={{ gridColumn: '7 / 10', background: '#E6DECE', color: '#2F4A43' }}>Sign-off</span>
         {S.map((x, i) => <button key={i} type="button" className={'rn' + (i === 0 ? ' first' : '') + (i < sel ? ' done' : '') + (i === sel ? ' on done' : '')} onClick={() => setSel(i)} aria-label={`Step ${i + 1}: ${x.title}`}><span className="rc">{i + 1}</span><span className="rt">{x.short}</span></button>)}
       </div>
     </section>
@@ -242,14 +242,14 @@ export function FlowchartGuide () {
 
       <article className={card} style={{ flex: '999 1 600px', minWidth: 0, padding: '26px 28px', display: 'flex', flexDirection: 'column', gap: 18 }} aria-live="polite">
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-          <span style={{ flex: 'none', width: 56, height: 56, borderRadius: '50%', background: '#2E7A6E', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Space Grotesk', sans-serif", fontSize: 22, fontWeight: 600, boxShadow: '0 0 0 6px #E2EFEC' }}>{sel + 1}</span>
+          <span style={{ flex: 'none', width: 56, height: 56, borderRadius: '50%', background: '#2F4A43', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Lato', sans-serif", fontSize: 22, fontWeight: 600, boxShadow: '0 0 0 6px #E6DECE' }}>{sel + 1}</span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0, flex: '1 1 300px' }}>
-            <span className="mono" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', color: '#22604F' }}>STEP {sel + 1} OF 9 · {s.phase}</span>
+            <span className="mono" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', color: '#2F4A43' }}>STEP {sel + 1} OF 9 · {s.phase}</span>
             <h2 className="sg" style={{ margin: 0, fontSize: 28, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.15 }}>{s.title}</h2>
           </div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}><span className="lbl" style={{ marginRight: 4 }}>Who</span>{s.who.map(w => <span key={w} className={W[w][1]}>{W[w][0]}</span>)}</div>
-        <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: '#2A3634' }}>{s.desc}</p>
+        <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: '#2B2A26' }}>{s.desc}</p>
 
         {s.items.length > 0 && <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}><span className="lbl">What happens</span><ul className="bul">{s.items.map(i => <li key={i}>{i}</li>)}</ul></div>}
 
@@ -258,7 +258,7 @@ export function FlowchartGuide () {
         </div>}
 
         {sel === 4 && <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}><span className="lbl">Integrity &amp; validation checklist · tick as you go</span><strong style={{ fontSize: 14, color: '#22604F' }}>{done} of {CHECKS.length} passed</strong></div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}><span className="lbl">Integrity &amp; validation checklist · tick as you go</span><strong style={{ fontSize: 14, color: '#2F4A43' }}>{done} of {CHECKS.length} passed</strong></div>
           <div className="pbar"><i style={{ width: Math.round(done / CHECKS.length * 100) + '%' }} /></div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             {CHECKS.map((t, i) => <label key={i} className="chk"><input type="checkbox" checked={!!chk[i]} onChange={e => setChk({ ...chk, [i]: e.target.checked })} /><span>{t}</span></label>)}
@@ -271,7 +271,7 @@ export function FlowchartGuide () {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}><span className="lbl">Output</span><div className="outs">{s.outs.map(o => <span key={o}>{o}</span>)}</div></div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', paddingTop: 6, borderTop: '1px solid #EEF2F1' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', paddingTop: 6, borderTop: '1px solid #F1EBDF' }}>
           <button type="button" className="navbtn prev" onClick={() => sel > 0 && setSel(sel - 1)} disabled={sel === 0}><span aria-hidden="true">←</span> Previous</button>
           <button type="button" className="navbtn next" onClick={() => sel < S.length - 1 && setSel(sel + 1)} disabled={sel === S.length - 1}>Next: {sel < S.length - 1 ? S[sel + 1].short : ''} <span aria-hidden="true">→</span></button>
         </div>
@@ -283,7 +283,7 @@ export function FlowchartGuide () {
 /* ---------------- Flowchart builder ---------------- */
 type Opt = { l: string, r: string, f?: Record<string, any> }
 type Q = { grp: string, focus: string, park: string, short: string, text: string, src: string, skipIf?: string, opts: Opt[] }
-const GC: Record<string, string> = { Understanding: '#22604F', Anomaly: '#B5501A', 'Inventory record': '#5B4887' }
+const GC: Record<string, string> = { Understanding: '#2F4A43', Anomaly: '#B5501A', 'Inventory record': '#4D6A61' }
 // The review of FC-019, the flowchart of AR-REC-01, drafted from the example company's documents: its teams, people
 // and records are the example's (fixture/org.json), and every record the draft needs is already in an inventory.
 const RV: Record<string, { name: string, scope: string }> = {
@@ -327,8 +327,8 @@ const Bot = ({ children }: { children: ReactNode }) => <div className="bot"><spa
 const CtlIcon = () => <span className="bi ctl"><svg className="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8.5 12.5l2.5 2.5 4.5-5" /></svg></span>
 const RiskIcon = () => <span className="bi risk"><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1 L23 21 H1 Z" fill="#B3261E" /><path d="M12 8v6M12 16.5v1" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" /></svg></span>
 const FileIcon = () => <svg className="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5" /></svg>
-const th = { textAlign: 'left', padding: 8, fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#66726F', borderBottom: '1px solid #E3E8E6' } as const
-const td = { padding: '9px 8px', borderBottom: '1px solid #EEF2F1' } as const
+const th = { textAlign: 'left', padding: 8, fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#57544B', borderBottom: '1px solid #D9CFBC' } as const
+const td = { padding: '9px 8px', borderBottom: '1px solid #F1EBDF' } as const
 
 export function FlowchartBuilder () {
   const [stage, setStage] = useState(0)
@@ -386,7 +386,7 @@ export function FlowchartBuilder () {
     const scope = k === 'fc' && f.maya ? 'Maya Reed · the review and approval' : RV[k].scope
     return { k, name: RV[k].name, scope, qs,
       status: k === 'gov' ? 'After all others' : (qs.length ? qs.length + ' question' + (qs.length === 1 ? '' : 's') + ' to answer before signing off' : 'Awaiting sign-off'),
-      scls: 'st ' + (k === 'gov' ? 'grey' : (qs.length ? 'info' : 'warn')), bc: qs.length ? '#9DB0C6' : '#E8EDEB' }
+      scls: 'st ' + (k === 'gov' ? 'grey' : (qs.length ? 'info' : 'warn')), bc: qs.length ? '#A8B9A0' : '#E6DECE' }
   })
   const ver = f.no || f.risk || f.link ? 'v0.2' : 'v0.1'
   const show = { no: !!f.no, ghost: !f.no && !f.noSkip, r01: !!f.risk, intf: !f.rmIntf, ai: !f.noAi }
@@ -405,7 +405,7 @@ export function FlowchartBuilder () {
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
         <Badge><Spark s={26} /></Badge>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-          <span className="mono" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', color: '#22604F' }}>NEW FLOWCHART · FC-019 · RECEIVABLES RECONCILIATION · EXAMPLE RETAIL GROUP</span>
+          <span className="mono" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', color: '#2F4A43' }}>NEW FLOWCHART · FC-019 · RECEIVABLES RECONCILIATION · EXAMPLE RETAIL GROUP</span>
           <h1 className="sg" style={{ margin: 0, fontSize: 'clamp(28px, 3.4vw, 40px)', lineHeight: 1.1, letterSpacing: '-0.02em', fontWeight: 600 }}>Flowchart builder</h1>
         </div>
       </div>
@@ -421,73 +421,73 @@ export function FlowchartBuilder () {
     {stage === 0 && <section style={{ display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'flex-start' }}>
       <div className="card" style={{ flex: '999 1 560px', minWidth: 0, padding: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
         <h2 className="sg" style={{ margin: 0, fontSize: 22, fontWeight: 600 }}>Upload your documents</h2>
-        <div className="drop"><span className="fico" style={{ width: 52, height: 52 }}><svg className="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5" /><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg></span><strong style={{ fontSize: 16 }}>Drop narratives, SOPs and existing flowcharts here</strong><span style={{ fontSize: 13.5, color: '#4F5B58' }}>Word, PDF, Visio, PowerPoint or images · several files at once</span><button type="button" className="ghost">Browse files</button></div>
+        <div className="drop"><span className="fico" style={{ width: 52, height: 52 }}><svg className="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5" /><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg></span><strong style={{ fontSize: 16 }}>Drop narratives, SOPs and existing flowcharts here</strong><span style={{ fontSize: 13.5, color: '#3A3832' }}>Word, PDF, Visio, PowerPoint or images · several files at once</span><button type="button" className="ghost">Browse files</button></div>
         <span className="lbl">3 files uploaded</span>
-        <div className="file"><span className="fico"><FileIcon /></span><span style={{ flex: 1, minWidth: 0 }}><strong style={{ fontSize: 14.5 }}>AR_reconciliation_narrative_2025.docx</strong><br /><span style={{ fontSize: 12.5, color: '#66726F' }}>Process narrative · 5 pages</span></span><span className="st ok">Cleared</span></div>
-        <div className="file"><span className="fico"><FileIcon /></span><span style={{ flex: 1, minWidth: 0 }}><strong style={{ fontSize: 14.5 }}>Month-end_close_SOP_v3.pdf</strong><br /><span style={{ fontSize: 12.5, color: '#66726F' }}>Standard operating procedure · 8 pages</span></span><span className="st ok">Cleared</span></div>
-        <div className="file"><span className="fico"><FlowIcon s={18} /></span><span style={{ flex: 1, minWidth: 0 }}><strong style={{ fontSize: 14.5 }}>AR_reconciliation_flowchart_2024.vsdx</strong><br /><span style={{ fontSize: 12.5, color: '#66726F' }}>Previous flowchart · 2 pages</span></span><span className="st ok">Cleared</span></div>
+        <div className="file"><span className="fico"><FileIcon /></span><span style={{ flex: 1, minWidth: 0 }}><strong style={{ fontSize: 14.5 }}>AR_reconciliation_narrative_2025.docx</strong><br /><span style={{ fontSize: 12.5, color: '#57544B' }}>Process narrative · 5 pages</span></span><span className="st ok">Cleared</span></div>
+        <div className="file"><span className="fico"><FileIcon /></span><span style={{ flex: 1, minWidth: 0 }}><strong style={{ fontSize: 14.5 }}>Month-end_close_SOP_v3.pdf</strong><br /><span style={{ fontSize: 12.5, color: '#57544B' }}>Standard operating procedure · 8 pages</span></span><span className="st ok">Cleared</span></div>
+        <div className="file"><span className="fico"><FlowIcon s={18} /></span><span style={{ flex: 1, minWidth: 0 }}><strong style={{ fontSize: 14.5 }}>AR_reconciliation_flowchart_2024.vsdx</strong><br /><span style={{ fontSize: 12.5, color: '#57544B' }}>Previous flowchart · 2 pages</span></span><span className="st ok">Cleared</span></div>
       </div>
       <div className="card" style={{ flex: '1 1 360px', minWidth: 0, padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
         <h2 className="sg" style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>Sensitive data check</h2>
-        <p style={{ margin: 0, fontSize: 14, color: '#4F5B58', lineHeight: 1.5 }}>Each file is scanned before it is read. Findings are removed or masked before the draft is built.</p>
-        <div className="an"><span className="ano">✓</span><span style={{ fontSize: 14, lineHeight: 1.45 }}><strong>3 customer bank account numbers</strong><br /><span style={{ color: '#4F5B58' }}>Month-end_close_SOP_v3.pdf · page 4 · masked</span></span></div>
-        <div className="an"><span className="ano">✓</span><span style={{ fontSize: 14, lineHeight: 1.45 }}><strong>Employee name with salary</strong><br /><span style={{ color: '#4F5B58' }}>AR_reconciliation_narrative_2025.docx · page 2 · replaced by role</span></span></div>
-        <div className="an"><span className="ano">✓</span><span style={{ fontSize: 14, lineHeight: 1.45 }}><strong>No credentials or personal IDs found</strong><br /><span style={{ color: '#4F5B58' }}>All 3 files</span></span></div>
+        <p style={{ margin: 0, fontSize: 14, color: '#3A3832', lineHeight: 1.5 }}>Each file is scanned before it is read. Findings are removed or masked before the draft is built.</p>
+        <div className="an"><span className="ano">✓</span><span style={{ fontSize: 14, lineHeight: 1.45 }}><strong>3 customer bank account numbers</strong><br /><span style={{ color: '#3A3832' }}>Month-end_close_SOP_v3.pdf · page 4 · masked</span></span></div>
+        <div className="an"><span className="ano">✓</span><span style={{ fontSize: 14, lineHeight: 1.45 }}><strong>Employee name with salary</strong><br /><span style={{ color: '#3A3832' }}>AR_reconciliation_narrative_2025.docx · page 2 · replaced by role</span></span></div>
+        <div className="an"><span className="ano">✓</span><span style={{ fontSize: 14, lineHeight: 1.45 }}><strong>No credentials or personal IDs found</strong><br /><span style={{ color: '#3A3832' }}>All 3 files</span></span></div>
         <button type="button" className="cta" onClick={() => setStage(1)}>Build the draft <span aria-hidden="true">→</span></button>
-        <span style={{ fontSize: 12.5, color: '#66726F' }}>The assistant finds the steps, maps them to master data and creates the draft for you to review.</span>
+        <span style={{ fontSize: 12.5, color: '#57544B' }}>The assistant finds the steps, maps them to master data and creates the draft for you to review.</span>
       </div>
     </section>}
 
     {stage === 1 && <>
       <div className="prog" aria-label="Review progress">
-        <span className={pgc('u')} style={{ ['--c' as any]: '#2E7A6E', ['--t' as any]: '#E2EFEC' }}><span className="pgo">{counts.u}/{totals.u}</span>Understanding</span>
+        <span className={pgc('u')} style={{ ['--c' as any]: '#2F4A43', ['--t' as any]: '#E6DECE' }}><span className="pgo">{counts.u}/{totals.u}</span>Understanding</span>
         <span className={pgc('a')} style={{ ['--c' as any]: '#C2571A', ['--t' as any]: '#FBEBDD' }}><span className="pgo">{counts.a}/{totals.a}</span>Anomalies</span>
-        <span className={pgc('i')} style={{ ['--c' as any]: '#5B4887', ['--t' as any]: '#ECE8F4' }}><span className="pgo">{counts.i}/{totals.i}</span>Inventory records</span>
+        <span className={pgc('i')} style={{ ['--c' as any]: '#4D6A61', ['--t' as any]: '#EEF1E8' }}><span className="pgo">{counts.i}/{totals.i}</span>Inventory records</span>
       </div>
       <section style={{ display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'flex-start' }}>
         <div className="card" style={{ flex: '999 1 640px', minWidth: 0, padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, padding: '0 4px' }}><div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><h2 className="sg" style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>Draft flowchart</h2><span className="st grey mono">{ver} · Draft</span></div><span style={{ fontSize: 13, color: '#66726F' }}>Highlighted: where the current question applies</span></div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, padding: '0 4px' }}><div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><h2 className="sg" style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>Draft flowchart</h2><span className="st grey mono">{ver} · Draft</span></div><span style={{ fontSize: 13, color: '#57544B' }}>Highlighted: where the current question applies</span></div>
           <div className="dwrap"><div className={'dg' + (focus && focus !== 'all' ? ' focus' : '')}>
             <div className="lane" style={{ top: 0 }} /><div className="lane alt" style={{ top: 200 }} /><div className="lane" style={{ top: 400 }} />
             <div className={lname(focus === 'all')} style={{ top: 0 }}><strong>General ledger</strong><span>Draft</span></div>
-            <div className={lname(focus === 'all')} style={{ top: 200, background: '#F6F8F7' }}><strong>Accounts receivable</strong><span>Draft</span></div>
+            <div className={lname(focus === 'all')} style={{ top: 200, background: '#F1EBDF' }}><strong>Accounts receivable</strong><span>Draft</span></div>
             <div className={lname(focus === 'all' || focus === 'inv')} style={{ top: 400 }}><strong>Financial control</strong><span>Draft</span></div>
             <svg className="dsvg fxel" viewBox="0 0 1000 600" aria-hidden="true">
-              <defs><marker id="ah" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 L0 8 Z" fill="#7C8B88" /></marker></defs>
-              <g fill="none" stroke="#7C8B88" strokeWidth="1.6">
+              <defs><marker id="ah" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 L0 8 Z" fill="#57544B" /></marker></defs>
+              <g fill="none" stroke="#57544B" strokeWidth="1.6">
                 <path d="M438 100 H636" markerEnd="url(#ah)" />
                 <path d="M900 100 H960 V215 H215 V285 H236" markerEnd="url(#ah)" />
                 <path d="M430 320 V466" markerEnd="url(#ah)" />
                 <path d="M520 500 H756" markerEnd="url(#ah)" />
               </g>
-              <g fill="none" stroke="#9AA7B6" strokeWidth="1.4" strokeDasharray="3 4">
+              <g fill="none" stroke="#A8B9A0" strokeWidth="1.4" strokeDasharray="3 4">
                 <path d="M770 52 V70" /><path d="M270 297 V352" /><path d="M350 328 V352" /><path d="M500 293 V352" /><path d="M300 530 V548" />
               </g>
             </svg>
-            {show.intf && <svg className="dsvg fxel" viewBox="0 0 1000 600" aria-hidden="true"><path d="M500 530 V556" fill="none" stroke="#9AA7B6" strokeWidth="1.4" strokeDasharray="3 4" /></svg>}
-            {show.ai && <svg className="dsvg fxel" viewBox="0 0 1000 600" aria-hidden="true"><path d="M514 288 Q590 296 590 352" fill="none" stroke="#9AA7B6" strokeWidth="1.4" strokeDasharray="3 4" /></svg>}
+            {show.intf && <svg className="dsvg fxel" viewBox="0 0 1000 600" aria-hidden="true"><path d="M500 530 V556" fill="none" stroke="#A8B9A0" strokeWidth="1.4" strokeDasharray="3 4" /></svg>}
+            {show.ai && <svg className="dsvg fxel" viewBox="0 0 1000 600" aria-hidden="true"><path d="M514 288 Q590 296 590 352" fill="none" stroke="#A8B9A0" strokeWidth="1.4" strokeDasharray="3 4" /></svg>}
             {focus === 'dia' && <span className="diahl" />}
             {show.no && <>
-              <svg className="dsvg fxel" viewBox="0 0 1000 600" aria-hidden="true"><defs><marker id="ah2" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 L0 8 Z" fill="#7C8B88" /></marker></defs><path d="M520 285 H636" fill="none" stroke="#7C8B88" strokeWidth="1.6" markerEnd="url(#ah2)" /></svg>
-              <div className="task fxel" style={{ left: 640, top: 255, borderColor: '#2E7A6E' }}>Find the cause of the difference</div>
+              <svg className="dsvg fxel" viewBox="0 0 1000 600" aria-hidden="true"><defs><marker id="ah2" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 L0 8 Z" fill="#57544B" /></marker></defs><path d="M520 285 H636" fill="none" stroke="#57544B" strokeWidth="1.6" markerEnd="url(#ah2)" /></svg>
+              <div className="task fxel" style={{ left: 640, top: 255, borderColor: '#2F4A43' }}>Find the cause of the difference</div>
               <span className="dl fxel" style={{ left: 562, top: 262 }}>No</span>
             </>}
             {show.ghost && <div className={hl('ghostbox', 'dia')}>Missing “No” path?</div>}
-            <span className="evt fxel" style={{ left: 362, top: 62, border: '3px solid #2E7A6E', background: '#E9F5F0' }}><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="#1E6B4F" /></svg></span>
+            <span className="evt fxel" style={{ left: 362, top: 62, border: '3px solid #2F4A43', background: '#EEF1E8' }}><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="#1E6B4F" /></svg></span>
             <span className="evl fxel" style={{ left: 290, top: 146 }}>Ledgers closed, working day 2</span>
             <span className="pill fxel" style={{ left: 690, top: 22 }}><svg className="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" /></svg>SYS-ERP · ERP</span>
             <div className={hl('task', 'gl')} style={{ left: 640, top: 70 }}>Provide the GL balance</div>
-            <span className={hl('bdg', 'gl')} style={{ left: 660, top: 142 }}><span className="bi rep"><svg className="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" /><path d="M10 17v-3M13 17v-5M16 17v-2" /></svg></span><b style={{ color: '#6B7A8C' }}>RPT-015</b><small>{lbl.gl}</small></span>
+            <span className={hl('bdg', 'gl')} style={{ left: 660, top: 142 }}><span className="bi rep"><svg className="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" /><path d="M10 17v-3M13 17v-5M16 17v-2" /></svg></span><b style={{ color: '#57544B' }}>RPT-015</b><small>{lbl.gl}</small></span>
             <div className={'dia fxel' + (focus === 'dia' || focus === 'ctl' ? ' hl' : '')}><i>Agree within 1,000?</i></div>
             <span className={hl('bdg', 'ctl')} style={{ left: 225, top: 352 }}><CtlIcon /><b>AR-REC-01</b><small>Key</small></span>
             {show.r01 && <span className="bdg risk fxel" style={{ left: 305, top: 352 }}><RiskIcon /><b>R-AR-01</b><small>Receivables misstated</small></span>}
-            <span className={hl('bdg', 'rep')} style={{ left: 455, top: 352 }}><span className="bi rep"><svg className="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" /><path d="M10 17v-3M13 17v-5M16 17v-2" /></svg></span><b style={{ color: '#6B7A8C' }}>RPT-014</b><small>{lbl.rep}</small></span>
+            <span className={hl('bdg', 'rep')} style={{ left: 455, top: 352 }}><span className="bi rep"><svg className="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" /><path d="M10 17v-3M13 17v-5M16 17v-2" /></svg></span><b style={{ color: '#57544B' }}>RPT-014</b><small>{lbl.rep}</small></span>
             {show.ai && <span className={hl('bdg', 'ai')} style={{ left: 545, top: 352 }}><span className="bi aib"><Spark s={14} /></span><b>AI-003</b><small>{lbl.ai}</small></span>}
             <span className="dl fxel" style={{ left: 440, top: 410 }}>Yes</span>
             <div className={hl('task', 'inv')} style={{ left: 260, top: 470 }}>{f.maya ? 'Maya Reed reviews and approves' : 'Review and approve'}</div>
             <span className={hl('pill', 'rec')} style={{ left: 255, top: 548 }}><svg className="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" /></svg>{lbl.rec}</span>
             {show.intf && <span className={hl('pill', 'intf')} style={{ left: 470, top: 556 }}><svg className="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3" /></svg>IF-010 · Balances to the reconciliation tool</span>}
-            <span className="evt fxel" style={{ left: 760, top: 462, border: '4px solid #4F5B58', background: '#FFFFFF' }}><span style={{ width: 22, height: 22, borderRadius: 4, background: '#4F5B58' }} /></span>
+            <span className="evt fxel" style={{ left: 760, top: 462, border: '4px solid #3A3832', background: '#FFFFFF' }}><span style={{ width: 22, height: 22, borderRadius: 4, background: '#3A3832' }} /></span>
             <span className="evl fxel" style={{ left: 690, top: 546 }}>Signed off by working day 5</span>
             {parkMarks.map((pm, i) => <span key={i} className="pmark" style={{ left: pm.x, top: pm.y }}>? {pm.team}</span>)}
             {lk && <span className="look" style={{ left: lk[0], top: lk[1] }}>LOOK HERE</span>}
@@ -495,7 +495,7 @@ export function FlowchartBuilder () {
         </div>
 
         <aside className="card chat" style={{ flex: '1 1 380px', minWidth: 0, padding: 18, gap: 10 }} aria-label="Review assistant">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, paddingBottom: 8, borderBottom: '1px solid #EEF2F1' }}><span className="bav"><Spark /></span><div style={{ flex: 1 }}><strong style={{ fontSize: 15 }}>Review assistant</strong><br /><span style={{ fontSize: 12.5, color: '#66726F' }}>{hasQ ? ('Question ' + (qi + 1) + ' of ' + QS.length + ' · ' + cur!.grp) : 'Review complete'}</span></div><button type="button" className="ghost" onClick={() => { setAns([]); setFree('') }}>Start again</button></div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, paddingBottom: 8, borderBottom: '1px solid #F1EBDF' }}><span className="bav"><Spark /></span><div style={{ flex: 1 }}><strong style={{ fontSize: 15 }}>Review assistant</strong><br /><span style={{ fontSize: 12.5, color: '#57544B' }}>{hasQ ? ('Question ' + (qi + 1) + ' of ' + QS.length + ' · ' + cur!.grp) : 'Review complete'}</span></div><button type="button" className="ghost" onClick={() => { setAns([]); setFree('') }}>Start again</button></div>
           <div className="msgs" aria-live="polite">
             <Bot>I've built a first draft of FC-019 for AR-REC-01 from your 3 documents and mapped it to the RCM and the inventories. I have a few questions to check it with you, one at a time. I'll highlight the part of the flowchart each one is about.</Bot>
             {history.map((m, i) => <div key={i} style={{ display: 'contents' }}>
@@ -509,48 +509,48 @@ export function FlowchartBuilder () {
                 <button type="button" className="opt park" onClick={answer('p')}>I don’t know · ask the {RV[cur.park].name}</button></div>
             </>}
             {!hasQ && <>
-              <Bot><span className="grp" style={{ color: '#22604F' }}>All done</span>{doneText}</Bot>
+              <Bot><span className="grp" style={{ color: '#2F4A43' }}>All done</span>{doneText}</Bot>
               <div className="opts"><button type="button" className="opt pri" onClick={() => setStage(2)}>Send for sign-off →</button></div>
             </>}
           </div>
-          {parked.length > 0 && <div className="pbox"><span className="lbl" style={{ color: '#2D5F8A' }}>Parked for sign-off · {parked.length}</span>{parked.map((p, i) => <span key={i} className="pitem"><b>{p.team}</b><span>{p.short}</span></span>)}</div>}
+          {parked.length > 0 && <div className="pbox"><span className="lbl" style={{ color: '#2F4A43' }}>Parked for sign-off · {parked.length}</span>{parked.map((p, i) => <span key={i} className="pitem"><b>{p.team}</b><span>{p.short}</span></span>)}</div>}
           <form className="ask" onSubmit={askFree}><label htmlFor="free" style={hide}>Ask the assistant</label><input id="free" name="free" type="text" placeholder="Ask a question or add a comment…" /><button type="submit" aria-label="Send"><svg className="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button></form>
-          {free && <span style={{ fontSize: 12.5, color: '#4F5B58', padding: '0 6px' }}>Noted: “{free}”. I've added it as a comment for the reviewers.</span>}
+          {free && <span style={{ fontSize: 12.5, color: '#3A3832', padding: '0 6px' }}>Noted: “{free}”. I've added it as a comment for the reviewers.</span>}
         </aside>
       </section>
     </>}
 
     {stage === 2 && <section className="card" style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 16 }}>
       {!hasQ && <>
-        <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}><span className="ano" style={{ width: 52, height: 52, fontSize: 22 }}>✓</span><div><h2 className="sg" style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Sent for sign-off</h2><p style={{ margin: '4px 0 0', fontSize: 14.5, color: '#4F5B58' }}>Draft {ver} has been sent. {linked} existing inventory record{linked === 1 ? '' : 's'} {linked === 1 ? 'is' : 'are'} linked to the flowchart; none new was needed.</p></div></div>
+        <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}><span className="ano" style={{ width: 52, height: 52, fontSize: 22 }}>✓</span><div><h2 className="sg" style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Sent for sign-off</h2><p style={{ margin: '4px 0 0', fontSize: 14.5, color: '#3A3832' }}>Draft {ver} has been sent. {linked} existing inventory record{linked === 1 ? '' : 's'} {linked === 1 ? 'is' : 'are'} linked to the flowchart; none new was needed.</p></div></div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 14 }}>
-          <div className="sumc"><span className="sumo" style={{ ['--c' as any]: '#5B4887' }}>{linked}</span><span>Inventory records linked</span></div>
+          <div className="sumc"><span className="sumo" style={{ ['--c' as any]: '#4D6A61' }}>{linked}</span><span>Inventory records linked</span></div>
           <div className="sumc"><span className="sumo" style={{ ['--c' as any]: '#C2571A' }}>{changes.length}</span><span>Changes to the draft</span></div>
-          <div className="sumc"><span className="sumo" style={{ ['--c' as any]: '#2E7A6E' }}>{Object.keys(RV).length}</span><span>Sign-off requests sent</span></div>
-          <div className="sumc"><span className="sumo" style={{ ['--c' as any]: '#2D5F8A' }}>{parked.length}</span><span>Questions parked</span></div>
+          <div className="sumc"><span className="sumo" style={{ ['--c' as any]: '#2F4A43' }}>{Object.keys(RV).length}</span><span>Sign-off requests sent</span></div>
+          <div className="sumc"><span className="sumo" style={{ ['--c' as any]: '#2F4A43' }}>{parked.length}</span><span>Questions parked</span></div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' }}>
           <div className="rec" style={{ flex: '999 1 520px', minWidth: 0, gap: 10 }}>
             <span className="lbl">Inventory summary</span>
             <div style={{ overflowX: 'auto' }}><table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5, minWidth: 560 }}><thead><tr><th scope="col" style={th}>Record</th><th scope="col" style={th}>Inventory</th><th scope="col" style={th}>Linked to</th><th scope="col" style={th}>Status</th></tr></thead><tbody>
-              {invSum.map(r => <tr key={r.id}><td style={td}><span className="mono" style={{ fontSize: 12, color: '#4F5B58' }}>{r.id}</span><br /><strong style={{ fontWeight: 600 }}>{r.name}</strong></td><td style={td}>{r.inv}<br /><span style={{ fontSize: 12, color: '#66726F' }}>{r.type}</span></td><td style={td}>{r.link}</td><td style={td}><span className={r.scls}>{r.status}</span></td></tr>)}
+              {invSum.map(r => <tr key={r.id}><td style={td}><span className="mono" style={{ fontSize: 12, color: '#3A3832' }}>{r.id}</span><br /><strong style={{ fontWeight: 600 }}>{r.name}</strong></td><td style={td}>{r.inv}<br /><span style={{ fontSize: 12, color: '#57544B' }}>{r.type}</span></td><td style={td}>{r.link}</td><td style={td}><span className={r.scls}>{r.status}</span></td></tr>)}
             </tbody></table></div>
           </div>
           <div className="rec" style={{ flex: '1 1 300px', minWidth: 0, gap: 10 }}>
             <span className="lbl">Changes made in review</span>
-            {changes.map(c => <span key={c} style={{ display: 'flex', gap: 8, fontSize: 13.5, lineHeight: 1.45 }}><span style={{ color: '#2E7A6E', fontWeight: 700 }}>✓</span>{c}</span>)}
-            {changes.length === 0 && <span style={{ fontSize: 13.5, color: '#66726F' }}>No changes; the draft was sent as built.</span>}
+            {changes.map(c => <span key={c} style={{ display: 'flex', gap: 8, fontSize: 13.5, lineHeight: 1.45 }}><span style={{ color: '#2F4A43', fontWeight: 700 }}>✓</span>{c}</span>)}
+            {changes.length === 0 && <span style={{ fontSize: 13.5, color: '#57544B' }}>No changes; the draft was sent as built.</span>}
           </div>
         </div>
         <span className="lbl">Sign-off requests sent · 2 Oct 2026</span>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
-          {reviewers.map(r => <div key={r.k} className="rec" style={{ borderColor: r.bc }}><strong>{r.name}</strong><span style={{ fontSize: 13, color: '#4F5B58' }}>{r.scope}</span><span className={r.scls} style={{ alignSelf: 'flex-start' }}>{r.status}</span>
+          {reviewers.map(r => <div key={r.k} className="rec" style={{ borderColor: r.bc }}><strong>{r.name}</strong><span style={{ fontSize: 13, color: '#3A3832' }}>{r.scope}</span><span className={r.scls} style={{ alignSelf: 'flex-start' }}>{r.status}</span>
             {r.qs.length > 0 && <ul className="qlist">{r.qs.map(x => <li key={x}>{x}</li>)}</ul>}</div>)}
         </div>
       </>}
       {hasQ && <>
         <h2 className="sg" style={{ margin: 0, fontSize: 22, fontWeight: 600 }}>Not ready to send yet</h2>
-        <p style={{ margin: 0, fontSize: 14.5, color: '#4F5B58' }}>The review assistant still has {QS.length - qi} question(s) for you.</p>
+        <p style={{ margin: 0, fontSize: 14.5, color: '#3A3832' }}>The review assistant still has {QS.length - qi} question(s) for you.</p>
         <button type="button" className="cta" style={{ alignSelf: 'flex-start' }} onClick={() => setStage(1)}>Back to the review</button>
       </>}
     </section>}

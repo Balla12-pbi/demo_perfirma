@@ -75,7 +75,7 @@ export function ExecutionHome () {
     <section className="cx-head">
       <div className="cx-title"><span><Ic s={28} d='<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 9h16"/><path d="M9 15l2 2 4-4"/>' /></span>
         <div><small className="mono">CONFIRM · ON TIME · EVIDENCE</small><h1>Control Execution</h1></div></div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span className="illu">ILLUSTRATIVE DATA</span><span style={{ fontSize: 13, color: '#66726F' }}>Status as of {fmt(TODAY)}</span></div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span className="illu">ILLUSTRATIVE DATA</span><span style={{ fontSize: 13, color: '#57544B' }}>Status as of {fmt(TODAY)}</span></div>
     </section>
 
     <section className="cx-kpis" aria-label="Submissions this year">
@@ -85,7 +85,7 @@ export function ExecutionHome () {
 
     <section className="cx-body">
       <div className="card cx-list">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><span className="lbl">Controls</span><span style={{ fontSize: 13, color: '#66726F' }}>{list.length} shown</span></div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><span className="lbl">Controls</span><span style={{ fontSize: 13, color: '#57544B' }}>{list.length} shown</span></div>
         <input className="search" type="search" aria-label="Search controls" placeholder="Search by ID, name or owner" value={q} onChange={e => setQ(e.target.value)} />
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{['All', 'Weekly', 'Monthly', 'Quarterly'].map(f =>
           <button key={f} type="button" className={'fchip' + (fq === f ? ' on' : '')} aria-pressed={fq === f} onClick={() => setFq(f)}>{f}</button>)}</div>
@@ -94,7 +94,7 @@ export function ExecutionHome () {
             return <button key={c.id} type="button" className={'crow' + (c.id === ct.id ? ' on' : '')} onClick={() => { setSel(c.id); setPi(null) }}>
               <span className="ctop"><span className="cid mono">{c.id}</span><span className={'st ' + (l ? l.key : 'up')}>{l ? `${l.period} · ${STL[l.ch][0]}` : 'Not yet due'}</span></span>
               <span className="cname">{c.name}</span><span className="cmeta">{c.owner} · {c.freq}</span></button> })}
-          {list.length === 0 && <p style={{ margin: 0, fontSize: 14, color: '#66726F' }}>No controls match.</p>}
+          {list.length === 0 && <p style={{ margin: 0, fontSize: 14, color: '#57544B' }}>No controls match.</p>}
         </div>
       </div>
 
@@ -102,7 +102,7 @@ export function ExecutionHome () {
         <div className="card" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10, alignItems: 'flex-start' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
-              <span className="mono" style={{ fontSize: 12, color: '#4F5B58', letterSpacing: '.04em' }}>{ct.id} · {ct.process}</span>
+              <span className="mono" style={{ fontSize: 12, color: '#3A3832', letterSpacing: '.04em' }}>{ct.id} · {ct.process}</span>
               <h2 style={{ margin: 0, fontSize: 26, fontWeight: 600, letterSpacing: '-.01em', lineHeight: 1.2 }}>{ct.name}</h2></div>
             <span className="st due" style={{ fontSize: 13 }}>{ct.freq} control</span></div>
           <div className="meta">
@@ -126,9 +126,9 @@ export function ExecutionHome () {
             {s.submitted !== '—'
               ? (s.full ? <a href="#run" className="evbtn"><Ic d='<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>' />Open this period in full <span aria-hidden="true">→</span></a>
                 : <button type="button" className="evbtn" onClick={() => miss('Evidence files open in the full platform.')}><Ic d='<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>' />{s.evName} <span aria-hidden="true">↗</span></button>)
-              : <span style={{ color: '#4F5B58' }}>{s.noEv}</span>}</div>
-          {s.chg && <div className="chg"><span style={{ color: '#4E6683', flex: 'none', marginTop: 1 }}><Ic s={20} d='<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>' /></span>
-            <span><strong style={{ fontWeight: 600, color: '#3C5270' }}>Change flagged to Documentation Centre</strong><br />{s.chg}</span></div>}
+              : <span style={{ color: '#3A3832' }}>{s.noEv}</span>}</div>
+          {s.chg && <div className="chg"><span style={{ color: '#4D6A61', flex: 'none', marginTop: 1 }}><Ic s={20} d='<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>' /></span>
+            <span><strong style={{ fontWeight: 600, color: '#2F4A43' }}>Change flagged to Documentation Centre</strong><br />{s.chg}</span></div>}
         </div>
 
         <div className="card" style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -137,7 +137,7 @@ export function ExecutionHome () {
             <div className="srow shead" aria-hidden="true"><span>Period</span><span>Due</span><span>Confirmed</span><span>Status</span><span>Evidence</span></div>
             {periods.map((r, i) => <button key={r.period} type="button" className={'srow' + (i === at ? ' on' : '')} onClick={() => setPi(i)}>
               <span style={{ fontWeight: 600 }}>{r.period}</span><span>{r.due}</span><span>{r.submitted}</span><span><span className={'st ' + r.key}>{r.status}</span></span>
-              <span style={{ color: '#4F5B58' }}>{r.submitted !== '—' ? 'Linked' : '—'}</span></button>)}
+              <span style={{ color: '#3A3832' }}>{r.submitted !== '—' ? 'Linked' : '—'}</span></button>)}
           </div>
         </div>
       </div>

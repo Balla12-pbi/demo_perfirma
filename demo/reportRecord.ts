@@ -110,7 +110,7 @@ class Component extends DCLogic {
       const on = d[2] || !!cur[d[0]];
       return {
         label: d[1], locked: d[2], free: !d[2], on,
-        trackStyle: 'width: 36px; height: 20px; border-radius: 999px; padding: 2px; box-sizing: border-box; display: flex; transition: background .2s; background: ' + (on ? '#2350C8' : '#C4CAD3') + '; justify-content: ' + (on ? 'flex-end' : 'flex-start') + ';',
+        trackStyle: 'width: 36px; height: 20px; border-radius: 999px; padding: 2px; box-sizing: border-box; display: flex; transition: background .2s; background: ' + (on ? '#4D6A61' : '#C9D5C1') + '; justify-content: ' + (on ? 'flex-end' : 'flex-start') + ';',
         flip: () => this.setState({ visDraft: { ...this.state.visDraft, [d[0]]: !this.state.visDraft[d[0]] } })
       };
     });
@@ -123,7 +123,7 @@ class Component extends DCLogic {
       submitVis: () => this.setState({ vis: { ...this.state.visDraft }, editVis: false, visPending: true }),
       pPurpose: p('purpose'), pFields: p('fields'), pNever: p('never'), pEvidence: p('evidence'), pTech: p('tech'), pFlow: p('flow'),
       visChip: pend ? 'Changes waiting for sign-off' : 'Validated',
-      visChipStyle: 'font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; ' + (pend ? 'background: #FDF0E1; color: #6B3600;' : 'background: #E3F4EC; color: #0F5034;'),
+      visChipStyle: 'font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; ' + (pend ? 'background: #FDF0E1; color: #6B3600;' : 'background: #EEF1E8; color: #0F5034;'),
       step1: pend ? 'Updated' : 'Drafted', step1Date: pend ? '12 Nov 2026' : '10 Nov 2026',
       previewNote: s.editVis ? 'Preview updates as you switch items on or off.' : (pend ? 'Showing the proposed view (v1.1), not yet live.' : 'This is what operators see today.'),
       viewVersion: pend ? 'Operator view v1.1 draft · v1.0 stays live until signed off' : 'Operator view v1.0 · re-validate whenever this record changes'
@@ -134,31 +134,31 @@ class Component extends DCLogic {
     const flip = (k) => () => this.setState({ [k]: !this.state[k] });
     const chev = (open) => 'flex: none; transition: transform .2s; transform: rotate(' + (open ? 180 : 0) + 'deg);';
     const pill = (bg, fg) => 'display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: ' + bg + '; color: ' + fg + ';';
-    const typeStyles = { Raw: pill('#EEF0F3', '#3A4555'), Calculated: pill('#F1ECFB', '#3A2272'), System: pill('#E8EEFC', '#13306F') };
+    const typeStyles = { Raw: pill('#F1EBDF', '#2F4A43'), Calculated: pill('#EEF1E8', '#2F4A43'), System: pill('#EEF1E8', '#2F4A43') };
     const rows = R.rows;
     const shown = s.keyOnly ? rows.filter((r) => r[1]) : rows;
     const fieldRows = shown.map((r) => ({
       name: r[0], key: r[1], type: r[2], typeStyle: typeStyles[r[2]], desc: r[3], table: r[4], system: r[5],
-      srcType: r[6] ? 'External' : 'Internal', srcStyle: r[6] ? pill('#FDF0E1', '#6B3600') : pill('#E3F4EC', '#0F5034'),
+      srcType: r[6] ? 'External' : 'Internal', srcStyle: r[6] ? pill('#FDF0E1', '#6B3600') : pill('#EEF1E8', '#0F5034'),
       controls: r[7],
-      rowStyle: 'display: grid; grid-template-columns: 1.3fr 0.8fr 1.9fr 1.4fr 0.8fr 2.2fr; align-items: start; border-bottom: 1px solid #EEF0F3;'
+      rowStyle: 'display: grid; grid-template-columns: 1.3fr 0.8fr 1.9fr 1.4fr 0.8fr 2.2fr; align-items: start; border-bottom: 1px solid #F1EBDF;'
     }));
     return {
       keyOnly: !!s.keyOnly,
       toggleKeyOnly: () => this.setState({ keyOnly: !this.state.keyOnly }),
-      keyTrack: 'width: 36px; height: 20px; border-radius: 999px; padding: 2px; box-sizing: border-box; display: flex; transition: background .2s; background: ' + (s.keyOnly ? '#B35C00' : '#C4CAD3') + '; justify-content: ' + (s.keyOnly ? 'flex-end' : 'flex-start') + ';',
+      keyTrack: 'width: 36px; height: 20px; border-radius: 999px; padding: 2px; box-sizing: border-box; display: flex; transition: background .2s; background: ' + (s.keyOnly ? '#B35C00' : '#C9D5C1') + '; justify-content: ' + (s.keyOnly ? 'flex-end' : 'flex-start') + ';',
       fieldCountText: s.keyOnly ? 'Showing ' + R.rows.filter((r) => r[1]).length + ' key fields of ' + R.rows.length : 'Showing all ' + R.rows.length + ' fields',
       isFull: s.view === 'full', isOperator: s.view === 'operator',
       editingRec: !!s.editRec, notEditingRec: !s.editRec,
       startRecEdit: () => this.setState({ editRec: true }), cancelRecEdit: () => this.setState({ editRec: false }),
       isOverview: s.view === 'overview', showOverview: () => this.setState({ view: 'overview' }),
-      ovBtnStyle: 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; border-radius: 14px; cursor: pointer; font-family: inherit; color: #17202B; ' + (s.view === 'overview' ? 'background: #FFFFFF; border: 2px solid #3A4555;' : 'background: #F4F6F9; border: 2px solid transparent; opacity: 0.85;'),
+      ovBtnStyle: 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; border-radius: 14px; cursor: pointer; font-family: inherit; color: #243A34; ' + (s.view === 'overview' ? 'background: #FFFFFF; border: 2px solid #2F4A43;' : 'background: #F1EBDF; border: 2px solid transparent; opacity: 0.85;'),
       showFull: () => this.setState({ view: 'full' }), showOperator: () => this.setState({ view: 'operator' }),
-      fullBtnStyle: 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; border-radius: 14px; cursor: pointer; font-family: inherit; color: #17202B; ' + (s.view === 'full' ? 'background: #FFFFFF; border: 2px solid #B35C00;' : 'background: #F4F6F9; border: 2px solid transparent; opacity: 0.85;'),
-      opBtnStyle: 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; border-radius: 14px; cursor: pointer; font-family: inherit; color: #17202B; ' + (s.view === 'operator' ? 'background: #FFFFFF; border: 2px solid #2350C8;' : 'background: #F4F6F9; border: 2px solid transparent; opacity: 0.85;'),
+      fullBtnStyle: 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; border-radius: 14px; cursor: pointer; font-family: inherit; color: #243A34; ' + (s.view === 'full' ? 'background: #FFFFFF; border: 2px solid #B35C00;' : 'background: #F1EBDF; border: 2px solid transparent; opacity: 0.85;'),
+      opBtnStyle: 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; border-radius: 14px; cursor: pointer; font-family: inherit; color: #243A34; ' + (s.view === 'operator' ? 'background: #FFFFFF; border: 2px solid #4D6A61;' : 'background: #F1EBDF; border: 2px solid transparent; opacity: 0.85;'),
       fieldRows, R,
       ...this.visVals(),
-      accent: this.props.accent ?? '#2350C8',
+      accent: this.props.accent ?? '#4D6A61',
       controlsOpen: s.controlsOpen, fieldsOpen: s.fieldsOpen, evidenceOpen: s.evidenceOpen,
       toggleControls: flip('controlsOpen'), toggleFields: flip('fieldsOpen'), toggleEvidence: flip('evidenceOpen'),
       controlsChevron: chev(s.controlsOpen), fieldsChevron: chev(s.fieldsOpen),
@@ -196,7 +196,7 @@ const kids = (node, sc) => [...node.childNodes].flatMap(n => out(n, sc))
 export function mountReport (root, template, id, go) {
   R = REPORTS[id] || REPORTS['71899ffb-22f8-4660-80e4-fb1c8bdd95a9']
   const t = document.createElement('template'); t.innerHTML = template
-  const C = new Component({ accent: '#2350C8' })
+  const C = new Component({ accent: '#4D6A61' })
   C.draw = () => { const y = scrollY; root.replaceChildren(...kids(t.content, C.renderVals())); scrollTo(0, y) }
   root.onclick = (e) => { const a = e.target.closest && e.target.closest('[data-go]'); if (a) { e.preventDefault(); go(a.getAttribute('data-go')) } }
   C.draw()

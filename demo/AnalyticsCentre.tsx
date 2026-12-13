@@ -5,8 +5,8 @@ import { AN_AREAS, AN_CONNECTIONS, AN_GROUPS } from '@/lib/domain/centreWheels'
 
 const CHART = '<path d="M4 20h16M7 16v-4M11 16V8M15 16v-6M19 16V5"/>'
 const COLOUR: Record<string, [string, string]> = {
-  an_dashboard: ['#7E5F17', '#F4ECD9'], an_performance: ['#9C7A2A', '#F6EDD6'], an_integrity: ['#2F4A42', '#DFE7E3'],
-  an_efficiency: ['#4E6683', '#E4E9EF'], an_risk: ['#A0563B', '#F5E6DF'], an_scenario: ['#66708A', '#E7E9EF']
+  an_dashboard: ['#7E5F17', '#F4ECD9'], an_performance: ['#9C7A2A', '#F6EDD6'], an_integrity: ['#2F4A43', '#DFE6D8'],
+  an_efficiency: ['#4D6A61', '#E6DECE'], an_risk: ['#A0563B', '#F5E6DF'], an_scenario: ['#4D6A61', '#E6DECE']
 }
 const group = Object.fromEntries(AN_GROUPS)
 const areas: Record<string, MapArea> = Object.fromEntries(AN_AREAS.map(a => [a.id, {

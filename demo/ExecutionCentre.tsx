@@ -7,9 +7,9 @@ import { EXE_AREAS, EXE_CONNECTIONS, EXE_GROUPS } from '@/lib/domain/centreWheel
 
 const CAL = '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 9h16M9 15l2 2 4-4"/>'
 const LOOK: Record<string, [string, string, string | null, string]> = {
-  exe_dashboard: ['#2F4A42', '#DFE7E3', '#exec-dashboard', EXE_FIG.dashboard],
-  exe_confirm: ['#2D5F8A', '#E1EAF3', '#confirm', EXE_FIG.confirm],
-  exe_deadlines: ['#66708A', '#E7E9EF', '#/due', EXE_FIG.deadlines]
+  exe_dashboard: ['#2F4A43', '#DFE6D8', '#exec-dashboard', EXE_FIG.dashboard],
+  exe_confirm: ['#2F4A43', '#DFE6D8', '#confirm', EXE_FIG.confirm],
+  exe_deadlines: ['#4D6A61', '#E6DECE', '#/due', EXE_FIG.deadlines]
 }
 const group = Object.fromEntries(EXE_GROUPS)
 const areas: Record<string, MapArea> = Object.fromEntries(EXE_AREAS.map(a => [a.id, {
@@ -19,7 +19,7 @@ const areas: Record<string, MapArea> = Object.fromEntries(EXE_AREAS.map(a => [a.
 export const ExecutionCentre = () => <CentreMap cfg={{
   eyebrow: 'DO THE CONTROLS', title: 'Control Execution Centre', headIcon: CAL, core: 'Each period', coreIcon: CAL,
   lead: 'Each period, control owners confirm their controls were performed on time, link the evidence and flag anything that has changed.',
-  coreColor: '#2D5F8A', coreRing: '#E1EAF3', groups: EXE_GROUPS.map(g => g[1]), insideLabel: 'What you do here',
+  coreColor: '#2F4A43', coreRing: '#DFE6D8', groups: EXE_GROUPS.map(g => g[1]), insideLabel: 'What you do here',
   order: EXE_AREAS.map(a => a.id), areas, links: EXE_CONNECTIONS.map(c => [c.from, c.to, c.how]) }} />
 
 /** Control Execution's dashboard: the platform's own page, on the example company's periods. */

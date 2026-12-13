@@ -6,15 +6,15 @@
 <title>Workflow example - AR to GL Reconciliation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F8F2E6; --sheet:#FFFDF8; --ink:#2B2620; --muted:#6E655A; --rule:#E4D9C4;
-  --accent:#1F5F6B; --accent-soft:#E2EEEB; --pass:#2E7A4A; --pass-soft:#E5F0E0;
-  --fail:#A93A2E; --fail-soft:#F7E2DA; --warn:#86580A; --warn-soft:#F6E9CC;
-  --rev:#74467A; --rev-soft:#F1E6EE; --sys:#3D5A80; --sys-soft:#E5EBF2;
-  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --paper:#EDE4D3; --sheet:#FFFDF8; --ink:#243A34; --muted:#3A3832; --rule:#E4D9C4;
+  --accent:#2F4A43; --accent-soft:#E6DECE; --pass:#2F4A43; --pass-soft:#DFE6D8;
+  --fail:#A93A2E; --fail-soft:#F1EBDF; --warn:#86580A; --warn-soft:#F6E9CC;
+  --rev:#4D6A61; --rev-soft:#E6DECE; --sys:#4D6A61; --sys-soft:#EEF1E8;
+  --sans:'Lato',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:'Lato',Georgia,"Times New Roman",serif;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -130,36 +130,36 @@ section.sec{background:var(--sheet);border:1px solid var(--rule);border-radius:1
 /* illustrative evidence mocks */
 .win .blur{filter:blur(3.5px);user-select:none;display:inline-block}
 .mk-wrap{position:relative}
-.win{position:relative;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#fff;color:#1f2933;font:400 11.5px/1.45 var(--sans);box-shadow:0 2px 8px rgba(60,45,20,.08)}
+.win{position:relative;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#fff;color:#243A34;font:400 11.5px/1.45 var(--sans);box-shadow:0 2px 8px rgba(60,45,20,.08)}
 .win .wt{display:flex;gap:8px;align-items:center;padding:6px 10px;color:#fff;font-size:11px;white-space:nowrap;overflow:hidden}
 .win .wt span:last-child{opacity:.85;overflow:hidden;text-overflow:ellipsis}
 .win .dots{display:inline-flex;gap:4px}.win .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
-.win.sap .wt{background:#35506E}.win.xls .wt{background:#2F6B45}.win.bl .wt{background:#2E3440}
+.win.sap .wt{background:#2F4A43}.win.xls .wt{background:#2F4A43}.win.bl .wt{background:#243A34}
 .win .wb{padding:9px 10px;overflow-x:auto}
 .win .wm{position:absolute;right:10px;bottom:8px;font:700 22px/1 var(--sans);letter-spacing:.2em;color:rgba(180,60,40,.16);transform:rotate(-12deg);pointer-events:none}
-.win .hdr{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:7px;color:#3d4852}
+.win .hdr{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:7px;color:#2F4A43}
 .mt{border-collapse:collapse;width:100%;min-width:420px;font-size:11px}
-.mt th{background:#eef1f4;text-align:left;font-weight:600;padding:3px 6px;border:1px solid #dde3e9;white-space:nowrap}
-.mt td{padding:3px 6px;border:1px solid #e6eaee;vertical-align:top}
+.mt th{background:#F1EBDF;text-align:left;font-weight:600;padding:3px 6px;border:1px solid #DFE6D8;white-space:nowrap}
+.mt td{padding:3px 6px;border:1px solid #E6DECE;vertical-align:top}
 .mt td:nth-child(n+3){text-align:right;white-space:nowrap}
 .mt.sheet td:nth-child(n+3){text-align:left}
-.mt .gap{text-align:center!important;color:#8a96a3;font-style:italic}
-.mt .tot td{font-weight:700;background:#f6f8fa}
+.mt .gap{text-align:center!important;color:#847F72;font-style:italic}
+.mt .tot td{font-weight:700;background:#F1EBDF}
 .mt .ok{color:#1f7a4d;font-weight:600}
-.win .foot{margin-top:6px;color:#3d4852}
+.win .foot{margin-top:6px;color:#2F4A43}
 .kvs{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;align-items:baseline}
-.kvs span{color:#5b6670}.kvs b{font-weight:600}
-.kvs.end{margin-top:7px;padding-top:6px;border-top:1px solid #e6eaee}
+.kvs span{color:#3A3832}.kvs b{font-weight:600}
+.kvs.end{margin-top:7px;padding-top:6px;border-top:1px solid #E6DECE}
 .okb{color:#1f7a4d}
-.win .sub{font-weight:700;margin:8px 0 4px;color:#2e3440}
+.win .sub{font-weight:700;margin:8px 0 4px;color:#243A34}
 .win .status{display:inline-block;font-weight:700;padding:3px 8px;border-radius:99px;margin-bottom:4px}
-.win .status.sub{background:#e7eef8;color:#2f5d8a;margin-top:0}
-.win .status.ok{background:#e3f2e8;color:#1f7a4d}
+.win .status.sub{background:#EEF1E8;color:#4D6A61;margin-top:0}
+.win .status.ok{background:#DFE6D8;color:#1f7a4d}
 .att{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}
-.mail{margin-top:8px;border:1px solid #e1e6eb;border-radius:6px}
-.mail .mh{background:#f4f6f8;padding:4px 8px;font-weight:600}
-.mail .mbody{padding:6px 8px;color:#3d4852}
-.note2{background:#f7f8fa;border:1px solid #e6eaee;border-radius:6px;padding:6px 8px;color:#3d4852}
+.mail{margin-top:8px;border:1px solid #E6DECE;border-radius:6px}
+.mail .mh{background:#F1EBDF;padding:4px 8px;font-weight:600}
+.mail .mbody{padding:6px 8px;color:#2F4A43}
+.note2{background:#F1EBDF;border:1px solid #E6DECE;border-radius:6px;padding:6px 8px;color:#2F4A43}
 .mk,.kvs span.mk,.win .mk{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--warn);color:#fff;font:700 10px/1 var(--sans);vertical-align:middle;flex:none}
 .marks{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
 .marks li{display:flex;gap:8px;align-items:flex-start;font-size:.84rem}
@@ -479,8 +479,8 @@ body.home .pair{display:none}
 body.home .pager{display:none}
 
 /* how: vertical flowchart left, procedure right */
-#how{--rev:#143D24;--rev-soft:#B9D5BF}
-#how .band.rev{background:#B9D5BF}
+#how{--rev:#143D24;--rev-soft:#C9D5C1}
+#how .band.rev{background:#C9D5C1}
 #how .band.prep{background:color-mix(in srgb,var(--accent-soft) 45%,var(--paper))}
 .howgrid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px;align-items:start}
 .howgrid .detail{margin-top:0;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
