@@ -118,7 +118,6 @@ function App () {
   // The 1st line opens as Beyonce Zed, who owns AR-REC-01 and reviews her team's controls; "See it as" picks anyone else, or yourself.
   const pickView = (v: View) => { setView(v); store('view', v); const cur = PEOPLE.find(x => x.id === as), to = cur && cur.line !== v && v === 'second' ? '' : as || (v === 'first' ? 'bz' : ''); setAs(to); store('as', to); home() }
   const pickAs = (id: string) => { setAs(id); store('as', id); const line: View = PEOPLE.find(x => x.id === id)?.line ?? 'second'; setView(line); store('view', line); home() }
-  const person = PEOPLE.find(p => p.id === as)
   return <div className="shell">
     <aside className="side" aria-label="Navigation">
       <a className="brand" href="#start"><Mark /> perfirma</a>
@@ -135,8 +134,6 @@ function App () {
       <div style={{ marginTop: 'auto', padding: '8px 10px' }}><button type="button" className="btn sm" onClick={() => dispatchEvent(new CustomEvent('demo-miss', { detail: 'There’s nothing to sign out of in the demo.' }))}>Sign out</button></div>
     </aside>
     <main className="main">
-      {person && <div className="viewas-banner" role="status"><span>You are signed in as <b>{person.name}</b>, {person.team}. Anything you do lasts until the page reloads.</span>
-        <button type="button" className="btn sm" onClick={() => pickAs('')}>Back to my view</button></div>}
       {welcome ? null : path && REPORT.test(path) ? <ReportRecord key={path} id={path.split('/').pop()!} />
         : path ? <RealPage key={path + view + as} path={path} />
         // The 1st line's home is the control owner's workspace design, as it is.
