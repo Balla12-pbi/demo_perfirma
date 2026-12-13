@@ -4,7 +4,7 @@ import type { MyControl } from '@/lib/api/firstLine'
 
 export const EX = {
   ref: 'AR-REC-01', name: 'Monthly AR sub-ledger to GL reconciliation', period: 'Oct 2026', due: '6 Nov 2026',
-  owner: 'Maya Reed', preparer: 'Alex Patel', reviewer: 'Tom Hale', systems: ['ERP', 'Reconciliation tool'], report: 'Aged debtors report', reportRef: 'RPT-014'
+  owner: 'Beyonce Zed', preparer: 'Alex Patel', reviewer: 'Tom Hale', systems: ['ERP', 'Reconciliation tool'], report: 'Aged debtors report', reportRef: 'RPT-014'
 }
 
 /** A sample of the evidence for a step: a small window with rows, and numbered notes on what makes it good. */
@@ -88,7 +88,7 @@ export const DEMO_WORKFLOW: DemoTurn[] = [
   { ask: 'What do you start from each month?', hint: 'From your procedure', options: ['The aged debtors report and the GL balance', 'Only the GL balance', 'A spreadsheet from another team'], pick: 0, adds: ['s1', 's2'] },
   { ask: 'You use a report, so I added a check that it is complete. How do you know a difference is small enough to leave?', hint: 'The owner confirmed 1,000', options: ['Up to 1,000 unexplained', 'We clear every difference', 'I’m not sure'], pick: 0, adds: ['s3'] },
   { ask: 'And when it is over that?', options: ['I find the cause and correct it', 'I pass it to the owner'], pick: 0, adds: ['s4'] },
-  { ask: 'Who checks your work before it is done?', hint: 'Someone other than you', options: ['Tom Hale', 'Maya Reed', 'Nobody yet'], pick: 0, adds: ['s5', 's6'] },
+  { ask: 'Who checks your work before it is done?', hint: 'Someone other than you', options: ['Tom Hale', 'Beyonce Zed', 'Nobody yet'], pick: 0, adds: ['s5', 's6'] },
   { ask: 'That’s the workflow: six steps, about 1 hour 30. Read it on the right. Shall I send it to Tom to review?', options: ['Send it to Tom', 'Change something first'], pick: 0, adds: ['sent'] }
 ]
 export const DEMO_FLOW: DemoTurn[] = [

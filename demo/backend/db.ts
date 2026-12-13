@@ -46,7 +46,7 @@ const audit = ([
   [arNov.reviewed_at.slice(0, 16), 'Tom', 'control_runs', runId('AR-REC-01', '2026-11'), 'UPDATE', { status: 'prepared' }, { status: 'reviewed', period: '2026-11' }],
   [arNov.prepared_at.slice(0, 16), 'Alex', 'control_runs', runId('AR-REC-01', '2026-11'), 'UPDATE', { status: 'open' }, { status: 'prepared', period: '2026-11' }],
   ['2026-12-03T10:12', 'Lee', 'it_systems', uid('SYS-ERP'), 'UPDATE', { ...ref('SYS-ERP'), status: 'in_review' }, ref('SYS-ERP')],
-  ['2026-11-28T09:30', 'Maya', 'rcm_controls', uid('AR-REC-01'), 'UPDATE', { ...ref('AR-REC-01'), confirmed_at: null }, ref('AR-REC-01')],
+  ['2026-11-28T09:30', 'Beyonce', 'rcm_controls', uid('AR-REC-01'), 'UPDATE', { ...ref('AR-REC-01'), confirmed_at: null }, ref('AR-REC-01')],
   ['2026-11-20T14:02', 'Dana', 'reports', uid('RPT-014'), 'UPDATE', { ...ref('RPT-014'), ca_procedure: null }, ref('RPT-014')],
   ['2026-11-06T11:05', 'Tom', 'control_runs', runId('AR-REC-01', '2026-10'), 'UPDATE', { status: 'prepared' }, { status: 'reviewed', period: '2026-10' }],
   ['2026-10-14T15:20', 'Lee', 'flowcharts', uid('FC-019'), 'INSERT', null, ref('FC-019')],

@@ -297,8 +297,8 @@ const RV: Record<string, { name: string, scope: string }> = {
 const QS: Q[] = [
   { grp: 'Understanding', focus: 'all', park: 'ar', short: 'Do the steps and 3 teams match how the reconciliation runs?', text: 'I found the steps across 3 teams: General ledger, Accounts receivable and Financial control. Does this match how the reconciliation runs today?', src: 'All 3 documents',
     opts: [{ l: 'Yes, that’s right', r: 'Great, let’s look at the details.' }, { l: 'A step is missing', r: 'Noted. You can add it on the chart; I’ll flag it for the reviewers.' }] },
-  { grp: 'Understanding', focus: 'inv', park: 'fc', short: 'Who reviews and approves: Tom Hale or Maya Reed?', text: 'Who reviews and approves the reconciliation? The 2024 flowchart says the Finance Controller, Maya Reed, but the narrative says the Financial control manager, Tom Hale.', src: 'AR_reconciliation_flowchart_2024.vsdx p.1 · AR_reconciliation_narrative_2025.docx p.3',
-    opts: [{ l: 'Tom Hale', r: 'Kept with Tom Hale in Financial control.' }, { l: 'Maya Reed', r: 'The review is now Maya Reed’s.', f: { maya: true } }] },
+  { grp: 'Understanding', focus: 'inv', park: 'fc', short: 'Who reviews and approves: Tom Hale or Beyonce Zed?', text: 'Who reviews and approves the reconciliation? The 2024 flowchart says the Finance Controller, Maya Reed, but the narrative says the Financial control manager, Tom Hale.', src: 'AR_reconciliation_flowchart_2024.vsdx p.1 · AR_reconciliation_narrative_2025.docx p.3',
+    opts: [{ l: 'Tom Hale', r: 'Kept with Tom Hale in Financial control.' }, { l: 'Beyonce Zed', r: 'The review is now Beyonce Zed’s.', f: { maya: true } }] },
   { grp: 'Anomaly', focus: 'ctl', park: 'ar', short: 'Which risk does AR-REC-01 address? (R-AR-01 suggested)', text: 'Control AR-REC-01 isn’t linked to any risk, and every control must address at least one. The RCM suggests R-AR-01 · Receivables misstated. Shall I map it?', src: 'RCM · Order to cash · Example Retail Group',
     opts: [{ l: 'Map R-AR-01', r: 'Done. R-AR-01 is now on the chart.', f: { risk: true } }, { l: 'I’ll choose another risk', r: 'OK. AR-REC-01 stays flagged until a risk is linked.' }] },
   { grp: 'Anomaly', focus: 'dia', park: 'ar', short: 'Do differences over 1,000 need a No path (find the cause)?', text: '“Agree within 1,000?” only continues on Yes. The narrative says any difference over 1,000 is investigated and corrected. Shall I add the No path?', src: 'AR_reconciliation_narrative_2025.docx p.2',
@@ -373,7 +373,7 @@ export function FlowchartBuilder () {
     return { ...r, status: s, scls: c }
   })
   const changes: string[] = []
-  if (f.maya) changes.push('Review and approval moved to Maya Reed')
+  if (f.maya) changes.push('Review and approval moved to Beyonce Zed')
   if (f.risk) changes.push('R-AR-01 mapped to AR-REC-01')
   if (f.no) changes.push('No path added: “Find the cause of the difference”')
   if (f.noSkip) changes.push('No path not needed: reason recorded for reviewers')
@@ -383,7 +383,7 @@ export function FlowchartBuilder () {
   if (free) changes.push('Comment added for reviewers')
   const reviewers = Object.keys(RV).map(k => {
     const qs = parked.filter(p => p.key === k).map(p => p.short)
-    const scope = k === 'fc' && f.maya ? 'Maya Reed · the review and approval' : RV[k].scope
+    const scope = k === 'fc' && f.maya ? 'Beyonce Zed · the review and approval' : RV[k].scope
     return { k, name: RV[k].name, scope, qs,
       status: k === 'gov' ? 'After all others' : (qs.length ? qs.length + ' question' + (qs.length === 1 ? '' : 's') + ' to answer before signing off' : 'Awaiting sign-off'),
       scls: 'st ' + (k === 'gov' ? 'grey' : (qs.length ? 'info' : 'warn')), bc: qs.length ? '#A8B9A0' : '#E6DECE' }
@@ -484,7 +484,7 @@ export function FlowchartBuilder () {
             <span className={hl('bdg', 'rep')} style={{ left: 455, top: 352 }}><span className="bi rep"><svg className="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" /><path d="M10 17v-3M13 17v-5M16 17v-2" /></svg></span><b style={{ color: '#57544B' }}>RPT-014</b><small>{lbl.rep}</small></span>
             {show.ai && <span className={hl('bdg', 'ai')} style={{ left: 545, top: 352 }}><span className="bi aib"><Spark s={14} /></span><b>AI-003</b><small>{lbl.ai}</small></span>}
             <span className="dl fxel" style={{ left: 440, top: 410 }}>Yes</span>
-            <div className={hl('task', 'inv')} style={{ left: 260, top: 470 }}>{f.maya ? 'Maya Reed reviews and approves' : 'Review and approve'}</div>
+            <div className={hl('task', 'inv')} style={{ left: 260, top: 470 }}>{f.maya ? 'Beyonce Zed reviews and approves' : 'Review and approve'}</div>
             <span className={hl('pill', 'rec')} style={{ left: 255, top: 548 }}><svg className="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" /></svg>{lbl.rec}</span>
             {show.intf && <span className={hl('pill', 'intf')} style={{ left: 470, top: 556 }}><svg className="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3" /></svg>IF-010 · Balances to the reconciliation tool</span>}
             <span className="evt fxel" style={{ left: 760, top: 462, border: '4px solid #3A3832', background: '#FFFFFF' }}><span style={{ width: 22, height: 22, borderRadius: 4, background: '#3A3832' }} /></span>

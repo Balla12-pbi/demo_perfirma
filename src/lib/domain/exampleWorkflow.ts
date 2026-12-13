@@ -266,7 +266,7 @@ const content = {
     "Check timing items, FX revaluation and unapplied cash",
     "Raise a journal request for any genuine error",
     "Document each item in the reconciliation tool with its support",
-    "Escalate items over 10,000 or older than 60 days to Maya Reed"
+    "Escalate items over 10,000 or older than 60 days to Beyonce Zed"
    ],
    "if_fails": [],
    "estimate_note": "",
@@ -355,7 +355,7 @@ const content = {
   "summary": "If something does not look right, stop and ask before you sign.",
   "what_to_do": [
    "Rounding: no investigation is needed if the total unexplained difference is within 1,000. Note it as rounding in the reconciliation tool.",
-   "An item open over 60 days: escalate to Maya Reed (control owner) with your findings, agree an action and a date, and record it in the reconciliation tool.",
+   "An item open over 60 days: escalate to Beyonce Zed (control owner) with your findings, agree an action and a date, and record it in the reconciliation tool.",
    "A manual journal posted directly to the AR control account: not permitted, as the account is posted only from the sub-ledger. Treat it as a reconciling item, find who posted it and why, and tell the control owner.",
    "Access to the ERP or the reconciliation tool: the IT service desk (finance systems). The SOX approach or audit requests: the internal controls team."
   ]

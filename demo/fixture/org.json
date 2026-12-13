@@ -285,13 +285,23 @@
    "active": true
   },
   {
+   "id": "6a63ba71-453a-447b-ae07-1ed392285ea7",
+   "employee_id": "E105",
+   "email": "beyonce.zed@retail.example",
+   "full_name": "Beyonce Zed",
+   "title": "Finance manager",
+   "team": "Financial control",
+   "manager_id": "E101",
+   "active": true
+  },
+  {
    "id": "f846bbe8-6817-468b-8973-420318c32b53",
    "employee_id": "E110",
    "email": "sam.ortiz@retail.example",
    "full_name": "Sam Ortiz",
    "title": "Treasury and GL accountant",
    "team": "General ledger",
-   "manager_id": "E101",
+   "manager_id": "E105",
    "active": true
   },
   {
@@ -301,7 +311,7 @@
    "full_name": "Priya Shah",
    "title": "Fixed assets and revenue accountant",
    "team": "Revenue and fixed assets",
-   "manager_id": "E101",
+   "manager_id": "E105",
    "active": true
   },
   {
@@ -311,7 +321,7 @@
    "full_name": "Alex Patel",
    "title": "AR lead",
    "team": "Accounts receivable",
-   "manager_id": "E101",
+   "manager_id": "E105",
    "active": true
   },
   {
@@ -321,7 +331,7 @@
    "full_name": "Jordan Lee",
    "title": "Group reporting accountant",
    "team": "Group reporting",
-   "manager_id": "E101",
+   "manager_id": "E105",
    "active": true
   },
   {
@@ -485,8 +495,8 @@
    "risk_ref": "R-AR-01",
    "risk_desc": "Receivables in the ledger do not agree to what customers owe, so revenue and receivables are misstated.",
    "process_id": "9d09f43a-8fb4-4d6d-8c28-9f10a2b16226",
-   "owner_person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
-   "owner_ref": "maya.reed@retail.example",
+   "owner_person_id": "6a63ba71-453a-447b-ae07-1ed392285ea7",
+   "owner_ref": "beyonce.zed@retail.example",
    "frequency": "monthly",
    "nature": "manual",
    "control_kind": "detective",
@@ -2071,8 +2081,8 @@
   {
    "control_id": "e1ab0e31-88aa-4d13-8799-a8314a19cc67",
    "role": "reviewer",
-   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
-   "person_ref": "Maya Reed"
+   "person_id": "6a63ba71-453a-447b-ae07-1ed392285ea7",
+   "person_ref": "Beyonce Zed"
   },
   {
    "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
@@ -2083,8 +2093,8 @@
   {
    "control_id": "90de81b2-2138-4994-8aa2-8a6d0100cd67",
    "role": "reviewer",
-   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
-   "person_ref": "Maya Reed"
+   "person_id": "6a63ba71-453a-447b-ae07-1ed392285ea7",
+   "person_ref": "Beyonce Zed"
   },
   {
    "control_id": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
@@ -2095,8 +2105,8 @@
   {
    "control_id": "8c172b1a-9db7-40e7-8f89-95e785122ff5",
    "role": "reviewer",
-   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
-   "person_ref": "Maya Reed"
+   "person_id": "6a63ba71-453a-447b-ae07-1ed392285ea7",
+   "person_ref": "Beyonce Zed"
   },
   {
    "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
@@ -2107,8 +2117,8 @@
   {
    "control_id": "6c1d0d87-e1e9-4a95-8167-505367b68c27",
    "role": "reviewer",
-   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
-   "person_ref": "Maya Reed"
+   "person_id": "6a63ba71-453a-447b-ae07-1ed392285ea7",
+   "person_ref": "Beyonce Zed"
   },
   {
    "control_id": "d8929084-a725-4436-8e43-a8e01d6acb10",
@@ -2131,8 +2141,8 @@
   {
    "control_id": "dce4ed13-fe26-466e-8d05-3aa372cb177a",
    "role": "reviewer",
-   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
-   "person_ref": "Maya Reed"
+   "person_id": "6a63ba71-453a-447b-ae07-1ed392285ea7",
+   "person_ref": "Beyonce Zed"
   },
   {
    "control_id": "62e44be7-6690-4efd-814e-f0703cc4e94d",
@@ -2143,8 +2153,8 @@
   {
    "control_id": "62e44be7-6690-4efd-814e-f0703cc4e94d",
    "role": "reviewer",
-   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
-   "person_ref": "Maya Reed"
+   "person_id": "6a63ba71-453a-447b-ae07-1ed392285ea7",
+   "person_ref": "Beyonce Zed"
   },
   {
    "control_id": "e9989cb0-3d92-4a5a-83c9-a51c8bb1f2ee",
@@ -2155,8 +2165,8 @@
   {
    "control_id": "e9989cb0-3d92-4a5a-83c9-a51c8bb1f2ee",
    "role": "reviewer",
-   "person_id": "e1631965-661a-48bc-8dee-c4f4c373ae66",
-   "person_ref": "Maya Reed"
+   "person_id": "6a63ba71-453a-447b-ae07-1ed392285ea7",
+   "person_ref": "Beyonce Zed"
   }
  ],
  "automatedControls": [

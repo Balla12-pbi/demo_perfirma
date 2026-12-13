@@ -131,7 +131,7 @@ body[data-v=guidemate] .fab{display:none}
     <a href="#guidemate" data-v="guidemate" class="gm"><svg class="i"><use href="#spark"/></svg>GuideMate</a>
   </nav>
   <button class="fold" type="button" id="fold" aria-expanded="true" aria-label="Collapse menu"><svg class="i"><use href="#chevl"/></svg>Collapse</button>
-  <div class="me"><span class="av">MR</span><div><b>Maya Reed</b><small>Control owner · Financial control</small></div></div>
+  <div class="me"><span class="av">BZ</span><div><b>Beyonce Zed</b><small>Control owner · Financial control</small></div></div>
 </aside>
 
 <main class="main">
@@ -203,7 +203,7 @@ body[data-v=guidemate] .fab{display:none}
 @media (max-width:600px){.hero{grid-template-columns:1fr;justify-items:start}.week{grid-template-columns:repeat(5,150px);overflow-x:auto}}
 </style>
 <section class="view" id="v-dashboard">
-  <div class="vh"><div><h1>Good morning, Maya</h1><p>Friday 11 December. Three controls are due this week and three reviews are waiting on you.</p></div><a class="btn" href="#tasks"><svg class="i s"><use href="#tasks"/></svg>Open tasks</a></div>
+  <div class="vh"><div><h1>Good morning, Beyonce</h1><p>Friday 11 December. Three controls are due this week and three reviews are waiting on you.</p></div><a class="btn" href="#tasks"><svg class="i s"><use href="#tasks"/></svg>Open tasks</a></div>
   <div class="hello">
     <div class="hero">
       <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="mid"><b>100%</b><small>on track</small></div></div>
@@ -455,18 +455,18 @@ const I=(n,c="s")=>`<svg class="i ${c}"><use href="#${n}"/></svg>`;
 let tt;const toast=m=>{const t=$("toast");t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2400);};
 
 /* who is looking: the demo's "See it as" person */
-const PPL={MR:["Maya Reed","Financial control"],TH:["Tom Hale","Financial control"],SO:["Sam Ortiz","General ledger"],PS:["Priya Shah","Revenue and fixed assets"],AP:["Alex Patel","Accounts receivable"],NK:["Nina Kaur","Accounts receivable"],JL:["Jordan Lee","Group reporting"],DB:["Dana Brooks","IT, finance systems"],LC:["Lee Carter","Internal controls"]};
-const IDS={mr:"MR",th:"TH",ap:"AP",nk:"NK",so:"SO",ps:"PS",jl:"JL",db:"DB","":"LC"};
-const ME=/^as:/.test(window.name)?(IDS[window.name.slice(3)]||"MR"):"MR";
+const PPL={BZ:["Beyonce Zed","Financial control"],TH:["Tom Hale","Financial control"],SO:["Sam Ortiz","General ledger"],PS:["Priya Shah","Revenue and fixed assets"],AP:["Alex Patel","Accounts receivable"],NK:["Nina Kaur","Accounts receivable"],JL:["Jordan Lee","Group reporting"],DB:["Dana Brooks","IT, finance systems"],LC:["Lee Carter","Internal controls"]};
+const IDS={bz:"BZ",th:"TH",ap:"AP",nk:"NK",so:"SO",ps:"PS",jl:"JL",db:"DB","":"LC"};
+const ME=/^as:/.test(window.name)?(IDS[window.name.slice(3)]||"BZ"):"BZ";
 const CTL=[
- {id:"AR-REC-01",t:"Monthly AR sub-ledger to GL reconciliation",sh:"AR reconciliation",f:"Monthly",sys:"ERP · Reconciliation tool",due:"8 Jan",st:["On track","p-ok"],s:0,n:6,o:"MR",p:"AP",r:"TH",u:"./#workflow"},
- {id:"TR-BANK-07",t:"Bank reconciliation",sh:"bank rec",f:"Monthly",sys:"ERP · Reconciliation tool",due:"Done 7 Dec",st:["Approved","p-ok"],s:5,n:5,o:"SO",p:"SO",r:"MR"},
- {id:"GL-JE-05",t:"Manual journal entry review",sh:"journal review",f:"Monthly",sys:"ERP · Spreadsheet journals",due:"Done 9 Dec",st:["Approved","p-ok"],s:4,n:4,o:"SO",p:"SO",r:"MR"},
- {id:"FA-DEP-04",t:"Fixed asset depreciation review",sh:"depreciation review",f:"Monthly",sys:"ERP",due:"In review",st:["Due soon","p-due"],s:3,n:4,o:"PS",p:"PS",r:"MR"},
- {id:"REV-CUT-06",t:"Revenue cut-off testing",sh:"revenue cut-off",f:"Quarterly",sys:"ERP · Billing platform",due:"7 Jan",st:["On track","p-ok"],s:1,n:5,o:"PS",p:"PS",r:"MR"},
- {id:"AR-CASH-08",t:"Unapplied cash review",sh:"unapplied cash",f:"Weekly",sys:"ERP",due:"Today",st:["Due soon","p-due"],s:1,n:4,o:"NK",p:"NK",r:"MR"},
- {id:"FX-REV-09",t:"FX revaluation review",sh:"FX revaluation",f:"Monthly",sys:"ERP",due:"6 Jan",st:["On track","p-ok"],s:0,n:4,o:"JL",p:"JL",r:"MR"},
- {id:"IC-REC-10",t:"Intercompany reconciliation",sh:"intercompany rec",f:"Monthly",sys:"ERP",due:"Today",st:["Due soon","p-due"],s:4,n:5,o:"JL",p:"JL",r:"MR"}
+ {id:"AR-REC-01",t:"Monthly AR sub-ledger to GL reconciliation",sh:"AR reconciliation",f:"Monthly",sys:"ERP · Reconciliation tool",due:"8 Jan",st:["On track","p-ok"],s:0,n:6,o:"BZ",p:"AP",r:"TH",u:"./#workflow"},
+ {id:"TR-BANK-07",t:"Bank reconciliation",sh:"bank rec",f:"Monthly",sys:"ERP · Reconciliation tool",due:"Done 7 Dec",st:["Approved","p-ok"],s:5,n:5,o:"SO",p:"SO",r:"BZ"},
+ {id:"GL-JE-05",t:"Manual journal entry review",sh:"journal review",f:"Monthly",sys:"ERP · Spreadsheet journals",due:"Done 9 Dec",st:["Approved","p-ok"],s:4,n:4,o:"SO",p:"SO",r:"BZ"},
+ {id:"FA-DEP-04",t:"Fixed asset depreciation review",sh:"depreciation review",f:"Monthly",sys:"ERP",due:"In review",st:["Due soon","p-due"],s:3,n:4,o:"PS",p:"PS",r:"BZ"},
+ {id:"REV-CUT-06",t:"Revenue cut-off testing",sh:"revenue cut-off",f:"Quarterly",sys:"ERP · Billing platform",due:"7 Jan",st:["On track","p-ok"],s:1,n:5,o:"PS",p:"PS",r:"BZ"},
+ {id:"AR-CASH-08",t:"Unapplied cash review",sh:"unapplied cash",f:"Weekly",sys:"ERP",due:"Today",st:["Due soon","p-due"],s:1,n:4,o:"NK",p:"NK",r:"BZ"},
+ {id:"FX-REV-09",t:"FX revaluation review",sh:"FX revaluation",f:"Monthly",sys:"ERP",due:"6 Jan",st:["On track","p-ok"],s:0,n:4,o:"JL",p:"JL",r:"BZ"},
+ {id:"IC-REC-10",t:"Intercompany reconciliation",sh:"intercompany rec",f:"Monthly",sys:"ERP",due:"Today",st:["Due soon","p-due"],s:4,n:5,o:"JL",p:"JL",r:"BZ"}
 ];
 const isMine=c=>c.o===ME||c.p===ME;
 const MINE=CTL.filter(isMine),TEAMC=CTL.filter(c=>c.r===ME&&!isMine(c)),SCOPE=[...MINE,...TEAMC];
@@ -481,7 +481,7 @@ const pl=(n,one,many)=>n===1?one:many;
 
 /* this week: swimlanes */
 const DAYS=[["Mon",7],["Tue",8],["Wed",9],["Thu",10],["Fri",11]],TODAY=4;
-const EV=[[1,"MR","done","Audit walkthrough","AR-REC-01"],[1,"TH","done","Audit walkthrough","AR-REC-01"],[2,"MR","done","Approve journal review","GL-JE-05"],[3,"MR","rev","Review depreciation","FA-DEP-04"],[4,"MR","rev","Review intercompany rec","IC-REC-10"],
+const EV=[[1,"BZ","done","Audit walkthrough","AR-REC-01"],[1,"TH","done","Audit walkthrough","AR-REC-01"],[2,"BZ","done","Approve journal review","GL-JE-05"],[3,"BZ","rev","Review depreciation","FA-DEP-04"],[4,"BZ","rev","Review intercompany rec","IC-REC-10"],
  [0,"SO","done","Bank reconciliation","TR-BANK-07"],[2,"SO","done","Journal entry review","GL-JE-05"],[3,"PS","sub","Depreciation submitted","FA-DEP-04"],[1,"AP","done","Audit walkthrough","AR-REC-01"],
  [0,"NK","done","Unapplied cash review","AR-CASH-08"],[4,"NK","today","Unapplied cash review","AR-CASH-08"],[1,"JL","done","FX rates loaded","FX-REV-09"],[4,"JL","today","Intercompany rec","IC-REC-10"]];
 const kindOf=e=>e[2]==="sub"?(CTL.find(c=>c.id===e[4]).r===ME?"rev":"done"):e[2];
@@ -593,13 +593,13 @@ $("dq").addEventListener("input",drawD);
 
 /* tasks */
 const ALLT=[
- ["Today",[["Review Jordan’s intercompany reconciliation","IC-REC-10 · November","p-teal","Control",0,"MR"],["Review Nina’s unapplied cash review","AR-CASH-08 · week 50","p-teal","Control",0,"MR"],
+ ["Today",[["Review Jordan’s intercompany reconciliation","IC-REC-10 · November","p-teal","Control",0,"BZ"],["Review Nina’s unapplied cash review","AR-CASH-08 · week 50","p-teal","Control",0,"BZ"],
   ["Prepare the intercompany reconciliation","IC-REC-10 · November · due today","p-teal","Control",0,"JL"],["Unapplied cash review","AR-CASH-08 · week 50 · due today","p-teal","Control",0,"NK"]]],
- ["This week",[["Send AR rec walkthrough evidence to auditors","Audit request PBC-118 · due 16 Dec","p-late","Audit",0,"MR AP"],["Review Priya’s depreciation review","FA-DEP-04 · in review","p-teal","Control",0,"MR"],["Approve journal entry review","GL-JE-05","p-teal","Control",1,"MR"],
+ ["This week",[["Send AR rec walkthrough evidence to auditors","Audit request PBC-118 · due 16 Dec","p-late","Audit",0,"BZ AP"],["Review Priya’s depreciation review","FA-DEP-04 · in review","p-teal","Control",0,"BZ"],["Approve journal entry review","GL-JE-05","p-teal","Control",1,"BZ"],
   ["Submit the depreciation review","FA-DEP-04 · November","p-teal","Control",1,"PS"],["Bank reconciliation","TR-BANK-07 · November","p-teal","Control",1,"SO"],["Journal entry review","GL-JE-05 · November","p-teal","Control",1,"SO"],
   ["Unapplied cash review","AR-CASH-08 · week 49","p-teal","Control",1,"NK"],["Load month-end FX rates","FX-REV-09 · November","p-teal","Control",1,"JL"],["Audit walkthrough of the AR reconciliation","AR-REC-01 · with the auditors","p-late","Audit",1,"AP TH"]]],
- ["Before year end",[["Approve the receivables flowchart","FC-019 · in draft","p-due","Docs",0,"MR"],["Confirm reviewer cover for Christmas","Consultation CR-0145","p-mut","Consult",0,"MR TH"],["Q4 control self-assessment","Due 18 Dec","p-teal","Control",0,"*"],
-  ["Annual refresh: aged debtors report","RPT-014 · due 31 Dec","p-due","Docs",1,"MR"],["Quarterly ERP user access review","ERP · due 31 Dec","p-due","Docs",0,"DB"],["Check the ERP vendor’s SOC 1 report","ERP · due 31 Dec","p-due","Docs",0,"DB"]]],
+ ["Before year end",[["Approve the receivables flowchart","FC-019 · in draft","p-due","Docs",0,"BZ"],["Confirm reviewer cover for Christmas","Consultation CR-0145","p-mut","Consult",0,"BZ TH"],["Q4 control self-assessment","Due 18 Dec","p-teal","Control",0,"*"],
+  ["Annual refresh: aged debtors report","RPT-014 · due 31 Dec","p-due","Docs",1,"BZ"],["Quarterly ERP user access review","ERP · due 31 Dec","p-due","Docs",0,"DB"],["Check the ERP vendor’s SOC 1 report","ERP · due 31 Dec","p-due","Docs",0,"DB"]]],
  ["In January",[["Prepare the December AR reconciliation","AR-REC-01 · due 8 Jan","p-teal","Control",0,"AP"],["Review the December AR reconciliation","AR-REC-01 · due 8 Jan","p-teal","Control",0,"TH"],
   ["Revenue cut-off testing, Q4","REV-CUT-06 · due 7 Jan","p-teal","Control",0,"PS"],["FX revaluation review","FX-REV-09 · due 6 Jan","p-teal","Control",0,"JL"]]]
 ];
@@ -641,7 +641,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-ask]");if(
  const kc={};TASKS.forEach(([g,ts])=>ts.forEach(t=>{const o=kc[t[3]]||[t[2],0];kc[t[3]]=[t[2],o[1]+1]}));
  q("#v-tasks .src").innerHTML=Object.entries(kc).map(([k,[c,v]])=>`<div><span class="pill ${c}">${KIND[k]}</span><span>${v}</span></div>`).join("");
  q(".know div").innerHTML=`<span class="ic">${I("shield")}</span>Your ${n} ${pl(n,"control","controls")}`;
- if(ME!=="MR"){const open=TASKS.filter(([g])=>g==="Today"||g==="This week").flatMap(([g,ts])=>ts.filter(t=>!t[4])),later=TASKS.flatMap(([g,ts])=>ts.filter(t=>!t[4]));
+ if(ME!=="BZ"){const open=TASKS.filter(([g])=>g==="Today"||g==="This week").flatMap(([g,ts])=>ts.filter(t=>!t[4])),later=TASKS.flatMap(([g,ts])=>ts.filter(t=>!t[4]));
   const rk=[...new Set(MINE.map(c=>c.r).filter(k=>k!==ME))];
   $("msgs").innerHTML=`<div class="m u">What’s on my plate this week?</div>
   <div class="m b">${open.length?`From your task list:<ul>${open.map(t=>`<li>${t[0]} (${t[1]})</li>`).join("")}</ul>`:later.length?`Nothing is due this week. Next on your list: ${later[0][0]} (${later[0][1]}).`:"Nothing is on your task list."}<div class="refs"><span>${I("tasks")}Your tasks</span></div></div>
