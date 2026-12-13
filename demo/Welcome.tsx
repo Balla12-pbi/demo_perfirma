@@ -24,7 +24,7 @@ export function Welcome ({ onDone }: Props) {
   const [phase, setPhase] = useState<'knot' | 'gather' | 'ready'>(() => still() ? 'ready' : 'knot')
   const [out, setOut] = useState(false)
   const st = useRef({ phase: phase as string, u: phase === 'ready' ? 1 : 0, px: -999, py: -999, all: false })
-  const close = () => { setOut(true); setTimeout(onDone, still() ? 0 : 380) }
+  const close = () => { setOut(true); setTimeout(onDone, still() ? 0 : 240) }
   const untangleAll = () => { st.current.all = true }
 
   useEffect(() => {
@@ -60,11 +60,11 @@ export function Welcome ({ onDone }: Props) {
       for (const th of threads) {
         if (!th.go && (S.all || S.phase !== 'knot')) th.go = true
         if (!th.go && S.px > -900) for (let i = 0; i <= PTS; i += 2) { const [x, y] = at(th, i / PTS, 0); if ((x - S.px) ** 2 + (y - S.py) ** 2 < 38 * 38) { th.go = true; break } }
-        if (th.go && th.t < 1) th.t = Math.min(1, th.t + dt * 1.7)
+        if (th.go && th.t < 1) th.t = Math.min(1, th.t + dt * 3.6)
       }
       const done = threads.filter(th => th.go).length / threads.length
       if (S.phase === 'knot') { setPct(Math.round(done * 100)); if (done >= DONE_AT) { S.phase = 'gather'; setPhase('gather') } }
-      if (S.phase !== 'knot' && threads.every(th => th.t >= 1) && (hold += dt) > 0.6) { S.u = Math.min(1, S.u + dt * 0.7); if (S.u >= 1 && S.phase === 'gather') { S.phase = 'ready'; setPhase('ready') } }
+      if (S.phase !== 'knot' && threads.every(th => th.t >= 1) && (hold += dt) > 0.2) { S.u = Math.min(1, S.u + dt * 1.7); if (S.u >= 1 && S.phase === 'gather') { S.phase = 'ready'; setPhase('ready') } }
       g.clearRect(0, 0, W, H)
       // Once gathered, the links between the centres draw in faintly behind the rings.
       if (S.u > 0.6) {
