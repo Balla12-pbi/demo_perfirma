@@ -124,7 +124,6 @@ export function ControlWorkflowPage ({ orgId, controlId }: { orgId: string, cont
           <Chip i="clock" k="About" v={d.effort.label + (d.effort.actual != null ? ` · actual ${d.effort.actual} min` : '')} />
         </div>
         <div className="row">
-          {c.example && <span className="badge in_review"><Icon n="alert" s={13} /> Illustrative example: drafted from the RCM, make it this control’s own</span>}
           {d.workflow && <span className={'badge ' + d.workflow.status}>{LABEL[d.workflow.status as keyof typeof LABEL]}</span>}
           {d.workflow?.sod_waived && <span className="badge warning">SoD waived</span>}
           {d.missing_links.length > 0 && <span className="badge draft">{d.missing_links.length} links to add</span>}
