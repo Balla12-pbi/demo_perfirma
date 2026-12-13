@@ -136,7 +136,7 @@ function App () {
       {path && REPORT.test(path) ? <ReportRecord key={path} id={path.split('/').pop()!} />
         : path ? <RealPage key={path + view + as} path={path} />
         // The 1st line's home is the control owner's workspace design, as it is.
-        : view === 'first' && page === 'start' ? <iframe className="demo-frame" src="ownerHome.html#dashboard" title="Control owner workspace" /> : <View key={page} page={page} />}
+        : view === 'first' && page === 'start' ? <iframe key={as} name={'as:' + as} className="demo-frame" src="ownerHome.html#dashboard" title="Control owner workspace" /> : <View key={page} page={page} />}
     </main>
     {miss && <div role="status" className="demo-toast">{miss}</div>}
   </div>
