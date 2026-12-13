@@ -2487,3 +2487,13 @@ a.stat.card { color: var(--ink) } a.stat.card:hover { border-color: var(--brand)
 .oc-tasks .fl-ref { grid-column: 1; font-size: 11.5px; color: var(--ink-2) }
 .oc-tasks a > span:nth-child(2) { grid-column: 1; display: flex; flex-direction: column; min-width: 0 } .oc-tasks b { font-size: 13px } .oc-tasks small { font-size: 12px; color: var(--ink-2) }
 .oc-tasks .su-tag { grid-column: 2; grid-row: 1 / span 2; align-self: center }
+
+/* Dashboards with the assistant: no holes. Tiles and charts flow and grow to fill each row, and the assistant
+   runs the height of the board (up to the screen), its conversation taking the room. */
+.db-grid{display:flex;flex-wrap:wrap;align-items:stretch}
+.db-grid > .db-w{flex:1 1 260px}
+.db-grid > .db-w.bars,.db-grid > .db-w.table{flex:2 1 540px}
+.db{align-items:stretch}
+.db-chat{align-self:stretch;max-height:calc(100vh - 32px)}
+.db-msgs{flex:1 1 auto;max-height:none;min-height:0}
+@media (max-width:1100px){.db-chat{max-height:none}.db-msgs{max-height:340px}}
