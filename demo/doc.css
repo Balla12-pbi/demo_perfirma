@@ -69,7 +69,7 @@
 .dc .flowrow .w{color:#66726F}
 /* With an area chosen, the map shrinks so the map and the panel fit on the screen together; the panel keeps to a
    few lines: highlights in one row, links in columns. */
-.dc-body.sel .mn{max-width:max(440px,calc((100vh - 630px) * 1000 / 440));margin:2px auto}
+.dc-body.sel .mn{max-width:max(440px,calc((100vh - 520px) * 1000 / 440));margin:2px auto}
 .dc-body.sel .stage{padding:18px 24px;gap:6px}
 .dc .dc-sel{border-top:1px solid #E3E8E6;padding:20px 6px 4px;margin-top:4px}
 .dc .dc-sel > div:last-child{flex:1.7 1 420px;gap:10px}
@@ -80,3 +80,19 @@
 .dc .dc-sel .hli{width:108px;font-size:13px;gap:7px}
 .dc .dc-sel .hlc{width:48px;height:48px}
 .dc .fl2{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2px 22px}
+/* The chosen area's panel kept small, so the map keeps most of the room. */
+.dc .dc-sel{gap:12px 28px;padding:14px 4px 2px}
+.dc .dc-sel > div{gap:8px}
+.dc .dc-sel > div:first-child{gap:8px;flex:1 1 280px}
+.dc .dc-sel > div:last-child{flex:2 1 460px;gap:8px}
+.dc .dc-sel .lbl{font-size:10.5px}
+.dc .dc-sel .h2{font-size:20px}
+.dc .dc-sel .ptxt{font-size:13.5px;line-height:1.45}
+.dc .dc-sel .cta{min-height:36px;padding:0 16px;font-size:13.5px}
+.dc .dc-sel .ghost{min-height:36px;padding:0 14px;font-size:13px}
+.dc .dc-sel .hl{gap:8px 10px}
+.dc .dc-sel .hli{flex-direction:row;width:auto;text-align:left;font-size:12.5px;gap:7px;padding-right:6px}
+.dc .dc-sel .hlc{width:30px;height:30px;border-width:1.5px;flex:none}
+.dc .dc-sel .hlc svg{width:15px;height:15px}
+.dc .dc-sel .fl2{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 18px}
+.dc .dc-sel .flowrow{font-size:12.5px;line-height:1.35;padding:1px 0}
