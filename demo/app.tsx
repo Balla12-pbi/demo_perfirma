@@ -104,7 +104,7 @@ function App () {
   const [view, setView] = useState<View>(() => store('view') === 'first' ? 'first' : 'second')
   const [as, setAs] = useState<string>(() => store('as') ?? '')
   const [miss, setMiss] = useState('')
-  // Entering at Home, the welcome asks who is here first (Welcome.tsx); a link straight to a page skips it.
+  // Entering at Home, the welcome plays first (untangle the threads, Welcome.tsx); a link straight to a page skips it.
   const [welcome, setWelcome] = useState(() => !location.hash || location.hash === '#start')
   here.view = view; here.page = page; here.path = path ? path.split('?')[0] : null
   here.as = PEOPLE.find(p => p.id === as)?.name ?? null
@@ -143,7 +143,7 @@ function App () {
         : view === 'first' && page === 'start' ? <iframe key={as} name={'as:' + as} className="demo-frame" src="ownerHome.html#dashboard" title="Control owner workspace" /> : <View key={page} page={page} />}
     </main>
     {miss && <div role="status" className="demo-toast">{miss}</div>}
-    {welcome && <Welcome people={[{ id: '', name: 'Lee Carter', team: 'SOX lead', line: 'second' }, ...PEOPLE]} onPick={pickAs} onDone={() => setWelcome(false)} />}
+    {welcome && <Welcome onDone={() => setWelcome(false)} />}
   </div>
 }
 
