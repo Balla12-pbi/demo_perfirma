@@ -17,18 +17,18 @@ export type FlowDemo = { chart: any, ctx: FlowCtx, lanes: ExLane[], signer: Reco
 
 const W = 184, H = 60, LANE_H = 206, HEAD = 150, PAD = 30, GAP = 80, TOP = 64, R = 26
 // Systems, interfaces, AI and service organisations sit above a step; controls, risks and reports below it.
-const UP = ['system', 'interface', 'ai', 'vendor']
+const UP = ['system', 'interface', 'vendor']
 // The kinds a node can link to, with the icon drawn on it and where its record lives.
 const LINKED: Record<string, { icon: string, label: string, list: string, path: (id: string) => string }> = {
   control: { icon: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>', label: 'Control', list: 'controls', path: id => `/control/${id}` },
   risk: { icon: '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/>', label: 'Risk', list: 'risk-assessments', path: () => '/scope_risk/risk-assessments' },
-  ai: { icon: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>', label: 'AI agent', list: 'ai-uses', path: id => `/ai-in-controls/${id}` },
+  ai: { icon: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9.5 13v1M14.5 13v1M9.5 17h5M2 13v3M22 13v3"/><circle cx="12" cy="3" r="1"/>', label: 'AI agent', list: 'ai-uses', path: id => `/ai-in-controls/${id}` },
   report: { icon: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 17v-3M12 17v-6M16 17v-4"/>', label: 'Report', list: 'reports', path: id => `/it-dependencies/reports/${id}` },
   system: { icon: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>', label: 'IT system', list: 'systems', path: id => `/it-dependencies/systems/${id}` },
   interface: { icon: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', label: 'Interface', list: 'interfaces', path: id => `/it-systems/interfaces/${id}` },
   vendor: { icon: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>', label: 'Service org', list: 'service-orgs', path: id => `/it-dependencies/service-orgs/${id}` }
 }
-const TONE: Record<string, string> = { risk: 'var(--bad)', control: 'var(--brand)', system: 'var(--steel-2)', report: 'var(--steel-2)', interface: 'var(--steel-2)', ai: 'var(--slate)', vendor: 'var(--slate)', decision: 'var(--brand-2)' }
+const TONE: Record<string, string> = { risk: 'var(--bad)', control: 'var(--brand)', system: 'var(--steel-2)', report: 'var(--steel-2)', interface: 'var(--steel-2)', ai: 'var(--ochre)', vendor: 'var(--slate)', decision: 'var(--brand-2)' }
 const KIND: Record<string, string> = { risk: 'Risk', control: 'Control', system: 'IT system', report: 'Report (IPE)', interface: 'Interface', ai: 'AI', vendor: 'Service org' }
 const KIND_LABEL: Record<string, string> = { start: 'Start', end: 'End', step: 'Step', decision: 'Decision', ...KIND }
 const cut = (t: string, n: number) => t.length > n ? t.slice(0, Math.max(1, n - 1)).trimEnd() + '…' : t
@@ -122,6 +122,7 @@ export function FlowchartView ({ orgId, id, canEdit, demo }: { orgId: string, id
   const markText = (a: FlowNode): [string, string] => { const r = recordOf(ctx, a)
     if (a.kind === 'control') return [a.ref || a.label, r ? [r.key ? 'Key' : 'Non-key', r.relies?.length ? 'IT-dependent' : ''].filter(Boolean).join(' · ') : ctx ? 'Not in the RCM' : 'Control']
     if (a.kind === 'report') return [a.ref || a.label, r?.key ? 'Key report' : 'Report']
+    if (a.kind === 'ai') return [a.ref || a.label, 'AI agent']
     return [a.ref || a.label, a.ref ? cut(a.label, 16) : 'Risk'] }
   // Arrows: straight to the next step in the lane; otherwise out to the gap after the step, along the edge of
   // the target's lane (over the top going on, underneath looping back), and into the step from its left.
@@ -233,10 +234,10 @@ export function FlowchartView ({ orgId, id, canEdit, demo }: { orgId: string, id
               opacity: ctx && LINKED[a.kind ?? ''] && !recordOf(ctx, a) ? 0.6 : 1,
               onClick: (ev: React.MouseEvent) => { ev.stopPropagation(); setSel(a.id); if (!trace) setOpen(true) },
               onKeyDown: (ev: React.KeyboardEvent) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); setSel(a.id); setOpen(true) } } })
-            // Systems, interfaces, AI and service organisations as chips above the step; at most two, then a count.
+            // Systems, interfaces and service organisations as chips above the step; at most two, then a count.
             const chips = up.length > 2 ? up.slice(0, 1) : up
             const cw = chips.length === 1 && up.length <= 2 ? Math.min(W, 34 + chipText(chips[0]).length * 6.4) : (W - 6) / 2
-            // Controls, risks and reports as marks below it, each with its reference; at most three, then a count.
+            // Controls, risks, reports and AI agents as marks below it, each with its reference; at most three, then a count.
             const marks = down.length > 3 ? down.slice(0, 2) : down
             const slot = W / 3; const mx0 = cx - (marks.length + (down.length > 3 ? 1 : 0)) * slot / 2 + slot / 2
             const my = y + H + 24
