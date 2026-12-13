@@ -119,17 +119,17 @@
 .hp-console{padding:18px 24px 20px;gap:10px}
 .hp .fx{container:hpfx / inline-size;max-width:min(820px,max(460px,calc((100vh - 530px) * 1000 / 460)))}
 @container hpc (min-width:701px){
-  .hp .orb{width:min(96px,11.7cqw);height:min(96px,11.7cqw)}
-  .hp .orb svg{width:min(30px,3.7cqw);height:min(30px,3.7cqw)}
-  .hp .node{width:min(180px,22cqw);gap:min(8px,1cqw);transform:translate(-50%,max(-48px,-5.85cqw))}
-  .hp .nname{font-size:clamp(11px,1.95cqw,16px)}
-  .hp .nsub{font-size:clamp(7px,1.16cqw,9.5px)}
-  .hp .gov{gap:min(12px,1.5cqw);padding:min(6px,.7cqw) min(22px,2.7cqw) min(6px,.7cqw) min(6px,.7cqw)}
-  .hp .gorb{width:min(38px,4.6cqw);height:min(38px,4.6cqw)}
-  .hp .gname{font-size:clamp(11px,1.95cqw,16px)}
-  .hp .gsub{font-size:clamp(7px,1.28cqw,10.5px)}
-  .hp .tag{font-size:clamp(7px,1.22cqw,10px);padding:min(3px,.37cqw) min(9px,1.1cqw)}
-  .hp .act{font-size:clamp(9.5px,1.52cqw,12.5px);min-height:min(36px,4.4cqw);padding:0 min(14px,1.7cqw)}
+  .hp .orb{width:min(120px,11.7cqw);height:min(120px,11.7cqw)}
+  .hp .orb svg{width:min(37px,3.7cqw);height:min(37px,3.7cqw)}
+  .hp .node{width:min(225px,22cqw);gap:min(10px,1cqw);transform:translate(-50%,max(-60px,-5.85cqw))}
+  .hp .nname{font-size:clamp(11px,1.95cqw,20px)}
+  .hp .nsub{font-size:clamp(7px,1.16cqw,12px)}
+  .hp .gov{gap:min(15px,1.5cqw);padding:min(7.5px,.7cqw) min(27px,2.7cqw) min(7.5px,.7cqw) min(7.5px,.7cqw)}
+  .hp .gorb{width:min(47px,4.6cqw);height:min(47px,4.6cqw)}
+  .hp .gname{font-size:clamp(11px,1.95cqw,20px)}
+  .hp .gsub{font-size:clamp(7px,1.28cqw,13px)}
+  .hp .tag{font-size:clamp(7px,1.22cqw,12.5px);padding:min(3.75px,.37cqw) min(11px,1.1cqw)}
+  .hp .act{font-size:clamp(9.5px,1.52cqw,15.5px);min-height:min(45px,4.4cqw);padding:0 min(17.5px,1.7cqw)}
 }
 .hp .panel{padding-top:12px;gap:10px}
 .hp .steps{gap:10px}.hp .step{padding:10px 12px;gap:3px;border-radius:14px}
@@ -153,7 +153,7 @@
 .hp{min-height:calc(100vh - 48px);margin-bottom:-40px}
 .hp-console{flex:1 1 auto}
 .hp .fxbox{flex:1 1 0;min-height:230px;container-type:size;display:flex;align-items:flex-start;justify-content:center}
-.hp .fx{max-width:none;width:min(100cqw, calc(91cqh * 1000 / 460), 1000px)}
+.hp .fx{max-width:none;width:min(100cqw, calc(91cqh * 1000 / 460), 1250px)}
 .hp .panel{min-height:205px}
 .hp .steps{flex:1 1 auto;align-items:stretch}
 .hp .step{gap:6px}
@@ -164,3 +164,8 @@
 .hp .fx-wrap{display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:0}
 @media (min-width:1100px) and (min-height:600px){ .hp{height:calc(100vh - 48px)} }
 .hp .fx-wrap{flex:1 1 0}
+/* No reserved height under the picture: the cards are as tall as their words, and the picture takes the rest. */
+.hp .panel{min-height:180px}
+.hp .steps{flex:none;align-items:stretch}
+.hp .step{padding:10px 14px;gap:4px}
+.hp .stepgo{margin-top:auto;padding-top:2px}
