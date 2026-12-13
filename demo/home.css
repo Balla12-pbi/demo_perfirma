@@ -169,3 +169,24 @@
 .hp .steps{flex:none;align-items:stretch}
 .hp .step{padding:10px 14px;gap:4px}
 .hp .stepgo{margin-top:auto;padding-top:2px}
+
+/* The way in: the framework assembles the first time Home shows (Home.tsx, intro). */
+.hp .drw{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:var(--from);opacity:.9}
+.hp.intro .drw{animation:hp-draw .5s cubic-bezier(.4,0,.2,1) var(--dl) both,hp-out .35s 1.6s forwards}
+.hp.intro .hp-hero h1{animation:hp-up .6s cubic-bezier(.2,.7,.2,1) both}
+.hp.intro .hp-hero .ask{animation:hp-up .5s 1.25s cubic-bezier(.2,.7,.2,1) both}
+.hp.intro .hp-hero .chips{animation:hp-up .5s 1.35s cubic-bezier(.2,.7,.2,1) both}
+.hp.intro .chead{animation:hp-fade .5s .15s both}
+.hp.intro .orbit,.hp.intro .orbit2{animation:hp-fade .8s .3s both}
+.hp.intro .gov{animation:hp-pop .5s .25s cubic-bezier(.2,.9,.3,1.25) both}
+.hp.intro .ln{animation:hp-fade .35s 1.5s both}
+.hp.intro .node{animation:hp-pop .45s calc(.95s + var(--i) * .08s) cubic-bezier(.2,.9,.3,1.25) both}
+.hp.intro .tag{animation:hp-fade .4s 1.35s both}
+.hp.intro .act{animation:hp-fade .4s calc(1.3s + var(--i) * .08s) both}
+.hp.intro .panel{animation:hp-up .5s 1.45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hp-draw{from{stroke-dashoffset:var(--from)}to{stroke-dashoffset:0}}
+@keyframes hp-out{to{opacity:0}}
+@keyframes hp-up{from{opacity:0;translate:0 14px}}
+@keyframes hp-fade{from{opacity:0}}
+@keyframes hp-pop{from{opacity:0;scale:.6}}
+@media (prefers-reduced-motion: reduce){.hp.intro *{animation:none!important}.hp .drw{display:none}}

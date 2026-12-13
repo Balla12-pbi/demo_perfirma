@@ -1,6 +1,6 @@
 // The demo's home page, from the "Home Page" design: ask a question, then the control framework, four centres
 // joined by what passes between them. Choosing a centre explains it; Control Execution can confirm a control.
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { EX_CTLS, EX_RUNS } from './exampleRuns'
 
 type Key = 'gov' | 'exe' | 'doc' | 'ana'
@@ -48,12 +48,24 @@ const Ic = ({ d, s = 24 }: { d: string, s?: number }) => <svg className="ic" wid
 const miss = (detail: string) => dispatchEvent(new CustomEvent('demo-miss', { detail }))
 const go = (href: string | null, name: string) => { if (href) location.hash = href.slice(1); else miss(`The ${name} isn’t part of the demo.`) }
 
+// The way in: the first time Home shows after the demo opens, the framework assembles: the welcome, then
+// Governance, its lines out to the centres, the centres, the links between them, then the rest. About two
+// seconds; a click or a key ends it, and with reduced motion it doesn't play.
+let played = false
+const DRAW: Record<string, [number, number]> = { govE: [0.6, 100], govD: [0.62, 100], ins: [0.64, -100], def: [1.1, 100], chg: [1.14, 100], dat: [1.18, 100] }
 type Sent = { ctl: string, date: string, status: string, ok: boolean, ev: boolean, chg: boolean, area: string, kind: string }
 export function Home ({ children }: { children?: React.ReactNode }) {
   const [sel, setSel] = useState<Key | null>(null)
   const [rep, setRep] = useState(false)
   const [sent, setSent] = useState<Sent | null>(null)
   const [chgOn, setChgOn] = useState(false)
+  const [intro, setIntro] = useState(() => !played)
+  useEffect(() => {
+    played = true; if (!intro) return
+    const end = () => setIntro(false); const t = setTimeout(end, 2100)
+    addEventListener('pointerdown', end, { once: true }); addEventListener('keydown', end, { once: true })
+    return () => { clearTimeout(t); removeEventListener('pointerdown', end); removeEventListener('keydown', end) }
+  }, [])
   const focus = rep ? 'rep' : sel
   const lit = new Set(focus === 'rep' ? (chgOn || sent?.chg ? ['govE', 'chg'] : ['govE']) : focus ? LIT[focus] : [])
   const state = (id: string) => focus ? (lit.has(id) ? ' on' : ' dim') : ''
@@ -68,7 +80,7 @@ export function Home ({ children }: { children?: React.ReactNode }) {
     setSent({ ctl, date: date || 'date not entered', status: !date ? 'Date not entered' : date <= due ? 'On time' : 'Late', ok: !!date && date <= due, ev: !!v('cev'), chg: f.get('cchg') === 'on', area: v('carea') || 'Controls', kind: v('ckind') || 'Change' })
   }
   const cen = sel ? C[sel] : null
-  return <div className="hp">
+  return <div className={'hp' + (intro ? ' intro' : '')}>
     <section className="hp-hero">
       <h1>Welcome to <span>Perfirma</span></h1>
       <form className="ask" onSubmit={e => { e.preventDefault(); miss('GuideMate answers questions in the full platform.') }} aria-label="Ask Perfirma">
@@ -96,6 +108,7 @@ export function Home ({ children }: { children?: React.ReactNode }) {
           <path className={'orbit' + (sel === 'gov' && !rep ? ' on' : '')} d={ORBIT} />
           <path className="comet" pathLength={100} d={ORBIT} /><path className="comet b" pathLength={100} d={ORBIT} />
           {LINKS.map(l => <path key={'l' + l.id} className={`ln s-${l.c}${l.id.startsWith('gov') ? ' dash' : ''}${state(l.id)}`} d={l.d} />)}
+          {intro && LINKS.map(l => <path key={'d' + l.id} className={'drw s-' + l.c} pathLength={100} d={l.d} style={{ ['--dl' as any]: DRAW[l.id][0] + 's', ['--from' as any]: DRAW[l.id][1] }} />)}
           {LINKS.map(l => <path key={'p' + l.id} className={`pl s-${l.c}${state(l.id)}`} pathLength={100} d={l.d} />)}
         </svg>
         {LINKS.map(l => <span key={'t' + l.id} className={`tag mono t-${l.c}${focus && !lit.has(l.id) ? ' dim' : ''}`} style={{ left: l.at[0], top: l.at[1] }}>{l.tag}</span>)}
@@ -103,11 +116,11 @@ export function Home ({ children }: { children?: React.ReactNode }) {
           <span className="gorb"><Ic d='<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>' /></span>
           <span><span className="gname">Governance Centre</span><span className="gsub mono">ORBIT · OVERSEES ALL</span></span>
         </button>
-        {NODES.map(n => { const on = n.k === 'exe' ? (sel === 'exe' || rep) : sel === n.k && !rep
-          return <button key={n.k} type="button" className={'node' + (on ? ' on' : '')} onClick={() => pick(n.k)} style={{ left: n.left, top: '62.2%', ['--g' as any]: n.g, ['--gt' as any]: n.gt, ['--gk' as any]: n.gk }}>
+        {NODES.map((n, i) => { const on = n.k === 'exe' ? (sel === 'exe' || rep) : sel === n.k && !rep
+          return <button key={n.k} type="button" className={'node' + (on ? ' on' : '')} onClick={() => pick(n.k)} style={{ left: n.left, top: '62.2%', ['--i' as any]: i, ['--g' as any]: n.g, ['--gt' as any]: n.gt, ['--gk' as any]: n.gk }}>
             <span className="orb"><span className="core"><Ic s={30} d={n.icon} /></span></span>
             <span className="nname">{C[n.k].name}</span><span className="nsub mono">{n.sub}</span></button> })}
-        {NODES.map(n => <button key={'a' + n.k} type="button" className="act" onClick={() => pick(n.k)} style={{ left: n.left, top: '93%', ['--g' as any]: n.g, ['--gt' as any]: n.gt, ['--gk' as any]: n.gk }}>{n.act}</button>)}
+        {NODES.map((n, i) => <button key={'a' + n.k} type="button" className="act" onClick={() => pick(n.k)} style={{ left: n.left, top: '93%', ['--i' as any]: i, ['--g' as any]: n.g, ['--gt' as any]: n.gt, ['--gk' as any]: n.gk }}>{n.act}</button>)}
       </div></div>
 
       <div className="panel" aria-live="polite">
