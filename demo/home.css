@@ -109,3 +109,41 @@
   .hp .rform .field{grid-column:auto !important}
 }
 @media (max-width:860px){.hp-console{padding:18px;border-radius:24px}}
+/* The home page fits on one screen, as the centre homes do: a shorter welcome, the framework picture sized from the
+   screen's height (its circles, names and pills shrinking with it, never past their usual size) and a compact panel. */
+.hp{gap:16px}
+.hp-hero{gap:10px}
+.hp-hero h1{font-size:clamp(28px,3vw,40px)}
+.hp .ask{padding:5px 5px 5px 16px}.hp .askin{min-height:36px;font-size:15px}.hp .askbtn{width:38px;height:38px}
+.hp .chip{min-height:32px;padding:5px 12px;font-size:13px}
+.hp-console{padding:18px 24px 20px;gap:10px}
+.hp .fx{container:hpfx / inline-size;max-width:min(820px,max(460px,calc((100vh - 530px) * 1000 / 460)))}
+@container hpc (min-width:701px){
+  .hp .orb{width:min(96px,11.7cqw);height:min(96px,11.7cqw)}
+  .hp .orb svg{width:min(30px,3.7cqw);height:min(30px,3.7cqw)}
+  .hp .node{width:min(180px,22cqw);gap:min(8px,1cqw);transform:translate(-50%,max(-48px,-5.85cqw))}
+  .hp .nname{font-size:clamp(11px,1.95cqw,16px)}
+  .hp .nsub{font-size:clamp(7px,1.16cqw,9.5px)}
+  .hp .gov{gap:min(12px,1.5cqw);padding:min(6px,.7cqw) min(22px,2.7cqw) min(6px,.7cqw) min(6px,.7cqw)}
+  .hp .gorb{width:min(38px,4.6cqw);height:min(38px,4.6cqw)}
+  .hp .gname{font-size:clamp(11px,1.95cqw,16px)}
+  .hp .gsub{font-size:clamp(7px,1.28cqw,10.5px)}
+  .hp .tag{font-size:clamp(7px,1.22cqw,10px);padding:min(3px,.37cqw) min(9px,1.1cqw)}
+  .hp .act{font-size:clamp(9.5px,1.52cqw,12.5px);min-height:min(36px,4.4cqw);padding:0 min(14px,1.7cqw)}
+}
+.hp .panel{padding-top:12px;gap:10px}
+.hp .steps{gap:10px}.hp .step{padding:10px 12px;gap:3px;border-radius:14px}
+.hp .step strong{font-size:14px}.hp .step span.t{font-size:12.5px;line-height:1.4}
+.hp .two{gap:12px 30px}.hp .two > div{gap:8px}
+.hp .h2{font-size:22px}.hp .ptxt{font-size:14px;line-height:1.5}
+.hp .hl{display:flex;flex-wrap:wrap;gap:8px 16px;max-width:none}
+.hp .hli{flex-direction:row;font-size:13px;gap:8px}
+.hp .hlc{width:34px;height:34px;border-width:1.5px}.hp .hlc svg{width:16px;height:16px}
+.hp .flowrow{font-size:13px;line-height:1.35}
+.hp .panel .cta,.hp .panel .ghost{min-height:38px;font-size:13.5px;padding:0 16px}
+@media (max-height:820px){
+  .hp{gap:12px}.hp-hero{gap:8px}.hp-console{padding:14px 22px 14px;gap:8px}
+  .hp .panel{padding-top:10px;gap:8px}.hp .two > div{gap:5px}
+  .hp .flowrow{font-size:12.5px;line-height:1.3}.hp .ptxt{font-size:13.5px;line-height:1.45}
+  .hp .hlc{width:30px;height:30px}.hp .h2{font-size:20px}
+}
