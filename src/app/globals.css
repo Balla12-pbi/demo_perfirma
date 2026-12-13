@@ -2416,3 +2416,8 @@ a.stat.card { color: var(--ink) } a.stat.card:hover { border-color: var(--brand)
 .co-who .co-chip { display: flex; width: 100%; box-sizing: border-box; padding: 5px 14px 5px 5px; font-size: 14px }
 .co-who .co-chip span { flex: none; width: 30px; height: 30px; font-size: 11.5px }
 @media (max-width: 760px) { .co-grid.co-who { grid-template-columns: minmax(0, 1fr) } }
+/* GuideMate for the 2nd line: a wide column (what waits, the training) and a narrower one (what is asked, what to share). */
+.go-cols { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: start } .go-col { display: flex; flex-direction: column; gap: 16px; min-width: 0 }
+.go-cols h2 { font-size: 18px; margin: 0 } .go-list.go-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+@media (max-width: 1000px) { .go-cols, .go-list.go-grid { grid-template-columns: minmax(0, 1fr) } }
+.go-who { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column } .go-who li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line) } .go-who li:last-child { border-bottom: 0 } .go-who b { font-weight: 600 }
