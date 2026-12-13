@@ -135,8 +135,8 @@ function App () {
         <button type="button" className="btn sm" onClick={() => pickAs('')}>Back to my view</button></div>}
       {path && REPORT.test(path) ? <ReportRecord key={path} id={path.split('/').pop()!} />
         : path ? <RealPage key={path + view + as} path={path} />
-        // The 1st line's home is the platform's own: their controls, their week and what is waiting on them.
-        : view === 'first' && page === 'start' ? <RealPage key={'home' + as} path='' /> : <View key={page} page={page} />}
+        // The 1st line's home is the control owner's workspace design, as it is.
+        : view === 'first' && page === 'start' ? <iframe className="demo-frame" src="ownerHome.html#dashboard" title="Control owner workspace" /> : <View key={page} page={page} />}
     </main>
     {miss && <div role="status" className="demo-toast">{miss}</div>}
   </div>

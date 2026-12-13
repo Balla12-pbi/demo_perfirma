@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Owner Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, assured, a private office for someone who owns controls
+   IDEA a well-kept ledger room: one shelf per centre, everything filed
+   PICTURE the dashboard ring and week strip; each centre opens mid-use
+   COLOUR cream paper, deep teal ink, brass for attention, brick for exceptions
+   TYPE Marcellus for names and figures, Public Sans for working text; LAYOUT sidebar of centres + one calm canvas */
+:root{
+  --paper:#F8F2E6; --sheet:#FFFDF8; --ink:#2B2620; --muted:#6E655A; --rule:#E4D9C4;
+  --teal:#1F5F6B; --teal-2:#2E7C88; --teal-soft:#E2EEEB; --teal-ink:#FFFDF8;
+  --brass:#9A6A12; --brass-soft:#F6E9CC; --brick:#A93A2E; --brick-soft:#F7E2DA;
+  --green:#24573A; --green-soft:#DCEADF;
+  --disp:"Marcellus",Georgia,"Times New Roman",serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.55 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;text-wrap:balance;letter-spacing:.005em}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+svg.s{width:14px;height:14px} svg.l{width:22px;height:22px}
+.pill{display:inline-flex;gap:5px;align-items:center;font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.p-ok{background:var(--green-soft);color:var(--green)} .p-due{background:var(--brass-soft);color:var(--brass)}
+.p-late{background:var(--brick-soft);color:var(--brick)} .p-mut{background:var(--paper);color:var(--muted);border:1px solid var(--rule)}
+.p-teal{background:var(--teal-soft);color:var(--teal)}
+.demo{font-size:.72rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+ <symbol id="folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+ <symbol id="tasks" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></symbol>
+ <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></symbol>
+ <symbol id="alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></symbol>
+ <symbol id="ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+ <symbol id="flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="5" rx="1"/><rect x="15" y="3" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><path d="M6 8v3h12V8M12 11v5"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+ <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M20 12c0 1.66-3.6 3-8 3s-8-1.34-8-3"/><path d="M4 5v14c0 1.66 3.6 3 8 3s8-1.34 8-3V5"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+ <symbol id="send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+ <symbol id="users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+</defs></svg>
+
+<style>
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100%}
+.side{position:sticky;top:0;height:100vh;background:var(--sheet);border-right:1px solid var(--rule);display:flex;flex-direction:column;padding:22px 16px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 22px}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--teal);color:var(--teal-ink);display:grid;place-items:center}
+.brand b{font:400 1.2rem/1 var(--disp);display:block}
+.brand small{font-size:.74rem;color:var(--muted)}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:500;min-height:44px}
+.nav a:hover{background:var(--paper);color:var(--ink)}
+.nav a[aria-current=page]{background:var(--teal);color:var(--teal-ink)}
+.nav .ct{margin-left:auto;font-size:.72rem;font-weight:700;background:var(--paper);color:var(--ink);border-radius:99px;padding:1px 8px}
+.nav a[aria-current=page] .ct{background:rgba(255,253,248,.2);color:var(--teal-ink)}
+.nav .gm{margin-top:10px;border:1px dashed var(--teal);color:var(--teal)}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px 8px 0;border-top:1px solid var(--rule)}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.74rem;font-weight:700;background:var(--teal-soft);color:var(--teal);flex:none}
+.me b{display:block;font-size:.9rem}.me small{font-size:.74rem;color:var(--muted)}
+.main{padding:22px clamp(16px,3vw,40px) 56px}
+.top{display:flex;gap:14px;align-items:center;margin-bottom:26px}
+.search{flex:1;max-width:460px;display:flex;gap:8px;align-items:center;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:0 12px;min-height:44px;color:var(--muted)}
+.search input{border:0;background:none;outline:none;flex:1;font-size:16px;color:var(--ink)}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--rule);background:var(--sheet);display:grid;place-items:center;position:relative;cursor:pointer;color:var(--ink)}
+.ib i{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--brick)}
+.top .demo{margin-left:auto}
+.view[hidden]{display:none}
+.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.vh h1{font-size:clamp(2rem,3.6vw,2.7rem);line-height:1.05}
+.vh p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:20px}
+.card h2{font-size:1.3rem;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;gap:7px;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--rule);background:var(--sheet);font-weight:600;font-size:.88rem;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+.seg{display:inline-flex;background:var(--sheet);border:1px solid var(--rule);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;border-radius:99px;padding:7px 16px;font-weight:600;font-size:.88rem;color:var(--muted);cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--teal-ink)}
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:var(--teal-ink);border-radius:99px;padding:12px 18px;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(31,95,107,.28);z-index:20}
+body[data-v=guidemate] .fab{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:sticky;top:0;height:auto;z-index:15;padding:10px 12px;flex-direction:row;align-items:center;gap:10px;border-right:0;border-bottom:1px solid var(--rule);overflow-x:auto}
+  .brand{padding:0}.brand span{display:none}
+  .nav{flex-direction:row}.nav a{white-space:nowrap;padding:8px 12px;flex:none}.brand{flex:none}.nav .gm{margin-top:0}
+  .nav .ct,.me{display:none}
+  .top .demo{display:none}
+}
+</style>
+
+<div class="app">
+<aside class="side" aria-label="Centres">
+  <div class="brand"><span class="mark"><svg class="i l"><use href="#shield"/></svg></span><span><b>Control Room</b><small>SOX workspace</small></span></div>
+  <nav class="nav">
+    <a href="#dashboard" data-v="dashboard"><svg class="i"><use href="#grid"/></svg>Dashboard</a>
+    <a href="#controls" data-v="controls"><svg class="i"><use href="#shield"/></svg>Controls<span class="ct">10</span></a>
+    <a href="#docs" data-v="docs"><svg class="i"><use href="#folder"/></svg>Documentation<span class="ct">8</span></a>
+    <a href="#tasks" data-v="tasks"><svg class="i"><use href="#tasks"/></svg>Tasks<span class="ct" id="taskCt">6</span></a>
+    <a href="#guidemate" data-v="guidemate" class="gm"><svg class="i"><use href="#spark"/></svg>GuideMate</a>
+  </nav>
+  <div class="me"><span class="av">BZ</span><div><b>Beyonce Zed</b><small>Control owner · Finance</small></div></div>
+</aside>
+
+<main class="main">
+  <div class="top">
+    <label class="search"><svg class="i"><use href="#search"/></svg><input id="q" type="search" placeholder="Search controls, documents and tasks" aria-label="Search"></label>
+    <button class="ib" type="button" aria-label="Notifications, 3 new"><svg class="i"><use href="#bell"/></svg><i></i></button>
+    <span class="demo">Illustrative workspace · sample data</span>
+  </div>
+
+<!-- DASHBOARD -->
+<style>
+.hello{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+.hero{background:var(--teal);color:var(--teal-ink);border-radius:20px;padding:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(255,253,248,.18);box-shadow:0 0 0 40px rgba(255,253,248,.04)}
+.ring{width:168px;height:168px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .bg{stroke:rgba(255,253,248,.16)}.ring .fg{stroke:var(--teal-ink);stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .mid b{font:400 2.9rem/1 var(--disp)}
+.ring .mid small{font-size:.78rem;opacity:.8}
+.hero h2{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.1;margin-bottom:8px}
+.hero p{margin:0 0 16px;opacity:.85;max-width:44ch}
+.hero .btn{background:var(--teal-ink);color:var(--teal);border:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink)}
+.st:hover{border-color:var(--teal)}
+.st .k{display:flex;gap:7px;align-items:center;font-size:.8rem;color:var(--muted)}
+.st b{font:400 2.2rem/1.1 var(--disp)}
+.st small{font-size:.78rem}
+.st.warn b{color:var(--brass)} .st.bad b{color:var(--brick)}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.wk{padding:16px 0 6px}
+.wkh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:0 18px 8px}
+.wkh h2{margin-bottom:2px}
+.wkl{display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;color:var(--muted)}
+.wkl span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.k-done{--c:var(--green)}.k-today{--c:var(--brass)}.k-rev{--c:var(--teal)}.k-exc{--c:var(--brick)}
+.lanes-wrap{overflow-x:auto}
+.lanes{display:grid;grid-template-columns:150px repeat(5,minmax(112px,1fr)) 92px;min-width:780px}
+.lanes>div{padding:5px 6px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:4px;justify-content:center}
+.lanes .hd{border-top:0;padding-top:2px;padding-bottom:4px;font-size:.72rem;color:var(--muted);flex-direction:row;align-items:baseline;gap:6px}
+.lanes .hd b{font:400 1.05rem/1 var(--disp);color:var(--ink)}
+.lanes .today{background:color-mix(in srgb,var(--brass-soft) 45%,var(--sheet))}
+.lanes .hd.today{border-radius:12px 12px 0 0;color:var(--brass);font-weight:600}
+.lanes>div.lp{padding-left:18px;display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:8px}
+.lanes .lp .av{width:26px;height:26px;font-size:.62rem}
+.lanes .lp b{display:block;font-size:.82rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lanes .lp small{display:none}
+.lanes .lp .av.you{background:var(--teal);color:var(--teal-ink)}
+.lanes .ls{align-items:flex-start;padding-right:16px}
+.lanes .ls .pill{font-size:.66rem;padding:1px 7px}
+.chip{display:block;font-size:.72rem;line-height:1.25;padding:3px 7px;border-radius:6px;background:color-mix(in srgb,var(--c) 12%,var(--sheet));border-left:3px solid var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.chip.done{--c:var(--green);color:var(--muted)}.chip.today{--c:var(--brass)}.chip.rev{--c:var(--teal)}.chip.exc{--c:var(--brick)}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.day{border-radius:12px;padding:10px;background:var(--paper);min-height:150px;display:flex;flex-direction:column;gap:6px}
+.day.today{background:var(--teal-soft);outline:1.5px solid var(--teal)}
+.day .dn{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.day .dn b{font:400 1.3rem/1 var(--disp);color:var(--ink)}
+.ev{font-size:.74rem;line-height:1.3;padding:5px 7px;border-radius:7px;background:var(--sheet);border-left:3px solid var(--teal)}
+.ev.due{border-left-color:var(--brass)} .ev.aud{border-left-color:var(--brick)}
+.team{display:flex;flex-direction:column;gap:12px}
+.tm{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center}
+.tm b{font-size:.9rem;display:block}.tm small{color:var(--muted);font-size:.76rem}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--paper);margin-top:5px}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--green)}.bar .y{background:var(--brass)}.bar .r{background:var(--brick)}
+.legend{display:flex;gap:14px;font-size:.74rem;color:var(--muted);margin-top:4px}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--c)}
+@media (max-width:1100px){.hello,.two{grid-template-columns:1fr}}
+@media (max-width:600px){.hero{grid-template-columns:1fr;justify-items:start}.week{grid-template-columns:repeat(5,150px);overflow-x:auto}}
+</style>
+<section class="view" id="v-dashboard">
+  <div class="vh"><div><h1>Good morning, Beyonce</h1><p>Friday 11 December. Three controls are due this week and one exception needs your decision.</p></div><a class="btn" href="#tasks"><svg class="i s"><use href="#tasks"/></svg>Open tasks</a></div>
+  <div class="hello">
+    <div class="hero">
+      <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="mid"><b>90%</b><small>on track</small></div></div>
+      <div><h2>Your control environment is in good shape</h2><p>9 of 10 controls owned by you and your team are on track for the December close. One is waiting on an exception.</p><a class="btn" href="#controls">See all controls<svg class="i s"><use href="#arrow"/></svg></a></div>
+    </div>
+    <div class="stats">
+      <a class="st" href="#controls"><span class="k"><svg class="i s"><use href="#shield"/></svg>Controls owned</span><b>10</b><small>3 mine · 7 my team’s</small></a>
+      <a class="st warn" href="#tasks"><span class="k"><svg class="i s"><use href="#clock"/></svg>Due this week</span><b>3</b><small>Next: AP review, today</small></a>
+      <a class="st bad" href="#controls"><span class="k"><svg class="i s"><use href="#alert"/></svg>Open exceptions</span><b>1</b><small>INV-20430 on hold</small></a>
+      <a class="st" href="#docs"><span class="k"><svg class="i s"><use href="#folder"/></svg>Docs due for review</span><b>4</b><small>2 reports · 1 map · 1 re-test</small></a>
+    </div>
+  </div>
+  <div class="card wk">
+    <div class="wkh"><div><h2>Due this week</h2><p class="demo" id="wkSum"></p></div>
+      <div class="wkl"><span class="k-done">Done</span><span class="k-today">Due today</span><span class="k-rev">Needs your review</span><span class="k-exc">Exception</span></div></div>
+    <div class="lanes-wrap"><div class="lanes" id="lanes" role="table" aria-label="This week by team member"></div></div>
+  </div>
+</section>
+
+<!-- CONTROLS -->
+<style>
+.cbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.cbar .seg button{min-height:36px;padding:6px 14px;font-size:.84rem}
+.filt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filt label{display:flex;gap:6px;align-items:center;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:0 10px;min-height:40px;color:var(--muted);font-size:.84rem}
+.filt input,.filt select{border:0;background:none;outline:none;font:inherit;font-size:16px;color:var(--ink);min-height:38px}
+.filt input{width:170px}
+.cbar[hidden],.filt[hidden]{display:none}
+.cnt{font-size:.82rem;color:var(--muted)}
+.inv{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;overflow-x:auto}
+.inv table{width:100%;border-collapse:collapse;font-size:.88rem}
+.inv th{text-align:left;font-weight:600;font-size:.76rem;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--rule);background:var(--paper);white-space:nowrap}
+.inv td{padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.inv tr:last-child td{border-bottom:0}
+.inv tbody tr:hover td{background:color-mix(in srgb,var(--teal-soft) 40%,var(--sheet))}
+.inv .cid{font-size:.72rem;font-weight:700;color:var(--teal);display:block}
+.inv .cn{font:400 1rem/1.25 var(--disp)}
+.who{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.who .av{width:28px;height:28px;font-size:.66rem}
+.av.r{background:var(--green-soft);color:var(--green)}
+.nw{white-space:nowrap}
+.mini{display:flex;gap:3px;width:84px}
+.mini i{flex:1;height:6px;border-radius:99px;background:var(--rule)}
+.mini i.d{background:var(--teal)}
+.inv a.wf{color:var(--teal);font-weight:600;text-decoration:none;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1180px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.people{grid-template-columns:1fr}}
+.person{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.person .ph{display:flex;gap:12px;align-items:center}
+.person .ph .av{width:44px;height:44px;font-size:.82rem}
+.person .ph b{font:400 1.15rem/1.2 var(--disp);display:block}
+.person .ph small{color:var(--muted);font-size:.78rem}
+.tally{display:flex;gap:6px;flex-wrap:wrap}
+.pc .mini{margin-top:6px;width:100px}
+.pc{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);font-size:.86rem}
+.pc small{display:block;color:var(--muted);font-size:.74rem}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green)}
+.dot.p-due{background:var(--brass)}.dot.p-late{background:var(--brick)}
+.org{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:26px clamp(14px,2vw,26px);overflow-x:auto}
+.oroot{display:flex;justify-content:center;align-items:center;gap:0}
+.onode{background:var(--teal);color:var(--teal-ink);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.onode .av{background:var(--teal-ink);color:var(--teal);width:40px;height:40px}
+.onode b{font:400 1.15rem/1.2 var(--disp);display:block}.onode small{opacity:.8;font-size:.78rem}
+.orev{display:flex;align-items:center}
+.orev s{width:40px;border-top:1.5px dashed var(--muted)}
+.orev>div{border:1.5px dashed var(--rule);border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center;font-size:.8rem;color:var(--muted);background:var(--paper)}
+.orev b{display:block;color:var(--ink);font-size:.88rem}
+.ostem{width:1.5px;height:26px;background:var(--rule);margin:0 auto}
+.okids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;min-width:760px}
+.okid{position:relative;padding-top:24px}
+.okid::before{content:"";position:absolute;top:0;left:50%;height:24px;border-left:1.5px solid var(--rule)}
+.okid::after{content:"";position:absolute;top:0;left:-8px;right:-8px;border-top:1.5px solid var(--rule)}
+.okid:first-child::after{left:50%}.okid:last-child::after{right:50%}
+.ocard{border:1px solid var(--rule);border-radius:14px;padding:14px;background:var(--sheet);display:flex;flex-direction:column;gap:10px}
+.ocard .ph{display:flex;gap:10px;align-items:center}
+.ocard .ph b{font:400 1.02rem/1.2 var(--disp);display:block}
+.ocard .ph small{color:var(--muted);font-size:.74rem}
+.ochip{display:flex;gap:8px;align-items:center;font-size:.78rem;padding:6px 8px;border-radius:8px;background:var(--paper)}
+.ochip span:last-child{margin-left:auto;color:var(--muted);white-space:nowrap}
+.ochip .dot{flex:none}
+@media (max-width:760px){
+  .filt input{width:120px}
+  .inv thead{display:none}
+  .inv tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--rule)}
+  .inv td{display:flow-root;border:0;padding:3px 0 3px 7.5em}
+  .inv td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--muted);font-size:.76rem}
+  .okids{grid-template-columns:1fr;min-width:0}
+  .okid::after{display:none}
+  .orev{flex-direction:column}.org{overflow-x:visible}.orev s{width:0;height:20px;border-top:0;border-left:1.5px dashed var(--muted)}
+  .oroot{flex-direction:column}
+}
+</style>
+<section class="view" id="v-controls" hidden>
+  <div class="vh"><div><h1>Controls</h1><p>An inventory of the controls you perform yourself, and the ones your team performs that you own.</p></div>
+    <div class="seg" role="group" aria-label="Show"><button type="button" data-c="mine" aria-pressed="true">Mine · 3</button><button type="button" data-c="team" aria-pressed="false">My team’s · 7</button></div></div>
+  <div class="cbar" id="cbar" hidden>
+    <div class="seg" role="group" aria-label="Team view"><button type="button" data-tv="list" aria-pressed="true">List</button><button type="button" data-tv="member" aria-pressed="false">By team member</button><button type="button" data-tv="org" aria-pressed="false">Org chart</button></div>
+    <div class="filt" id="filt">
+      <label><svg class="i s"><use href="#search"/></svg><input id="fq" type="search" placeholder="Filter controls" aria-label="Filter controls"></label>
+      <label>Member<select id="fm"><option value="">All</option></select></label>
+      <label>Frequency<select id="ff"><option value="">All</option><option>Weekly</option><option>Monthly</option><option>Quarterly</option></select></label>
+      <label>Status<select id="fs"><option value="">All</option></select></label>
+    </div>
+  </div>
+  <div id="cview"></div>
+</section>
+
+<!-- DOCS -->
+<style>
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sub{position:relative;text-align:left;background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:20px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 16px;align-items:start;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.sub:hover,.sub:focus-visible{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 12px 26px rgba(60,45,20,.1)}
+.sub .ic{grid-row:1/3;width:52px;height:52px;border-radius:14px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center}
+.sub b{font:400 1.2rem/1.2 var(--disp)}
+.sub p{grid-column:2/4;margin:0;color:var(--muted);font-size:.86rem}
+.sub .n{grid-row:1;grid-column:3;font:400 2rem/1 var(--disp);color:var(--teal)}
+.sub .ft{grid-column:2/4;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.sub .go{margin-left:auto;color:var(--teal);font-weight:600;font-size:.84rem;display:inline-flex;gap:4px;align-items:center}
+.sub .go svg{transition:transform .2s}.sub:hover .go svg{transform:translateX(3px)}
+.crumb{display:flex;gap:8px;align-items:center;font-size:.86rem;color:var(--muted);margin-bottom:8px}
+.crumb button{border:0;background:none;padding:0;color:var(--teal);font-weight:600;cursor:pointer;min-height:32px}
+.dtabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
+.dtabs button{flex:none;display:inline-flex;gap:6px;align-items:center;border:1px solid var(--rule);background:var(--sheet);border-radius:99px;padding:6px 13px;font-size:.84rem;font-weight:600;color:var(--muted);cursor:pointer;min-height:38px}
+.dtabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+.inv .sm{font-size:.76rem;color:var(--muted);display:block}
+.inv code{font:600 .78rem ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--teal-soft);color:var(--teal);padding:1px 6px;border-radius:5px;white-space:nowrap}
+@media (max-width:1100px){.subs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.subs{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-docs" hidden>
+  <div id="dhome">
+    <div class="vh"><div><h1>Documentation</h1><p>Everything you own for your controls, filed in six centres. Select a centre to see its inventory.</p></div><button class="btn pri" type="button" data-toast="Upload isn’t connected in this illustration"><svg class="i s"><use href="#plus"/></svg>Add document</button></div>
+    <div class="subs" id="subs"></div>
+  </div>
+  <div id="dlist" hidden>
+    <div class="crumb"><button type="button" id="dback">Documentation</button><svg class="i s"><use href="#arrow"/></svg><span id="dcrumb"></span></div>
+    <div class="vh"><div><h1 id="dtitle"></h1><p id="ddesc"></p></div>
+      <div class="filt"><label><svg class="i s"><use href="#search"/></svg><input id="dq" type="search" placeholder="Filter this list" aria-label="Filter this list"></label></div></div>
+    <div class="dtabs" id="dtabs" role="group" aria-label="Documentation centres"></div>
+    <p class="cnt" id="dcnt"></p>
+    <div id="dtable"></div>
+  </div>
+</section>
+
+<!-- TASKS -->
+<style>
+.tgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.tgroup+.tgroup{margin-top:18px}
+.tgroup h3{font-size:1.05rem;color:var(--muted);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.task{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid var(--rule)}
+.task:first-of-type{border-top:0}
+.tick{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--rule);background:var(--sheet);display:grid;place-items:center;cursor:pointer;padding:0;color:transparent}
+.tick:hover{border-color:var(--teal)}
+.task.done .tick{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+.task.done .tt{text-decoration:line-through;color:var(--muted)}
+.tt{font-weight:500}
+.task small{display:block;color:var(--muted);font-size:.78rem}
+.prog{display:flex;flex-direction:column;gap:14px}
+.pr b{font:400 2.4rem/1 var(--disp)}
+.pr .bar{height:10px}
+.src{display:flex;flex-direction:column;gap:8px;font-size:.86rem}
+.src div{display:flex;justify-content:space-between;align-items:center}
+@media (max-width:1000px){.tgrid{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-tasks" hidden>
+  <div class="vh"><div><h1>Tasks</h1><p>Everything on your plate, from control steps to audit requests and consultations.</p></div><button class="btn pri" type="button" data-toast="New task isn’t connected in this illustration"><svg class="i s"><use href="#plus"/></svg>New task</button></div>
+  <div class="tgrid">
+    <div class="card" id="tlist"></div>
+    <div class="card prog"><h2>This month</h2>
+      <div class="pr"><b id="tDone">0</b> <span style="color:var(--muted)">of <span id="tAll">0</span> done</span><div class="bar"><i class="g" id="tBar" style="width:0;background:var(--teal)"></i></div></div>
+      <div class="src">
+        <div><span class="pill p-teal">Control</span><span>4</span></div>
+        <div><span class="pill p-late">Audit request</span><span>2</span></div>
+        <div><span class="pill p-due">Documentation</span><span>2</span></div>
+        <div><span class="pill p-mut">Consultation</span><span>1</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDEMATE -->
+<style>
+.gm-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}
+.chat{background:var(--sheet);border:1px solid var(--rule);border-radius:20px;display:flex;flex-direction:column;min-height:560px;overflow:hidden}
+.ch{display:flex;gap:12px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--rule)}
+.ch .mark{width:42px;height:42px}
+.ch b{font:400 1.3rem/1 var(--disp);display:block}.ch small{color:var(--muted);font-size:.8rem}
+.msgs{flex:1;padding:20px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;max-height:620px}
+.m{max-width:80%;padding:12px 15px;border-radius:16px;font-size:.92rem}
+.m.u{align-self:flex-end;background:var(--teal);color:var(--teal-ink);border-bottom-right-radius:4px}
+.m.b{align-self:flex-start;background:var(--paper);border-bottom-left-radius:4px}
+.m.b ul{margin:8px 0 0;padding-left:18px}
+.refs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.refs span{display:inline-flex;gap:5px;align-items:center;font-size:.74rem;font-weight:600;color:var(--teal);background:var(--sheet);border:1px solid var(--rule);border-radius:99px;padding:2px 9px}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 12px}
+.sugg button{border:1px solid var(--rule);background:var(--sheet);border-radius:99px;padding:6px 12px;font-size:.82rem;color:var(--muted);cursor:pointer;min-height:36px}
+.sugg button:hover{border-color:var(--teal);color:var(--teal)}
+.cin{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--rule)}
+.cin input{flex:1;border:1px solid var(--rule);background:var(--paper);border-radius:12px;padding:0 14px;min-height:46px;font-size:16px}
+.cin button{width:46px;height:46px;border:0;border-radius:12px;background:var(--teal);color:var(--teal-ink);display:grid;place-items:center;cursor:pointer}
+.know{display:flex;flex-direction:column;gap:10px}
+.know div{display:flex;gap:10px;align-items:center;font-size:.88rem}
+.know .ic{width:32px;height:32px;border-radius:9px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;flex:none}
+@media (max-width:1000px){.gm-wrap{grid-template-columns:1fr}.gm-side{display:none}}
+</style>
+<section class="view" id="v-guidemate" hidden>
+  <div class="vh"><div><h1>GuideMate</h1><p>Not sure? Ask. GuideMate answers from your controls, your documents and the SOX guidance, and tells you when to ask the controls team.</p></div></div>
+  <div class="gm-wrap">
+    <div class="chat">
+      <div class="ch"><span class="mark"><svg class="i l"><use href="#spark"/></svg></span><div><b>Ask GuideMate</b><small>Sample conversation · answers aren’t connected</small></div></div>
+      <div class="msgs" id="msgs">
+        <div class="m u">Katy is on leave over Christmas. Who can review the AR reconciliation for the December close?</div>
+        <div class="m b">The reviewer must be independent of the preparer and have approval rights in BlackLine. From your team, Sam Ortiz meets both. Before the close, you would need to:
+          <ul><li>Confirm the cover in writing</li><li>Record it on the AR-REC-01 workflow page</li><li>Tell the controls team if the change lasts beyond one period</li></ul>
+          <div class="refs"><span><svg class="i s"><use href="#flow"/></svg>AR to GL workflow</span><span><svg class="i s"><use href="#book"/></svg>Segregation of duties</span></div></div>
+        <div class="m u">Do I need to tell the auditors?</div>
+        <div class="m b">For a one-period cover by a qualified reviewer, usually not. If it continues, raise a consultation so the controls team can decide.
+          <div class="refs"><span><svg class="i s"><use href="#users"/></svg>Raise a consultation</span></div></div>
+      </div>
+      <div class="sugg">
+        <button type="button" data-ask="What evidence do I keep for a nil month?">Evidence for a nil month</button>
+        <button type="button" data-ask="Can my team use a new SAP report?">Using a new SAP report</button>
+        <button type="button" data-ask="What is a significant deficiency?">What is an SD?</button>
+      </div>
+      <form class="cin" id="ask"><input id="askIn" placeholder="Ask about a control, a document or a deadline" aria-label="Your question"><button type="submit" aria-label="Send"><svg class="i"><use href="#send"/></svg></button></form>
+    </div>
+    <aside class="card gm-side"><h2>Knows about</h2>
+      <div class="know">
+        <div><span class="ic"><svg class="i s"><use href="#shield"/></svg></span>Your 10 controls</div>
+        <div><span class="ic"><svg class="i s"><use href="#folder"/></svg></span>Your documentation</div>
+        <div><span class="ic"><svg class="i s"><use href="#book"/></svg></span>SOX basics and policy</div>
+        <div><span class="ic"><svg class="i s"><use href="#clock"/></svg></span>Close calendar</div>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+</div>
+
+<a class="fab" href="#guidemate"><svg class="i"><use href="#spark"/></svg>Not sure? Ask</a>
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--sheet);padding:10px 16px;border-radius:10px;font-size:.88rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const I=(n,c="s")=>`<svg class="i ${c}"><use href="#${n}"/></svg>`;
+let tt;const toast=m=>{const t=$("toast");t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2400);};
+
+/* this week: swimlanes */
+const DAYS=[["Mon",7],["Tue",8],["Wed",9],["Thu",10],["Fri",11]],TODAY=4;
+const LANES=[
+ ["BZ","You","Control owner · reviewer",["Exception","p-late"],{1:[["done","Audit walkthrough","AR-REC-01"]],2:[["done","Approve journal review","GL-JE-05"]],3:[["rev","Review depreciation","FA-DEP-04"]],4:[["today","Unmatched invoices","AP-UB-02"],["exc","Decide on INV-20430","AP-UB-02"]]}],
+ ["SO","Sam Ortiz","Treasury & GL",["On track","p-ok"],{0:[["done","Bank reconciliation","TR-BANK-07"]],2:[["done","Journal entry review","GL-JE-05"]]}],
+ ["PS","Priya Shah","Fixed assets & revenue",["Due soon","p-due"],{3:[["rev","Depreciation submitted","FA-DEP-04"]]}],
+ ["AP","Alex Patel","AR",["On track","p-ok"],{0:[["done","Unapplied cash review","AR-CASH-08"]],2:[["exc","Escalated INV-20430","AP-UB-02"]]}],
+ ["JL","Jordan Lee","Group reporting",["Due soon","p-due"],{1:[["done","FX rates loaded","FX-REV-09"]],4:[["today","Intercompany rec","IC-REC-10"]]}]
+];
+const LBL={done:"Done",today:"Due today",rev:"Your review",exc:"Exception"};
+{let h=`<div class="hd"></div>`+DAYS.map(([d,n],i)=>`<div class="hd ${i===TODAY?"today":""}">${d} <b>${n}</b>${i===TODAY?" Today":""}</div>`).join("")+`<div class="hd"></div>`;
+ const cnt={done:0,today:0,rev:0,exc:0};
+ LANES.forEach(([a,n,r,st,items])=>{h+=`<div class="lp"><span class="av ${a==="BZ"?"you":""}">${a}</span><span><b>${n}</b><small>${r}</small></span></div>`;
+  DAYS.forEach((_,i)=>{h+=`<div class="${i===TODAY?"today":""}">${(items[i]||[]).map(([k,t,c])=>{cnt[k]++;return `<span class="chip ${k}" title="${LBL[k]}: ${t} · ${c}">${t}</span>`;}).join("")}</div>`;});
+  h+=`<div class="ls"><span class="pill ${st[1]}">${st[0]}</span></div>`;});
+ $("lanes").innerHTML=h;
+ const all=Object.values(cnt).reduce((x,y)=>x+y,0);
+ $("wkSum").textContent=`${all} items across ${LANES.length} people · ${cnt.done} done · ${cnt.today} due today · ${cnt.rev} for your review · ${cnt.exc} exceptions`;}
+
+/* controls */
+const PPL={BZ:["Beyonce Zed","Finance Controller · control owner"],KP:["Katy Perry","Finance Manager · independent reviewer"],SO:["Sam Ortiz","Treasury & GL accountant"],PS:["Priya Shah","Fixed assets & revenue accountant"],AP:["Alex Patel","AR accountant"],JL:["Jordan Lee","Group reporting accountant"]};
+const TEAMK=["SO","PS","AP","JL"];
+const CTL=[
+ {w:"mine",id:"AP-UB-02",t:"Unmatched/blocked invoice review",f:"Weekly",sys:"Coupa",due:"Today",st:["Exception","p-late"],s:3,n:5,p:"BZ",r:"KP",u:"https://claude.ai/artifact/EubXgvG4tqecKxVFRFEoq6"},
+ {w:"mine",id:"AR-REC-01",t:"AR sub-ledger to GL reconciliation",f:"Monthly",sys:"SAP · BlackLine",due:"8 Jan",st:["On track","p-ok"],s:0,n:6,p:"AP",r:"KP",u:"https://claude.ai/artifact/4RhP9FnXaC6ADvexFprvGj"},
+ {w:"mine",id:"AP-SUP-03",t:"Supplier bank detail change review",f:"Monthly",sys:"Coupa",due:"6 Jan",st:["On track","p-ok"],s:0,n:6,p:"AP",r:"KP",u:"https://claude.ai/artifact/NF4MEW4s1LS92agCY3zhbv"},
+ {w:"team",id:"TR-BANK-07",t:"Bank reconciliation",f:"Monthly",sys:"SAP",due:"Done 7 Dec",st:["Approved","p-ok"],s:5,n:5,p:"SO",r:"BZ"},
+ {w:"team",id:"GL-JE-05",t:"Manual journal entry review",f:"Monthly",sys:"SAP",due:"Done 9 Dec",st:["Approved","p-ok"],s:4,n:4,p:"SO",r:"BZ"},
+ {w:"team",id:"FA-DEP-04",t:"Fixed asset depreciation review",f:"Monthly",sys:"SAP",due:"In review",st:["Due soon","p-due"],s:3,n:4,p:"PS",r:"BZ"},
+ {w:"team",id:"REV-CUT-06",t:"Revenue cut-off testing",f:"Quarterly",sys:"SAP",due:"7 Jan",st:["On track","p-ok"],s:1,n:5,p:"PS",r:"BZ"},
+ {w:"team",id:"AR-CASH-08",t:"Unapplied cash review",f:"Weekly",sys:"SAP",due:"Mon 14 Dec",st:["On track","p-ok"],s:1,n:4,p:"AP",r:"BZ"},
+ {w:"team",id:"FX-REV-09",t:"FX revaluation review",f:"Monthly",sys:"SAP",due:"6 Jan",st:["On track","p-ok"],s:0,n:4,p:"JL",r:"BZ"},
+ {w:"team",id:"IC-REC-10",t:"Intercompany reconciliation",f:"Monthly",sys:"BlackLine",due:"Today",st:["Due soon","p-due"],s:4,n:5,p:"JL",r:"BZ"}
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WHO=(k,r)=>`<span class="who"><span class="av ${r?"r":""}">${k}</span>${PPL[k][0]}</span>`;
+const MINI=c=>`<span class="mini" title="${c.s} of ${c.n} steps">${Array.from({length:c.n},(_,k)=>`<i class="${k<c.s?"d":""}"></i>`).join("")}</span>`;
+const table=rows=>rows.length?`<div class="inv"><table><thead><tr><th>Control</th><th>Performed by</th><th>Reviewer</th><th>Frequency</th><th>System</th><th>Next due</th><th>Progress</th><th>Status</th><th></th></tr></thead><tbody>${rows.map(c=>`<tr>
+  <td data-l="Control"><span class="cid">${c.id}</span><span class="cn">${c.t}</span></td>
+  <td data-l="Performed by">${WHO(c.p)}</td><td data-l="Reviewer">${WHO(c.r,1)}</td>
+  <td data-l="Frequency" class="nw">${c.f}</td><td data-l="System" class="nw">${c.sys}</td><td data-l="Next due" class="nw">${c.due}</td>
+  <td data-l="Progress">${MINI(c)}</td><td data-l="Status"><span class="pill ${c.st[1]}">${c.st[0]}</span></td>
+  <td data-l="">${c.u?`<a class="wf" href="${c.u}" target="_blank" rel="noopener">Open${I("ext")}</a>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="inv empty">No controls match these filters.</div>`;
+const TEAMC=CTL.filter(c=>c.w==="team");
+$("fm").innerHTML+=TEAMK.map(k=>`<option value="${k}">${PPL[k][0]}</option>`).join("");
+$("fs").innerHTML+=[...new Set(TEAMC.map(c=>c.st[0]))].map(x=>`<option>${x}</option>`).join("");
+let C="mine",TV="list";
+const tally=cs=>{const g={};cs.forEach(c=>g[c.st[0]]=(g[c.st[0]]||0)+1);return Object.entries(g).map(([k,v])=>`<span class="pill ${cs.find(c=>c.st[0]===k).st[1]}">${v} ${k.toLowerCase()}</span>`).join("");};
+const drawC=()=>{
+  $("cbar").hidden=C!=="team"; $("filt").hidden=!(C==="team"&&TV==="list");
+  if(C==="mine"){$("cview").innerHTML=table(CTL.filter(c=>c.w==="mine"));return;}
+  if(TV==="list"){
+    const q=$("fq").value.trim().toLowerCase(),m=$("fm").value,f=$("ff").value,st=$("fs").value;
+    const rows=TEAMC.filter(c=>(!q||(c.id+" "+c.t+" "+c.sys).toLowerCase().includes(q))&&(!m||c.p===m)&&(!f||c.f===f)&&(!st||c.st[0]===st));
+    $("cview").innerHTML=`<p class="cnt">Showing ${rows.length} of ${TEAMC.length} team controls</p>`+table(rows);return;}
+  if(TV==="member"){
+    $("cview").innerHTML=`<div class="people">${TEAMK.map(k=>{const cs=TEAMC.filter(c=>c.p===k);return `<article class="person"><div class="ph"><span class="av">${k}</span><div><b>${PPL[k][0]}</b><small>${PPL[k][1]}</small></div></div><div class="tally">${tally(cs)}</div><div>${cs.map(c=>`<div class="pc"><span class="dot ${c.st[1]}"></span><div><span>${c.t}</span><small>${c.id} · ${c.f} · ${c.due}</small>${MINI(c)}</div></div>`).join("")}</div></article>`;}).join("")}</div>`;return;}
+  $("cview").innerHTML=`<div class="org" role="img" aria-label="Org chart: Beyonce Zed, with Sam Ortiz, Priya Shah, Alex Patel and Jordan Lee reporting to her, and the controls each performs">
+   <div class="oroot"><div class="onode"><span class="av">BZ</span><div><b>${PPL.BZ[0]}</b><small>${PPL.BZ[1]}</small></div></div>
+    <div class="orev"><s></s><div><span class="av r" style="width:30px;height:30px;font-size:.68rem">KP</span><div><b>${PPL.KP[0]}</b>Reviews your own 3 controls</div></div></div></div>
+   <div class="ostem"></div>
+   <div class="okids">${TEAMK.map(k=>{const cs=TEAMC.filter(c=>c.p===k);return `<div class="okid"><div class="ocard"><div class="ph"><span class="av">${k}</span><div><b>${PPL[k][0]}</b><small>${PPL[k][1]}</small></div></div>${cs.map(c=>`<div class="ochip"><span class="dot ${c.st[1]}"></span><span>${c.id}</span><span>${c.st[0]}</span></div>`).join("")}</div></div>`;}).join("")}</div></div>`;
+};
+document.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{C=b.dataset.c;document.querySelectorAll("[data-c]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawC();}));
+document.querySelectorAll("[data-tv]").forEach(b=>b.addEventListener("click",()=>{TV=b.dataset.tv;document.querySelectorAll("[data-tv]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawC();}));
+["fq","fm","ff","fs"].forEach(id=>$(id).addEventListener("input",drawC));
+
+/* docs */
+const LK=(u,t="Open")=>u?`<a class="wf" href="${u}" target="_blank" rel="noopener">${t}${I("ext")}</a>`:`<span class="sm">Sample</span>`;
+const ST=([t,c])=>`<span class="pill ${c}">${t}</span>`;
+const OK=["Current","p-ok"],DUE=["Review due","p-due"],DR=["Draft","p-mut"];
+const DC=[
+ {k:"flow",ic:"flow",t:"Flowcharts",d:"Process maps and control flowcharts",
+  cols:["Flowchart","Process / control","Format","Last updated","Status",""],
+  rows:[["AR to GL reconciliation flowchart","AR-REC-01","Interactive page","5 Dec",OK,"https://claude.ai/artifact/Viig3jWJR8S4Kec2iXmMF6"],
+        ["Supplier bank change process flow","AP-SUP-03","Interactive page","13 Nov",OK,"https://claude.ai/artifact/NF4MEW4s1LS92agCY3zhbv"],
+        ["Manual journal entry review","GL-JE-05","Visio","Aug",OK],
+        ["Order-to-cash process map","O2C","Visio","Mar",DUE],
+        ["Procure-to-pay process map","P2P","Visio","Apr",OK]]},
+ {k:"work",ic:"shield",t:"Control workflows",d:"How to perform each control, step by step",
+  cols:["Workflow","Control","Format","Last updated","Status",""],
+  rows:[["AR to GL reconciliation workflow","AR-REC-01","Interactive page","5 Dec",OK,"https://claude.ai/artifact/4RhP9FnXaC6ADvexFprvGj"],
+        ["AR to GL control narrative","AR-REC-01","Word","22 Nov",OK],
+        ["Supplier bank change workflow","AP-SUP-03","Interactive page","13 Nov",OK,"https://claude.ai/artifact/NF4MEW4s1LS92agCY3zhbv"],
+        ["Unmatched/blocked invoice review","AP-UB-02","Interactive page","20 Oct",OK,"https://claude.ai/artifact/EubXgvG4tqecKxVFRFEoq6"],
+        ["Bank reconciliation narrative","TR-BANK-07","Word","Sep",OK],
+        ["Depreciation review workflow","FA-DEP-04","Interactive page","1 Dec",DR]]},
+ {k:"auto",ic:"spark",t:"Automated controls",d:"Configured system rules that work without a person",
+  cols:["Automated control","System","Rule","Relied on by","Last tested","Status"],
+  rows:[["AUT-01 · Three-way match tolerance","Coupa","Block if price or quantity differs by more than 2% or £50","AP-UB-02","Sep",["Effective","p-ok"]],
+        ["AUT-02 · Duplicate invoice check","SAP","Block same supplier, amount and reference within 90 days","AP-UB-02","Sep",["Effective","p-ok"]],
+        ["AUT-03 · Bank detail change approval","Coupa","Second approver required, not the requester","AP-SUP-03","Sep",["Effective","p-ok"]],
+        ["AUT-04 · BlackLine auto-match","BlackLine","Match intercompany pairs within £10","IC-REC-10","Jun",["Re-test due","p-due"]],
+        ["AUT-05 · Customer credit limit block","SAP","Block sales orders over the credit limit","AR-REC-01","Sep",["Effective","p-ok"]]]},
+ {k:"rep",ic:"db",t:"Reports",d:"System reports your controls rely on (IPE)",
+  cols:["Report","Technical name","System","Used by","IPE check","Status"],
+  rows:[["Aged debtors (customer open items)","<code>S_ALR_87012178</code>","SAP","AR-REC-01","Monthly",DUE],
+        ["GL account balances","<code>FAGLB03</code>","SAP","AR-REC-01, FX-REV-09","Monthly",OK],
+        ["Unmatched / blocked invoices","<code>RPT_AP_INV_UNMATCHED_BLOCKED_WKLY</code>","Coupa","AP-UB-02","Weekly",DUE],
+        ["Supplier bank detail changes","<code>RPT_SUP_BANK_CHANGES_MTHLY</code>","Coupa","AP-SUP-03","Monthly",OK],
+        ["GL line items","<code>FBL3N</code>","SAP","GL-JE-05","Monthly",OK],
+        ["Intercompany matching","<code>IC_MATCH_STATUS</code>","BlackLine","IC-REC-10","Monthly",OK]]},
+ {k:"ai",ic:"spark",t:"AI in controls",d:"Where AI supports a control, and who checks it",
+  cols:["Use case","Supports","Human review","Risk","Status"],
+  rows:[["GuideMate assistant","All controls","Answers point to source guidance","Low",["Preview","p-teal"]],
+        ["Evidence pre-check","AR-REC-01, AP-UB-02","Preparer confirms every flag","Medium",["Pilot","p-teal"]],
+        ["Checklist extraction from procedures","All workflows","Control owner approves the checklist","Low",["Pilot","p-teal"]],
+        ["Journal anomaly detection","GL-JE-05","Reviewer investigates each flagged journal","High",["Proposed","p-mut"]],
+        ["Invoice exception summaries","AP-UB-02","Preparer reads the investigation note","Medium",["Proposed","p-mut"]]]},
+ {k:"it",ic:"grid",t:"IT systems",d:"Systems in SOX scope and the controls that rely on them",
+  cols:["System","Purpose","Controls relying","System owner","ITGCs","SOC report"],
+  rows:[["SAP S/4HANA","General ledger, AR, fixed assets","7","Finance systems",ST(["Effective","p-ok"]),"Not applicable"],
+        ["Coupa","Purchasing, invoices, suppliers","3","Procurement",ST(["Effective","p-ok"]),"SOC 1 Type II · Mar"],
+        ["BlackLine","Reconciliations, intercompany","3","Finance systems",ST(["Effective","p-ok"]),"SOC 1 Type II · Jan"],
+        ["SharePoint","Evidence repository","All","IT",ST(["Effective","p-ok"]),"Not applicable"],
+        ["GuideMate","Guidance assistant","None (support only)","Internal controls",ST(["Not in scope","p-mut"]),"Not applicable"]]}
+];
+const tot=DC.reduce((t,c)=>t+c.rows.length,0);
+document.querySelector('.nav a[data-v=docs] .ct').textContent=tot;
+const subFoot=c=>{const due=c.rows.filter(r=>r.some(x=>Array.isArray(x)&&/due/i.test(x[0]))).length;return due?`<span class="pill p-due">${due} review due</span>`:`<span class="pill p-ok">Up to date</span>`;};
+$("subs").innerHTML=DC.map(c=>`<button class="sub" type="button" data-dc="${c.k}"><span class="ic">${I(c.ic,"l")}</span><b>${c.t}</b><span class="n">${c.rows.length}</span><p>${c.d}</p><span class="ft">${subFoot(c)}<span class="go">Open list${I("arrow")}</span></span></button>`).join("");
+$("dtabs").innerHTML=DC.map(c=>`<button type="button" data-dc="${c.k}" aria-pressed="false">${I(c.ic)}${c.t} · ${c.rows.length}</button>`).join("");
+let DK=null;
+const cell=v=>Array.isArray(v)?ST(v):typeof v==="string"&&v.startsWith("http")?LK(v):v;
+const drawD=()=>{
+  $("dhome").hidden=!!DK;$("dlist").hidden=!DK;if(!DK)return;
+  const c=DC.find(x=>x.k===DK),q=$("dq").value.trim().toLowerCase();
+  $("dtitle").textContent=c.t;$("ddesc").textContent=c.d;$("dcrumb").textContent=c.t;
+  $("dtabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dc===DK));
+  const rows=c.rows.filter(r=>!q||r.join(" ").replace(/<[^>]+>/g,"").toLowerCase().includes(q));
+  $("dcnt").textContent=`Showing ${rows.length} of ${c.rows.length}`;
+  $("dtable").innerHTML=rows.length?`<div class="inv"><table><thead><tr>${c.cols.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${c.cols.map((h,i)=>{const v=r[i]??(i===c.cols.length-1&&!h?LK(null):"");return i===0?`<td data-l="${h}"><span class="cn">${v}</span></td>`:`<td data-l="${h}">${cell(v)}</td>`;}).join("")}</tr>`).join("")}</tbody></table></div>`:`<div class="inv empty">Nothing matches this filter.</div>`;
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dc]");if(!b)return;DK=b.dataset.dc;$("dq").value="";drawD();window.scrollTo(0,0);});
+$("dback").addEventListener("click",()=>{DK=null;drawD();});
+$("dq").addEventListener("input",drawD);
+
+/* tasks */
+const TASKS=[
+ ["Today",[["Complete AP unmatched/blocked review","AP-UB-02 · week 50","p-teal","Control",0],["Decide on INV-20430 manual release","Escalated by Alex · payment on hold","p-late","Exception",0]]],
+ ["This week",[["Send AR rec walkthrough evidence to auditors","Audit request PBC-118 · due 16 Dec","p-late","Audit",0],["Review Priya’s depreciation review","FA-DEP-04 · in review","p-teal","Control",0],["Approve journal entry review","GL-JE-05","p-teal","Control",1]]],
+ ["Before year end",[["Annual refresh: aged debtors report spec","Due 31 Dec","p-due","Docs",0],["Confirm reviewer cover for Christmas","Consultation CR-0145","p-mut","Consult",0],["Q4 control self-assessment","Due 18 Dec","p-teal","Control",0],["Refresh unmatched/blocked report spec","Due 31 Dec","p-due","Docs",1]]]
+];
+let DONE={};try{DONE=JSON.parse(localStorage.getItem("cw-done")||"{}")}catch(e){}
+const drawT=()=>{let n=0,d=0;
+ $("tlist").innerHTML=TASKS.map(([g,ts])=>`<div class="tgroup"><h3>${g}</h3>${ts.map(([t,s,c,l,dd])=>{const k=t;const on=DONE[k]??!!dd;n++;if(on)d++;return `<div class="task ${on?"done":""}"><button class="tick" type="button" data-t="${k}" aria-pressed="${on}" aria-label="Mark done: ${t}">${I("check")}</button><div><span class="tt">${t}</span><small>${s}</small></div><span class="pill ${c}">${l}</span></div>`;}).join("")}</div>`).join("");
+ $("tDone").textContent=d;$("tAll").textContent=n;$("tBar").style.width=d/n*100+"%";$("taskCt").textContent=n-d;};
+$("tlist").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;DONE[b.dataset.t]=b.getAttribute("aria-pressed")!=="true";try{localStorage.setItem("cw-done",JSON.stringify(DONE))}catch(e){}drawT();});
+
+/* guidemate */
+const ask=q=>{const m=$("msgs");const u=document.createElement("div");u.className="m u";u.textContent=q;m.append(u);
+ const b=document.createElement("div");b.className="m b";b.textContent="This is an illustration, so GuideMate isn’t connected yet. In the live version it would answer from your controls, documents and SOX guidance, and point you to the controls team when a decision is needed.";m.append(b);m.scrollTop=m.scrollHeight;};
+$("ask").addEventListener("submit",e=>{e.preventDefault();const v=$("askIn").value.trim();if(v){ask(v);$("askIn").value="";}});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-ask]");if(a)ask(a.dataset.ask);const t=e.target.closest("[data-toast]");if(t){e.preventDefault();toast(t.dataset.toast);}});
+
+/* routing */
+const V=["dashboard","controls","docs","tasks","guidemate"];
+const show=()=>{let v=location.hash.slice(1);if(!V.includes(v))v="dashboard";
+ V.forEach(x=>$("v-"+x).hidden=x!==v);document.body.dataset.v=v;
+ document.querySelectorAll(".nav a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ if(v==="dashboard")requestAnimationFrame(()=>{$("ringFg").style.strokeDashoffset=326.7*(1-.9)});
+ window.scrollTo(0,0);};
+addEventListener("hashchange",show);
+drawC();drawD();drawT();show();
+}
+</script>
+</body>
+</html>

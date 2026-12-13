@@ -11,4 +11,5 @@ npx esbuild demo/app.tsx --bundle --minify --format=iife --outfile=demo/dist/app
   printf '</style></head><body><div id="root"></div><script src="app.js"></script></body></html>\n'
 } > demo/dist/index.html
 cp demo/workflow.html demo/dist/workflow.html
+cp demo/ownerHome.html demo/dist/ownerHome.html
 ls -la demo/dist

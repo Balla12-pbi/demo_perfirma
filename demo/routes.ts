@@ -35,6 +35,8 @@ const MAP: [RegExp, Page][] = [
   [/^\/ai-in-controls(\/example)?$/, 'ai'], [new RegExp('^/ai-in-controls/' + ID['AI-003'] + '$'), 'ai'],
   [/^\/it-systems(\/example|\/systems)?$/, 'landscape'],
   [/^\/my\/execution\/example$/, 'run'],
+  // The 1st line's Control execution is the same page as the 2nd line's.
+  [/^\/my\/execution$/, 'confirm'],
   [/^\/controls\/runs(\/(?![0-9a-f-]{36}$)[^/]+)?$/, 'confirm'], [/^\/execution$/, 'execution'], [/^\/execution\/dashboard$/, 'exec-dashboard'],
   [/^\/workflow\/(?![0-9a-f-]{36}$)[^/]+$/, 'workflow'], [new RegExp('^/workflow/' + ID['AR-REC-01'] + '$'), 'workflow'],
   [/^\/flowcharts$/, 'flowcharts'],

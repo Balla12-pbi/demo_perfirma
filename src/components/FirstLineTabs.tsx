@@ -7,7 +7,7 @@ export function FirstLineTabs ({ orgId, tabs, on }: { orgId: string, tabs: [stri
 }
 // Control documentation (the controls, how each is done, the flowcharts) apart from control performance (when each is due and done).
 export const CONTROL_TABS: [string, string][] = [['My controls', '/my/controls'], ['Flowcharts', '/my/flowcharts'], ['Build with the assistant', '/my/assistant']]
-export const PERFORMANCE_TABS: [string, string][] = [['Confirm controls', '/my/execution'], ['Upcoming deadlines', '/due']]
+export const PERFORMANCE_TABS: [string, string][] = [['Control execution', '/my/execution'], ['Upcoming deadlines', '/due']]
 export const IT_TABS: [string, string][] = [['IT systems', '/my/it'], ['Reports', '/my/it/reports'], ['AI agents', '/my/it/ai']]
 export const GUIDE_TABS: [string, string][] = [['Home', '/guide'], ['The basics', '/guide/basics'], ['Ask a question', '/guide/ask'], ['Consult the second line', '/guide/consult']]
 /** GuideMate as the 2nd line keeps it. */
