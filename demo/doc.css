@@ -69,8 +69,6 @@
 .dc .flowrow .w{color:#66726F}
 /* With an area chosen, the map shrinks so the map and the panel fit on the screen together; the panel keeps to a
    few lines: highlights in one row, links in columns. */
-.dc-body.sel .mn{max-width:max(440px,calc((100vh - 520px) * 1000 / 440));margin:2px auto}
-.dc-body.sel .stage{padding:18px 24px;gap:6px}
 .dc .dc-sel{border-top:1px solid #E3E8E6;padding:20px 6px 4px;margin-top:4px}
 .dc .dc-sel > div:last-child{flex:1.7 1 420px;gap:10px}
 .dc .dc-sel > div:first-child{gap:12px}
@@ -96,3 +94,30 @@
 .dc .dc-sel .hlc svg{width:15px;height:15px}
 .dc .dc-sel .fl2{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 18px}
 .dc .dc-sel .flowrow{font-size:12.5px;line-height:1.35;padding:1px 0}
+/* The map is the same size whether or not an area is chosen, and small enough that the map and a chosen area's panel
+   fit on the screen together; the chosen area is marked in the list beside it. */
+.dc .mn{max-width:max(560px,calc((100vh - 540px) * 1000 / 440));margin:10px auto}
+.dc .mbtn.on{border-color:#4E6683;background:#EEF2F7}
+.dc .dc-sel > div:first-child{flex:1 1 230px}
+.dc .dc-sel > div:last-child{flex:2 1 360px}
+/* The list of areas beside the map kept compact, so a centre with nine areas still fits on the screen. */
+.dc-body{align-items:flex-start}
+.dc .panel{gap:7px;padding:22px}
+.dc .panel .mbtn{min-height:42px;padding:6px 14px;border-radius:14px}
+.dc .panel .mbtn .dot{width:11px!important;height:11px!important}
+.dc .panel .mbtn strong{font-size:14px}
+/* The illustration scales as one piece: on a smaller map its circles and labels shrink with it (never past their usual
+   size), so labels never run into each other. 1cqw is a hundredth of the map's width. */
+.dc .mn{container:mnc / inline-size;max-width:max(440px,calc((100vh - 540px) * 1000 / 440))}
+@container dcs (min-width:641px){
+  .dc .mnode{width:min(130px,18.4cqw);gap:min(4px,.6cqw)}
+  .dc .mn-orb{width:min(52px,7.4cqw);height:min(52px,7.4cqw);border-width:min(2.5px,.36cqw)}
+  .dc .mn-orb svg{width:min(22px,3.1cqw);height:min(22px,3.1cqw)}
+  .dc .mn-name{font-size:clamp(9px,2cqw,14px)}
+  .dc .mn-grp{font-size:clamp(7px,1.42cqw,10px)}
+  .dc .mcore{width:min(112px,15.9cqw);height:min(112px,15.9cqw);font-size:clamp(8px,1.7cqw,12px);padding:min(8px,1.1cqw)}
+  .dc .mcore svg{width:min(20px,2.8cqw);height:min(20px,2.8cqw)}
+}
+/* Where the list of areas would drop below the map, it is left out: the map shows the same areas. */
+.dc{container:dcw / inline-size}
+@container dcw (max-width:1000px){.dc .dc-body > .panel{display:none}}

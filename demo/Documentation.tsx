@@ -141,15 +141,15 @@ export function CentreMap ({ cfg }: { cfg: MapConfig }) {
           </div>}
       </div>
 
-      {!ar && <aside className="panel" aria-live="polite">
-        {!ar && <>
+      <aside className="panel">
+        <>
           <span className="lbl">Areas</span>
-          {cfg.order.map(a => <button key={a} type="button" className="mbtn" onClick={() => pick(a)}>
+          {cfg.order.map(a => <button key={a} type="button" className={'mbtn' + (sel === a ? ' on' : '')} aria-pressed={sel === a} onClick={() => pick(a)}>
             <span style={{ display: 'flex', gap: 12, alignItems: 'center' }}><span className="dot" style={{ background: AR[a].color, width: 14, height: 14 }} />
               <span><strong style={{ fontWeight: 600 }}>{AR[a].name}</strong><span style={{ display: 'block', fontSize: 12, color: '#66726F', marginTop: 2 }}>{AR[a].group}{AR[a].figure ? ` · ${AR[a].figure}` : ''}</span></span></span>
             <span aria-hidden="true" style={{ color: '#8A9592' }}>→</span></button>)}
-        </>}
-      </aside>}
+        </>
+      </aside>
     </section>
   </div>
 }
