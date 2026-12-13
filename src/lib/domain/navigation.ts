@@ -28,7 +28,7 @@ export const SECTIONS: Section[] = [
     // Control workflows sit inside Controls (27 Oct comments), so the list goes straight from Controls to Flowcharts.
     { name: 'Dashboard', path: '/documentation/dashboard' }, { name: 'Controls', path: '/controls' }, { name: 'Flowcharts', path: '/flowcharts' }, { name: 'IT systems & interfaces', path: '/it-systems' },
     { name: 'IT dependencies', path: '/it-dependencies' }, { name: 'AI in controls', path: AI_PATH }, { name: 'Service organisations', path: '/it-dependencies/service-orgs' }, { name: 'Data', path: '/data' }] },
-  { key: 'execution', name: 'Control Execution', path: '/execution', items: [
+  { key: 'execution', name: 'Control Execution Centre', path: '/execution', items: [
     { name: 'Dashboard', path: '/execution/dashboard' }, { name: 'Confirm controls', path: '/controls/runs' }, { name: 'Upcoming deadlines', path: '/due' }] },
   { key: 'analytics', name: 'Analytics & Strategy', path: '/analytics', items: [
     { name: 'Dashboard', path: '/analytics/dashboard' }, { name: 'Data integrity', path: '/analytics/integrity' }, { name: 'Efficiency analytics', path: '/analytics/efficiency' },

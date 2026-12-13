@@ -11,9 +11,9 @@ export type FactRow = { label: string, n?: number, sub?: string, href?: string }
 export type Fact = { value?: string, sub?: string, href?: string, rows?: FactRow[] }
 export type Widget = { id: string, metric: string, view: View }
 
-export const CENTRE_LABEL: Record<DashCentre, string> = { governance: 'Governance Centre', documentation: 'Documentation Centre', execution: 'Control Execution', analytics: 'Analytics & Strategy' }
-/** The centre's name inside a sentence: “the Governance Centre”, but “Control Execution”. */
-export const CENTRE_IN: Record<DashCentre, string> = { governance: 'the Governance Centre', documentation: 'the Documentation Centre', execution: 'Control Execution', analytics: 'Analytics & Strategy' }
+export const CENTRE_LABEL: Record<DashCentre, string> = { governance: 'Governance Centre', documentation: 'Documentation Centre', execution: 'the Control Execution Centre', analytics: 'Analytics & Strategy' }
+/** The centre's name inside a sentence: “the Governance Centre”, “the Control Execution Centre”. */
+export const CENTRE_IN: Record<DashCentre, string> = { governance: 'the Governance Centre', documentation: 'the Documentation Centre', execution: 'the Control Execution Centre', analytics: 'Analytics & Strategy' }
 
 const m = (centre: DashCentre, id: string, title: string, shape: Shape, about: string, words: string) => ({ id, centre, title, shape, about, words: words.split(' ') })
 export const METRICS: Metric[] = [

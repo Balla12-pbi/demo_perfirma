@@ -318,7 +318,7 @@ function ExecChoice ({ orgId, ctl, can, onSaved }: { orgId: string, ctl: any, ca
     try { await api(`/api/orgs/${orgId}/execution`, { method: 'POST', json: { control_id: ctl.id, confirm, working_day: ctl.due_working_day ?? null } }); onSaved() } catch (e: any) { setErr(e.message) } finally { setBusy(false) }
   }
   return <div className="card stack" style={{ gap: 8 }}>
-    <div className="row" style={{ justifyContent: 'space-between' }}><b>In Control Execution</b><span className={'oc-pill ' + (on ? 'confirmed' : 'draft')}>{on ? 'Confirmed each period' : 'Left out'}{ctl.confirm_each_period === null || ctl.confirm_each_period === undefined ? ' (default)' : ''}</span></div>
+    <div className="row" style={{ justifyContent: 'space-between' }}><b>In the Control Execution Centre</b><span className={'oc-pill ' + (on ? 'confirmed' : 'draft')}>{on ? 'Confirmed each period' : 'Left out'}{ctl.confirm_each_period === null || ctl.confirm_each_period === undefined ? ' (default)' : ''}</span></div>
     <span className="small muted">{why ? `Perfirma suggests leaving it out. ${why}` : 'A manual control the preparer confirms each period, with its reviewer.'}</span>
     {can ? <div className="row" style={{ gap: 6 }}>
       <button type="button" className={'btn sm' + (ctl.confirm_each_period === true ? ' primary' : '')} disabled={busy} onClick={() => set(true)}>Confirm it each period</button>

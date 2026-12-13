@@ -32,16 +32,16 @@ type About = { desc: string, inside: string[], flows: [string, Id, string, strin
 const ABOUT: Record<Id, About> = {
   gov: { desc: 'Oversees every centre: where each stands, the master data, user access, what the 1st line asks and the log of every change. It approves the documentation and acts on the insights.',
     inside: ['Monitoring centre', 'Master data', 'User access', 'Communication', 'Consultation centre', 'Logs'],
-    flows: [['↓', 'exe', 'Control Execution', 'oversight of late and missed controls'], ['↓', 'doc', 'Documentation Centre', 'approval of workflows, flowcharts and changes'], ['↑', 'an', 'Analytics & Strategy', 'insights to act on']] },
+    flows: [['↓', 'exe', 'Control Execution Centre', 'oversight of late and missed controls'], ['↓', 'doc', 'Documentation Centre', 'approval of workflows, flowcharts and changes'], ['↑', 'an', 'Analytics & Strategy', 'insights to act on']] },
   exe: { desc: 'Owners confirm each control was performed, on time, with a link to the evidence, and flag anything that has changed so the documentation can be updated.',
     inside: ['Owner confirmation', 'On-time tracking', 'Evidence links', 'Overdue controls', 'Change flags'],
     flows: [['←', 'doc', 'Documentation Centre', 'control definitions and owners'], ['→', 'doc', 'Documentation Centre', 'changes flagged when a control is confirmed'], ['↑', 'gov', 'Governance Centre', 'oversight of late or missed controls']] },
   doc: { desc: 'How the processes run, which controls cover them, and the technology and data behind them. Its areas are linked, so a change in one shows where else it matters.',
     inside: ['Controls & workflows', 'Flowcharts', 'Service organisations', 'AI in controls', 'IT systems', 'IT dependencies', 'Data'],
-    flows: [['→', 'exe', 'Control Execution', 'control definitions and owners'], ['←', 'exe', 'Control Execution', 'changes flagged on confirming'], ['→', 'an', 'Analytics & Strategy', 'the records it analyses'], ['↑', 'gov', 'Governance Centre', 'approval of the documentation']] },
+    flows: [['→', 'exe', 'Control Execution Centre', 'control definitions and owners'], ['←', 'exe', 'Control Execution Centre', 'changes flagged on confirming'], ['→', 'an', 'Analytics & Strategy', 'the records it analyses'], ['↑', 'gov', 'Governance Centre', 'approval of the documentation']] },
   an: { desc: 'Reads the records of every centre to show where effort goes, where risk builds up and what to change next, and checks that the data holds together.',
     inside: ['Data integrity', 'Efficiency', 'Risk', 'Scenario'],
-    flows: [['←', 'doc', 'Documentation Centre', 'the records of every centre'], ['←', 'exe', 'Control Execution', 'when each control was confirmed'], ['↑', 'gov', 'Governance Centre', 'insights to act on']] }
+    flows: [['←', 'doc', 'Documentation Centre', 'the records of every centre'], ['←', 'exe', 'Control Execution Centre', 'when each control was confirmed'], ['↑', 'gov', 'Governance Centre', 'insights to act on']] }
 }
 const KEY: [string, Id][] = [['Oversight', 'gov'], ['Execution', 'exe'], ['Documentation', 'doc'], ['Insights', 'an']]
 const ICON: Record<Id, string> = {
@@ -112,7 +112,7 @@ export function HomeFrame ({ orgId, orgLine, centres, index, chips }: { orgId: s
       <div className="hf-head"><span className="hf-lbl"><i />Control framework · select a centre</span>
         <span className="hf-key">{KEY.map(([l, id]) => <span key={id}><i className={'t-' + id} />{l}</span>)}</span></div>
 
-      <svg viewBox="0 0 1000 330" className="hf-svg" role="group" aria-label="The Governance Centre over Control Execution, the Documentation Centre and Analytics & Strategy">
+      <svg viewBox="0 0 1000 330" className="hf-svg" role="group" aria-label="The Governance Centre over the Control Execution Centre, the Documentation Centre and Analytics & Strategy">
         <ellipse cx={500} cy={178} rx={480} ry={150} className="hf-orbit" />
         <ellipse cx={500} cy={238} rx={420} ry={86} className="hf-ring" />
         {/* Governance to each centre */}

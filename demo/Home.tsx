@@ -7,16 +7,16 @@ type Key = 'gov' | 'exe' | 'doc' | 'ana'
 type Flow = { arrow: string, color: string, with: string, what: string }
 const C: Record<Key, { name: string, color: string, btn: string, href: string | null, tag: string, desc: string, flows: Flow[] }> = {
   gov: { name: 'Governance Centre', color: '#2D5F5B', btn: '#2D5F5B', href: '#governance', tag: 'Orbits and oversees all centres',
-    desc: 'Sets the framework, owns accountability and signs off. Its orbit takes in Control Execution, Documentation and Analytics: it oversees execution, approves the documentation and acts on the insights.',
-    flows: [{ arrow: '↓', color: '#2D5F5B', with: 'Control Execution', what: 'oversight of late and missed controls' }, { arrow: '↓', color: '#2D5F5B', with: 'Documentation', what: 'approval of the documentation' },
+    desc: 'Sets the framework, owns accountability and signs off. Its orbit takes in the Control Execution Centre, Documentation and Analytics: it oversees execution, approves the documentation and acts on the insights.',
+    flows: [{ arrow: '↓', color: '#2D5F5B', with: 'Control Execution Centre', what: 'oversight of late and missed controls' }, { arrow: '↓', color: '#2D5F5B', with: 'Documentation', what: 'approval of the documentation' },
       { arrow: '↑', color: '#9C7A2A', with: 'Analytics & Strategy', what: 'KPIs, trends and risk signals for decisions' }] },
-  exe: { name: 'Control Execution', color: '#2D5F8A', btn: '#2D5F8A', href: '#execution', tag: 'Do the controls',
+  exe: { name: 'Control Execution Centre', color: '#2D5F8A', btn: '#2D5F8A', href: '#execution', tag: 'Do the controls',
     desc: 'Confirms every control was performed by its owner, on time, with a link to the evidence. As part of confirming, the owner can flag anything that has changed so the Documentation Centre can update it.',
     flows: [{ arrow: '←', color: '#4E6683', with: 'Documentation', what: 'control definitions, owners and frequencies' }, { arrow: '→', color: '#2D5F8A', with: 'Documentation', what: 'reports of changes to controls, owners, systems or processes' },
       { arrow: '↑', color: '#2D5F5B', with: 'Governance', what: 'oversight of late or missed controls' }] },
   doc: { name: 'Documentation Centre', color: '#4E6683', btn: '#4E6683', href: '#documentation', tag: 'Source of truth',
     desc: 'The source of truth everything else relies on: how processes run, which controls cover them, and the technology and data behind them. Its areas are linked together so a change in one shows where else it matters.',
-    flows: [{ arrow: '→', color: '#4E6683', with: 'Control Execution', what: 'control definitions, owners and frequencies' }, { arrow: '←', color: '#2D5F8A', with: 'Control Execution', what: 'reports of changes to keep the documentation current' },
+    flows: [{ arrow: '→', color: '#4E6683', with: 'Control Execution Centre', what: 'control definitions, owners and frequencies' }, { arrow: '←', color: '#2D5F8A', with: 'Control Execution Centre', what: 'reports of changes to keep the documentation current' },
       { arrow: '→', color: '#9C7A2A', with: 'Analytics & Strategy', what: 'data from every documented area' }, { arrow: '↑', color: '#2D5F5B', with: 'Governance', what: 'approval of the documentation' }] },
   ana: { name: 'Analytics & Strategy', color: '#9C7A2A', btn: '#7E5F17', href: '#/analytics', tag: 'Read the data',
     desc: 'Reads data from every centre to show where effort goes, where risk builds up and what to streamline next, and passes those insights to Governance.',
@@ -139,7 +139,7 @@ export function Home ({ children }: { children?: React.ReactNode }) {
 
         {rep && !sent && <>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span style={{ width: 44, height: 5, borderRadius: 4, background: '#2D5F8A' }} /><span className="lbl mono">Control Execution</span></div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span style={{ width: 44, height: 5, borderRadius: 4, background: '#2D5F8A' }} /><span className="lbl mono">Control Execution Centre</span></div>
             <h2 className="h2">Confirm a control</h2>
             <p className="ptxt">Confirm the control was performed, when, and where the evidence is. If anything has changed in how it is performed, report it in the same step.</p>
           </div>

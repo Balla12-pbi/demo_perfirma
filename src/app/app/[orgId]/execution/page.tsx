@@ -17,7 +17,7 @@ export default async function ExecutionHome ({ params }: { params: Promise<{ org
     exe_deadlines: `${t.dueSoon} due in the next 14 days`
   } : {}
   return <CentreWheel orgId={orgId} cfg={{
-    eyebrow: 'Do the controls', title: 'Control Execution', icon: CAL, core: 'Each period', coreIcon: CAL, tone: 'exe',
+    eyebrow: 'Do the controls', title: 'Control Execution Centre', icon: CAL, core: 'Each period', coreIcon: CAL, tone: 'exe',
     lead: 'Each period, control owners confirm their controls were performed on time, link the evidence and flag anything that has changed.',
     groups: EXE_GROUPS, insideLabel: 'What you do here', connections: EXE_CONNECTIONS,
     areas: EXE_AREAS.map(a => ({ ...a, figure: fig[a.id] }))

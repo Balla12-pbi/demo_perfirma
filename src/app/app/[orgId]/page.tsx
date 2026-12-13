@@ -50,7 +50,7 @@ export default async function Home ({ params }: { params: Promise<{ orgId: strin
   const k = counts(runs.filter(r => r.due_on && r.due_on.slice(0, 4) >= String(d.getFullYear() - 1)), now)
   const centres: FrameCentre[] = [
     { id: 'gov', name: 'Governance Centre', tags: ['Oversees', 'Approves', 'Acts on insights'], path: '/governance', cta: 'Enter the Governance Centre', locked: !isSteward(c) },
-    { id: 'exe', name: 'Control Execution', tags: ['Confirm', 'On time', 'Evidence'], path: '/execution', cta: 'See control confirmations',
+    { id: 'exe', name: 'Control Execution Centre', tags: ['Confirm', 'On time', 'Evidence'], path: '/execution', cta: 'See control confirmations',
       figure: runs.length ? `${k.overdue} overdue · ${k.due_soon} due soon · ${k.on_time} on time` : 'No period opened yet' },
     { id: 'doc', name: 'Documentation Centre', tags: ['Source of truth', 'Connected areas'], path: '/documentation', cta: 'See connected areas',
       figure: `${n(ctl.total, 'control')} · ${n(workflows, 'workflow')} · ${n(sys.total, 'system')}${has('flowcharts') ? ` · ${n(data.flowcharts.length, 'flowchart')}` : ''}` },

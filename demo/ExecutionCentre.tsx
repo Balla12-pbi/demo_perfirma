@@ -17,7 +17,7 @@ const areas: Record<string, MapArea> = Object.fromEntries(EXE_AREAS.map(a => [a.
   desc: a.about, items: a.inside, icon: a.icon }]))
 
 export const ExecutionCentre = () => <CentreMap cfg={{
-  eyebrow: 'DO THE CONTROLS', title: 'Control Execution', headIcon: CAL, core: 'Each period', coreIcon: CAL,
+  eyebrow: 'DO THE CONTROLS', title: 'Control Execution Centre', headIcon: CAL, core: 'Each period', coreIcon: CAL,
   lead: 'Each period, control owners confirm their controls were performed on time, link the evidence and flag anything that has changed.',
   coreColor: '#2D5F8A', coreRing: '#E1EAF3', groups: EXE_GROUPS.map(g => g[1]), insideLabel: 'What you do here',
   order: EXE_AREAS.map(a => a.id), areas, links: EXE_CONNECTIONS.map(c => [c.from, c.to, c.how]) }} />

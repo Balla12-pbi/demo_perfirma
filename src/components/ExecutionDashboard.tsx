@@ -24,7 +24,7 @@ export function ExecutionDashboard ({ orgId, d, tabs }: { orgId: string, d: Exec
   const t = d.totals
   const peak = Math.max(1, ...d.months.map(m => m.onTime + m.late + m.overdue))
   return <div className="stack">
-    <div className="top"><div><div className="small"><Link href={at('/execution')}>← Control Execution</Link></div><h1>Dashboard</h1>
+    <div className="top"><div><div className="small"><Link href={at('/execution')}>← Control Execution Centre</Link></div><h1>Dashboard</h1>
       <p className="lead">Where confirming the controls stands today: what is late, what is coming up, and what is waiting for a reviewer.</p></div></div>
     {tabs}
 

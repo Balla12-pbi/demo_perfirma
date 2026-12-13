@@ -13,7 +13,7 @@ export const ROLES: Role[] = ['reader', 'preparer', 'second_line', 'admin']
  * are for the 2nd line and administrators.
  */
 export const CAN: { what: string, roles: Partial<Record<Role, string>> }[] = [
-  { what: 'Open the Documentation Centre and Control Execution', roles: { reader: 'Approved records', preparer: 'All records', second_line: 'All records', admin: 'All records' } },
+  { what: 'Open the Documentation Centre and the Control Execution Centre', roles: { reader: 'Approved records', preparer: 'All records', second_line: 'All records', admin: 'All records' } },
   { what: 'Open the Governance Centre: monitoring, master data, user access, communication, consultations, logs', roles: { second_line: 'Yes', admin: 'Yes' } },
   { what: 'Open Analytics & Strategy', roles: { second_line: 'Yes', admin: 'Yes' } },
   { what: 'Confirm a control: that it is theirs and how it is done', roles: { preparer: 'Controls they own', second_line: 'Any, for the owner', admin: 'Any, for the owner' } },

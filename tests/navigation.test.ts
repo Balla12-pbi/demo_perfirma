@@ -8,7 +8,7 @@ import { company } from './fixtures'
 
 describe('the sections', () => {
   it('are the Governance Centre over the three centres of the home page', () => {
-    expect(SECTIONS.map(s => s.name)).toEqual(['Governance Centre', 'Documentation Centre', 'Control Execution', 'Analytics & Strategy'])
+    expect(SECTIONS.map(s => s.name)).toEqual(['Governance Centre', 'Documentation Centre', 'Control Execution Centre', 'Analytics & Strategy'])
     expect(SECTIONS[1].items.map(i => i.name)).toEqual(['Dashboard', 'Controls', 'Flowcharts', 'IT systems & interfaces', 'IT dependencies', 'AI in controls', 'Service organisations', 'Data'])
     expect(SECTIONS[0].items.map(i => i.name)).toEqual(['Dashboard', 'Monitoring centre', 'Master data maintenance', 'User access', 'Communication', 'Consultation centre', 'GuideMate', 'Logs', 'Settings'])
     for (const s of SECTIONS) expect(s.items[0].name, s.name).toBe('Dashboard')
