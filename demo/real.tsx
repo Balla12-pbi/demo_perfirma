@@ -6,6 +6,7 @@ import { routeFor } from './routes'
 import { ORG_ID } from './backend/db'
 import GovDashboard from '@/app/app/[orgId]/governance/dashboard/page'
 import DocDashboard from '@/app/app/[orgId]/documentation/dashboard/page'
+import Due from '@/app/app/[orgId]/due/page'
 import Monitoring from '@/app/app/[orgId]/monitoring/page'
 import MasterData from '@/app/app/[orgId]/master_data/page'
 import Access from '@/app/app/[orgId]/access/page'
@@ -55,6 +56,7 @@ import DependencyPage from '@/app/app/[orgId]/it-dependencies/[type]/[id]/page'
 type Page = (p: { params: Promise<any>, searchParams: Promise<any> }) => Promise<ReactNode> | ReactNode
 const PAGES: [RegExp, Page, (m: RegExpMatchArray) => Record<string, string>, Record<string, string>?][] = [
   [/^$/, HomePage as Page, () => ({})],
+  [/^\/due$/, Due as Page, () => ({})],
   [/^\/governance\/dashboard$/, GovDashboard as Page, () => ({})], [/^\/documentation\/dashboard$/, DocDashboard as Page, () => ({})], [/^\/monitoring$/, Monitoring as Page, () => ({})],
   [/^\/master_data$/, MasterData as Page, () => ({})], [/^\/access$/, Access as Page, () => ({})], [/^\/communication$/, Communication as Page, () => ({})],
   [/^\/consultation$/, Consultation as Page, () => ({})], [/^\/guide$/, GuideHome as Page, () => ({})], [/^\/guide\/manage$/, GuideManage as Page, () => ({})],

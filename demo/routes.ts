@@ -35,7 +35,7 @@ const MAP: [RegExp, Page][] = [
   [/^\/ai-in-controls(\/example)?$/, 'ai'], [new RegExp('^/ai-in-controls/' + ID['AI-003'] + '$'), 'ai'],
   [/^\/it-systems(\/example|\/systems)?$/, 'landscape'],
   [/^\/my\/execution\/example$/, 'run'],
-  [/^\/controls\/runs(\/(?![0-9a-f-]{36}$)[^/]+)?$/, 'confirm'], [/^\/due$/, 'periods'], [/^\/execution$/, 'execution'], [/^\/execution\/dashboard$/, 'exec-dashboard'],
+  [/^\/controls\/runs(\/(?![0-9a-f-]{36}$)[^/]+)?$/, 'confirm'], [/^\/execution$/, 'execution'], [/^\/execution\/dashboard$/, 'exec-dashboard'],
   [/^\/workflow\/(?![0-9a-f-]{36}$)[^/]+$/, 'workflow'], [new RegExp('^/workflow/' + ID['AR-REC-01'] + '$'), 'workflow'],
   [/^\/flowcharts$/, 'flowcharts'],
   [/^\/flowcharts(\/.*)?$/, 'flowchart'], [new RegExp('^/chart/' + ID['FC-019'] + '$'), 'flowchart'],
@@ -44,7 +44,7 @@ const MAP: [RegExp, Page][] = [
 ]
 /** The platform's own pages the demo runs as they are, on the example company (real.tsx). Checked after MAP, so a
  * page drawn for the demo wins. Their hash is the app path itself: #/monitoring. */
-export const REAL: RegExp[] = [/^\/governance\/dashboard$/, /^\/documentation\/dashboard$/, /^\/monitoring$/, /^\/master_data$/, /^\/access$/, /^\/communication$/, /^\/consultation$/,
+export const REAL: RegExp[] = [/^\/due$/, /^\/governance\/dashboard$/, /^\/documentation\/dashboard$/, /^\/monitoring$/, /^\/master_data$/, /^\/access$/, /^\/communication$/, /^\/consultation$/,
   /^\/guide(\/.*)?$/, /^\/logs$/, /^\/settings$/, /^\/analytics(\/[a-z]+)?$/, /^\/data$/, /^\/it-dependencies(\/[a-z-]+)?$/, /^\/my\/tasks$/, /^\/tasks$/, /^\/setup$/,
   /^\/execution\/dashboard\/mine$/,
   /^\/my\/(controls|flowcharts|assistant|execution|it)$/, /^\/my\/it\/[a-z-]+$/, /^\/control\/[0-9a-f-]{36}(\/confirm)?$/, /^\/workflow\/[0-9a-f-]{36}$/,

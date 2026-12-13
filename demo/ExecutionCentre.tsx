@@ -9,7 +9,7 @@ const CAL = '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16
 const LOOK: Record<string, [string, string, string | null, string]> = {
   exe_dashboard: ['#2F4A42', '#DFE7E3', '#exec-dashboard', EXE_FIG.dashboard],
   exe_confirm: ['#2D5F8A', '#E1EAF3', '#confirm', EXE_FIG.confirm],
-  exe_deadlines: ['#66708A', '#E7E9EF', '#periods', EXE_FIG.deadlines]
+  exe_deadlines: ['#66708A', '#E7E9EF', '#/due', EXE_FIG.deadlines]
 }
 const group = Object.fromEntries(EXE_GROUPS)
 const areas: Record<string, MapArea> = Object.fromEntries(EXE_AREAS.map(a => [a.id, {

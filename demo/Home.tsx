@@ -78,8 +78,8 @@ export function Home ({ children }: { children?: React.ReactNode }) {
         <button type="submit" className="askbtn" aria-label="Send"><Ic s={20} d='<path d="M5 12h14M13 6l6 6-6 6"/>' /></button>
       </form>
       <div className="chips">
-        <a className="chip" href="#periods">Which controls are overdue?</a>
-        <a className="chip" href="#periods">Which controls are due this week?</a>
+        <a className="chip" href="#/due">Which controls are overdue?</a>
+        <a className="chip" href="#/due">Which controls are due this week?</a>
         <a className="chip" href="#erp">Where is IPE effort highest?</a>
       </div>
     </section>
