@@ -9,13 +9,19 @@ export const EXE_AREAS: WheelDef[] = [
   { id: 'exe_dashboard', name: 'Dashboard', group: 'overview', path: '/execution/dashboard',
     about: 'Where confirming the controls stands today: what is overdue, what is coming up, what waits for a reviewer and which teams are behind. Or build your own with the assistant.',
     inside: ['Overdue and due soon', 'Waiting for a reviewer', 'On time this year', 'By month and by team', 'Build your own'], icon: DASH },
-  { id: 'exe_confirm', name: 'Control execution', group: 'period', path: '/controls/runs',
+  { id: 'exe_confirm', name: 'Confirm controls', group: 'period', path: '/controls/runs',
     about: 'Each period, the owner confirms the control was performed, when, and where the evidence is, and flags anything that has changed. The reviewer then signs it off.',
     inside: ['Confirm a control was performed', 'Link the evidence', 'Flag a change', 'Review and sign off'],
-    icon: '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 9h16M9 15l2 2 4-4"/>' }
+    icon: '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 9h16M9 15l2 2 4-4"/>' },
+  { id: 'exe_deadlines', name: 'Upcoming deadlines', group: 'period', path: '/due',
+    about: 'A calendar of when each control falls due, for you and the people who report to you.',
+    inside: ['When each control falls due', 'Yours and your team’s', 'By month'],
+    icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>' }
 ]
 export const EXE_CONNECTIONS = [
-  { from: 'exe_confirm', to: 'exe_dashboard', how: 'Each confirmation shows on the dashboard: on time, late or overdue' }
+  { from: 'exe_deadlines', to: 'exe_confirm', how: 'When a control falls due, its owner confirms it' },
+  { from: 'exe_confirm', to: 'exe_dashboard', how: 'Each confirmation shows on the dashboard: on time, late or overdue' },
+  { from: 'exe_deadlines', to: 'exe_dashboard', how: 'What falls due in the next 14 days' }
 ]
 
 export const AN_GROUPS: [string, string][] = [['follow', 'Follow'], ['check', 'Check'], ['improve', 'Improve']]

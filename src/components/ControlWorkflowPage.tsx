@@ -684,13 +684,13 @@ function LinkRows ({ label, value, onChange, add, single }: { label: string, val
   return single ? <div className="stack" style={{ gap: 4 }}><span className="small">{label}</span>{body}</div> : <fieldset className="ed-group"><legend>{label}</legend>{body}</fieldset>
 }
 
-/** Whether this control is confirmed each period in the Controls Centre: the owner chooses while writing the workflow. */
+/** Whether this control is confirmed each period in Control Execution: the owner chooses while writing the workflow. */
 function ConfirmEachPeriod ({ orgId, ctl, onSaved }: { orgId: string, ctl: any, onSaved: () => void }) {
   const [busy, setBusy] = useState(false); const [err, setErr] = useState('')
   const on = confirmedEachPeriod(ctl); const hint = suggestLeaveOut(ctl)
   const set = async (confirm: boolean) => { setBusy(true); setErr(''); try { await api(`/api/orgs/${orgId}/execution`, { method: 'POST', json: { control_id: ctl.id, confirm, working_day: ctl.due_working_day ?? null } }); onSaved() } catch (e: any) { setErr(e.message) } finally { setBusy(false) } }
   return <div className="card row" style={{ justifyContent: 'space-between', gap: 12 }}>
-    <span><b>Confirmed each period in the Controls Centre?</b> <span className="small muted">{on ? `Yes: the preparer confirms it every period, due working day ${workingDay(ctl) ?? '—'} after the period ends.` : 'No: it is not confirmed each period.'}{hint ? ` Perfirma suggests leaving it out: ${hint}` : ''}</span>
+    <span><b>Confirmed each period in Control Execution?</b> <span className="small muted">{on ? `Yes: the preparer confirms it every period, due working day ${workingDay(ctl) ?? '—'} after the period ends.` : 'No: it is not confirmed each period.'}{hint ? ` Perfirma suggests leaving it out: ${hint}` : ''}</span>
       {err && <span className="small" style={{ display: 'block', color: 'var(--bad)' }}>{err}</span>}</span>
     <span className="row" style={{ gap: 6 }}><button type="button" className={'btn sm' + (on ? ' primary' : '')} aria-pressed={on} disabled={busy} onClick={() => set(true)}>Yes</button><button type="button" className={'btn sm' + (!on ? ' primary' : '')} aria-pressed={!on} disabled={busy} onClick={() => set(false)}>No</button></span>
   </div>

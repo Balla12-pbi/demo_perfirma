@@ -34,7 +34,7 @@ export function RunPage ({ orgId, runId }: { orgId: string, runId: string }) {
   const prepTasks = est.tasks.filter(t => t.role !== 'reviewer')
   return (
     <div className="stack ex-run">
-      <div className="small"><Link href={`/app/${orgId}/controls/runs`}>← Control execution</Link> · <Link href={`/app/${orgId}/workflow/${d.control.id}`}>Its workflow</Link></div>
+      <div className="small"><Link href={`/app/${orgId}/controls/runs`}>← Confirm controls</Link> · <Link href={`/app/${orgId}/workflow/${d.control.id}`}>Its workflow</Link></div>
       <div className="top"><div><div className="row"><h1>{d.control.control_ref} · {r.period}</h1><span className={'badge ' + (r.status === 'reviewed' ? 'approved' : r.status === 'prepared' ? 'in_review' : 'draft')}>{STATUS[r.status]}</span>{r.sod_waived && <span className="badge warning">SoD waived</span>}</div>
         <p className="lead">{d.control.name}{r.due_on ? ` · due ${r.due_on}` : ''}</p></div></div>
       {r.review_note && r.status === 'open' && <div className="notice warn">Sent back: {r.review_note}</div>}
