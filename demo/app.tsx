@@ -17,6 +17,7 @@ import { EX_EXEC, EX_EXEC_STEPPED, EX_EXEC_TODAY } from '@/lib/domain/exampleExe
 import { PAGES, here, routeFor, type Page, type View } from './routes'
 import { Nav } from '@/components/Nav'
 import { Home } from './Home'
+import { Welcome } from './Welcome'
 import { DocumentationHome } from './Documentation'
 import { GovernanceHome } from './Governance'
 import { ExecutionHome } from './Execution'
@@ -103,6 +104,8 @@ function App () {
   const [view, setView] = useState<View>(() => store('view') === 'first' ? 'first' : 'second')
   const [as, setAs] = useState<string>(() => store('as') ?? '')
   const [miss, setMiss] = useState('')
+  // Entering at Home, the welcome asks who is here first (Welcome.tsx); a link straight to a page skips it.
+  const [welcome, setWelcome] = useState(() => !location.hash || location.hash === '#start')
   here.view = view; here.page = page; here.path = path ? path.split('?')[0] : null
   here.as = PEOPLE.find(p => p.id === as)?.name ?? null
   useEffect(() => {
@@ -134,12 +137,13 @@ function App () {
     <main className="main">
       {person && <div className="viewas-banner" role="status"><span>You are signed in as <b>{person.name}</b>, {person.team}. Anything you do lasts until the page reloads.</span>
         <button type="button" className="btn sm" onClick={() => pickAs('')}>Back to my view</button></div>}
-      {path && REPORT.test(path) ? <ReportRecord key={path} id={path.split('/').pop()!} />
+      {welcome ? null : path && REPORT.test(path) ? <ReportRecord key={path} id={path.split('/').pop()!} />
         : path ? <RealPage key={path + view + as} path={path} />
         // The 1st line's home is the control owner's workspace design, as it is.
         : view === 'first' && page === 'start' ? <iframe key={as} name={'as:' + as} className="demo-frame" src="ownerHome.html#dashboard" title="Control owner workspace" /> : <View key={page} page={page} />}
     </main>
     {miss && <div role="status" className="demo-toast">{miss}</div>}
+    {welcome && <Welcome people={[{ id: '', name: 'Lee Carter', team: 'SOX lead', line: 'second' }, ...PEOPLE]} onPick={pickAs} onDone={() => setWelcome(false)} />}
   </div>
 }
 

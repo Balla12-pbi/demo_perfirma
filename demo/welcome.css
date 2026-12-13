@@ -1,0 +1,47 @@
+/* The welcome (Welcome.tsx): who's here today. */
+.wl{position:fixed;inset:0;z-index:100;background:var(--bg,#EDE4D3);display:flex;align-items:center;justify-content:center;overflow:auto;padding:40px 24px;color:var(--ink,#2B2A26);animation:wl-fade .35s both}
+.wl.out{animation:wl-gone .32s forwards;pointer-events:none}
+.wl-in{position:relative;width:min(960px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.wl-mark{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--brand,#2F4A43);animation:wl-up .5s .05s both}
+.wl h1{margin:22px 0 6px;font-size:40px;font-weight:700;letter-spacing:-.01em;color:#243A34;animation:wl-up .6s .1s both}
+.wl-lead{margin:0 0 30px;font-size:18px;color:var(--ink-2,#57544B);animation:wl-up .6s .18s both}
+.wl-seats{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;text-align:left}
+.wl-seat{background:var(--card,#FFFDF9);border:1px solid var(--line,#E6DECE);border-radius:18px;padding:22px 22px 14px;box-shadow:0 1px 2px rgba(43,42,38,.05);transition:translate .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s;animation:wl-up .6s var(--d) cubic-bezier(.2,.7,.2,1) both}
+.wl-seat.hot{translate:0 -6px;box-shadow:0 18px 40px -18px rgba(47,74,67,.45);border-color:var(--brand-3,#A8B9A0)}
+.wl-seat header{display:flex;align-items:baseline;gap:10px}
+.wl-seat header b{font-size:20px;color:#243A34}
+.wl-seat header span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-2,#4D6A61)}
+.wl-seat>p{margin:6px 0 14px;font-size:14px;line-height:1.5;color:var(--ink-2,#57544B);min-height:42px}
+.wl-seat ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.wl-seat li{animation:wl-up .4s calc(var(--d) + .2s + var(--i) * .04s) both}
+.wl-seat li button{width:100%;display:flex;align-items:center;gap:12px;padding:8px 10px;border:0;border-radius:10px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.wl-seat li button:hover,.wl-seat li button:focus-visible{background:var(--brand-50,#EEF1E8);outline:none}
+.wl-face{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#fff;background:var(--brand-2,#4D6A61);transition:scale .2s}
+.wl-seat:nth-child(2) .wl-face{background:var(--brand,#2F4A43)}
+.wl-who{flex:1;display:flex;flex-direction:column;min-width:0}
+.wl-who b{font-size:14.5px;font-weight:700}
+.wl-who small{font-size:12.5px;color:var(--ink-2,#57544B)}
+.wl-go{opacity:0;translate:-6px 0;color:var(--brand,#2F4A43);font-weight:700;transition:opacity .2s,translate .2s}
+.wl-seat li button:hover .wl-go,.wl-seat li button:focus-visible .wl-go{opacity:1;translate:0 0}
+.wl-seat li button:hover .wl-face{scale:1.08}
+.wl-foot{margin:26px 0 0;font-size:12.5px;color:var(--ink-2,#57544B);animation:wl-fade .6s .8s both}
+.wl-skip{position:fixed;top:18px;right:22px;z-index:2;display:flex;align-items:center;gap:8px;border:1px solid var(--line,#E6DECE);background:var(--card,#FFFDF9);border-radius:999px;padding:6px 8px 6px 14px;font:inherit;font-size:13px;color:var(--ink-2,#57544B);cursor:pointer}
+.wl-skip:hover{border-color:var(--brand-3,#A8B9A0);color:var(--ink,#2B2A26)}
+.wl-skip kbd{font:inherit;font-size:11px;border:1px solid var(--line,#E6DECE);border-radius:6px;padding:1px 6px;background:var(--bg,#EDE4D3)}
+/* The four centres glow faintly behind; hovering a seat wakes the ones it works in. */
+.wl-orbs{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.wl-orb{position:absolute;width:340px;height:340px;translate:-50% -50%;display:flex;align-items:center;justify-content:center;animation:wl-drift 14s ease-in-out infinite alternate}
+.wl-orb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--c) 0,transparent 68%);opacity:.14;transition:opacity .5s,scale .5s}
+.wl-orb span{position:relative;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c);opacity:0;transition:opacity .5s}
+.wl-orb.on i{opacity:.34;scale:1.12}.wl-orb.on span{opacity:.75}
+.o-gov{--c:#2F4A43;left:50%;top:8%}.o-doc{--c:#4D6A61;left:8%;top:72%;animation-delay:-4s}
+.o-exe{--c:#6F8F6A;left:92%;top:70%;animation-delay:-8s}.o-ana{--c:#9C7A2A;left:88%;top:16%;animation-delay:-2s}
+/* Choosing a person: their seat grows to fill the screen. */
+.wl-grow{position:fixed;z-index:3;background:var(--brand,#2F4A43);border-radius:18px;display:flex;align-items:center;justify-content:center;transition:left .55s cubic-bezier(.7,0,.2,1),top .55s cubic-bezier(.7,0,.2,1),width .55s cubic-bezier(.7,0,.2,1),height .55s cubic-bezier(.7,0,.2,1),border-radius .55s}
+.wl-grow span{color:#fff;font-size:30px;font-weight:700;animation:wl-up .45s .3s both}
+@keyframes wl-up{from{opacity:0;translate:0 14px}}
+@keyframes wl-fade{from{opacity:0}}
+@keyframes wl-gone{to{opacity:0}}
+@keyframes wl-drift{to{translate:-44% -56%}}
+@media (max-width:760px){.wl-seats{grid-template-columns:1fr}.wl h1{font-size:30px}.wl{align-items:flex-start}}
+@media (prefers-reduced-motion: reduce){.wl,.wl *{animation:none!important;transition:none!important}}
