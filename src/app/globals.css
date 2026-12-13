@@ -2421,3 +2421,30 @@ a.stat.card { color: var(--ink) } a.stat.card:hover { border-color: var(--brand)
 .go-cols h2 { font-size: 18px; margin: 0 } .go-list.go-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
 @media (max-width: 1000px) { .go-cols, .go-list.go-grid { grid-template-columns: minmax(0, 1fr) } }
 .go-who { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column } .go-who li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line) } .go-who li:last-child { border-bottom: 0 } .go-who b { font-weight: 600 }
+/* Monitoring centre, laid out to fill the width: the note and the view button on one line, the readiness ring and
+   the four figures in one row, a centre's cards in one row, and the centres with a single card sharing a row. */
+.md3{gap:14px;margin-top:0}
+.md3-tools{gap:14px}.md3-note{margin:0 auto 0 0;max-width:720px}
+.md3-hero{grid-template-columns:minmax(320px,1.15fr) minmax(0,2.6fr);gap:12px}
+.md3-ring{padding:14px 18px;gap:16px}.md3-ring svg{width:112px;height:112px}
+.md3-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.md3-kpi{justify-content:center;padding:14px 16px;gap:4px}.md3-kpi b{font-size:32px}
+.md3-groups{display:flex;flex-wrap:wrap;gap:4px 12px}
+.md3-centres{flex:1 1 240px;min-width:0}.md3-centres.wide{flex-basis:100%}
+.md3-centres.wide .md3-cgrid{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.md3-cgrid{grid-template-columns:minmax(0,1fr)}
+.md3-centre{padding:12px 14px;gap:5px;height:100%;box-sizing:border-box}
+.md3-centres h2{margin:4px 0 6px}
+@media (max-width:1250px){.md3-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.md3-centres.wide .md3-cgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media (max-width:900px){.md3-hero{grid-template-columns:1fr}.md3-tools{flex-wrap:wrap}}
+.md3-centres{display:flex;flex-direction:column}.md3-cgrid{flex:1 1 auto}
+.md3-parts{padding:14px 18px;display:flex;flex-direction:column;gap:10px}.md3-parts h2{margin:0;font-size:15px}
+.md3-parts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 28px}
+.md3-parts li{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:4px 10px;align-items:center}
+.md3-parts li > span{grid-column:1 / -1;display:flex;justify-content:space-between;gap:8px;font-size:13px}.md3-parts li b{font-weight:600}.md3-parts li small{color:var(--ink-3);white-space:nowrap}
+.md3-parts em{font-style:normal;font-size:12.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:1000px){.md3-parts ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.md3-parts{padding:12px 16px;gap:8px}
+.md3-parts ul{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 22px}
+.md3-parts li > span{flex-direction:column;gap:0}.md3-parts li small{white-space:normal;font-size:11.5px}
+.stack:has(> .md3) > .top{margin-bottom:0}.stack:has(> .md3) > .top .lead{margin-bottom:0}

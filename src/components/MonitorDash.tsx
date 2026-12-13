@@ -35,7 +35,8 @@ export function MonitorDash ({ d, base }: { d: Dash, base: string }) {
   const custom = !p.ring || p.hideK.length > 0 || p.hideC.length > 0 || p.order.length > 0
   return (
     <div className="md3">
-      <div className="md3-tools"><span className="small muted">{custom ? 'Your view: chosen by you, kept in this browser.' : 'The standard view.'}</span>
+      <div className="md3-tools"><p className="small muted md3-note">Each centre's overall status. For the detail, open the centre; for the analysis (integrity, efficiency, risk), go to <a href={base + '/analytics'}>Analytics &amp; Strategy</a>.</p>
+        <span className="small muted">{custom ? 'Your view: chosen by you, kept in this browser.' : 'The standard view.'}</span>
         <button type="button" className={'btn sm' + (edit ? ' primary' : '')} aria-expanded={edit} onClick={() => setEdit(!edit)}>{edit ? 'Done' : 'Customise the view'}</button></div>
       {edit && <section className="card md3-edit" aria-label="Customise the view">
         <div><b>Headline figures</b>
@@ -60,14 +61,16 @@ export function MonitorDash ({ d, base }: { d: Dash, base: string }) {
           return k.href ? <a key={k.label} href={base + k.href} className={'md3-kpi ' + (k.tone ?? '')}>{body}</a> : <div key={k.label} className={'md3-kpi ' + (k.tone ?? '')}>{body}</div> })}</div>}
       </section>}
 
-      <p className="small muted" style={{ margin: 0 }}>Each centre's overall status. For the detail, open the centre; for the analysis (integrity, efficiency, risk), go to <a href={base + '/analytics'}>Analytics &amp; Strategy</a>.</p>
       <div className="md3-groups">{groups.map(g => { const cs = centres.filter(c => c.group === g)
-        return <section key={g} className={'md3-centres' + (cs.length > 1 ? ' wide' : '')} aria-label={g}><h2>{g}</h2>
+        return <section key={g} className={'md3-centres' + (cs.length > 1 ? ' wide' : '')} style={{ ['--n' as any]: cs.length }} aria-label={g}><h2>{g}</h2>
         <div className="md3-cgrid">{cs.map(c => <a key={c.key} href={base + c.href} className={'md3-centre ' + c.state}>
           <div className="md3-ch"><b>{c.name}</b><span className={'md3-cst ' + c.state}>{CENTRE_STATE_LABEL[c.state]}</span></div>
           {c.total !== null && <><div className="md3-track" title={`${c.done} of ${c.total}`}><span style={{ width: `${pct(c.done ?? 0, c.total)}%` }} /></div>
             <small className="md3-cn">{c.total ? `${c.done} of ${c.total} · ${pct(c.done ?? 0, c.total)}%` : 'Nothing yet'}</small></>}
           <span className="md3-cl">{c.line}</span><span className="md3-open" aria-hidden="true">Open →</span></a>)}</div></section> })}</div>
+      {p.ring && d.progress.length > 0 && <section className="card md3-parts" aria-label="What makes up readiness"><h2>What makes up the {d.readiness}% readiness</h2>
+        <ul>{d.progress.map(b => <li key={b.label}><span><b>{b.label}</b><small>{b.total ? `${b.done} of ${b.total} ${b.note}` : `No ${b.note} yet`}</small></span>
+          <div className="md3-track sm"><span style={{ width: `${pct(b.done, b.total)}%` }} /></div><em>{pct(b.done, b.total)}%</em></li>)}</ul></section>}
     </div>
   )
 }
