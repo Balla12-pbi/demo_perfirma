@@ -1,9 +1,9 @@
 /* The home page, from the "Home Page" design: a question bar, then the control framework, four centres around their links. */
 .hp{--hp-ink:#243A34;--hp-mute:#3A3832;--hp-line:#D9CFBC;--hp-gov:#2F4A43;--hp-exe:#2F4A43;--hp-doc:#4D6A61;--hp-ana:#9C7A2A;display:flex;flex-direction:column;gap:28px;color:var(--hp-ink)}
 .hp .ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.hp .mono{font-family:'Lato',sans-serif}
+.hp .mono{font-family:'Inter',sans-serif}
 .hp-hero{display:flex;flex-direction:column;gap:16px;max-width:760px}
-.hp-hero h1{margin:0;font-family:'Lato','Segoe UI',sans-serif;font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.03em;font-weight:600}
+.hp-hero h1{margin:0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.03em;font-weight:600}
 .hp-hero h1 span{color:var(--hp-gov)}
 .hp .ask{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #D9CFBC;border-radius:16px;padding:8px 8px 8px 18px;box-shadow:0 8px 24px rgba(28,40,38,.06)}
 .hp .ask:focus-within{border-color:#2F4A43}
@@ -42,7 +42,7 @@
 .hp .gov:hover,.hp .gov.on{border-color:var(--hp-gov)}
 .hp .gov.on{box-shadow:0 0 0 5px #DFE6D8,0 10px 24px rgba(47,74,67,.15)}
 .hp .gorb{flex:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4D6A61,#2F4A43);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #E6DECE}
-.hp .gname{display:block;font-family:'Lato',sans-serif;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.hp .gname{display:block;font-family:'Inter',sans-serif;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .hp .gsub{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--hp-gov);margin-top:1px}
 .hp .node{position:absolute;transform:translate(-50%,-48px);display:flex;flex-direction:column;align-items:center;gap:8px;width:180px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--hp-ink);text-align:center;transition:opacity .3s}
 .hp .node.dim{opacity:.5}
@@ -54,7 +54,7 @@
 .hp .node:hover .core{transform:scale(1.04)}
 .hp .node.on .core{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.3),transparent 65%),var(--g);color:#fff;box-shadow:0 0 0 6px var(--gt),0 14px 30px rgba(28,40,38,.15)}
 @keyframes hp-spin{to{transform:rotate(360deg)}}
-.hp .nname{font-family:'Lato',sans-serif;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.hp .nname{font-family:'Inter',sans-serif;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
 .hp .nsub{white-space:nowrap;font-size:9.5px;letter-spacing:.14em;color:var(--gk)}
 .hp .act{position:absolute;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--g);background:#fff;color:var(--gk);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .hp .act:hover{background:var(--gt)}
@@ -62,11 +62,11 @@
 .hp .lbl{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#57544B;margin:0}
 .hp .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .hp .step{display:flex;flex-direction:column;gap:6px;background:#F1EBDF;border:1px solid #E6DECE;border-radius:20px;padding:16px}
-.hp .step strong{font-family:'Lato',sans-serif;font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px}
+.hp .step strong{font-family:'Inter',sans-serif;font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px}
 .hp .step span.t{font-size:13.5px;line-height:1.5;color:var(--hp-mute)}
 .hp .two{display:flex;flex-wrap:wrap;gap:20px 36px}
 .hp .two > div{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px}
-.hp .h2{margin:0;font-family:'Lato',sans-serif;font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.015em}
+.hp .h2{margin:0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.015em}
 .hp .ptxt{margin:0;font-size:15.5px;line-height:1.6;color:#2B2A26}
 .hp .hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:460px}
 .hp .hli{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:15px;font-weight:600;line-height:1.25;color:var(--gk)}

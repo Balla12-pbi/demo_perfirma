@@ -242,7 +242,7 @@ export function FlowchartGuide () {
 
       <article className={card} style={{ flex: '999 1 600px', minWidth: 0, padding: '26px 28px', display: 'flex', flexDirection: 'column', gap: 18 }} aria-live="polite">
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-          <span style={{ flex: 'none', width: 56, height: 56, borderRadius: '50%', background: '#2F4A43', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Lato', sans-serif", fontSize: 22, fontWeight: 600, boxShadow: '0 0 0 6px #E6DECE' }}>{sel + 1}</span>
+          <span style={{ flex: 'none', width: 56, height: 56, borderRadius: '50%', background: '#2F4A43', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Inter', sans-serif", fontSize: 22, fontWeight: 600, boxShadow: '0 0 0 6px #E6DECE' }}>{sel + 1}</span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0, flex: '1 1 300px' }}>
             <span className="mono" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', color: '#2F4A43' }}>STEP {sel + 1} OF 9 · {s.phase}</span>
             <h2 className="sg" style={{ margin: 0, fontSize: 28, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.15 }}>{s.title}</h2>

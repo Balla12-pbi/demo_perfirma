@@ -1,4 +1,4 @@
-/* Perfirma, Eucalyptus & Linen: eucalyptus green and sage on linen, everything in Lato.
+/* Perfirma, Eucalyptus & Linen: eucalyptus green and sage on linen, Inter for text and Playfair Display for headings, as in the live app.
    Every colour on the platform comes from these tokens; no component sets a hex of its own.
    Eucalyptus is the brand; steel blue is its companion for systems and charts; slate marks AI and
    anything that needs telling apart without a status. Ochre marks insights and rust marks data, in the
@@ -13,8 +13,8 @@
   --good-ink: #05603A; --good: #067647; --good-2: #12B76A; --good-line: #ABEFC6; --good-bg: #ECFDF3;
   --warn-ink: #93370D; --warn: #B54708; --warn-2: #DC8A1E; --warn-line: #FEDF89; --warn-bg: #FFFAEB;
   --bad-ink: #912018; --bad: #B42318; --bad-2: #D92D20; --bad-line: #FECDCA; --bad-bg: #FEF3F2;
-  --font: 'Lato', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-  --display: 'Lato', 'Segoe UI', sans-serif;
+  --font: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
 }
 * { box-sizing: border-box }
@@ -58,7 +58,7 @@ tr.click { cursor: pointer } tr.click:hover td { background: var(--brand-50) }
 /* the app shell */
 .shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh }
 .side { background: var(--card); border-right: 1px solid var(--line); padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; height: 100vh; overflow-y: auto }
-.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 23px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; padding: 4px 8px 14px } a.brand:hover { text-decoration: none }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 23px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; padding: 4px 8px 14px } a.brand:hover { text-decoration: none }
 .side .group { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding: 12px 8px 4px }
 .side a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 9px; color: var(--ink-2); font-weight: 500 }
 .side a:hover { background: var(--brand-50); text-decoration: none; color: var(--ink) } .side a.on { background: var(--brand); color: #fff }
