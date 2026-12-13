@@ -2448,3 +2448,42 @@ a.stat.card { color: var(--ink) } a.stat.card:hover { border-color: var(--brand)
 .md3-parts ul{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 22px}
 .md3-parts li > span{flex-direction:column;gap:0}.md3-parts li small{white-space:normal;font-size:11.5px}
 .stack:has(> .md3) > .top{margin-bottom:0}.stack:has(> .md3) > .top .lead{margin-bottom:0}
+
+/* First line · Tasks, my team's as an org chart (FirstLineTasks, OrgChart). */
+.oc { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px } .oc h2 { margin: 0 0 2px; font-size: 16px } .oc-hint { margin: 0 0 14px; font-size: 13px }
+.oc-scroll { overflow-x: auto; padding-bottom: 6px }
+.oc-tree, .oc-tree li > ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center }
+.oc-tree { min-width: max-content; margin: 0 auto }
+/* Only the people in the tree, not the task lists inside a card. */
+.oc-tree > li, .oc-tree li > ul > li { position: relative; display: flex; flex-direction: column; align-items: center; padding: 22px 6px 0; border: 0 }
+.oc-tree > li { padding-top: 0 }
+/* The lines: up from each card to the bar, along the bar between siblings, and down from a manager to the bar. */
+.oc-tree li > ul > li::before, .oc-tree li > ul > li::after { content: ""; position: absolute; top: 0; width: 50%; height: 22px; border-top: 1.5px solid var(--brand-3) }
+.oc-tree li > ul > li::before { left: 0 } .oc-tree li > ul > li::after { left: 50%; border-left: 1.5px solid var(--brand-3) }
+.oc-tree li > ul > li:first-child::before, .oc-tree li > ul > li:last-child::after { border-top: 0 }
+.oc-tree li > ul > li:last-child::before { border-right: 1.5px solid var(--brand-3); width: calc(50% + .75px) }
+.oc-tree li > ul > li:last-child::after { border-left: 0 }
+.oc-tree li > ul > li:first-child::after { border-radius: 10px 0 0 0 } .oc-tree li > ul > li:last-child::before { border-radius: 0 10px 0 0 }
+.oc-tree li > ul > li:only-child::before { display: none } .oc-tree li > ul > li:only-child::after { border-radius: 0; border-top: 0 }
+.oc-tree li > ul { position: relative; margin-top: 22px }
+.oc-tree li > ul::before { content: ""; position: absolute; top: -22px; left: 50%; height: 22px; border-left: 1.5px solid var(--brand-3) }
+.oc-card { width: 228px; margin: 0; background: var(--card, #FFFDF9); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(43,42,38,.05); transition: border-color .15s, box-shadow .15s; text-align: left }
+.oc-card.me { background: var(--brand); border-color: var(--brand); color: #fff }
+.oc-card.on { border-color: var(--brand-3); box-shadow: 0 10px 28px -14px rgba(47,74,67,.45) }
+.oc-head { width: 100%; display: flex; flex-direction: row; justify-content: flex-start; align-items: center; min-height: 0; gap: 10px; padding: 12px 12px 6px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 14px }
+.oc-head:disabled { cursor: default; opacity: 1 } .oc-card.me .oc-head { padding-bottom: 12px }
+.oc-head:not(:disabled):hover .oc-face { scale: 1.06 }
+.oc-face { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 700; background: var(--brand-2); color: #fff; transition: scale .15s }
+.oc-card.me .oc-face { background: #fff; color: var(--brand) }
+.oc-who { flex: 1; min-width: 0; display: flex; flex-direction: column } .oc-who b { font-size: 14px }
+.oc-who small { font-size: 12px; line-height: 1.3; color: var(--ink-2) } .oc-card.me .oc-who small { color: rgba(255,255,255,.8) }
+.oc-n { flex: none; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: var(--warn-bg); color: var(--warn-ink) }
+.oc-n.zero { background: var(--soft); color: var(--ink-2) } .oc-card.late .oc-n { background: var(--bad-bg); color: var(--bad) }
+.oc-sum { padding: 0 12px 12px 58px; text-align: left; font-size: 12.5px; color: var(--ink-2) } .oc-sum em { font-style: normal; color: var(--bad); font-weight: 700 }
+.oc-tasks { list-style: none; margin: 0; padding: 4px 8px 8px; border-top: 1px solid var(--soft); display: flex; flex-direction: column; gap: 2px }
+.oc-tasks li { padding: 0; border: 0 }
+.oc-tasks a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; padding: 7px 6px; border-radius: 8px; color: inherit; text-align: left }
+.oc-tasks a:hover { background: var(--brand-50); text-decoration: none }
+.oc-tasks .fl-ref { grid-column: 1; font-size: 11.5px; color: var(--ink-2) }
+.oc-tasks a > span:nth-child(2) { grid-column: 1; display: flex; flex-direction: column; min-width: 0 } .oc-tasks b { font-size: 13px } .oc-tasks small { font-size: 12px; color: var(--ink-2) }
+.oc-tasks .su-tag { grid-column: 2; grid-row: 1 / span 2; align-self: center }

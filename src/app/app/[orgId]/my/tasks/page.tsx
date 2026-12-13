@@ -16,7 +16,8 @@ export default async function MyTasks ({ params }: { params: Promise<{ orgId: st
         <p>Controls, flowcharts, reports and AI agents waiting to be confirmed or signed off, by you and by the people in your team.</p>
       </div></header>
       {!v.who ? <div className="notice">You are not in the company directory yet, so nothing is waiting on you.</div>
-        : <FirstLineTasks tasks={v.tasks} names={Object.fromEntries(v.names)} today={new Date().toISOString().slice(0, 10)} hasTeam={v.who.team.length > 0} />}
+        : <FirstLineTasks tasks={v.tasks} names={Object.fromEntries(v.names)} today={new Date().toISOString().slice(0, 10)} hasTeam={v.who.team.length > 0}
+            org={v.f.people.filter(p => p.id === v.who!.me || v.who!.team.includes(p.id)).map(p => ({ id: p.id, name: p.name, title: p.title, team: p.team, manager: p.manager }))} />}
     </div>
   )
 }
