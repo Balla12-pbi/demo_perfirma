@@ -114,12 +114,12 @@ body[data-v=guidemate] .fab{display:none}
   <div class="brand"><span class="mark"><svg class="i l"><use href="#shield"/></svg></span><span><b>Control Room</b><small>SOX workspace</small></span></div>
   <nav class="nav">
     <a href="#dashboard" data-v="dashboard"><svg class="i"><use href="#grid"/></svg>Dashboard</a>
-    <a href="#controls" data-v="controls"><svg class="i"><use href="#shield"/></svg>Controls<span class="ct">10</span></a>
+    <a href="#controls" data-v="controls"><svg class="i"><use href="#shield"/></svg>Controls<span class="ct">8</span></a>
     <a href="#docs" data-v="docs"><svg class="i"><use href="#folder"/></svg>Documentation<span class="ct">8</span></a>
     <a href="#tasks" data-v="tasks"><svg class="i"><use href="#tasks"/></svg>Tasks<span class="ct" id="taskCt">6</span></a>
     <a href="#guidemate" data-v="guidemate" class="gm"><svg class="i"><use href="#spark"/></svg>GuideMate</a>
   </nav>
-  <div class="me"><span class="av">BZ</span><div><b>Beyonce Zed</b><small>Control owner · Finance</small></div></div>
+  <div class="me"><span class="av">MR</span><div><b>Maya Reed</b><small>Control owner · Financial control</small></div></div>
 </aside>
 
 <main class="main">
@@ -191,17 +191,17 @@ body[data-v=guidemate] .fab{display:none}
 @media (max-width:600px){.hero{grid-template-columns:1fr;justify-items:start}.week{grid-template-columns:repeat(5,150px);overflow-x:auto}}
 </style>
 <section class="view" id="v-dashboard">
-  <div class="vh"><div><h1>Good morning, Beyonce</h1><p>Friday 11 December. Three controls are due this week and one exception needs your decision.</p></div><a class="btn" href="#tasks"><svg class="i s"><use href="#tasks"/></svg>Open tasks</a></div>
+  <div class="vh"><div><h1>Good morning, Maya</h1><p>Friday 11 December. Three controls are due this week and three reviews are waiting on you.</p></div><a class="btn" href="#tasks"><svg class="i s"><use href="#tasks"/></svg>Open tasks</a></div>
   <div class="hello">
     <div class="hero">
-      <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="mid"><b>90%</b><small>on track</small></div></div>
-      <div><h2>Your control environment is in good shape</h2><p>9 of 10 controls owned by you and your team are on track for the December close. One is waiting on an exception.</p><a class="btn" href="#controls">See all controls<svg class="i s"><use href="#arrow"/></svg></a></div>
+      <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="mid"><b>100%</b><small>on track</small></div></div>
+      <div><h2>Your control environment is in good shape</h2><p>All 8 controls owned by you and your team are on track for the December close. Two are due today.</p><a class="btn" href="#controls">See all controls<svg class="i s"><use href="#arrow"/></svg></a></div>
     </div>
     <div class="stats">
-      <a class="st" href="#controls"><span class="k"><svg class="i s"><use href="#shield"/></svg>Controls owned</span><b>10</b><small>3 mine · 7 my team’s</small></a>
-      <a class="st warn" href="#tasks"><span class="k"><svg class="i s"><use href="#clock"/></svg>Due this week</span><b>3</b><small>Next: AP review, today</small></a>
-      <a class="st bad" href="#controls"><span class="k"><svg class="i s"><use href="#alert"/></svg>Open exceptions</span><b>1</b><small>INV-20430 on hold</small></a>
-      <a class="st" href="#docs"><span class="k"><svg class="i s"><use href="#folder"/></svg>Docs due for review</span><b>4</b><small>2 reports · 1 map · 1 re-test</small></a>
+      <a class="st" href="#controls"><span class="k"><svg class="i s"><use href="#shield"/></svg>Controls owned</span><b>8</b><small>1 mine · 7 my team’s</small></a>
+      <a class="st warn" href="#tasks"><span class="k"><svg class="i s"><use href="#clock"/></svg>Due this week</span><b>3</b><small>Next: intercompany rec, today</small></a>
+      <a class="st" href="#controls"><span class="k"><svg class="i s"><use href="#alert"/></svg>Open exceptions</span><b>0</b><small>None open</small></a>
+      <a class="st" href="#docs"><span class="k"><svg class="i s"><use href="#folder"/></svg>Docs due for review</span><b>1</b><small>The receivables flowchart, in draft</small></a>
     </div>
   </div>
   <div class="card wk">
@@ -238,7 +238,7 @@ body[data-v=guidemate] .fab{display:none}
 .mini i.d{background:var(--teal)}
 .inv a.wf{color:var(--teal);font-weight:600;text-decoration:none;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
 .empty{padding:28px;text-align:center;color:var(--muted)}
-.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 @media (max-width:1180px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.people{grid-template-columns:1fr}}
 .person{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
@@ -262,7 +262,7 @@ body[data-v=guidemate] .fab{display:none}
 .orev>div{border:1.5px dashed var(--rule);border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center;font-size:.8rem;color:var(--muted);background:var(--paper)}
 .orev b{display:block;color:var(--ink);font-size:.88rem}
 .ostem{width:1.5px;height:26px;background:var(--rule);margin:0 auto}
-.okids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;min-width:760px}
+.okids{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;min-width:900px}
 .okid{position:relative;padding-top:24px}
 .okid::before{content:"";position:absolute;top:0;left:50%;height:24px;border-left:1.5px solid var(--rule)}
 .okid::after{content:"";position:absolute;top:0;left:-8px;right:-8px;border-top:1.5px solid var(--rule)}
@@ -288,7 +288,7 @@ body[data-v=guidemate] .fab{display:none}
 </style>
 <section class="view" id="v-controls" hidden>
   <div class="vh"><div><h1>Controls</h1><p>An inventory of the controls you perform yourself, and the ones your team performs that you own.</p></div>
-    <div class="seg" role="group" aria-label="Show"><button type="button" data-c="mine" aria-pressed="true">Mine · 3</button><button type="button" data-c="team" aria-pressed="false">My team’s · 7</button></div></div>
+    <div class="seg" role="group" aria-label="Show"><button type="button" data-c="mine" aria-pressed="true">Mine · 1</button><button type="button" data-c="team" aria-pressed="false">My team’s · 7</button></div></div>
   <div class="cbar" id="cbar" hidden>
     <div class="seg" role="group" aria-label="Team view"><button type="button" data-tv="list" aria-pressed="true">List</button><button type="button" data-tv="member" aria-pressed="false">By team member</button><button type="button" data-tv="org" aria-pressed="false">Org chart</button></div>
     <div class="filt" id="filt">
@@ -365,8 +365,8 @@ body[data-v=guidemate] .fab{display:none}
     <div class="card prog"><h2>This month</h2>
       <div class="pr"><b id="tDone">0</b> <span style="color:var(--muted)">of <span id="tAll">0</span> done</span><div class="bar"><i class="g" id="tBar" style="width:0;background:var(--teal)"></i></div></div>
       <div class="src">
-        <div><span class="pill p-teal">Control</span><span>4</span></div>
-        <div><span class="pill p-late">Audit request</span><span>2</span></div>
+        <div><span class="pill p-teal">Control</span><span>5</span></div>
+        <div><span class="pill p-late">Audit request</span><span>1</span></div>
         <div><span class="pill p-due">Documentation</span><span>2</span></div>
         <div><span class="pill p-mut">Consultation</span><span>1</span></div>
       </div>
@@ -405,8 +405,8 @@ body[data-v=guidemate] .fab{display:none}
     <div class="chat">
       <div class="ch"><span class="mark"><svg class="i l"><use href="#spark"/></svg></span><div><b>Ask GuideMate</b><small>Sample conversation · answers aren’t connected</small></div></div>
       <div class="msgs" id="msgs">
-        <div class="m u">Katy is on leave over Christmas. Who can review the AR reconciliation for the December close?</div>
-        <div class="m b">The reviewer must be independent of the preparer and have approval rights in BlackLine. From your team, Sam Ortiz meets both. Before the close, you would need to:
+        <div class="m u">Tom is on leave over Christmas. Who can review the AR reconciliation for the December close?</div>
+        <div class="m b">The reviewer must be independent of the preparer and have approval rights in the reconciliation tool. From your team, Sam Ortiz meets both. Before the close, you would need to:
           <ul><li>Confirm the cover in writing</li><li>Record it on the AR-REC-01 workflow page</li><li>Tell the controls team if the change lasts beyond one period</li></ul>
           <div class="refs"><span><svg class="i s"><use href="#flow"/></svg>AR to GL workflow</span><span><svg class="i s"><use href="#book"/></svg>Segregation of duties</span></div></div>
         <div class="m u">Do I need to tell the auditors?</div>
@@ -422,7 +422,7 @@ body[data-v=guidemate] .fab{display:none}
     </div>
     <aside class="card gm-side"><h2>Knows about</h2>
       <div class="know">
-        <div><span class="ic"><svg class="i s"><use href="#shield"/></svg></span>Your 10 controls</div>
+        <div><span class="ic"><svg class="i s"><use href="#shield"/></svg></span>Your 8 controls</div>
         <div><span class="ic"><svg class="i s"><use href="#folder"/></svg></span>Your documentation</div>
         <div><span class="ic"><svg class="i s"><use href="#book"/></svg></span>SOX basics and policy</div>
         <div><span class="ic"><svg class="i s"><use href="#clock"/></svg></span>Close calendar</div>
@@ -445,16 +445,17 @@ let tt;const toast=m=>{const t=$("toast");t.textContent=m;t.style.opacity=1;clea
 /* this week: swimlanes */
 const DAYS=[["Mon",7],["Tue",8],["Wed",9],["Thu",10],["Fri",11]],TODAY=4;
 const LANES=[
- ["BZ","You","Control owner · reviewer",["Exception","p-late"],{1:[["done","Audit walkthrough","AR-REC-01"]],2:[["done","Approve journal review","GL-JE-05"]],3:[["rev","Review depreciation","FA-DEP-04"]],4:[["today","Unmatched invoices","AP-UB-02"],["exc","Decide on INV-20430","AP-UB-02"]]}],
- ["SO","Sam Ortiz","Treasury & GL",["On track","p-ok"],{0:[["done","Bank reconciliation","TR-BANK-07"]],2:[["done","Journal entry review","GL-JE-05"]]}],
- ["PS","Priya Shah","Fixed assets & revenue",["Due soon","p-due"],{3:[["rev","Depreciation submitted","FA-DEP-04"]]}],
- ["AP","Alex Patel","AR",["On track","p-ok"],{0:[["done","Unapplied cash review","AR-CASH-08"]],2:[["exc","Escalated INV-20430","AP-UB-02"]]}],
+ ["MR","You","Control owner · reviewer",["Due soon","p-due"],{1:[["done","Audit walkthrough","AR-REC-01"]],2:[["done","Approve journal review","GL-JE-05"]],3:[["rev","Review depreciation","FA-DEP-04"]],4:[["rev","Review intercompany rec","IC-REC-10"]]}],
+ ["SO","Sam Ortiz","General ledger",["On track","p-ok"],{0:[["done","Bank reconciliation","TR-BANK-07"]],2:[["done","Journal entry review","GL-JE-05"]]}],
+ ["PS","Priya Shah","Revenue and fixed assets",["Due soon","p-due"],{3:[["rev","Depreciation submitted","FA-DEP-04"]]}],
+ ["AP","Alex Patel","Accounts receivable",["On track","p-ok"],{1:[["done","Audit walkthrough","AR-REC-01"]]}],
+ ["NK","Nina Kaur","Accounts receivable",["Due soon","p-due"],{0:[["done","Unapplied cash review","AR-CASH-08"]],4:[["today","Unapplied cash review","AR-CASH-08"]]}],
  ["JL","Jordan Lee","Group reporting",["Due soon","p-due"],{1:[["done","FX rates loaded","FX-REV-09"]],4:[["today","Intercompany rec","IC-REC-10"]]}]
 ];
 const LBL={done:"Done",today:"Due today",rev:"Your review",exc:"Exception"};
 {let h=`<div class="hd"></div>`+DAYS.map(([d,n],i)=>`<div class="hd ${i===TODAY?"today":""}">${d} <b>${n}</b>${i===TODAY?" Today":""}</div>`).join("")+`<div class="hd"></div>`;
  const cnt={done:0,today:0,rev:0,exc:0};
- LANES.forEach(([a,n,r,st,items])=>{h+=`<div class="lp"><span class="av ${a==="BZ"?"you":""}">${a}</span><span><b>${n}</b><small>${r}</small></span></div>`;
+ LANES.forEach(([a,n,r,st,items])=>{h+=`<div class="lp"><span class="av ${a==="MR"?"you":""}">${a}</span><span><b>${n}</b><small>${r}</small></span></div>`;
   DAYS.forEach((_,i)=>{h+=`<div class="${i===TODAY?"today":""}">${(items[i]||[]).map(([k,t,c])=>{cnt[k]++;return `<span class="chip ${k}" title="${LBL[k]}: ${t} · ${c}">${t}</span>`;}).join("")}</div>`;});
   h+=`<div class="ls"><span class="pill ${st[1]}">${st[0]}</span></div>`;});
  $("lanes").innerHTML=h;
@@ -462,19 +463,17 @@ const LBL={done:"Done",today:"Due today",rev:"Your review",exc:"Exception"};
  $("wkSum").textContent=`${all} items across ${LANES.length} people · ${cnt.done} done · ${cnt.today} due today · ${cnt.rev} for your review · ${cnt.exc} exceptions`;}
 
 /* controls */
-const PPL={BZ:["Beyonce Zed","Finance Controller · control owner"],KP:["Katy Perry","Finance Manager · independent reviewer"],SO:["Sam Ortiz","Treasury & GL accountant"],PS:["Priya Shah","Fixed assets & revenue accountant"],AP:["Alex Patel","AR accountant"],JL:["Jordan Lee","Group reporting accountant"]};
-const TEAMK=["SO","PS","AP","JL"];
+const PPL={MR:["Maya Reed","Financial control · control owner"],TH:["Tom Hale","Financial control · independent reviewer"],SO:["Sam Ortiz","General ledger"],PS:["Priya Shah","Revenue and fixed assets"],AP:["Alex Patel","Accounts receivable"],NK:["Nina Kaur","Accounts receivable"],JL:["Jordan Lee","Group reporting"]};
+const TEAMK=["SO","PS","AP","NK","JL"];
 const CTL=[
- {w:"mine",id:"AP-UB-02",t:"Unmatched/blocked invoice review",f:"Weekly",sys:"Coupa",due:"Today",st:["Exception","p-late"],s:3,n:5,p:"BZ",r:"KP",u:"https://claude.ai/artifact/EubXgvG4tqecKxVFRFEoq6"},
- {w:"mine",id:"AR-REC-01",t:"AR sub-ledger to GL reconciliation",f:"Monthly",sys:"SAP · BlackLine",due:"8 Jan",st:["On track","p-ok"],s:0,n:6,p:"AP",r:"KP",u:"https://claude.ai/artifact/4RhP9FnXaC6ADvexFprvGj"},
- {w:"mine",id:"AP-SUP-03",t:"Supplier bank detail change review",f:"Monthly",sys:"Coupa",due:"6 Jan",st:["On track","p-ok"],s:0,n:6,p:"AP",r:"KP",u:"https://claude.ai/artifact/NF4MEW4s1LS92agCY3zhbv"},
- {w:"team",id:"TR-BANK-07",t:"Bank reconciliation",f:"Monthly",sys:"SAP",due:"Done 7 Dec",st:["Approved","p-ok"],s:5,n:5,p:"SO",r:"BZ"},
- {w:"team",id:"GL-JE-05",t:"Manual journal entry review",f:"Monthly",sys:"SAP",due:"Done 9 Dec",st:["Approved","p-ok"],s:4,n:4,p:"SO",r:"BZ"},
- {w:"team",id:"FA-DEP-04",t:"Fixed asset depreciation review",f:"Monthly",sys:"SAP",due:"In review",st:["Due soon","p-due"],s:3,n:4,p:"PS",r:"BZ"},
- {w:"team",id:"REV-CUT-06",t:"Revenue cut-off testing",f:"Quarterly",sys:"SAP",due:"7 Jan",st:["On track","p-ok"],s:1,n:5,p:"PS",r:"BZ"},
- {w:"team",id:"AR-CASH-08",t:"Unapplied cash review",f:"Weekly",sys:"SAP",due:"Mon 14 Dec",st:["On track","p-ok"],s:1,n:4,p:"AP",r:"BZ"},
- {w:"team",id:"FX-REV-09",t:"FX revaluation review",f:"Monthly",sys:"SAP",due:"6 Jan",st:["On track","p-ok"],s:0,n:4,p:"JL",r:"BZ"},
- {w:"team",id:"IC-REC-10",t:"Intercompany reconciliation",f:"Monthly",sys:"BlackLine",due:"Today",st:["Due soon","p-due"],s:4,n:5,p:"JL",r:"BZ"}
+ {w:"mine",id:"AR-REC-01",t:"Monthly AR sub-ledger to GL reconciliation",f:"Monthly",sys:"ERP · Reconciliation tool",due:"8 Jan",st:["On track","p-ok"],s:0,n:6,p:"AP",r:"TH",u:"./#workflow"},
+ {w:"team",id:"TR-BANK-07",t:"Bank reconciliation",f:"Monthly",sys:"ERP · Reconciliation tool",due:"Done 7 Dec",st:["Approved","p-ok"],s:5,n:5,p:"SO",r:"MR"},
+ {w:"team",id:"GL-JE-05",t:"Manual journal entry review",f:"Monthly",sys:"ERP · Spreadsheet journals",due:"Done 9 Dec",st:["Approved","p-ok"],s:4,n:4,p:"SO",r:"MR"},
+ {w:"team",id:"FA-DEP-04",t:"Fixed asset depreciation review",f:"Monthly",sys:"ERP",due:"In review",st:["Due soon","p-due"],s:3,n:4,p:"PS",r:"MR"},
+ {w:"team",id:"REV-CUT-06",t:"Revenue cut-off testing",f:"Quarterly",sys:"ERP · Billing platform",due:"7 Jan",st:["On track","p-ok"],s:1,n:5,p:"PS",r:"MR"},
+ {w:"team",id:"AR-CASH-08",t:"Unapplied cash review",f:"Weekly",sys:"ERP",due:"Today",st:["Due soon","p-due"],s:1,n:4,p:"NK",r:"MR"},
+ {w:"team",id:"FX-REV-09",t:"FX revaluation review",f:"Monthly",sys:"ERP",due:"6 Jan",st:["On track","p-ok"],s:0,n:4,p:"JL",r:"MR"},
+ {w:"team",id:"IC-REC-10",t:"Intercompany reconciliation",f:"Monthly",sys:"ERP",due:"Today",st:["Due soon","p-due"],s:4,n:5,p:"JL",r:"MR"}
 ];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const WHO=(k,r)=>`<span class="who"><span class="av ${r?"r":""}">${k}</span>${PPL[k][0]}</span>`;
@@ -484,7 +483,7 @@ const table=rows=>rows.length?`<div class="inv"><table><thead><tr><th>Control</t
   <td data-l="Performed by">${WHO(c.p)}</td><td data-l="Reviewer">${WHO(c.r,1)}</td>
   <td data-l="Frequency" class="nw">${c.f}</td><td data-l="System" class="nw">${c.sys}</td><td data-l="Next due" class="nw">${c.due}</td>
   <td data-l="Progress">${MINI(c)}</td><td data-l="Status"><span class="pill ${c.st[1]}">${c.st[0]}</span></td>
-  <td data-l="">${c.u?`<a class="wf" href="${c.u}" target="_blank" rel="noopener">Open${I("ext")}</a>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="inv empty">No controls match these filters.</div>`;
+  <td data-l="">${c.u?`<a class="wf" href="${c.u}" target="${c.u.startsWith("./")?"_top":"_blank"}" rel="noopener">Open${I("ext")}</a>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="inv empty">No controls match these filters.</div>`;
 const TEAMC=CTL.filter(c=>c.w==="team");
 $("fm").innerHTML+=TEAMK.map(k=>`<option value="${k}">${PPL[k][0]}</option>`).join("");
 $("fs").innerHTML+=[...new Set(TEAMC.map(c=>c.st[0]))].map(x=>`<option>${x}</option>`).join("");
@@ -498,66 +497,51 @@ const drawC=()=>{
     const rows=TEAMC.filter(c=>(!q||(c.id+" "+c.t+" "+c.sys).toLowerCase().includes(q))&&(!m||c.p===m)&&(!f||c.f===f)&&(!st||c.st[0]===st));
     $("cview").innerHTML=`<p class="cnt">Showing ${rows.length} of ${TEAMC.length} team controls</p>`+table(rows);return;}
   if(TV==="member"){
-    $("cview").innerHTML=`<div class="people">${TEAMK.map(k=>{const cs=TEAMC.filter(c=>c.p===k);return `<article class="person"><div class="ph"><span class="av">${k}</span><div><b>${PPL[k][0]}</b><small>${PPL[k][1]}</small></div></div><div class="tally">${tally(cs)}</div><div>${cs.map(c=>`<div class="pc"><span class="dot ${c.st[1]}"></span><div><span>${c.t}</span><small>${c.id} · ${c.f} · ${c.due}</small>${MINI(c)}</div></div>`).join("")}</div></article>`;}).join("")}</div>`;return;}
-  $("cview").innerHTML=`<div class="org" role="img" aria-label="Org chart: Beyonce Zed, with Sam Ortiz, Priya Shah, Alex Patel and Jordan Lee reporting to her, and the controls each performs">
-   <div class="oroot"><div class="onode"><span class="av">BZ</span><div><b>${PPL.BZ[0]}</b><small>${PPL.BZ[1]}</small></div></div>
-    <div class="orev"><s></s><div><span class="av r" style="width:30px;height:30px;font-size:.68rem">KP</span><div><b>${PPL.KP[0]}</b>Reviews your own 3 controls</div></div></div></div>
+    $("cview").innerHTML=`<div class="people">${TEAMK.map(k=>{const cs=CTL.filter(c=>c.p===k);return `<article class="person"><div class="ph"><span class="av">${k}</span><div><b>${PPL[k][0]}</b><small>${PPL[k][1]}</small></div></div><div class="tally">${tally(cs)}</div><div>${cs.map(c=>`<div class="pc"><span class="dot ${c.st[1]}"></span><div><span>${c.t}</span><small>${c.id} · ${c.f} · ${c.due}</small>${MINI(c)}</div></div>`).join("")}</div></article>`;}).join("")}</div>`;return;}
+  $("cview").innerHTML=`<div class="org" role="img" aria-label="Org chart: Maya Reed, with Sam Ortiz, Priya Shah, Alex Patel, Nina Kaur and Jordan Lee, and the controls each performs">
+   <div class="oroot"><div class="onode"><span class="av">MR</span><div><b>${PPL.MR[0]}</b><small>${PPL.MR[1]}</small></div></div>
+    <div class="orev"><s></s><div><span class="av r" style="width:30px;height:30px;font-size:.68rem">TH</span><div><b>${PPL.TH[0]}</b>Reviews your own control</div></div></div></div>
    <div class="ostem"></div>
-   <div class="okids">${TEAMK.map(k=>{const cs=TEAMC.filter(c=>c.p===k);return `<div class="okid"><div class="ocard"><div class="ph"><span class="av">${k}</span><div><b>${PPL[k][0]}</b><small>${PPL[k][1]}</small></div></div>${cs.map(c=>`<div class="ochip"><span class="dot ${c.st[1]}"></span><span>${c.id}</span><span>${c.st[0]}</span></div>`).join("")}</div></div>`;}).join("")}</div></div>`;
+   <div class="okids">${TEAMK.map(k=>{const cs=CTL.filter(c=>c.p===k);return `<div class="okid"><div class="ocard"><div class="ph"><span class="av">${k}</span><div><b>${PPL[k][0]}</b><small>${PPL[k][1]}</small></div></div>${cs.map(c=>`<div class="ochip"><span class="dot ${c.st[1]}"></span><span>${c.id}</span><span>${c.st[0]}</span></div>`).join("")}</div></div>`;}).join("")}</div></div>`;
 };
 document.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{C=b.dataset.c;document.querySelectorAll("[data-c]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawC();}));
 document.querySelectorAll("[data-tv]").forEach(b=>b.addEventListener("click",()=>{TV=b.dataset.tv;document.querySelectorAll("[data-tv]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawC();}));
 ["fq","fm","ff","fs"].forEach(id=>$(id).addEventListener("input",drawC));
 
 /* docs */
-const LK=(u,t="Open")=>u?`<a class="wf" href="${u}" target="_blank" rel="noopener">${t}${I("ext")}</a>`:`<span class="sm">Sample</span>`;
+const LK=(u,t="Open")=>u?`<a class="wf" href="${u}" target="${u.startsWith("./")?"_top":"_blank"}" rel="noopener">${t}${I("ext")}</a>`:`<span class="sm">Sample</span>`;
 const ST=([t,c])=>`<span class="pill ${c}">${t}</span>`;
 const OK=["Current","p-ok"],DUE=["Review due","p-due"],DR=["Draft","p-mut"];
 const DC=[
  {k:"flow",ic:"flow",t:"Flowcharts",d:"Process maps and control flowcharts",
   cols:["Flowchart","Process / control","Format","Last updated","Status",""],
-  rows:[["AR to GL reconciliation flowchart","AR-REC-01","Interactive page","5 Dec",OK,"https://claude.ai/artifact/Viig3jWJR8S4Kec2iXmMF6"],
-        ["Supplier bank change process flow","AP-SUP-03","Interactive page","13 Nov",OK,"https://claude.ai/artifact/NF4MEW4s1LS92agCY3zhbv"],
-        ["Manual journal entry review","GL-JE-05","Visio","Aug",OK],
-        ["Order-to-cash process map","O2C","Visio","Mar",DUE],
-        ["Procure-to-pay process map","P2P","Visio","Apr",OK]]},
+  rows:[["FC-019 · Receivables reconciliation","AR-REC-01","Interactive page","5 Dec",DR,"./#flowchart"]]},
  {k:"work",ic:"shield",t:"Control workflows",d:"How to perform each control, step by step",
   cols:["Workflow","Control","Format","Last updated","Status",""],
-  rows:[["AR to GL reconciliation workflow","AR-REC-01","Interactive page","5 Dec",OK,"https://claude.ai/artifact/4RhP9FnXaC6ADvexFprvGj"],
-        ["AR to GL control narrative","AR-REC-01","Word","22 Nov",OK],
-        ["Supplier bank change workflow","AP-SUP-03","Interactive page","13 Nov",OK,"https://claude.ai/artifact/NF4MEW4s1LS92agCY3zhbv"],
-        ["Unmatched/blocked invoice review","AP-UB-02","Interactive page","20 Oct",OK,"https://claude.ai/artifact/EubXgvG4tqecKxVFRFEoq6"],
-        ["Bank reconciliation narrative","TR-BANK-07","Word","Sep",OK],
-        ["Depreciation review workflow","FA-DEP-04","Interactive page","1 Dec",DR]]},
+  rows:[["AR to GL reconciliation workflow","AR-REC-01","Interactive page","5 Dec",OK,"./#workflow"]]},
  {k:"auto",ic:"spark",t:"Automated controls",d:"Configured system rules that work without a person",
   cols:["Automated control","System","Rule","Relied on by","Last tested","Status"],
-  rows:[["AUT-01 · Three-way match tolerance","Coupa","Block if price or quantity differs by more than 2% or £50","AP-UB-02","Sep",["Effective","p-ok"]],
-        ["AUT-02 · Duplicate invoice check","SAP","Block same supplier, amount and reference within 90 days","AP-UB-02","Sep",["Effective","p-ok"]],
-        ["AUT-03 · Bank detail change approval","Coupa","Second approver required, not the requester","AP-SUP-03","Sep",["Effective","p-ok"]],
-        ["AUT-04 · BlackLine auto-match","BlackLine","Match intercompany pairs within £10","IC-REC-10","Jun",["Re-test due","p-due"]],
-        ["AUT-05 · Customer credit limit block","SAP","Block sales orders over the credit limit","AR-REC-01","Sep",["Effective","p-ok"]]]},
+  rows:[["AC-020 · Journal approval workflow","ERP","Journals are approved in the ERP before they post","GL-JE-05","Apr",["Effective","p-ok"]],
+        ["AC-031 · Depreciation run","ERP","The ERP calculates and posts depreciation each month","FA-DEP-04","Apr",["Effective","p-ok"]]]},
  {k:"rep",ic:"db",t:"Reports",d:"System reports your controls rely on (IPE)",
-  cols:["Report","Technical name","System","Used by","IPE check","Status"],
-  rows:[["Aged debtors (customer open items)","<code>S_ALR_87012178</code>","SAP","AR-REC-01","Monthly",DUE],
-        ["GL account balances","<code>FAGLB03</code>","SAP","AR-REC-01, FX-REV-09","Monthly",OK],
-        ["Unmatched / blocked invoices","<code>RPT_AP_INV_UNMATCHED_BLOCKED_WKLY</code>","Coupa","AP-UB-02","Weekly",DUE],
-        ["Supplier bank detail changes","<code>RPT_SUP_BANK_CHANGES_MTHLY</code>","Coupa","AP-SUP-03","Monthly",OK],
-        ["GL line items","<code>FBL3N</code>","SAP","GL-JE-05","Monthly",OK],
-        ["Intercompany matching","<code>IC_MATCH_STATUS</code>","BlackLine","IC-REC-10","Monthly",OK]]},
+  cols:["Report","Reference","System","Used by","IPE check","Status",""],
+  rows:[["Aged debtors (customer open items)","<code>RPT-014</code>","ERP","AR-REC-01, AR-CASH-08","Monthly",OK,"./#/it-dependencies/reports/71899ffb-22f8-4660-80e4-fb1c8bdd95a9"],
+        ["GL balance display","<code>RPT-015</code>","ERP","AR-REC-01, FX-REV-09, IC-REC-10","Monthly",OK,"./#/it-dependencies/reports/23f6cf81-2689-4487-8b08-3e8d7faa527c"],
+        ["Journal listing","<code>RPT-021</code>","ERP","GL-JE-05","Monthly",OK,"./#/it-dependencies/reports/95fb43c1-fbe7-4e0d-8fdc-556f03434836"],
+        ["Revenue cut-off report","<code>RPT-030</code>","ERP","REV-CUT-06","Quarterly",OK,"./#/it-dependencies/reports/9b54a3b8-0382-4767-8b50-a12c62cffea7"]]},
  {k:"ai",ic:"spark",t:"AI in controls",d:"Where AI supports a control, and who checks it",
-  cols:["Use case","Supports","Human review","Risk","Status"],
-  rows:[["GuideMate assistant","All controls","Answers point to source guidance","Low",["Preview","p-teal"]],
-        ["Evidence pre-check","AR-REC-01, AP-UB-02","Preparer confirms every flag","Medium",["Pilot","p-teal"]],
-        ["Checklist extraction from procedures","All workflows","Control owner approves the checklist","Low",["Pilot","p-teal"]],
-        ["Journal anomaly detection","GL-JE-05","Reviewer investigates each flagged journal","High",["Proposed","p-mut"]],
-        ["Invoice exception summaries","AP-UB-02","Preparer reads the investigation note","Medium",["Proposed","p-mut"]]]},
+  cols:["Use case","Supports","Human review","Owner","Status",""],
+  rows:[["AI-003 · Difference explainer","AR-REC-01","The preparer checks each explanation","Alex Patel",["Approved","p-ok"],"./#ai"],
+        ["AGT-007 · Cash matching agent","AR-CASH-08","Nina reviews the matches each week","Nina Kaur",["Approved","p-ok"],"./#/ai-in-controls/b229dc67-bb31-458c-8cb8-095467756f0c"]]},
  {k:"it",ic:"grid",t:"IT systems",d:"Systems in SOX scope and the controls that rely on them",
   cols:["System","Purpose","Controls relying","System owner","ITGCs","SOC report"],
-  rows:[["SAP S/4HANA","General ledger, AR, fixed assets","7","Finance systems",ST(["Effective","p-ok"]),"Not applicable"],
-        ["Coupa","Purchasing, invoices, suppliers","3","Procurement",ST(["Effective","p-ok"]),"SOC 1 Type II · Mar"],
-        ["BlackLine","Reconciliations, intercompany","3","Finance systems",ST(["Effective","p-ok"]),"SOC 1 Type II · Jan"],
-        ["SharePoint","Evidence repository","All","IT",ST(["Effective","p-ok"]),"Not applicable"],
-        ["GuideMate","Guidance assistant","None (support only)","Internal controls",ST(["Not in scope","p-mut"]),"Not applicable"]]}
+  rows:[["ERP","General ledger, receivables, payables, fixed assets and cash","8","Dana Brooks",ST(["In scope","p-ok"]),"SOC 1 from the vendor"],
+        ["Reconciliation tool","Balance sheet reconciliations and their sign-offs","2","Dana Brooks",ST(["In scope","p-ok"]),"Not applicable"],
+        ["Billing platform","Customer invoices, sent to the ERP","1","Dana Brooks",ST(["In scope","p-ok"]),"Not applicable"],
+        ["Spreadsheet journals","The template manual journals are prepared in","1","Dana Brooks",ST(["Not in scope","p-mut"]),"Not applicable"],
+        ["HR and payroll","Payroll, and its monthly journal to the ERP","0","Dana Brooks",ST(["In scope","p-ok"]),"Not applicable"],
+        ["Data warehouse","A nightly copy of the ledger for reporting","0","Dana Brooks",ST(["In scope","p-ok"]),"Not applicable"],
+        ["BI reporting tool","Management dashboards; no key control relies on it","0","Dana Brooks",ST(["Not in scope","p-mut"]),"Not applicable"]]}
 ];
 const tot=DC.reduce((t,c)=>t+c.rows.length,0);
 document.querySelector('.nav a[data-v=docs] .ct').textContent=tot;
@@ -565,7 +549,7 @@ const subFoot=c=>{const due=c.rows.filter(r=>r.some(x=>Array.isArray(x)&&/due/i.
 $("subs").innerHTML=DC.map(c=>`<button class="sub" type="button" data-dc="${c.k}"><span class="ic">${I(c.ic,"l")}</span><b>${c.t}</b><span class="n">${c.rows.length}</span><p>${c.d}</p><span class="ft">${subFoot(c)}<span class="go">Open list${I("arrow")}</span></span></button>`).join("");
 $("dtabs").innerHTML=DC.map(c=>`<button type="button" data-dc="${c.k}" aria-pressed="false">${I(c.ic)}${c.t} · ${c.rows.length}</button>`).join("");
 let DK=null;
-const cell=v=>Array.isArray(v)?ST(v):typeof v==="string"&&v.startsWith("http")?LK(v):v;
+const cell=v=>Array.isArray(v)?ST(v):typeof v==="string"&&(v.startsWith("http")||v.startsWith("./"))?LK(v):v;
 const drawD=()=>{
   $("dhome").hidden=!!DK;$("dlist").hidden=!DK;if(!DK)return;
   const c=DC.find(x=>x.k===DK),q=$("dq").value.trim().toLowerCase();
@@ -581,9 +565,9 @@ $("dq").addEventListener("input",drawD);
 
 /* tasks */
 const TASKS=[
- ["Today",[["Complete AP unmatched/blocked review","AP-UB-02 · week 50","p-teal","Control",0],["Decide on INV-20430 manual release","Escalated by Alex · payment on hold","p-late","Exception",0]]],
+ ["Today",[["Review Jordan’s intercompany reconciliation","IC-REC-10 · November","p-teal","Control",0],["Review Nina’s unapplied cash review","AR-CASH-08 · week 50","p-teal","Control",0]]],
  ["This week",[["Send AR rec walkthrough evidence to auditors","Audit request PBC-118 · due 16 Dec","p-late","Audit",0],["Review Priya’s depreciation review","FA-DEP-04 · in review","p-teal","Control",0],["Approve journal entry review","GL-JE-05","p-teal","Control",1]]],
- ["Before year end",[["Annual refresh: aged debtors report spec","Due 31 Dec","p-due","Docs",0],["Confirm reviewer cover for Christmas","Consultation CR-0145","p-mut","Consult",0],["Q4 control self-assessment","Due 18 Dec","p-teal","Control",0],["Refresh unmatched/blocked report spec","Due 31 Dec","p-due","Docs",1]]]
+ ["Before year end",[["Approve the receivables flowchart","FC-019 · in draft","p-due","Docs",0],["Confirm reviewer cover for Christmas","Consultation CR-0145","p-mut","Consult",0],["Q4 control self-assessment","Due 18 Dec","p-teal","Control",0],["Annual refresh: aged debtors report","RPT-014 · due 31 Dec","p-due","Docs",1]]]
 ];
 let DONE={};try{DONE=JSON.parse(localStorage.getItem("cw-done")||"{}")}catch(e){}
 const drawT=()=>{let n=0,d=0;
@@ -602,7 +586,7 @@ const V=["dashboard","controls","docs","tasks","guidemate"];
 const show=()=>{let v=location.hash.slice(1);if(!V.includes(v))v="dashboard";
  V.forEach(x=>$("v-"+x).hidden=x!==v);document.body.dataset.v=v;
  document.querySelectorAll(".nav a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
- if(v==="dashboard")requestAnimationFrame(()=>{$("ringFg").style.strokeDashoffset=326.7*(1-.9)});
+ if(v==="dashboard")requestAnimationFrame(()=>{$("ringFg").style.strokeDashoffset=326.7*(1-1)});
  window.scrollTo(0,0);};
 addEventListener("hashchange",show);
 drawC();drawD();drawT();show();

@@ -83,7 +83,7 @@ function View ({ page }: { page: Page }) {
 // Everyone in the example company you can sign in as. The 2nd line (the controls team) opens in the 2nd line view,
 // everyone else in the 1st line; Lee Carter, the SOX lead, is "Myself".
 const PEOPLE: { id: string, name: string, team: string, line: View }[] = [
-  { id: 'mr', name: 'Maya Reed', team: 'Financial control', line: 'second' }, { id: 'th', name: 'Tom Hale', team: 'Financial control', line: 'second' },
+  { id: 'mr', name: 'Maya Reed', team: 'Financial control', line: 'first' }, { id: 'th', name: 'Tom Hale', team: 'Financial control', line: 'second' },
   { id: 'ap', name: 'Alex Patel', team: 'Accounts receivable', line: 'first' }, { id: 'nk', name: 'Nina Kaur', team: 'Accounts receivable', line: 'first' },
   { id: 'so', name: 'Sam Ortiz', team: 'General ledger', line: 'first' }, { id: 'ps', name: 'Priya Shah', team: 'Revenue and fixed assets', line: 'first' },
   { id: 'jl', name: 'Jordan Lee', team: 'Group reporting', line: 'first' }, { id: 'db', name: 'Dana Brooks', team: 'IT, finance systems', line: 'first' }]
@@ -111,8 +111,8 @@ function App () {
     return () => { removeEventListener('hashchange', on); removeEventListener('demo-miss', m) }
   }, [])
   const home = () => { if (location.hash === '#start') setPage('start'); else location.hash = 'start' }
-  // The 1st line opens as Alex Patel, who prepares AR-REC-01; "See it as" picks anyone else, or yourself.
-  const pickView = (v: View) => { setView(v); store('view', v); const cur = PEOPLE.find(x => x.id === as), to = cur && cur.line !== v && v === 'second' ? '' : as || (v === 'first' ? 'ap' : ''); setAs(to); store('as', to); home() }
+  // The 1st line opens as Maya Reed, who owns AR-REC-01 and reviews her team's controls; "See it as" picks anyone else, or yourself.
+  const pickView = (v: View) => { setView(v); store('view', v); const cur = PEOPLE.find(x => x.id === as), to = cur && cur.line !== v && v === 'second' ? '' : as || (v === 'first' ? 'mr' : ''); setAs(to); store('as', to); home() }
   const pickAs = (id: string) => { setAs(id); store('as', id); const line: View = PEOPLE.find(x => x.id === id)?.line ?? 'second'; setView(line); store('view', line); home() }
   const person = PEOPLE.find(p => p.id === as)
   return <div className="shell">
