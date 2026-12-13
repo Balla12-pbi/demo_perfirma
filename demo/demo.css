@@ -15,3 +15,6 @@
 .rr h1,.rr h2,.rr h3{font-family:inherit;color:inherit;letter-spacing:normal}
 /* Room for the scrollbar is kept, so nothing moves or resizes when a page grows long enough to scroll. */
 html{scrollbar-gutter:stable}
+
+/* The control inventory without the worked example: the demo opens each control itself. */
+.mx-ex{display:none}

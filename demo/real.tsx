@@ -43,6 +43,8 @@ import MyAssistant from '@/app/app/[orgId]/my/assistant/page'
 import MyExecution from '@/app/app/[orgId]/my/execution/page'
 import MyIt from '@/app/app/[orgId]/my/it/page'
 import MyItTab from '@/app/app/[orgId]/my/it/[tab]/page'
+import ControlsHome from '@/app/app/[orgId]/controls/page'
+import ControlsInventory from '@/app/app/[orgId]/controls/inventory/page'
 import ControlPage from '@/app/app/[orgId]/control/[controlId]/page'
 import ConfirmControl from '@/app/app/[orgId]/control/[controlId]/confirm/page'
 import WorkflowPage from '@/app/app/[orgId]/workflow/[controlId]/page'
@@ -57,6 +59,7 @@ type Page = (p: { params: Promise<any>, searchParams: Promise<any> }) => Promise
 const PAGES: [RegExp, Page, (m: RegExpMatchArray) => Record<string, string>, Record<string, string>?][] = [
   [/^$/, HomePage as Page, () => ({})],
   [/^\/due$/, Due as Page, () => ({})],
+  [/^\/controls$/, ControlsHome as Page, () => ({})], [/^\/controls\/inventory$/, ControlsInventory as Page, () => ({})],
   [/^\/governance\/dashboard$/, GovDashboard as Page, () => ({})], [/^\/documentation\/dashboard$/, DocDashboard as Page, () => ({})], [/^\/monitoring$/, Monitoring as Page, () => ({})],
   [/^\/master_data$/, MasterData as Page, () => ({})], [/^\/access$/, Access as Page, () => ({})], [/^\/communication$/, Communication as Page, () => ({})],
   [/^\/consultation$/, Consultation as Page, () => ({})], [/^\/guide$/, GuideHome as Page, () => ({})], [/^\/guide\/manage$/, GuideManage as Page, () => ({})],

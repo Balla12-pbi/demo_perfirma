@@ -85,7 +85,7 @@ export function ControlOverview ({ orgId, d, editing = false, onEdit = () => {},
       <section className="co-steps">
         <ol>{steps.map((s, i) => <li key={s.title} className={s.done ? 'done' : (s as any).bad ? 'bad' : i === now ? 'now' : ''}>
           <span className="co-n" aria-hidden="true">{s.done ? '✓' : i + 1}</span><span><b>{s.title}</b><small>{s.sub}</small></span></li>)}</ol>
-        {example ? <span className="su-tag done">Complete</span> : <><div className="co-acts">
+        {example ? <div className="co-acts"><span className="su-tag done">Complete</span><Link className="btn" href={at('/workflow/example')}>Open its workflow →</Link></div> : <><div className="co-acts">
           <button type="button" className="btn" onClick={onEdit} aria-expanded={editing}>{editing ? 'Close the form' : 'Edit'}</button>
           {d.can_edit && !c.confirmed_at && <a className="btn primary" href="#confirm">Confirm as owner</a>}
           {d.can_edit && c.owner_person_id && !c.ownership_disputed_at && <button type="button" className="btn" onClick={() => setDispute(true)}>This isn’t my control</button>}
