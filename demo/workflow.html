@@ -975,14 +975,13 @@ function renderDetail(){
        <h4>${I("arrow","sm")}Then</h4>
        <ul class="crit"><li style="color:var(--pass)">${I("checkc","sm")}<span><b>Yes:</b> ${s.yes}</span></li><li style="color:var(--fail)">${I("alert","sm")}<span><b>No:</b> ${s.no}</span></li></ul>`
     : `<h4>${I("list","sm")}What to do</h4><ol class="todo">${s.todo.map(t=>`<li><span>${t}</span></li>`).join("")}</ol>
-       ${s.spec?`<h4>${I("db","sm")}${s.spec[0]} <span class="tag ill">Illustrative</span></h4>${kv(s.spec[1])}`:""}
+       ${s.spec?`<h4>${I("db","sm")}${s.spec[0]}</h4>${kv(s.spec[1])}`:""}
        ${s.note?`<div class="note ${s.note[0]}">${I("alert","sm")}<span>${s.note[1]}</span></div>`:""}`;
   const right = s.role==="d"
     ? `<h4>${I("help","sm")}Why it matters</h4><p style="margin:0;font-size:.88rem;color:var(--muted)">${s.why}</p>`
     : `<h4>${I("image","sm")}What good evidence looks like</h4>
        ${MOCK[id]?`<div class="mk-wrap">${MOCK[id].html}</div>
-       <ol class="marks">${MOCK[id].marks.map((m,k)=>`<li><span class="mk">${k+1}</span><span>${m}</span></li>`).join("")}</ol>
-       <p class="mcap">${I("alert","sm")}Illustrative sample with made-up data. Replace with a real screenshot.</p>`
+       <ol class="marks">${MOCK[id].marks.map((m,k)=>`<li><span class="mk">${k+1}</span><span>${m}</span></li>`).join("")}</ol>`
        :`<div class="shot">${I("image")}<b>Screenshot to be added</b><span>${s.good}</span></div>`}`;
   $("detail").className="detail "+cls;
   $("detail").innerHTML=`

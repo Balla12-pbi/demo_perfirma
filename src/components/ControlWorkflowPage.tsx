@@ -482,7 +482,7 @@ function StepDialog ({ i, s, reports, illustrative, can, busy, onClose, onEdit, 
         </div>}
         {linked && <div className="notice small">Report in the inventory: <b>{linked.ref}</b> {linked.name}</div>}
         {r && <div className="stack" style={{ gap: 8 }}>
-          <h4 className="cwp-sub"><Icon n="db" s={14} /> Report to use {illustrative && <span className="badge in_review" style={{ textTransform: 'none', letterSpacing: 0 }}>Illustrative</span>}</h4>
+          <h4 className="cwp-sub"><Icon n="db" s={14} /> Report to use</h4>
           <div className="table-wrap"><table><tbody>{reportRows.map(([k, v]) => <tr key={k}><th style={{ width: 170 }}>{k}</th><td>{v}</td></tr>)}</tbody></table></div>
         </div>}
         <div className="stack" style={{ gap: 8 }}>
