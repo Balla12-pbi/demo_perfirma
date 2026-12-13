@@ -89,6 +89,7 @@ export function Home ({ children }: { children?: React.ReactNode }) {
         <span className="ctag mono"><i aria-hidden="true" />CONTROL FRAMEWORK · SELECT A CENTRE</span>
         <span className="legend">{([['#2F4A43', 'Oversight'], ['#2F4A43', 'Execution'], ['#4D6A61', 'Documentation'], ['#9C7A2A', 'Insights']] as const).map(([c, l]) => <span key={l}><span className="dot" style={{ background: c }} />{l}</span>)}</span>
       </div>
+      <div className="fx-wrap"><div className="fxbox">
       <div className="fx">
         <svg className="fx-svg" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <ellipse className="orbit2" cx="500" cy="270" rx="400" ry="150" />
@@ -107,15 +108,15 @@ export function Home ({ children }: { children?: React.ReactNode }) {
             <span className="orb"><span className="core"><Ic s={30} d={n.icon} /></span></span>
             <span className="nname">{C[n.k].name}</span><span className="nsub mono">{n.sub}</span></button> })}
         {NODES.map(n => <button key={'a' + n.k} type="button" className="act" onClick={() => pick(n.k)} style={{ left: n.left, top: '93%', ['--g' as any]: n.g, ['--gt' as any]: n.gt, ['--gk' as any]: n.gk }}>{n.act}</button>)}
-      </div>
+      </div></div>
 
       <div className="panel" aria-live="polite">
         {!sel && !rep && <>
           <span className="lbl mono">How it fits together</span>
           <div className="steps">
-            {([['#4D6A61', 'Document', 'Documentation holds how processes, controls and technology work.'], ['#2F4A43', 'Execute', 'Owners confirm each control was done on time, link the evidence and flag any change.'],
-              ['#9C7A2A', 'Analyse', 'Analytics reads data from every centre and turns it into insights.'], ['#2F4A43', 'Oversee', 'Governance orbits all centres: it oversees, approves and acts on the insights.']] as const).map(([c, t, d]) =>
-              <div key={t} className="step"><strong><span className="dot" style={{ background: c }} />{t}</strong><span className="t">{d}</span></div>)}
+            {([['doc', '#4D6A61', 'Document', 'Documentation holds how processes, controls and technology work.'], ['exe', '#2F4A43', 'Execute', 'Owners confirm each control was done on time, link the evidence and flag any change.'],
+              ['ana', '#9C7A2A', 'Analyse', 'Analytics reads data from every centre and turns it into insights.'], ['gov', '#2F4A43', 'Oversee', 'Governance orbits all centres: it oversees, approves and acts on the insights.']] as const).map(([k, c, t, d]) =>
+              <div key={t} className="step"><strong><span className="dot" style={{ background: c }} />{t}</strong><span className="t">{d}</span><button type="button" className="stepgo" onClick={() => pick(k)}>See {C[k].name} →</button></div>)}
           </div></>}
 
         {cen && !rep && <div className="two">
@@ -175,7 +176,7 @@ export function Home ({ children }: { children?: React.ReactNode }) {
             {sent.chg && <a href="#documentation" className="ghost" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>Open Documentation Centre →</a>}
           </div>
         </div>}
-      </div>
+      </div></div>
     </section>
     {children}
   </div>

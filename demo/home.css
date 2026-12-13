@@ -147,3 +147,47 @@
   .hp .flowrow{font-size:12.5px;line-height:1.3}.hp .ptxt{font-size:13.5px;line-height:1.45}
   .hp .hlc{width:30px;height:30px}.hp .h2{font-size:20px}
 }
+/* The home page fills the screen: the framework picture takes whatever height is left once the welcome and the panel
+   under it are placed, and the panel keeps the same height whether or not a centre is picked, so the picture never
+   jumps when you click. */
+.hp{min-height:calc(100vh - 48px);margin-bottom:-40px}
+.hp-console{flex:1 1 auto}
+.hp .fxbox{flex:1 1 0;min-height:230px;container-type:size;display:flex;align-items:flex-start;justify-content:center}
+.hp .fx{max-width:none;width:min(100cqw, calc(91cqh * 1000 / 460), 1000px)}
+.hp .panel{min-height:205px}
+.hp .steps{flex:1 1 auto;align-items:stretch}
+.hp .step{gap:6px}
+.hp .stepgo{margin-top:auto;align-self:flex-start;background:none;border:0;padding:4px 0 0;font:inherit;font-size:12.5px;font-weight:700;color:var(--hp-gov);cursor:pointer}
+.hp .stepgo:hover{text-decoration:underline}
+@container hpc (max-width:700px){ .hp .fxbox{container-type:normal;flex:none;display:block} .hp .fx{width:100%} .hp .panel{min-height:0} }
+/* The picture and its panel. */
+.hp .fx-wrap{display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:0}
+/* On a wide screen the panel sits beside the picture rather than under it, so the picture can use the full height. */
+@container hpc (min-width:900px){
+  .hp-console > .fx-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,32%);gap:0 26px;flex:1 1 auto;min-height:0}
+  .hp .fx-wrap > .panel{min-height:0;border-top:0;border-left:1px solid var(--hp-line);padding:4px 0 0 24px;overflow:auto}
+  .hp .fx-wrap .steps{grid-template-columns:minmax(0,1fr);flex:none}
+  .hp .fx-wrap .two{flex-direction:column;flex-wrap:nowrap}
+  .hp .fx-wrap .two > div{flex:none}
+  .hp .fx-wrap .fxbox{align-items:center}
+}
+@media (min-width:1100px) and (min-height:600px){ .hp{height:calc(100vh - 48px)} }
+@container hpc (min-width:900px){ .hp-console > .fx-wrap{flex:1 1 0;grid-template-rows:minmax(0,1fr)} }
+@container hpc (min-width:900px){
+  .hp .fx-wrap .two > div{gap:6px}
+  .hp .fx-wrap .two{gap:10px}
+  .hp .fx-wrap .h2{font-size:18px}
+  .hp .fx-wrap .ptxt{font-size:13px;line-height:1.45}
+  .hp .fx-wrap .panel .cta,.hp .fx-wrap .panel .ghost{min-height:32px;font-size:12.5px;padding:0 12px}
+  .hp .fx-wrap .hl{gap:6px 12px}.hp .fx-wrap .hli{font-size:12px;gap:6px}
+  .hp .fx-wrap .hlc{width:26px;height:26px}.hp .fx-wrap .hlc svg{width:14px;height:14px}
+  .hp .fx-wrap .flowrow{font-size:12px;line-height:1.3;gap:6px}
+  .hp .fx-wrap .step{padding:9px 12px}
+}
+@container hpc (min-width:900px){
+  .hp .fx-wrap .steps{gap:8px}
+  .hp .fx-wrap .step{position:relative;gap:3px;padding:8px 12px}
+  .hp .fx-wrap .step strong{font-size:13.5px}.hp .fx-wrap .step span.t{font-size:12px;line-height:1.35}
+  .hp .fx-wrap .stepgo{position:absolute;inset:0;margin:0;padding:0;font-size:0;border-radius:14px}
+  .hp .fx-wrap .stepgo:hover{box-shadow:inset 0 0 0 1.5px var(--hp-gov)}
+}
