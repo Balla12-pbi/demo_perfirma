@@ -44,7 +44,6 @@ export function OperatorView ({ orgId, op, canAsk, parts = DEFAULT_PARTS }: { or
     { icon: 'camera', title: 'A screenshot of the settings', text: r.parameters ? `Showing ${String(r.parameters).replace(/\.$/, '')}, the date and time you ran it, and your name.` : 'Showing the period, the entity, the date and time you ran it, and your name.' },
     { icon: 'file', title: r.extract_pdf ? 'The full report as a PDF' : 'The full export, unedited', text: r.extract_pdf ? 'Every page, not edited. Not an Excel copy.' : 'Straight from the system, every row, before you change anything.' },
     ...(r.row_count_visible !== false ? [{ icon: 'list' as const, title: 'Nothing is missing', text: 'The number of rows matches what you expect, and the count shown on screen is in the screenshot.' }] : []),
-    ...(r.total_visible !== false ? [{ icon: 'tick' as const, title: 'The total is right', text: 'The report total agrees to the ledger or trial balance. Tick both.' }] : []),
     ...(!tested && r.ca_procedure ? [{ icon: 'pen' as const, title: 'Your completeness and accuracy check', text: String(r.ca_procedure) }] : [])
   ] : [
     { icon: 'log', title: 'The run log and version', text: version ? `Shown at the top of every run. It should say version ${version}.` : 'Shown at the top of every run.' },
@@ -118,16 +117,16 @@ export function OperatorView ({ orgId, op, canAsk, parts = DEFAULT_PARTS }: { or
 
       {showEvidence && <section className="op-card">
         <h2>What good evidence looks like</h2>
-        <p className="op-lead">An illustration of each thing to keep. The figures are made up; yours will differ.</p>
-        <ol className="op-steps">{keep.map((k, i) => <li key={k.title}><div className="op-stephead"><span>{i + 1}</span><b>{k.title}</b></div><Illustration k={k} op={op} /><small>{k.text}</small></li>)}</ol>
+        <p className="op-lead">{op.ref === AGED.ref ? 'From the IPE check example: the November 2026 run for UK Ltd. Illustrative, not real system output.' : 'An illustration of each thing to keep. The figures are made up; yours will differ.'}</p>
+        <ol className={"op-steps" + (op.ref === AGED.ref ? " one" : "")}>{keep.map((k, i) => <li key={k.title}><div className="op-stephead"><span>{i + 1}</span><b>{k.title}</b></div><Illustration k={k} op={op} /><small>{k.text}</small></li>)}</ol>
         <h3 className="op-h3">All together</h3>
         <div className="op-examples">
           <div className="op-ex good"><div className="op-doc"><div>{report ? `${op.system ?? 'System'} · ${op.name} (PDF)` : `${op.name} · run export`}</div>
-            <dl>{report ? <><dt>Period</dt><dd>Oct-2026</dd><dt>Run</dt><dd>05 Nov 09:14 · your name</dd><dt>Rows</dt><dd>12 of 12 expected</dd><dt>Total</dt><dd className="ok">agrees to the ledger</dd></>
+            <dl>{report ? <><dt>Period</dt><dd>{op.ref === AGED.ref ? 'Nov-2026' : 'Oct-2026'}</dd><dt>Run</dt><dd>{op.ref === AGED.ref ? '03 Dec 09:14 · J. Patel' : '05 Nov 09:14 · your name'}</dd><dt>Rows</dt><dd>{op.ref === AGED.ref ? '1,842 = 1,842 on screen' : '12 of 12 expected'}</dd><dt>Export</dt><dd className="ok">every row, unedited</dd></>
               : <><dt>Run</dt><dd>log ID and version shown</dd><dt>Lines</dt><dd>in = handled + flagged</dd><dt>Totals</dt><dd className="ok">agree to source and books</dd><dt>Checked</dt><dd>all flagged + a sample</dd></>}</dl></div>
-            <div><b className="ok">✓ Good</b><small>{report ? 'Settings visible, rows counted and the total ticked.' : 'Version, counts and totals shown. What you checked and changed is written down and signed.'}</small></div></div>
+            <div><b className="ok">✓ Good</b><small>{report ? 'Settings visible, the export unedited and the rows counted.' : 'Version, counts and totals shown. What you checked and changed is written down and signed.'}</small></div></div>
           <div className="op-ex bad"><div className="op-doc"><div>{report ? 'export_FINAL_v3.xlsx' : 'screenshot_results.png'}</div>
-            <dl>{report ? <><dt>Period</dt><dd className="no">not shown</dd><dt>Run</dt><dd className="no">cropped off</dd><dt>Rows</dt><dd className="no">not counted</dd><dt>Total</dt><dd className="no">not ticked</dd></>
+            <dl>{report ? <><dt>Period</dt><dd className="no">not shown</dd><dt>Run</dt><dd className="no">cropped off</dd><dt>Rows</dt><dd className="no">not counted</dd><dt>Export</dt><dd className="no">filtered and edited</dd></>
               : <><dt>Run</dt><dd className="no">no log ID, no version</dd><dt>Lines</dt><dd className="no">not counted</dd><dt>Totals</dt><dd className="no">not agreed</dd><dt>Checked</dt><dd className="no">accepted all</dd></>}</dl></div>
             <div><b className="no">✕ Not enough</b><small>{report ? 'An editable copy with no settings and no checks.' : 'Results accepted in bulk, with no checks.'}</small></div></div>
         </div>
@@ -168,6 +167,21 @@ function Illustration ({ k, op }: { k: Keep, op: Operator }) {
   const report = op.kind === 'report', sys = op.system ?? 'System'
   const win = (title: string, body: React.ReactNode) => <div className="op-win"><div className="op-winbar"><i /><i /><i /><span>{title}</span></div><div className="op-winbody">{body}</div></div>
   const kv = (rows: [string, React.ReactNode, boolean?][]) => <dl className="op-kv">{rows.map(([a, b, hi]) => <div key={a} className={hi ? 'hi' : ''}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  if (report && op.ref === AGED.ref) switch (k.icon) {
+    case 'camera': return win('SAP S/4HANA · Report selection', <><b className="op-wintitle">AR aged debtors report</b>
+      {kv([['Report ID', 'ZFI_AR_AGEING'], ['Company code', 'UK Ltd', true], ['Period', 'Nov 2026', true], ['Key date', '30 Nov 2026', true], ['Ledger', '0L (leading ledger)']])}
+      <div className="op-stamp hi"><b>Executed 03 Dec 2026 09:14:00</b><span>User: J. Patel | Entity: UK Ltd | Period: Nov 2026</span></div></>)
+    case 'file': return win('IPE-01 export with IPE checks.xlsx', <><div className="op-sumrow"><span>COUNTA(I3:I1844) <b>1,842</b></span><span>SUM(J3:J1844) <b>4,215,380.22</b></span></div>
+      <div className="op-xs"><table className="op-tbl"><thead><tr><th>Customer no</th><th>Customer name</th><th>Document no</th><th>Posting date</th><th>Ageing bucket</th><th>Amount (GBP)</th></tr></thead>
+      <tbody>{AGED.rows.map(r => <tr key={r[2]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody></table></div>
+      <p className="op-winnote">… 1,839 more rows. Every column as exported: company code, customer, document, type, dates, days overdue, bucket, amount, currency.</p></>)
+    case 'list': return <>{win('SAP S/4HANA · AR aged debtors report · Output', <><p className="op-winnote">Company code: UK Ltd | Period: Nov 2026 | Key date: 30 Nov 2026</p>
+      <table className="op-tbl"><thead><tr><th>Ageing bucket</th><th>Open items</th><th>Amount (GBP)</th></tr></thead>
+      <tbody>{AGED.buckets.map(([b, n, a]) => <tr key={b}><td>{b}</td><td>{n}</td><td>{a}</td></tr>)}<tr className="op-tot"><td>Total</td><td>1,842</td><td>4,215,380.22</td></tr></tbody></table>
+      <div className="op-foot"><span className="op-count hi">1,842 items displayed</span><span>Run 03 Dec 2026 09:14:00 by J. Patel</span></div></>)}
+      <table className="op-tbl op-check"><thead><tr><th>Check</th><th>Items</th><th>Total</th></tr></thead>
+      <tbody><tr><td>System screenshot</td><td>1,842</td><td>4,215,380</td></tr><tr><td>Extract</td><td>1,842</td><td>4,215,380</td></tr><tr className="op-tot ok"><td>Difference</td><td>–</td><td>–</td></tr></tbody></table></>
+  }
   if (report) switch (k.icon) {
     case 'camera': return win(`${sys} · ${op.name} · selection`, kv([['Entity', 'GB10 · UK trading company', true], ['Period', 'October 2026', true], ['Key date', '31.10.2026', true], ['Run by', 'A. Patel', true], ['Run at', '05.11.2026 09:14', true]]))
     case 'file': return win(`${op.ref}_GB10_Oct2026.xlsx`, <><table className="op-tbl"><thead><tr><th>Customer</th><th>Invoice</th><th>Days</th><th>Amount</th></tr></thead>
@@ -184,4 +198,12 @@ function Illustration ({ k, op }: { k: Keep, op: Operator }) {
     case 'pen': return <div className="op-note"><b>Changes to suggestions</b><span>Line 37: rejected, invoice already paid by cheque</span><span>Line 102: changed customer, wrong match on amount</span><small>A. Patel · 05.11.2026</small></div>
   }
   return null
+}
+
+// The worked example from the IPE check workbook: the November 2026 aged debtors run for UK Ltd. Illustrative, not real system output.
+const AGED = {
+  ref: 'RPT-014',
+  rows: [['C100069', 'Meadow Media Ltd', '1800000001', '24 Feb 2026', 'Over 90 days', '1,703.60'], ['C100300', 'Harbour Interiors Ltd', '1800000004', '03 Mar 2026', 'Over 90 days', '8,806.95'],
+    ['C101084', 'Oak Logistics Ltd', '1800000007', '09 Mar 2026', 'Over 90 days', '374.67']],
+  buckets: [['Current', '1,104', '2,640,115.40'], ['1–30 days', '402', '912,402.18'], ['31–60 days', '188', '381,220.75'], ['61–90 days', '91', '164,980.31'], ['Over 90 days', '57', '116,661.58']]
 }
