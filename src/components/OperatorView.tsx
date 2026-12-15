@@ -195,7 +195,7 @@ type Stop = { img: 0 | 1 | 2, box: [number, number, number, number], title: stri
 const SHOTS = ['ipe/step1.png', 'ipe/step2.png', 'ipe/step3.png']
 const STEP_NAMES = ['Screenshot the parameters', 'Extract the raw data', 'Check the totals']
 const STOPS: Stop[] = [
-  { img: 0, box: [4, 34, 72, 27], title: 'Run it with the right settings', text: 'Company code, period and key date must be the ones the control covers: UK Ltd, Nov 2026, 30 Nov 2026.' },
+  { img: 0, box: [4, 34, 72, 23.5], title: 'Run it with the right settings', text: 'Company code, period and key date must be the ones the control covers: UK Ltd, Nov 2026, 30 Nov 2026.' },
   { img: 0, box: [4, 79, 79, 18], title: 'Capture the run stamp', text: 'The screenshot must show when it ran and who ran it: 03 Dec 2026 09:14:00, J. Patel.' },
   { img: 1, box: [0, 12, 100, 8], title: 'Every column, as exported', text: 'Export straight from the system into the workbook. Keep every column, in the order it came out.' },
   { img: 1, box: [0, 19, 100, 81], title: 'Every row, unedited', text: 'Don’t filter, sort, delete or add anything. This extract has 1,842 rows.' },
