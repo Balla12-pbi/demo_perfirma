@@ -118,6 +118,9 @@ export function OperatorView ({ orgId, op, canAsk, parts = DEFAULT_PARTS }: { or
 
       {showEvidence && <section className="op-card">
         <h2>What good evidence looks like</h2>
+        <p className="op-lead">An illustration of each thing to keep. The figures are made up; yours will differ.</p>
+        <ol className="op-steps">{keep.map((k, i) => <li key={k.title}><div className="op-stephead"><span>{i + 1}</span><b>{k.title}</b></div><Illustration k={k} op={op} /><small>{k.text}</small></li>)}</ol>
+        <h3 className="op-h3">All together</h3>
         <div className="op-examples">
           <div className="op-ex good"><div className="op-doc"><div>{report ? `${op.system ?? 'System'} · ${op.name} (PDF)` : `${op.name} · run export`}</div>
             <dl>{report ? <><dt>Period</dt><dd>Oct-2026</dd><dt>Run</dt><dd>05 Nov 09:14 · your name</dd><dt>Rows</dt><dd>12 of 12 expected</dd><dt>Total</dt><dd className="ok">agrees to the ledger</dd></>
@@ -158,4 +161,27 @@ function IssueForm ({ orgId, op, tell, onClose }: { orgId: string, op: Operator,
       </>}
     </section>
   )
+}
+
+// One made-up illustration for each thing to keep, so the operator can see what each looks like.
+function Illustration ({ k, op }: { k: Keep, op: Operator }) {
+  const report = op.kind === 'report', sys = op.system ?? 'System'
+  const win = (title: string, body: React.ReactNode) => <div className="op-win"><div className="op-winbar"><i /><i /><i /><span>{title}</span></div><div className="op-winbody">{body}</div></div>
+  const kv = (rows: [string, React.ReactNode, boolean?][]) => <dl className="op-kv">{rows.map(([a, b, hi]) => <div key={a} className={hi ? 'hi' : ''}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  if (report) switch (k.icon) {
+    case 'camera': return win(`${sys} · ${op.name} · selection`, kv([['Entity', 'GB10 · UK trading company', true], ['Period', 'October 2026', true], ['Key date', '31.10.2026', true], ['Run by', 'A. Patel', true], ['Run at', '05.11.2026 09:14', true]]))
+    case 'file': return win(`${op.ref}_GB10_Oct2026.xlsx`, <><table className="op-tbl"><thead><tr><th>Customer</th><th>Invoice</th><th>Days</th><th>Amount</th></tr></thead>
+      <tbody><tr><td>Northwind Ltd</td><td>90012</td><td>12</td><td>18,400.00</td></tr><tr><td>Blue Harbour plc</td><td>90037</td><td>41</td><td>6,215.50</td></tr><tr><td>Kestrel Foods</td><td>90051</td><td>73</td><td>2,990.00</td></tr></tbody></table>
+      <p className="op-winnote">… 9 more rows · exported 05.11.2026 09:16 · not edited</p></>)
+    case 'list': return win(`${sys} · ${op.name}`, <><div className="op-count hi">12 entries displayed</div><p className="op-winnote">Expected 12: one for each customer with open items at 31 Oct. Same number in the export.</p></>)
+    case 'tick': return <div className="op-agree"><div><small>Report total</small><b>483,160.35 <em>✓</em></b></div><span aria-hidden="true">=</span><div><small>Ledger, account 120000</small><b>483,160.35 <em>✓</em></b></div><p>Difference 0.00 · both ticked on the evidence</p></div>
+    case 'pen': return <div className="op-note"><b>Completeness and accuracy</b><span>Total recalculated from the lines: 483,160.35 ✓</span><span>Agreed to the GL balance ✓ · settings screenshot kept ✓</span><small>A. Patel · 05.11.2026</small></div>
+  } else switch (k.icon) {
+    case 'log': return win(`${op.name} · run log`, kv([['Run', '2026-11-05 09:14', true], ['Version', String(op.row.version ?? op.row.model_version ?? '2.3'), true], ['Started by', 'A. Patel']]))
+    case 'list': return win(`${op.name} · summary`, kv([['Lines in', '214'], ['Handled', '198'], ['Flagged for you', '16', true], ['Missing', '0', true]]))
+    case 'tick': return <div className="op-agree"><div><small>Tool output total</small><b>96,420.10 <em>✓</em></b></div><span aria-hidden="true">=</span><div><small>Source and books</small><b>96,420.10 <em>✓</em></b></div><p>Difference 0.00 · both ticked on the evidence</p></div>
+    case 'camera': return <div className="op-note"><b>What I checked</b><span>All 16 flagged lines ✓</span><span>All 5 low-confidence results ✓</span><span>A sample of 10 of the rest ✓</span><small>A. Patel · 05.11.2026</small></div>
+    case 'pen': return <div className="op-note"><b>Changes to suggestions</b><span>Line 37: rejected, invoice already paid by cheque</span><span>Line 102: changed customer, wrong match on amount</span><small>A. Patel · 05.11.2026</small></div>
+  }
+  return null
 }
