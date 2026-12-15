@@ -96,6 +96,7 @@ const REPORTS = {
       ['Cut-off flag', false, 'Calculated', 'Invoice and delivery fall in different periods', 'Report logic', 'calculated at run time', false, [{ id: 'Baseline', text: 'report logic tested Mar 2026' }, { id: 'REV-CUT-06', text: 'each flagged invoice investigated' }]],
       ['Run date and parameters', true, 'System', 'When the report ran, by whom, with which parameters', 'Report header', 'ERP at run time', false, [ITGC, { id: 'Use', text: 'parameters screenshot kept' }]]] })
 }
+let RID = '71899ffb-22f8-4660-80e4-fb1c8bdd95a9'
 let R = REPORTS['71899ffb-22f8-4660-80e4-fb1c8bdd95a9']
 // The design tool's runtime, in brief: a component's state and setState, and its markup drawn from renderVals().
 class DCLogic { constructor (props) { this.props = props } setState (o) { this.state = { ...this.state, ...o }; this.draw() } }
@@ -148,7 +149,7 @@ class Component extends DCLogic {
       toggleKeyOnly: () => this.setState({ keyOnly: !this.state.keyOnly }),
       keyTrack: 'width: 36px; height: 20px; border-radius: 999px; padding: 2px; box-sizing: border-box; display: flex; transition: background .2s; background: ' + (s.keyOnly ? '#B35C00' : '#C9D5C1') + '; justify-content: ' + (s.keyOnly ? 'flex-end' : 'flex-start') + ';',
       fieldCountText: s.keyOnly ? 'Showing ' + R.rows.filter((r) => r[1]).length + ' key fields of ' + R.rows.length : 'Showing all ' + R.rows.length + ' fields',
-      isFull: s.view === 'full', isOperator: s.view === 'operator',
+      isFull: s.view === 'full', isOperator: s.view === 'operator', operatorHref: '#/guide/report/' + RID,
       editingRec: !!s.editRec, notEditingRec: !s.editRec,
       startRecEdit: () => this.setState({ editRec: true }), cancelRecEdit: () => this.setState({ editRec: false }),
       isOverview: s.view === 'overview', showOverview: () => this.setState({ view: 'overview' }),
@@ -194,7 +195,7 @@ const kids = (node, sc) => [...node.childNodes].flatMap(n => out(n, sc))
 
 /** Draws the record for one report into root; a control under "Used in these controls" calls go with where it opens. */
 export function mountReport (root, template, id, go) {
-  R = REPORTS[id] || REPORTS['71899ffb-22f8-4660-80e4-fb1c8bdd95a9']
+  RID = REPORTS[id] ? id : '71899ffb-22f8-4660-80e4-fb1c8bdd95a9'; R = REPORTS[RID]
   const t = document.createElement('template'); t.innerHTML = template
   const C = new Component({ accent: '#4D6A61' })
   C.draw = () => { const y = scrollY; root.replaceChildren(...kids(t.content, C.renderVals())); scrollTo(0, y) }
