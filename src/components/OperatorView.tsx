@@ -2,7 +2,7 @@
 // One report or AI tool as the control operator sees it: what it is for, whether
 // they can rely on it, what to keep as evidence, and a way to report a problem.
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { api } from '@/lib/ui/api'
 import { DEFAULT_PARTS, type Parts } from './KeyRecord'
 
@@ -118,7 +118,7 @@ export function OperatorView ({ orgId, op, canAsk, parts = DEFAULT_PARTS }: { or
       {showEvidence && <section className="op-card">
         <h2>What good evidence looks like</h2>
         <p className="op-lead">{op.ref === AGED.ref ? 'The IPE check workbook, steps 1 to 3, as it looks in Excel. Illustrative, not real system output.' : 'An illustration of each thing to keep. The figures are made up; yours will differ.'}</p>
-        <ol className={"op-steps" + (op.ref === AGED.ref ? " one" : "")}>{keep.map((k, i) => <li key={k.title}><div className="op-stephead"><span>{i + 1}</span><b>{k.title}</b></div><Illustration k={k} op={op} /><small>{k.text}</small></li>)}</ol>
+        {op.ref === AGED.ref ? <GuidedEvidence /> : <ol className="op-steps">{keep.map((k, i) => <li key={k.title}><div className="op-stephead"><span>{i + 1}</span><b>{k.title}</b></div><Illustration k={k} op={op} /><small>{k.text}</small></li>)}</ol>}
         <h3 className="op-h3">All together</h3>
         <div className="op-examples">
           <div className="op-ex good"><div className="op-doc"><div>{report ? `${op.system ?? 'System'} · ${op.name} (PDF)` : `${op.name} · run export`}</div>
@@ -198,4 +198,51 @@ const AGED = {
     file: ['ipe/step2.png', 'Step 2: the raw data extract, as exported'],
     list: ['ipe/step3.png', 'Step 3: the total checks, system screenshot against the extract']
   } as Record<'camera' | 'file' | 'list', [string, string]>
+}
+
+// A guided walk through the IPE check workbook, stop by stop: a spotlight on the part of the picture that matters,
+// a note beside it, and Back and Next. Positions are percentages of each picture.
+type Stop = { img: 0 | 1 | 2, box: [number, number, number, number], title: string, text: string }
+const SHOTS = ['ipe/step1.png', 'ipe/step2.png', 'ipe/step3.png']
+const STEP_NAMES = ['Screenshot the parameters', 'Extract the raw data', 'Check the totals']
+const STOPS: Stop[] = [
+  { img: 0, box: [4, 34, 72, 27], title: 'Run it with the right settings', text: 'Company code, period and key date must be the ones the control covers: UK Ltd, Nov 2026, 30 Nov 2026.' },
+  { img: 0, box: [4, 79, 79, 18], title: 'Capture the run stamp', text: 'The screenshot must show when it ran and who ran it: 03 Dec 2026 09:14:00, J. Patel.' },
+  { img: 1, box: [0, 12, 100, 8], title: 'Every column, as exported', text: 'Export straight from the system into the workbook. Keep every column, in the order it came out.' },
+  { img: 1, box: [0, 19, 100, 81], title: 'Every row, unedited', text: 'Don’t filter, sort, delete or add anything. This extract has 1,842 rows.' },
+  { img: 2, box: [2, 65.5, 54, 8.5], title: 'Note the system’s own figures', text: 'The output shows 1,842 items and a total of 4,215,380.22. These go in the check as the system screenshot.' },
+  { img: 2, box: [64, 16, 36, 6], title: 'Count and sum the extract', text: 'COUNTA of the ageing bucket and SUM of the amount, over every row of the extract.' },
+  { img: 2, box: [64, 21, 36, 6], title: 'The difference must be nil', text: 'Items and total agree, so nothing went missing between the system and the spreadsheet. If they don’t, stop and report an issue.' }
+]
+
+function GuidedEvidence () {
+  const [i, setI] = useState(-1) // -1: the start card; STOPS.length: the end card
+  const end = i >= STOPS.length, s = STOPS[Math.max(0, Math.min(i, STOPS.length - 1))]
+  const go = (n: number) => setI(Math.max(-1, Math.min(STOPS.length, n)))
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(i - 1) }
+    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
+  })
+  const [x, y, w, h] = s.box
+  return (
+    <div className="gd">
+      <div className="gd-tabs">{STEP_NAMES.map((n, j) => <button key={n} type="button" className={'gd-tab' + (i >= 0 && !end && s.img === j ? ' on' : '')} onClick={() => go(STOPS.findIndex(t => t.img === j))}><span>{j + 1}</span>{n}</button>)}</div>
+      <div className="gd-stage">
+        <img src={SHOTS[i < 0 || end ? 0 : s.img]} alt={`Step ${s.img + 1}: ${STEP_NAMES[s.img]}`} />
+        {i >= 0 && !end && <>
+          <button type="button" className="gd-spot" style={{ left: x + '%', top: y + '%', width: w + '%', height: h + '%' }} onClick={() => go(i + 1)} aria-label="Next"><i /></button>
+</>}
+        {(i < 0 || end) && <div className="gd-card" role="dialog">
+          {i < 0 ? <><b>Good evidence, step by step</b><p>Walk through the IPE check for the aged debtors report: November 2026, UK Ltd. Three steps, {STOPS.length} stops.</p><button type="button" className="gd-next" onClick={() => go(0)}>Start the walkthrough</button></>
+            : <><b>That’s good evidence</b><p>Attach all three to your control evidence: the parameters screenshot, the unedited extract and the total checks.</p><div className="gd-nav"><button type="button" className="gd-back" onClick={() => go(0)}>Start again</button><button type="button" className="gd-next" onClick={() => go(-1)}>Close</button></div></>}
+        </div>}
+      </div>
+      {i >= 0 && !end && <div className="gd-tip" role="dialog" aria-live="polite">
+            <small>Step {s.img + 1} · {STEP_NAMES[s.img]}</small><b>{s.title}</b><p>{s.text}</p>
+            <div className="gd-nav"><button type="button" className="gd-back" onClick={() => go(i - 1)} aria-label="Back">←</button><span>{i + 1} / {STOPS.length}</span><button type="button" className="gd-next" onClick={() => go(i + 1)}>{i === STOPS.length - 1 ? 'Finish' : 'Next'}</button></div>
+          </div>}
+      <div className="gd-bar">{STOPS.map((_, j) => <button key={j} type="button" className={j <= i ? 'on' : ''} onClick={() => go(j)} aria-label={`Stop ${j + 1}`} />)}</div>
+      <p className="op-winnote">Illustrative, not real system output. Use the arrow keys, or click the highlighted area to move on.</p>
+    </div>
+  )
 }
