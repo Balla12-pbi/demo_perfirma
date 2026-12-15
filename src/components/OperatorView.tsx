@@ -119,17 +119,6 @@ export function OperatorView ({ orgId, op, canAsk, parts = DEFAULT_PARTS }: { or
         <h2>What good evidence looks like</h2>
         <p className="op-lead">{op.ref === AGED.ref ? 'The IPE check workbook, steps 1 to 3, as it looks in Excel. Illustrative, not real system output.' : 'An illustration of each thing to keep. The figures are made up; yours will differ.'}</p>
         {op.ref === AGED.ref ? <GuidedEvidence /> : <ol className="op-steps">{keep.map((k, i) => <li key={k.title}><div className="op-stephead"><span>{i + 1}</span><b>{k.title}</b></div><Illustration k={k} op={op} /><small>{k.text}</small></li>)}</ol>}
-        <h3 className="op-h3">All together</h3>
-        <div className="op-examples">
-          <div className="op-ex good"><div className="op-doc"><div>{report ? `${op.system ?? 'System'} · ${op.name} (PDF)` : `${op.name} · run export`}</div>
-            <dl>{report ? <><dt>Period</dt><dd>{op.ref === AGED.ref ? 'Nov-2026' : 'Oct-2026'}</dd><dt>Run</dt><dd>{op.ref === AGED.ref ? '03 Dec 09:14 · J. Patel' : '05 Nov 09:14 · your name'}</dd><dt>Rows</dt><dd>{op.ref === AGED.ref ? '1,842 = 1,842 on screen' : '12 of 12 expected'}</dd><dt>Export</dt><dd className="ok">every row, unedited</dd></>
-              : <><dt>Run</dt><dd>log ID and version shown</dd><dt>Lines</dt><dd>in = handled + flagged</dd><dt>Totals</dt><dd className="ok">agree to source and books</dd><dt>Checked</dt><dd>all flagged + a sample</dd></>}</dl></div>
-            <div><b className="ok">✓ Good</b><small>{report ? 'Settings visible, the export unedited and the rows counted.' : 'Version, counts and totals shown. What you checked and changed is written down and signed.'}</small></div></div>
-          <div className="op-ex bad"><div className="op-doc"><div>{report ? 'export_FINAL_v3.xlsx' : 'screenshot_results.png'}</div>
-            <dl>{report ? <><dt>Period</dt><dd className="no">not shown</dd><dt>Run</dt><dd className="no">cropped off</dd><dt>Rows</dt><dd className="no">not counted</dd><dt>Export</dt><dd className="no">filtered and edited</dd></>
-              : <><dt>Run</dt><dd className="no">no log ID, no version</dd><dt>Lines</dt><dd className="no">not counted</dd><dt>Totals</dt><dd className="no">not agreed</dd><dt>Checked</dt><dd className="no">accepted all</dd></>}</dl></div>
-            <div><b className="no">✕ Not enough</b><small>{report ? 'An editable copy with no settings and no checks.' : 'Results accepted in bulk, with no checks.'}</small></div></div>
-        </div>
       </section>}
     </div>
   )
