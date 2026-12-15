@@ -7,8 +7,8 @@ import { EX } from './example'
 export const EX_ERP = 'ex-sys-erp'
 const sys = (id: string, ref: string, name: string, status = 'approved', itgc = true): MapSystem => ({ id, ref, name, status, itgc_in_scope: itgc })
 export const EX_SYSTEMS: MapSystem[] = [
-  sys(EX_ERP, 'SYS-ERP', 'ERP'), sys('ex-sys-rec', 'SYS-REC', 'Reconciliation tool'), sys('ex-sys-bill', 'SYS-003', 'Billing platform'),
-  sys('ex-sys-pay', 'SYS-004', 'HR and payroll'), sys('ex-sys-dw', 'SYS-005', 'Data warehouse'), sys('ex-sys-bi', 'SYS-006', 'BI reporting tool', 'approved', false),
+  sys(EX_ERP, 'SYS-ERP', 'ERP'), sys('ex-sys-cons', 'SYS-005', 'Consolidation system'), sys('ex-sys-bill', 'SYS-003', 'Billing platform'),
+  sys('ex-sys-pay', 'SYS-004', 'HR and payroll'),
   sys('ex-sys-xls', 'EUC-001', 'Spreadsheet journals', 'approved', false)
 ]
 const ifc = (id: string, ref: string, name: string, from: string | null, to: string | null, frequency: string, nature = 'automated', ext?: { source?: string }): MapInterface =>
@@ -19,9 +19,7 @@ export const EX_INTERFACES: MapInterface[] = [
   ifc('ex-if-pay', 'IF-007', 'Payroll journal interface', 'ex-sys-pay', EX_ERP, 'monthly'),
   ifc('ex-if-bill', 'IF-005', 'Customer invoices from billing', 'ex-sys-bill', EX_ERP, 'real time'),
   ifc('ex-if-xls', 'IF-009', 'Manual journal upload', 'ex-sys-xls', EX_ERP, '', 'manual'),
-  ifc('ex-if-rec', 'IF-010', 'Balances to the reconciliation tool', EX_ERP, 'ex-sys-rec', 'nightly'),
-  ifc('ex-if-dw', 'IF-014', 'Ledger extract to the warehouse', EX_ERP, 'ex-sys-dw', 'nightly'),
-  ifc('ex-if-bi', 'IF-015', 'Warehouse to reporting', 'ex-sys-dw', 'ex-sys-bi', 'daily')
+  ifc('ex-if-cons', 'IF-014', 'Trial balance to consolidation', EX_ERP, 'ex-sys-cons', 'monthly')
 ]
 
 const c = (ref: string) => ({ id: 'ex-' + ref, ref })
