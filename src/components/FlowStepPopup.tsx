@@ -132,6 +132,7 @@ export function FlowStepPopup ({ orgId, node, nodes, lane, ctx, before, after, p
         {steps.length > 0 && <div className="fsp-list"><span className="fsp-lab">How the control is done</span><ol className="fsp-steps">{steps.map((s, i) => <li key={i}>{s}</li>)}</ol></div>}
         {demo && kind === 'control' && <div className="row"><Link className="btn primary" href={at('/controls/example')}>Open the control</Link></div>}
         {demo && kind === 'report' && r && /^[0-9a-f-]{36}$/.test(r.id) && <div className="row"><Link className="btn primary" href={at(`/it-dependencies/reports/${r.id}`)}>Open the report →</Link></div>}
+        {demo && kind === 'ai' && r && /^[0-9a-f-]{36}$/.test(r.id) && <div className="row"><Link className="btn primary" href={at(recordPath('ai-uses', r.id))}>Open the AI →</Link></div>}
         {!demo && actions.length > 0 && <div className="row">{actions.map(a => <Link key={a.label} className={'btn' + (a.primary ? ' primary' : '')} href={at(a.href)}>{a.label}</Link>)}</div>}
         {canAsk && about && <Ask key={node.id} orgId={orgId} about={about} step={node.label} />}
         <div className="fsp-foot"><span>{pos}</span><span className="row" style={{ gap: 6 }}><button type="button" className="btn sm" onClick={onPrev}>← Previous step</button><button type="button" className="btn sm" onClick={onNext}>Next step →</button></span></div>

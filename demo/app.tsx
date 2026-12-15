@@ -32,8 +32,9 @@ import REPORT_TEMPLATE from './reportRecord.html'
 const REPORT = /^\/it-dependencies\/reports\/[0-9a-f-]{36}$/
 import { apiFetch } from './backend/api'
 import { uid } from './backend/db'
-// The example flowchart's report is the demo's own RPT-014, so "Open the report" opens its record.
-const FLOW_CTX = { ...EX_FLOW_CTX, reports: Object.fromEntries(Object.entries(EX_FLOW_CTX.reports).map(([k, r]) => [k, { ...r, id: uid(r.ref) }])) }
+// The example flowchart's report and AI are the demo's own RPT-014 and AI-003, so their pop-ups open those records.
+const withIds = (m: Record<string, any>) => Object.fromEntries(Object.entries(m).map(([k, r]) => [k, { ...r, id: uid(r.ref) }]))
+const FLOW_CTX = { ...EX_FLOW_CTX, reports: withIds(EX_FLOW_CTX.reports), ai: withIds(EX_FLOW_CTX.ai) }
 
 const O = 'demo'
 /** An app path typed or linked as #/due opens the page the demo draws for it, as the menu's links do. */
