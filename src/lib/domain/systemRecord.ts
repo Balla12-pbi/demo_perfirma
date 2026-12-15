@@ -13,7 +13,7 @@ export type Tone = 'ok' | 'wait' | 'plain' | 'ext'
 export type MapNode = MapSystem & { x: number, y: number, col: number, tone: Tone, note: string, links: number }
 export type MapEdge = { from: string, to: string, d: string, manual: boolean, label: string, lx: number, ly: number, names: string[] }
 
-export const NODE_W = 210, NODE_H = 58
+export const NODE_W = 280, NODE_H = 58
 const GAP_X = 130, GAP_Y = 20, PAD = 4
 
 /** How a system shows on the map: validated and in ITGC scope, still being confirmed, or validated and out of scope. */
