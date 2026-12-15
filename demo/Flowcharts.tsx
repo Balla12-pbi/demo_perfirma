@@ -127,7 +127,7 @@ export function FlowchartInventory () {
       <div style={{ overflowX: 'auto' }}>
         <table className="tbl">
           <thead><tr><th scope="col">Flowchart</th><th scope="col">Segment</th><th scope="col">Business unit</th><th scope="col">Entity</th><th scope="col">Region</th><th scope="col">Country</th><th scope="col">Business process</th><th scope="col">FSLI</th><th scope="col">Team</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col"><span style={hide}>Open</span></th></tr></thead>
-          <tbody>{rows.map(r => <tr key={r.id}><td><span className="mono" style={{ fontSize: 11.5, color: '#3A3832' }}>{r.id} · {r.ver}</span><br /><strong style={{ fontWeight: 600 }}>{r.title}</strong></td>
+          <tbody>{rows.map(r => <tr key={r.id} className="fc-row" onClick={e => { if (!(e.target as HTMLElement).closest('a')) location.hash = 'flowchart' }}><td><span className="mono" style={{ fontSize: 11.5, color: '#3A3832' }}>{r.id} · {r.ver}</span><br /><strong style={{ fontWeight: 600 }}>{r.title}</strong></td>
             <td>{r.seg}</td><td>{r.bu}</td><td>{r.ent}</td><td>{r.reg}</td><td>{r.cty}</td><td>{r.proc}</td><td>{r.fsli}</td><td>{r.team}</td><td>{r.owner}</td>
             <td><span className={r.cls}>{r.status}</span></td><td><a href="#flowchart" className="open">Open <span aria-hidden="true">↗</span></a></td></tr>)}</tbody>
         </table>
