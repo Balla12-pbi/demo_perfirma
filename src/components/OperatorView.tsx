@@ -117,7 +117,7 @@ export function OperatorView ({ orgId, op, canAsk, parts = DEFAULT_PARTS }: { or
 
       {showEvidence && <section className="op-card">
         <h2>What good evidence looks like</h2>
-        <p className="op-lead">{op.ref === AGED.ref ? 'From the IPE check example: the November 2026 run for UK Ltd. Illustrative, not real system output.' : 'An illustration of each thing to keep. The figures are made up; yours will differ.'}</p>
+        <p className="op-lead">{op.ref === AGED.ref ? 'The IPE check workbook, steps 1 to 3, as it looks in Excel. Illustrative, not real system output.' : 'An illustration of each thing to keep. The figures are made up; yours will differ.'}</p>
         <ol className={"op-steps" + (op.ref === AGED.ref ? " one" : "")}>{keep.map((k, i) => <li key={k.title}><div className="op-stephead"><span>{i + 1}</span><b>{k.title}</b></div><Illustration k={k} op={op} /><small>{k.text}</small></li>)}</ol>
         <h3 className="op-h3">All together</h3>
         <div className="op-examples">
@@ -167,20 +167,9 @@ function Illustration ({ k, op }: { k: Keep, op: Operator }) {
   const report = op.kind === 'report', sys = op.system ?? 'System'
   const win = (title: string, body: React.ReactNode) => <div className="op-win"><div className="op-winbar"><i /><i /><i /><span>{title}</span></div><div className="op-winbody">{body}</div></div>
   const kv = (rows: [string, React.ReactNode, boolean?][]) => <dl className="op-kv">{rows.map(([a, b, hi]) => <div key={a} className={hi ? 'hi' : ''}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-  if (report && op.ref === AGED.ref) switch (k.icon) {
-    case 'camera': return win('SAP S/4HANA · Report selection', <><b className="op-wintitle">AR aged debtors report</b>
-      {kv([['Report ID', 'ZFI_AR_AGEING'], ['Company code', 'UK Ltd', true], ['Period', 'Nov 2026', true], ['Key date', '30 Nov 2026', true], ['Ledger', '0L (leading ledger)']])}
-      <div className="op-stamp hi"><b>Executed 03 Dec 2026 09:14:00</b><span>User: J. Patel | Entity: UK Ltd | Period: Nov 2026</span></div></>)
-    case 'file': return win('IPE-01 export with IPE checks.xlsx', <><div className="op-sumrow"><span>COUNTA(I3:I1844) <b>1,842</b></span><span>SUM(J3:J1844) <b>4,215,380.22</b></span></div>
-      <div className="op-xs"><table className="op-tbl"><thead><tr><th>Customer no</th><th>Customer name</th><th>Document no</th><th>Posting date</th><th>Ageing bucket</th><th>Amount (GBP)</th></tr></thead>
-      <tbody>{AGED.rows.map(r => <tr key={r[2]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody></table></div>
-      <p className="op-winnote">… 1,839 more rows. Every column as exported: company code, customer, document, type, dates, days overdue, bucket, amount, currency.</p></>)
-    case 'list': return <>{win('SAP S/4HANA · AR aged debtors report · Output', <><p className="op-winnote">Company code: UK Ltd | Period: Nov 2026 | Key date: 30 Nov 2026</p>
-      <table className="op-tbl"><thead><tr><th>Ageing bucket</th><th>Open items</th><th>Amount (GBP)</th></tr></thead>
-      <tbody>{AGED.buckets.map(([b, n, a]) => <tr key={b}><td>{b}</td><td>{n}</td><td>{a}</td></tr>)}<tr className="op-tot"><td>Total</td><td>1,842</td><td>4,215,380.22</td></tr></tbody></table>
-      <div className="op-foot"><span className="op-count hi">1,842 items displayed</span><span>Run 03 Dec 2026 09:14:00 by J. Patel</span></div></>)}
-      <table className="op-tbl op-check"><thead><tr><th>Check</th><th>Items</th><th>Total</th></tr></thead>
-      <tbody><tr><td>System screenshot</td><td>1,842</td><td>4,215,380</td></tr><tr><td>Extract</td><td>1,842</td><td>4,215,380</td></tr><tr className="op-tot ok"><td>Difference</td><td>–</td><td>–</td></tr></tbody></table></>
+  if (report && op.ref === AGED.ref) {
+    const shot = AGED.shots[k.icon as 'camera' | 'file' | 'list']
+    if (shot) return <img className="op-shot" src={shot[0]} alt={shot[1]} />
   }
   if (report) switch (k.icon) {
     case 'camera': return win(`${sys} · ${op.name} · selection`, kv([['Entity', 'GB10 · UK trading company', true], ['Period', 'October 2026', true], ['Key date', '31.10.2026', true], ['Run by', 'A. Patel', true], ['Run at', '05.11.2026 09:14', true]]))
@@ -203,7 +192,10 @@ function Illustration ({ k, op }: { k: Keep, op: Operator }) {
 // The worked example from the IPE check workbook: the November 2026 aged debtors run for UK Ltd. Illustrative, not real system output.
 const AGED = {
   ref: 'RPT-014',
-  rows: [['C100069', 'Meadow Media Ltd', '1800000001', '24 Feb 2026', 'Over 90 days', '1,703.60'], ['C100300', 'Harbour Interiors Ltd', '1800000004', '03 Mar 2026', 'Over 90 days', '8,806.95'],
-    ['C101084', 'Oak Logistics Ltd', '1800000007', '09 Mar 2026', 'Over 90 days', '374.67']],
-  buckets: [['Current', '1,104', '2,640,115.40'], ['1–30 days', '402', '912,402.18'], ['31–60 days', '188', '381,220.75'], ['61–90 days', '91', '164,980.31'], ['Over 90 days', '57', '116,661.58']]
+  // Pictures of the IPE check workbook, step by step, as Excel shows them.
+  shots: {
+    camera: ['ipe/step1.png', 'Step 1: the screenshot of the report parameters, with the execution stamp'],
+    file: ['ipe/step2.png', 'Step 2: the raw data extract, as exported'],
+    list: ['ipe/step3.png', 'Step 3: the total checks, system screenshot against the extract']
+  } as Record<'camera' | 'file' | 'list', [string, string]>
 }

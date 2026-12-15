@@ -12,4 +12,5 @@ npx esbuild demo/app.tsx --bundle --minify --format=iife --outfile=demo/dist/app
 } > demo/dist/index.html
 cp demo/workflow.html demo/dist/workflow.html
 cp demo/ownerHome.html demo/dist/ownerHome.html
+mkdir -p demo/dist/ipe && cp demo/ipe/*.png demo/dist/ipe/
 ls -la demo/dist

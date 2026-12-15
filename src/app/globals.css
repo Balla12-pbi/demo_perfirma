@@ -554,6 +554,7 @@ tr.click { cursor: pointer } tr.click:hover td { background: var(--brand-50) }
 .op-check { background: #fff; border: 1px solid var(--steel-line); border-radius: 8px; overflow: hidden; margin-top: 8px } .op-check th, .op-check td { padding: 4px 8px } .op-check td:not(:first-child), .op-check th:not(:first-child) { text-align: right }
 .op-tbl td:not(:first-child):last-child { text-align: right }
 .op-xs { overflow-x: auto } .op-xs .op-tbl td, .op-xs .op-tbl th { white-space: nowrap }
+.op-shot { display: block; width: 100%; height: auto; border: 1px solid var(--steel-line); border-radius: 6px; background: #fff }
 
 /* A control at a glance */
 .co { display: flex; flex-direction: column; gap: 16px; color: var(--ink) }
