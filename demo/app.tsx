@@ -31,6 +31,9 @@ import REPORT_TEMPLATE from './reportRecord.html'
 // A report in the Report (IPE) inventory opens the key report record design, filled with that report (reportRecord).
 const REPORT = /^\/it-dependencies\/reports\/[0-9a-f-]{36}$/
 import { apiFetch } from './backend/api'
+import { uid } from './backend/db'
+// The example flowchart's report is the demo's own RPT-014, so "Open the report" opens its record.
+const FLOW_CTX = { ...EX_FLOW_CTX, reports: Object.fromEntries(Object.entries(EX_FLOW_CTX.reports).map(([k, r]) => [k, { ...r, id: uid(r.ref) }])) }
 
 const O = 'demo'
 /** An app path typed or linked as #/due opens the page the demo draws for it, as the menu's links do. */
@@ -57,7 +60,7 @@ function View ({ page }: { page: Page }) {
   switch (page) {
     case 'control': return <div className="stack"><ControlOverview orgId={O} d={EX_RECORD} example />
       <section className="co-card"><h3>The last six months</h3><ul className="cx-runs">{EX_RUNS.map(([m, r]) => <li key={m} className={r === 'On time' ? '' : 'late'}><i aria-hidden="true">✓</i><b>{m}</b><small>{r}</small></li>)}</ul></section></div>
-    case 'flowchart': return <FlowchartView orgId={O} id="example" canEdit={false} demo={{ chart: EX_FLOW, ctx: EX_FLOW_CTX, lanes: EX_LANES, signer: { gl: 'Sam Ortiz', ar: 'Alex Patel', fc: 'Tom Hale' }, talk: EX_TALK } as any} />
+    case 'flowchart': return <FlowchartView orgId={O} id="example" canEdit={false} demo={{ chart: EX_FLOW, ctx: FLOW_CTX, lanes: EX_LANES, signer: { gl: 'Sam Ortiz', ar: 'Alex Patel', fc: 'Tom Hale' }, talk: EX_TALK } as any} />
     case 'workflow': return <iframe className="demo-frame" src="workflow.html" title="Control workflow: AR-REC-01" />
     case 'landscape': return <div className="stack"><div className="top"><div><h1>System landscape, a completed example</h1>
       <p className="lead">How data moves between the systems, left to right: sources, the ERP, then the tools and reporting that take from it. Open the ERP to see its record.</p></div></div>
