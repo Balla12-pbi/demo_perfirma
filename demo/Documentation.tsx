@@ -1,8 +1,8 @@
-// The Documentation Centre's home, from the design: its seven areas around the source of truth, each line what
+// The Documentation Centre's home, from the design: its eight areas around the source of truth, each line what
 // two areas share. Choosing an area explains it, lists what it links to and opens it, where the demo has it.
 import { useState } from 'react'
 
-type A = 'fl' | 'so' | 'ct' | 'ai' | 'sy' | 'dp' | 'da'
+type A = 'fl' | 'so' | 'ct' | 'ra' | 'ai' | 'sy' | 'dp' | 'da'
 export type MapArea = { name: string, group: string, color: string, tint: string, desc: string, items: string[], href: string | null, icon: string, pt?: [number, number], figure?: string }
 // A link: the two areas, what they share, and optionally its hand-drawn curve and where its label sits.
 export type MapLink = [string, string, string, string?, number?, number?]
@@ -10,31 +10,35 @@ const AREA: Record<A, MapArea> = {
   fl: { name: 'Flowcharts', group: 'Process', color: '#2F4A43', tint: '#E6DECE', href: '#flowcharts', desc: 'Flowcharts for each in-scope process, showing where risks arise and where controls, systems and service organisations come in.', items: ['Process flowcharts', 'Risk points', 'Control points', 'System touchpoints', 'Version history', 'Sign-off by owner'], icon: '<rect x="3" y="3" width="8" height="5" rx="1"/><rect x="13" y="16" width="8" height="5" rx="1"/><path d="M7 8v4.5h10V16"/>' },
   so: { name: 'Service Organisations', group: 'Process', color: '#8C6A1E', tint: '#F4ECD9', href: '#/it-dependencies/service-orgs', desc: 'The service organisations behind outsourced processes, the complementary user entity controls (CUECs) and any subservice organisations they rely on.', items: ['Service organisation inventory', 'CUECs', 'Subservice organisations'], icon: '<path d="M4 21V5l8-2v18"/><path d="M12 9l8 2v10"/><path d="M2 21h20"/>' },
   ct: { name: 'Controls', group: 'Controls', color: '#2F4A43', tint: '#DFE6D8', href: '#/controls', desc: 'The documented control set: what each control does, who performs it, how often, and the evidence it produces.', items: ['Risk & Control Matrix', 'Owners, preparers & reviewers', 'Control workflows', 'Version control'], icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>' },
+  ra: { name: 'Risk Assessments', group: 'Controls', color: '#1F5F8B', tint: '#DCE7EF', href: '#risk-assessments', desc: 'Every risk assessment the controls rest on: scoping, fraud, IT, service organisations, AI and reports, and why each threshold in a control is set where it is.', items: ['Risk assessment inventory', 'Thresholds in controls', 'Review dates', 'Owners'], icon: '<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.3"/><path d="M4 20h16"/>' },
   ai: { name: 'AI in Controls', group: 'Controls', color: '#6E8A7E', tint: '#EEF1E8', href: '#ai', desc: 'Every AI agent or model used in control execution, and who owns it.', items: ['AI inventory', 'Owners'], icon: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>' },
   sy: { name: 'IT Systems', group: 'Technology', color: '#4D6A61', tint: '#EEF1E8', href: '#landscape', desc: 'The applications behind financial reporting, the interfaces between them and how they fit together.', items: ['IT systems inventory', 'Interfaces', 'IT systems flowchart'], icon: '<rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/>' },
   dp: { name: 'IT Dependencies', group: 'Technology', color: '#4D6A61', tint: '#E6DECE', href: '#erp', desc: 'What controls rely on in IT: reports (IPE), automated controls and BOTs.', items: ['Reports (IPE)', 'Automated controls', 'BOTs'], icon: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>' },
   da: { name: 'Data Architecture', group: 'Technology', color: '#A0563B', tint: '#F5E6DF', href: '#/data', desc: 'What financial data exists, where it comes from and what each data element means.', items: ['Data inventory', 'Data sources', 'Data dictionary'], icon: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/>' }
 }
-const ORDER: A[] = ['fl', 'so', 'ct', 'ai', 'sy', 'dp', 'da']
-const PT: Record<A, [number, number]> = { fl: [500, 60], ct: [812.7, 120.2], so: [890, 255.6], dp: [673.6, 364.2], sy: [326.4, 364.2], da: [110, 255.6], ai: [187.3, 120.2] }
+const ORDER: A[] = ['fl', 'ct', 'ra', 'so', 'dp', 'sy', 'da', 'ai']
+// Eight areas evenly round the ellipse, clockwise from Flowcharts at the top.
+const PT = Object.fromEntries(ORDER.map((a, i) => { const t = (-90 + i * 45) * Math.PI / 180; return [a, [+(500 + 390 * Math.cos(t)).toFixed(1), +(215 + 150 * Math.sin(t)).toFixed(1)]] })) as Record<A, [number, number]>
 // Each link: the two areas, what they share, the curve between them, and where its label sits.
 const LINKS: MapLink[] = [
-  ['fl', 'ct', 'controls placed on each process step', 'M500.0 60.0 Q742.8 18.3 812.7 120.2', 70.0, 12.3],
-  ['fl', 'sy', 'systems behind each process step', 'M500.0 60.0 Q196.8 192.3 326.4 364.2', 30.5, 46.0],
-  ['ct', 'dp', 'reports and automated controls each control relies on', 'M812.7 120.2 Q865.2 253.3 673.6 364.2', 80.4, 56.3],
-  ['ct', 'ai', 'AI steps in control execution', 'M812.7 120.2 Q500.0 70.2 187.3 120.2', 50.0, 21.6],
-  ['so', 'ct', 'CUECs mapped to controls', 'M890.0 255.6 Q1045.6 170.2 812.7 120.2', 90.0, 40.7],
-  ['sy', 'dp', 'reports each system produces', 'M326.4 364.2 Q500.0 443.8 673.6 364.2', 50.0, 91.8],
-  ['da', 'sy', 'where each data set is stored', 'M110.0 255.6 Q62.5 359.6 326.4 364.2', 14.0, 76.1],
-  ['dp', 'da', 'data behind each report', 'M673.6 364.2 Q337.5 355.0 110.0 255.6', 36.5, 72.0],
-  ['ai', 'da', 'data the AI agents read', 'M187.3 120.2 Q-45.6 170.2 110.0 255.6', 10.0, 40.7],
-  ['sy', 'so', 'systems hosted by service organisations', 'M326.4 364.2 Q662.5 355.0 890.0 255.6', 63.5, 72.0],
-  ['fl', 'so', 'process steps performed by service organisations', 'M500.0 60.0 Q760.0 230.0 890.0 255.6', 72, 34],
-  ['sy', 'ai', 'systems the AI agents run on', 'M326.4 364.2 Q134.8 253.3 187.3 120.2', 19.6, 56.3],
-  ['fl', 'dp', 'reports and automated controls used in each process', 'M500.0 60.0 Q600.0 170.0 673.6 364.2', 60, 50],
-  ['fl', 'ai', 'AI used within each process', 'M500.0 60.0 Q257.2 18.3 187.3 120.2', 30, 12.3],
-  ['ct', 'sy', 'systems each control relies on', 'M812.7 120.2 Q620.0 330.0 326.4 364.2', 58, 64],
-  ['ct', 'da', 'data each control uses', 'M812.7 120.2 Q460.0 90.0 110.0 255.6', 42, 34]]
+  ['fl', 'ct', 'controls placed on each process step'],
+  ['fl', 'sy', 'systems behind each process step'],
+  ['ct', 'dp', 'reports and automated controls each control relies on'],
+  ['ct', 'ai', 'AI steps in control execution'],
+  ['so', 'ct', 'CUECs mapped to controls'],
+  ['sy', 'dp', 'reports each system produces'],
+  ['da', 'sy', 'where each data set is stored'],
+  ['dp', 'da', 'data behind each report'],
+  ['ai', 'da', 'data the AI agents read'],
+  ['sy', 'so', 'systems hosted by service organisations'],
+  ['fl', 'so', 'process steps performed by service organisations'],
+  ['sy', 'ai', 'systems the AI agents run on'],
+  ['fl', 'dp', 'reports and automated controls used in each process'],
+  ['fl', 'ai', 'AI used within each process'],
+  ['ct', 'sy', 'systems each control relies on'],
+  ['ct', 'da', 'data each control uses'],
+  ['ra', 'ct', 'the risk assessments each control rests on, its threshold among them'], ['ra', 'fl', 'risk assessments on the decisions in each process'],
+  ['ra', 'dp', 'how far each control relies on a report'], ['ra', 'so', 'gaps in each service organisation’s SOC report']]
 const Ic = ({ d, s = 22 }: { d: string, s?: number }) => <svg className="ic" width={s} height={s} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: d }} />
 const DOC = '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>'
 const open = (href: string | null, name: string) => { if (href) location.hash = href.slice(1); else dispatchEvent(new CustomEvent('demo-miss', { detail: `${name} isn’t part of the demo.` })) }
