@@ -2540,3 +2540,13 @@ a.stat.card { color: var(--ink) } a.stat.card:hover { border-color: var(--brand)
 .gd-stage:has(.gd-card)::after { content: ''; position: absolute; inset: 0; background: rgba(16, 24, 22, .45) } .gd-card { z-index: 3 }
 .gd-bar { display: flex; gap: 4px } .gd-bar button { flex: 1; height: 5px; border: 0; border-radius: 3px; background: var(--line); cursor: pointer; padding: 0 } .gd-bar button.on { background: var(--brand) }
 .gd button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px }
+
+/* A flowchart's steps, owners and timing, and what changed from the map before. */
+.fc-steps h2{font-size:22px;line-height:1.2;margin:28px 0 12px}
+.fc-steps table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e6dfd0;font-size:15px}
+.fc-steps th,.fc-steps td{text-align:left;padding:10px 12px;border-bottom:1px solid #e6dfd0;vertical-align:top}
+.fc-steps th{font-size:13px;font-weight:600;color:#6b665c;background:#f8f4ec}
+.fc-steps td:first-child{font-weight:600}
+.fc-tag{display:inline-block;font-weight:700;font-size:13px;margin-right:6px}
+.fc-chg{margin:0;padding-left:20px;color:#6b665c;max-width:80ch}
+.fc-chg li{margin:4px 0}

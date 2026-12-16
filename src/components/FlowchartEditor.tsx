@@ -7,7 +7,7 @@ import { ATTACHED_KINDS, newId, type EditModel, type EditStep } from '@/lib/doma
 import type { FlowCtx } from './FlowStepPopup'
 
 const STEP_KINDS: [EditStep['kind'], string][] = [['start', 'Start'], ['step', 'Step'], ['decision', 'Decision'], ['end', 'End']]
-const ON_KIND: Record<typeof ATTACHED_KINDS[number], string> = { control: 'Control', risk: 'Risk', system: 'IT system', report: 'Report (IPE)', interface: 'Interface', ai: 'AI', vendor: 'Service organisation' }
+const ON_KIND: Record<typeof ATTACHED_KINDS[number], string> = { control: 'Control', risk: 'Risk', assessment: 'Risk assessment', system: 'IT system', report: 'Report (IPE)', interface: 'Interface', ai: 'AI', vendor: 'Service organisation' }
 
 export function FlowchartEditor ({ model, onChange, ctx, busy, err, onSave, onCancel }: {
   model: EditModel, onChange: (m: EditModel) => void, ctx: FlowCtx | null, busy: boolean, err: string, onSave: () => void, onCancel: () => void

@@ -8,11 +8,11 @@ import { useState } from 'react'
 import { api } from '@/lib/ui/api'
 import type { FlowNode } from '@/lib/domain/types'
 
-export type FlowCtx = { controls: Record<string, any>, reports: Record<string, any>, ai: Record<string, any>, systems: Record<string, any>, risks: Record<string, any>, teams?: string[] }
+export type FlowCtx = { controls: Record<string, any>, reports: Record<string, any>, ai: Record<string, any>, systems: Record<string, any>, risks: Record<string, any>, assessments?: Record<string, any>, teams?: string[] }
 type Item = { label: string, sub: string, status: string, tone: Tone, to?: string, href?: string }
 type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'plain'
 const k = (v: string | null | undefined) => String(v ?? '').trim().toLowerCase()
-export const KIND_NAME: Record<string, string> = { start: 'Start', end: 'End', step: 'Step', decision: 'Decision', control: 'Control', risk: 'Risk', system: 'IT system', report: 'Report (IPE)', interface: 'Interface', ai: 'AI', vendor: 'Service organisation' }
+export const KIND_NAME: Record<string, string> = { start: 'Start', end: 'End', step: 'Step', decision: 'Decision', control: 'Control', risk: 'Risk', assessment: 'Risk assessment', system: 'IT system', report: 'Report (IPE)', interface: 'Interface', ai: 'AI', vendor: 'Service organisation' }
 export const KIND_TONE: Record<string, string> = { risk: 'var(--bad)', control: 'var(--brand-ink)', system: 'var(--steel)', report: 'var(--steel)', interface: 'var(--steel)', ai: 'var(--slate)', vendor: 'var(--slate)', decision: 'var(--brand-2)' }
 const WF: Record<string, [string, Tone]> = { none: ['No workflow yet', 'plain'], draft: ['Workflow in draft', 'warn'], in_review: ['Workflow in review', 'warn'], approved: ['Workflow approved', 'ok'], archived: ['Workflow retired', 'plain'] }
 const ST: Record<string, [string, Tone]> = { confirmed: ['Confirmed by owner', 'ok'], waiting: ['Owner to confirm', 'warn'], disputed: ['Owner disputes it', 'bad'] }
@@ -22,7 +22,7 @@ const day = (v: string) => new Date(v).toLocaleDateString('en-GB', { day: 'numer
 /** Find the record a step names: by its reference, else by its label. */
 export function recordOf (ctx: FlowCtx | null, n: FlowNode) {
   if (!ctx) return null
-  const m = n.kind === 'control' ? ctx.controls : n.kind === 'report' ? ctx.reports : n.kind === 'ai' ? ctx.ai : n.kind === 'system' ? ctx.systems : n.kind === 'risk' ? ctx.risks : null
+  const m = n.kind === 'control' ? ctx.controls : n.kind === 'report' ? ctx.reports : n.kind === 'ai' ? ctx.ai : n.kind === 'system' ? ctx.systems : n.kind === 'risk' ? ctx.risks : n.kind === 'assessment' ? ctx.assessments ?? {} : null
   return m ? m[k(n.ref)] ?? m[k(n.label)] ?? null : null
 }
 
@@ -98,7 +98,8 @@ export function FlowStepPopup ({ orgId, node, nodes, lane, ctx, before, after, p
     lists.push(['Controls that rely on it', r.controls.map((x: any) => ({ label: x.ref, sub: 'Control', status: onChart(x.ref) ? 'On this chart' : 'Elsewhere', tone: 'plain', to: onChart(x.ref), href: `/control/${x.id}` }))])
     actions.push({ label: 'Open the system', href: `/it-systems/${r.id}`, primary: true })
   }
-  if (!['control', 'risk', 'report', 'ai', 'system'].includes(kind)) {
+  if (kind === 'assessment' && r) { facts.push(['Why', r.desc], ['Owner', r.owner ?? '–'], ['Last reviewed', r.reviewed ?? '–']); actions.push({ label: 'Open the risk assessments', href: '/scope_risk/risk-assessments', primary: true }) }
+  if (!['control', 'risk', 'report', 'ai', 'system', 'assessment'].includes(kind)) {
     facts.push(['Team', lane])
     if (before.length) facts.push(['Before', before.map(x => x.label).join('; ')])
     if (after.length) facts.push(['After', after.map(x => x.label).join('; ')])

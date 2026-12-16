@@ -45,7 +45,7 @@ describe('the example flowchart', () => {
   it('is a valid flowchart whose icons all open something, with a control, risk, report, AI agent and system', () => {
     expect(GraphSchema.safeParse(EX_GRAPH).success).toBe(true)
     const on = [...collapse(EX_GRAPH).on.values()].flat()
-    const T: Record<string, Record<string, unknown>> = { control: EX_FLOW_CTX.controls, risk: EX_FLOW_CTX.risks, report: EX_FLOW_CTX.reports, ai: EX_FLOW_CTX.ai, system: EX_FLOW_CTX.systems }
+    const T: Record<string, Record<string, unknown>> = { control: EX_FLOW_CTX.controls, risk: EX_FLOW_CTX.risks, report: EX_FLOW_CTX.reports, ai: EX_FLOW_CTX.ai, system: EX_FLOW_CTX.systems, assessment: EX_FLOW_CTX.assessments }
     for (const n of on) expect(T[n.kind!][n.ref!.toLowerCase()], n.id).toBeTruthy()
     expect(new Set(on.map(n => n.kind))).toEqual(new Set(Object.keys(T)))
     expect(EX_LANES.map(l => l.lane_id)).toEqual(EX_GRAPH.lanes.map(l => l.id))

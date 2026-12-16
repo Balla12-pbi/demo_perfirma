@@ -6,13 +6,16 @@ import type { FlowGraph, FlowNode } from './types'
 
 const id = z.string().trim().min(1).max(60).regex(/^[A-Za-z0-9_-]+$/, 'Ids use letters, digits, - and _')
 export const GraphSchema = z.object({
-  lanes: z.array(z.object({ id, team: z.string().trim().min(1).max(100) })).max(20),
+  lanes: z.array(z.object({ id, team: z.string().trim().min(1).max(100), h: z.number().min(40).max(2000).optional(), ly: z.number().min(0).max(6000).optional() })).max(20),
   nodes: z.array(z.object({
     id, label: z.string().trim().min(1).max(200), lane: id.optional(),
-    kind: z.enum(['start', 'step', 'decision', 'control', 'risk', 'system', 'report', 'interface', 'ai', 'vendor', 'end']).optional(),
-    ref: z.string().trim().max(60).optional()
+    kind: z.enum(['start', 'step', 'decision', 'control', 'risk', 'assessment', 'system', 'report', 'interface', 'ai', 'vendor', 'end']).optional(),
+    ref: z.string().trim().max(60).optional(),
+    who: z.string().trim().max(100).optional(), who_full: z.string().trim().max(100).optional(), when: z.string().trim().max(100).optional(), lines: z.array(z.string().trim().max(60)).max(3).optional(),
+    note: z.string().trim().max(300).optional(), system: z.string().trim().max(100).optional(), at: z.tuple([z.number(), z.number()]).optional()
   })).max(300),
-  edges: z.array(z.object({ from: id, to: id, label: z.string().trim().max(60).optional() })).max(600)
+  edges: z.array(z.object({ from: id, to: id, label: z.string().trim().max(60).optional(), path: z.string().max(400).regex(/^[MLHVZ0-9 .-]+$/).optional(), at: z.tuple([z.number(), z.number()]).optional() })).max(600),
+  size: z.tuple([z.number().min(100).max(6000), z.number().min(100).max(4000)]).optional()
 }).superRefine((g, ctx) => {
   const lanes = new Set(g.lanes.map(l => l.id)); const nodes = new Set(g.nodes.map(n => n.id))
   if (lanes.size !== g.lanes.length) ctx.addIssue({ code: 'custom', message: 'Two lanes share an id.' })
@@ -64,7 +67,7 @@ export function populatePlan (g: FlowGraph, existing: Record<string, { ref: stri
 }
 
 // What a step relies on or answers, drawn as an icon on the step rather than a step of its own.
-export const ATTACHED_KINDS = ['control', 'risk', 'system', 'report', 'interface', 'ai', 'vendor'] as const
+export const ATTACHED_KINDS = ['control', 'risk', 'assessment', 'system', 'report', 'interface', 'ai', 'vendor'] as const
 export const isAttached = (n: Pick<FlowNode, 'kind'>) => (ATTACHED_KINDS as readonly string[]).includes(n.kind ?? '')
 
 /**
@@ -99,8 +102,8 @@ export function collapse (g: FlowGraph): { graph: FlowGraph, on: Map<string, Flo
   const edges: FlowGraph['edges'] = []; const key = new Set<string>()
   for (const e of g.edges) {
     if (!isStep(e.from)) continue
-    const reach: { to: string, label?: string }[] = []
-    if (isStep(e.to)) reach.push({ to: e.to, label: e.label })
+    const reach: { to: string, label?: string, path?: string, at?: [number, number] }[] = []
+    if (isStep(e.to)) reach.push({ to: e.to, label: e.label, path: e.path, at: e.at })
     else {
       const seen = new Set([e.to]); let front = [e.to]
       while (front.length) {
@@ -113,7 +116,7 @@ export function collapse (g: FlowGraph): { graph: FlowGraph, on: Map<string, Flo
     }
     for (const r of reach) {
       if (r.to === e.from || key.has(e.from + '>' + r.to)) continue
-      key.add(e.from + '>' + r.to); edges.push({ from: e.from, to: r.to, ...(r.label ? { label: r.label } : {}) })
+      key.add(e.from + '>' + r.to); edges.push({ from: e.from, to: r.to, ...(r.label ? { label: r.label } : {}), ...(r.path ? { path: r.path, at: r.at } : {}) })
     }
   }
   return { graph: { lanes: g.lanes, nodes: g.nodes.filter(n => !isAttached(n) || !host.has(n.id)), edges }, on, host }

@@ -32,9 +32,13 @@ export type Workflow = Prepared & { control_id: string, content?: { example?: bo
 export type Dependency = { control_id: string, kind: 'system' | 'report' | 'interface' | 'automated_control' | 'bot' | 'service_org' | 'ai_use' | 'dataset', target_id: string }
 export type ScopeCell = { entity_id: string, fsli_id: string }
 
-export type Lane = { id: string, team: string }
-export type FlowNode = { id: string, label: string, lane?: string, kind?: 'start' | 'step' | 'decision' | 'control' | 'risk' | 'system' | 'report' | 'interface' | 'ai' | 'vendor' | 'end', ref?: string }
-export type FlowGraph = { lanes: Lane[], nodes: FlowNode[], edges: { from: string, to: string, label?: string }[] }
+export type Lane = { id: string, team: string, /** Drawn layout: the lane's height, and where its name sits. */ h?: number, ly?: number }
+export type FlowNode = { id: string, label: string, lane?: string, kind?: 'start' | 'step' | 'decision' | 'control' | 'risk' | 'assessment' | 'system' | 'report' | 'interface' | 'ai' | 'vendor' | 'end', ref?: string,
+  /** Who does the step and when; who in full, for the step table. */ who?: string, when?: string, who_full?: string,
+  /** The label as drawn, line by line; and what the step table says about it. */ lines?: string[], note?: string, system?: string,
+  /** Drawn layout: the step's top-left corner. */ at?: [number, number] }
+export type FlowGraph = { lanes: Lane[], nodes: FlowNode[], edges: { from: string, to: string, label?: string, /** Drawn layout: the arrow's path and its label's place. */ path?: string, at?: [number, number] }[],
+  /** Drawn layout: laid out by hand, at this size, rather than step by step. */ size?: [number, number] }
 export type Signoff = { flowchart_id: string, lane_id: string, team: string, version: number }
 
 export type OrgData = {

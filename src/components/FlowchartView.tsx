@@ -26,10 +26,11 @@ const LINKED: Record<string, { icon: string, label: string, list: string, path: 
   report: { icon: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 17v-3M12 17v-6M16 17v-4"/>', label: 'Report', list: 'reports', path: id => `/it-dependencies/reports/${id}` },
   system: { icon: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>', label: 'IT system', list: 'systems', path: id => `/it-dependencies/systems/${id}` },
   interface: { icon: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', label: 'Interface', list: 'interfaces', path: id => `/it-systems/interfaces/${id}` },
-  vendor: { icon: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>', label: 'Service org', list: 'service-orgs', path: id => `/it-dependencies/service-orgs/${id}` }
+  vendor: { icon: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>', label: 'Service org', list: 'service-orgs', path: id => `/it-dependencies/service-orgs/${id}` },
+  assessment: { icon: '<path d="M5 16a7 7 0 0 1 14 0"/><path d="M12 16l3.5-4.5"/><path d="M5 19h14"/>', label: 'Risk assessment', list: 'risk-assessments', path: () => '/scope_risk/risk-assessments' }
 }
-const TONE: Record<string, string> = { risk: 'var(--bad)', control: 'var(--brand)', system: 'var(--steel-2)', report: 'var(--steel-2)', interface: 'var(--steel-2)', ai: 'var(--ochre)', vendor: 'var(--slate)', decision: 'var(--brand-2)' }
-const KIND: Record<string, string> = { risk: 'Risk', control: 'Control', system: 'IT system', report: 'Report (IPE)', interface: 'Interface', ai: 'AI', vendor: 'Service org' }
+const TONE: Record<string, string> = { risk: 'var(--bad)', control: 'var(--brand)', system: 'var(--steel-2)', report: 'var(--steel-2)', interface: 'var(--steel-2)', ai: 'var(--ochre)', vendor: 'var(--slate)', decision: 'var(--brand-2)', assessment: '#1f5f8b' }
+const KIND: Record<string, string> = { risk: 'Risk', control: 'Control', system: 'IT system', report: 'Report (IPE)', interface: 'Interface', ai: 'AI', vendor: 'Service org', assessment: 'Risk assessment' }
 const KIND_LABEL: Record<string, string> = { start: 'Start', end: 'End', step: 'Step', decision: 'Decision', ...KIND }
 const cut = (t: string, n: number) => t.length > n ? t.slice(0, Math.max(1, n - 1)).trimEnd() + '…' : t
 const chipText = (a: FlowNode) => a.label || a.ref || ''
@@ -76,7 +77,7 @@ export function FlowchartView ({ orgId, id, canEdit, demo }: { orgId: string, id
   const C = useMemo(() => collapse(shown), [shown]); const v = C.graph
   const L = useMemo(() => layout(v), [v])
   // Reading order for Previous / Next: left to right, then top to bottom; what is on a step comes after it.
-  const order = useMemo(() => [...v.nodes].sort((a, b) => { const p = L.at(a); const q = L.at(b); return p.col - q.col || p.row - q.row }).flatMap(n => [n, ...(C.on.get(n.id) ?? [])]), [v, L, C])
+  const order = useMemo(() => [...v.nodes].sort((a, b) => { if (a.at && b.at) return a.at[0] - b.at[0] || a.at[1] - b.at[1]; const p = L.at(a); const q = L.at(b); return p.col - q.col || p.row - q.row }).flatMap(n => [n, ...(C.on.get(n.id) ?? [])]), [v, L, C])
   const go = useCallback((d: number) => setSel(s => { const i = order.findIndex(n => n.id === s); return order[(i + d + order.length) % order.length]?.id ?? s }), [order])
   useEffect(() => {
     if (!open) return
@@ -114,34 +115,41 @@ export function FlowchartView ({ orgId, id, canEdit, demo }: { orgId: string, id
     return { bad, thin }
   }, [g, ctx])
   if (!chart) return <p className="muted">{err || 'Loading…'}</p>
-  const pos = (n: FlowNode) => { const a = L.at(n); return { x: HEAD + PAD + a.col * (W + GAP), y: a.row * LANE_H + TOP } }
+  // Drawn by hand: each step where it was put, arrows as drawn, lanes at their own heights.
+  const D = !!g.size; const BW = D ? 210 : W, BH = D ? 84 : H
+  const laneList = D ? g.lanes : L.lanes
+  const laneH = (i: number) => (D ? laneList[i]?.h : undefined) ?? LANE_H
+  const laneY = (i: number) => { let t = 0; for (let k = 0; k < i; k++) t += laneH(k); return t }
+  const pos = (n: FlowNode) => { if (D && n.at) return { x: n.at[0], y: n.at[1] }; const a = L.at(n); return { x: HEAD + PAD + a.col * (BW + GAP), y: laneY(a.row) + TOP } }
   const byId = new Map(g.nodes.map(n => [n.id, n]))
   const roundish = (n: FlowNode) => n.kind === 'start' || n.kind === 'end'
-  const side = (n: FlowNode, s: 'l' | 'r') => { const { x } = pos(n); return roundish(n) ? x + W / 2 + (s === 'r' ? R : -R) : s === 'r' ? x + W : x }
+  const side = (n: FlowNode, s: 'l' | 'r') => { const { x } = pos(n); return roundish(n) ? x + BW / 2 + (s === 'r' ? R : -R) : s === 'r' ? x + BW : x }
   // A control's or risk's reference under its mark, and a word on what it is.
   const markText = (a: FlowNode): [string, string] => { const r = recordOf(ctx, a)
-    if (a.kind === 'control') return [a.ref || a.label, r ? [r.key ? 'Key' : 'Non-key', r.relies?.length ? 'IT-dependent' : ''].filter(Boolean).join(' · ') : ctx ? 'Not in the RCM' : 'Control']
+    if (a.kind === 'control') return [a.ref || a.label, r ? [r.key ? 'Key' : 'Non-key', r.nature ?? (r.relies?.length ? 'IT-dependent' : '')].filter(Boolean).join(' · ') : ctx ? 'Not in the RCM' : 'Control']
+    if (a.kind === 'assessment') return [a.ref || a.label, a.ref ? a.label : 'Risk assessment']
     if (a.kind === 'report') return [a.ref || a.label, r?.key ? 'Key report' : 'Report']
     if (a.kind === 'ai') return [a.ref || a.label, 'AI agent']
-    return [a.ref || a.label, a.ref ? cut(a.label, 16) : 'Risk'] }
+    return [a.ref || a.label, a.ref ? (g.size ? a.label : cut(a.label, 16)) : 'Risk'] }
   // Arrows: straight to the next step in the lane; otherwise out to the gap after the step, along the edge of
   // the target's lane (over the top going on, underneath looping back), and into the step from its left.
   const busy_ = new Map<number, number>()
   type Arrow = { from: string, to: string, label?: string, d: string, lx: number, ly: number, anchor: 'start' | 'middle', dash?: string }
   const edges = v.edges.flatMap((e): Arrow[] => {
     const a = byId.get(e.from); const b = byId.get(e.to); if (!a || !b) return []
+    if (D && e.path) return [{ ...e, d: e.path, lx: e.at?.[0] ?? 0, ly: e.at?.[1] ?? 0, anchor: 'start' as const }]
     const A = L.at(a); const B = L.at(b); const p = pos(a); const t = pos(b)
-    const x1 = side(a, 'r'), y1 = p.y + H / 2, x2 = side(b, 'l'), y2 = t.y + H / 2
+    const x1 = side(a, 'r'), y1 = p.y + BH / 2, x2 = side(b, 'l'), y2 = t.y + BH / 2
     const via = e.label === 'via other teams'
     if (A.row === B.row && B.col === A.col + 1) return [{ ...e, d: `M${x1} ${y1} H${x2}`, lx: (x1 + x2) / 2, ly: y1 - 7, anchor: 'middle' as const, dash: via ? '2 4' : undefined }]
     const back = A.row === B.row && B.col <= A.col
     const top = A.row === B.row ? !back : B.row > A.row
-    let ch = top ? B.row * LANE_H + 8 : (B.row + 1) * LANE_H - 7
+    let ch = top ? laneY(B.row) + 8 : laneY(B.row) + laneH(B.row) - 7
     const k = busy_.get(ch) ?? 0; busy_.set(ch, k + 1); ch += (top ? 1 : -1) * (k % 3) * 4
-    const gx = p.x + W + GAP / 2 - (k % 3) * 4, ex = t.x - 16 + (k % 3) * 4
+    const gx = p.x + BW + GAP / 2 - (k % 3) * 4, ex = t.x - 16 + (k % 3) * 4
     return [{ ...e, d: `M${x1} ${y1} H${gx} V${ch} H${ex} V${y2} H${x2}`, lx: gx + 5, ly: (y1 + ch) / 2 + 4, anchor: 'start' as const, dash: back ? '5 4' : via ? '2 4' : undefined }]
   })
-  const width = HEAD + PAD * 2 + L.cols * (W + GAP); const height = L.lanes.length * LANE_H
+  const width = D ? g.size![0] : HEAD + PAD * 2 + L.cols * (BW + GAP); const height = D ? g.size![1] : L.lanes.length * LANE_H
   const fit = boxW ? Math.max(0.3, Math.min(1, boxW / width)) : 1
   const scale = zoom === 'fit' ? fit : zoom
   const STEPS = [0.3, 0.4, 0.5, 0.6, 0.75, 0.9, 1, 1.25, 1.5, 2]
@@ -193,10 +201,21 @@ export function FlowchartView ({ orgId, id, canEdit, demo }: { orgId: string, id
       </div>
       {/* The chart, and beside it the review assistant asking its questions one at a time. */}
       <div className={'fc-work' + (demo ? ' demo' : '')}>
-      <div ref={watch} className="table-wrap fc-canvas" style={{ padding: 0 }}>
+      <div ref={watch} className="table-wrap fc-canvas" style={D ? { padding: 0, background: '#fff', border: '1px solid #e6dfd0', borderLeft: '6px solid #4f6b5f', borderRadius: 6 } : { padding: 0 }}>
         <svg viewBox={`0 0 ${width} ${height}`} width={Math.round(width * scale)} height={Math.round(height * scale)} role="img" aria-label={`${chart.title} in swimlanes`} style={{ display: 'block', fontFamily: 'var(--font)' }}>
           <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink-3)" /></marker></defs>
-          {L.lanes.map((l, i) => {
+          {D && <defs>{DRAWN_ICONS}<marker id="arrow-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a857a" /></marker></defs>}
+          {D && laneList.map((l, i) => {
+            const s = lanes.find(x => x.lane_id === l.id); const t = wrap(l.team, 15); const ly = l.ly ?? laneY(i) + laneH(i) / 2 - 6 - (t.length - 1) * 9.5
+            return <g key={l.id}>
+              <rect x={0} y={laneY(i)} width={width} height={laneH(i)} fill={i % 2 ? '#ede3d3' : '#FFFFFF'} />
+              {i > 0 && <line x1={0} x2={width} y1={laneY(i)} y2={laneY(i)} stroke="#e6dfd0" strokeWidth={1.5} />}
+              {t.map((x, k) => <text key={k} x={18} y={ly + k * 19} fontSize="16" fontWeight="700" fill="#1d1d1b">{x}</text>)}
+              <text x={18} y={ly + (t.length - 1) * 19 + 22} fontSize="13" fill={s?.signed ? '#1f7a4d' : '#c2560e'}>{s?.signed ? '✓ Signed off' : 'Awaiting sign-off'}</text>
+            </g>
+          })}
+          {D && <><line x1={HEAD} x2={HEAD} y1={0} y2={height} stroke="#e6dfd0" strokeWidth={1.5} /></>}
+          {!D && L.lanes.map((l, i) => {
             const s = lanes.find(x => x.lane_id === l.id)
             return <g key={l.id}>
               <rect x={0} y={i * LANE_H} width={width} height={LANE_H} fill={i % 2 ? 'var(--bg)' : '#FFFFFF'} />
@@ -206,10 +225,12 @@ export function FlowchartView ({ orgId, id, canEdit, demo }: { orgId: string, id
               <text x={18} y={i * LANE_H + LANE_H / 2 + (wrap(l.team, 17).length - 1) * 8 + 16} fontSize="11.5" fill={s?.signed ? 'var(--good)' : 'var(--warn)'}>{s?.signed ? '✓ Signed off' : 'Awaiting sign-off'}</text>
             </g>
           })}
-          <line x1={HEAD} x2={HEAD} y1={0} y2={height} stroke="var(--line)" />
+          {!D && <line x1={HEAD} x2={HEAD} y1={0} y2={height} stroke="var(--line)" />}
           {edges.map((e, i) => <g key={i} opacity={lit && !(lit.ids.has(e.from) && lit.ids.has(e.to)) ? 0.25 : dim(e.from) && dim(e.to) ? 0.35 : 1}>
-            <path d={e.d} fill="none" stroke="var(--ink-3)" strokeWidth="1.5" strokeDasharray={e.dash} strokeLinejoin="round" markerEnd="url(#arrow)" />
-            {e.label && <text x={e.lx} y={e.ly} textAnchor={e.anchor} fontSize="11" fontWeight="600" fill="var(--ink-2)" stroke="#fff" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke">{e.label}</text>}</g>)}
+            {D ? <path d={e.d} fill="none" stroke="#8a857a" strokeWidth="1.6" strokeDasharray={e.dash} markerEnd="url(#arrow-d)" />
+              : <path d={e.d} fill="none" stroke="var(--ink-3)" strokeWidth="1.5" strokeDasharray={e.dash} strokeLinejoin="round" markerEnd="url(#arrow)" />}
+            {e.label && D && <text x={e.lx} y={e.ly} fontSize="13" fontWeight="600" fill="#1d1d1b">{e.label}</text>}
+            {e.label && !D && <text x={e.lx} y={e.ly} textAnchor={e.anchor} fontSize="11" fontWeight="600" fill="var(--ink-2)" stroke="#fff" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke">{e.label}</text>}</g>)}
           {v.nodes.map(n => {
             const { x, y } = pos(n); const att = C.on.get(n.id) ?? []
             const up = att.filter(a => UP.includes(a.kind ?? '')); const down = att.filter(a => !UP.includes(a.kind ?? ''))
@@ -220,7 +241,7 @@ export function FlowchartView ({ orgId, id, canEdit, demo }: { orgId: string, id
             const here = !!look && (C.host.get(look) ?? look) === n.id
             const ring = here ? 'var(--ochre)' : gaps && gap.bad.has(n.id) ? 'var(--bad)' : gaps && gap.thin.has(n.id) ? 'var(--warn)' : found ? 'var(--warn)' : sel === n.id ? 'var(--ink)' : null
             const tone = TONE[kind] ?? 'var(--steel-2)'
-            const cx = x + W / 2, cy = y + H / 2
+            const cx = x + BW / 2, cy = y + BH / 2
             const icon = (a: FlowNode, ax: number, ay: number, r: number) => {
               const t = TONE[a.kind ?? ''] ?? 'var(--steel-2)'
               const aring = gaps && gap.bad.has(a.id) ? 'var(--bad)' : gaps && gap.thin.has(a.id) ? 'var(--warn)' : q.trim() && hitIds.has(a.id) ? 'var(--warn)' : sel === a.id ? 'var(--ink)' : '#FFFFFF'
@@ -236,11 +257,43 @@ export function FlowchartView ({ orgId, id, canEdit, demo }: { orgId: string, id
               onKeyDown: (ev: React.KeyboardEvent) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); setSel(a.id); setOpen(true) } } })
             // Systems, interfaces and service organisations as chips above the step; at most two, then a count.
             const chips = up.length > 2 ? up.slice(0, 1) : up
-            const cw = chips.length === 1 && up.length <= 2 ? Math.min(W, 34 + chipText(chips[0]).length * 6.4) : (W - 6) / 2
+            const cw = chips.length === 1 && up.length <= 2 ? Math.min(BW, 34 + chipText(chips[0]).length * 6.4) : (BW - 6) / 2
             // Controls, risks, reports and AI agents as marks below it, each with its reference; at most three, then a count.
             const marks = down.length > 3 ? down.slice(0, 2) : down
-            const slot = W / 3; const mx0 = cx - (marks.length + (down.length > 3 ? 1 : 0)) * slot / 2 + slot / 2
-            const my = y + H + 24
+            const slot = BW / 3; const mx0 = cx - (marks.length + (down.length > 3 ? 1 : 0)) * slot / 2 + slot / 2
+            const my = y + BH + 24
+            if (D) return <g key={n.id} id={'fcn-' + n.id} className="fc-node" role="button" tabIndex={0} aria-label={`${KIND_LABEL[kind] ?? 'Step'}: ${n.label}${n.who ? ', ' + n.who : ''}${n.when ? ', ' + n.when : ''}. Show details`}
+              opacity={lit && !lit.ids.has(n.id) ? 0.3 : dim(n.id) ? 0.35 : 1} onClick={pick} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(n.id); setOpen(true) } }}>
+              <title>{n.label}</title>
+              {up.map((a, j) => { const w = Math.round(79 + chipText(a).length * 3.75); const ax = cx - (up.length * w + (up.length - 1) * 8) / 2 + j * (w + 8); const ay = y - 48
+                return <g key={a.id} className="fc-badge" {...open1(a)}><title>{(KIND[a.kind ?? ''] ?? '') + (a.ref ? ' · ' + a.ref : '') + ': ' + a.label}</title>
+                  <rect x={ax} y={ay} width={w} height={26} rx={13} fill="#f6f2ea" stroke={sel === a.id || (q.trim() && hitIds.has(a.id)) ? 'var(--ink)' : '#e6dfd0'} strokeWidth={sel === a.id ? 2.5 : 1.4} />
+                  <use href="#fcd-db" x={ax + 12} y={ay + 5} width={16} height={16} style={{ color: '#6b665c' }} />
+                  <text x={ax + 34} y={ay + 18} fontSize="12.5" fontWeight="500" fill="#1d1d1b">{chipText(a)}</text>
+                  <line x1={ax + w / 2} x2={ax + w / 2} y1={ay + 26} y2={y} stroke="#8a857a" strokeWidth="1.5" strokeDasharray="2 3" /></g> })}
+              {ring && (round ? <circle cx={cx} cy={cy} r={R + 8} fill="none" stroke={ring} strokeWidth={2.5} strokeDasharray={ring !== 'var(--ink)' ? '6 3' : undefined} />
+                : <rect x={x - 6} y={y - (kind === 'decision' ? 16 : 6)} width={BW + 12} height={BH + (kind === 'decision' ? 32 : 12)} rx={12} fill="none" stroke={ring} strokeWidth={2.5} strokeDasharray={ring !== 'var(--ink)' ? '6 3' : undefined} />)}
+              {kind === 'start' ? <><circle cx={cx} cy={cy} r={26} fill="#FFFFFF" stroke="#1f7a4d" strokeWidth={3} /><path d={`M${cx - 7} ${cy - 11}v22l18-11z`} fill="#1f7a4d" />
+                {(n.lines ?? [n.label]).map((t, k) => <text key={k} x={cx + 39} y={cy - 6 + k * 17} fontSize="12.5" fill="#6b665c">{t}</text>)}</>
+                : kind === 'end' ? <><circle cx={cx} cy={cy} r={28} fill="#FFFFFF" stroke="#1d1d1b" strokeWidth={4} /><rect x={cx - 10} y={cy - 10} width={20} height={20} rx={3} fill="#1d1d1b" />
+                  {(n.lines ?? [n.label]).map((t, k) => <text key={k} x={cx} y={cy + 50 + k * 16} textAnchor="middle" fontSize="12.5" fill="#6b665c">{t}</text>)}</>
+                : kind === 'decision' ? (() => { const t = n.lines ?? wrap(n.label, 20); const t0 = cy - 6 - (t.length - 1) * 6
+                  return <><path d={`M${cx} ${y - 12}L${x + BW + 10} ${cy}L${cx} ${y + BH + 12}L${x - 10} ${cy}Z`} fill="#fff8e8" stroke="#c2560e" strokeWidth={1.6} />
+                    {t.map((l, k) => <text key={k} x={cx} y={t0 + k * 17} textAnchor="middle" fontSize="13.5" fontWeight="600" fill="#1d1d1b">{l}</text>)}
+                    {(n.who || n.when) && <text x={cx} y={t0 + (t.length - 1) * 17 + 20} textAnchor="middle" fontSize="12.5" fill="#6b665c">{[n.who, n.when?.split(',')[0]].filter(Boolean).join(' · ')}</text>}</> })()
+                : (() => { const t = n.lines ?? wrap(n.label, 26); const two = t.length > 1
+                  return <><rect x={x} y={y} width={BW} height={BH} rx={8} fill="#FFFFFF" stroke="#4f5f57" strokeWidth={1.4} />
+                    {t.map((l, k) => <text key={k} x={x + 14} y={y + (two ? 20 : 24) + k * 17} fontSize="14" fontWeight="600" fill="#1d1d1b">{l}</text>)}
+                    {n.who && <text x={x + 14} y={y + (two ? 56 : 50)} fontSize="12.5" fill="#6b665c"><tspan fontWeight="600">Who</tspan> {n.who}</text>}
+                    {n.when && <text x={x + 14} y={y + (two ? 74 : 70)} fontSize="12.5" fill="#6b665c"><tspan fontWeight="600">When</tspan> {n.when}</text>}</> })()}
+              {down.map((a, j) => { const ax = down.length === 1 ? cx : cx - 57 + j * 119; const top = kind === 'decision' ? y + BH + 12 : y + BH; const o = kind === 'decision' ? 12 : 14; const [l1, l2] = markText(a)
+                return <g key={a.id} className="fc-badge" {...open1(a)}><title>{(KIND[a.kind ?? ''] ?? '') + (a.ref ? ' ' + a.ref : '') + ': ' + (a.note ?? a.label)}</title>
+                  <line x1={ax} x2={ax} y1={top} y2={top + o} stroke="#8a857a" strokeWidth="1.5" strokeDasharray="2 3" />
+                  {(sel === a.id || (q.trim() && hitIds.has(a.id)) || (gaps && gap.bad.has(a.id))) && <circle cx={ax} cy={top + o + 12} r={17} fill="none" stroke={gaps && gap.bad.has(a.id) ? 'var(--bad)' : 'var(--ink)'} strokeWidth={2} />}
+                  <use href={'#fcd-' + (a.kind ?? 'control')} x={ax - (a.kind === 'risk' ? 13 : 12)} y={top + o} width={a.kind === 'risk' ? 26 : 24} height={24} />
+                  <text x={ax} y={top + o + 40} textAnchor="middle" fontSize="13" fontWeight="700" fill={a.kind === 'risk' ? '#b3261e' : '#1d1d1b'}>{l1}</text>
+                  {l2 && <text x={ax} y={top + o + 55} textAnchor="middle" fontSize="12" fill="#6b665c">{l2}</text>}</g> })}
+            </g>
             return <g key={n.id} id={'fcn-' + n.id} className="fc-node" role="button" tabIndex={0} aria-label={`${KIND_LABEL[kind] ?? 'Step'}: ${n.ref ? n.ref + ' ' : ''}${n.label}. Show details`}
               opacity={lit && !lit.ids.has(n.id) ? 0.3 : dim(n.id) ? 0.35 : 1} onClick={pick} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(n.id); setOpen(true) } }}>
               <title>{(KIND[kind] ? KIND[kind] + ': ' : '') + n.label}</title>
@@ -253,21 +306,21 @@ export function FlowchartView ({ orgId, id, canEdit, demo }: { orgId: string, id
               {up.length > 2 && <g><rect x={x + cw + 6} y={y - 40} width={cw} height={24} rx={12} fill="var(--steel-bg)" stroke="var(--steel-line)" /><text x={x + cw + 6 + cw / 2} y={y - 24} textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--steel-ink)">+{up.length - 1} systems</text>
                 <title>{up.slice(1).map(a => a.label).join(', ')}</title></g>}
               {ring && (round ? <circle cx={cx} cy={cy} r={R + 5} fill="none" stroke={ring} strokeWidth={2.5} strokeDasharray={ring !== 'var(--ink)' ? '6 3' : undefined} />
-                : <rect x={x - 5} y={y - 5} width={W + 10} height={H + 10} rx={12} fill="none" stroke={ring} strokeWidth={2.5} strokeDasharray={ring !== 'var(--ink)' ? '6 3' : undefined} />)}
+                : <rect x={x - 5} y={y - 5} width={BW + 10} height={BH + 10} rx={12} fill="none" stroke={ring} strokeWidth={2.5} strokeDasharray={ring !== 'var(--ink)' ? '6 3' : undefined} />)}
               {here && <g aria-hidden="true"><rect x={x - 5} y={y - 74} width={78} height={20} rx={10} fill="var(--ochre)" /><text x={x + 34} y={y - 60} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#fff" letterSpacing=".06em">LOOK HERE</text></g>}
               {kind === 'start' ? <><circle cx={cx} cy={cy} r={R} fill="var(--good-bg)" stroke="var(--good)" strokeWidth={2.5} /><path d={`M${cx - 5} ${cy - 8}L${cx + 8} ${cy}L${cx - 5} ${cy + 8}Z`} fill="var(--good)" /></>
                 : kind === 'end' ? <><circle cx={cx} cy={cy} r={R} fill="#FFFFFF" stroke="var(--ink-2)" strokeWidth={4} /><rect x={cx - 7} y={cy - 7} width={14} height={14} rx={2} fill="var(--ink-2)" /></>
-                : kind === 'decision' ? <path d={`M${cx} ${y - 8}L${x + W} ${cy}L${cx} ${y + H + 8}L${x} ${cy}Z`} fill="var(--warn-bg)" stroke="var(--warn)" strokeWidth={1.6} strokeLinejoin="round" />
-                : <rect x={x} y={y} width={W} height={H} rx={9} fill={risky ? 'var(--bad-bg)' : kind === 'control' ? 'var(--brand-50)' : '#FFFFFF'} stroke={risky && !covered ? 'var(--bad)' : risky ? 'var(--bad-line)' : tone} strokeWidth={risky && !covered ? 2 : kind === 'control' ? 2 : 1.4} />}
+                : kind === 'decision' ? <path d={`M${cx} ${y - 8}L${x + BW} ${cy}L${cx} ${y + BH + 8}L${x} ${cy}Z`} fill="var(--warn-bg)" stroke="var(--warn)" strokeWidth={1.6} strokeLinejoin="round" />
+                : <rect x={x} y={y} width={BW} height={BH} rx={9} fill={risky ? 'var(--bad-bg)' : kind === 'control' ? 'var(--brand-50)' : '#FFFFFF'} stroke={risky && !covered ? 'var(--bad)' : risky ? 'var(--bad-line)' : tone} strokeWidth={risky && !covered ? 2 : kind === 'control' ? 2 : 1.4} />}
               {round ? wrap(n.label, 26).slice(0, 2).map((line, k) => <text key={k} x={cx} y={cy + R + 16 + k * 14} textAnchor="middle" fontSize="11.5" fill="var(--ink-2)">{line}</text>)
                 : kind === 'decision' ? wrap(n.label, 20).slice(0, 2).map((line, k, all) => <text key={k} x={cx} y={cy + 4 - (all.length - 1) * 7 + k * 14} textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--ink)">{line}</text>)
                 : <>{KIND[kind] && <text x={x + 10} y={y + 16} fontSize="10.5" fontWeight="600" fill={tone}>{KIND[kind]}{n.ref ? ' · ' + n.ref : ''}</text>}
                   {wrap(n.label, 25).slice(0, KIND[kind] ? 2 : 3).map((line, k, all) => <text key={k} x={x + 10} y={KIND[kind] ? y + 33 + k * 15 : cy + 5 - (all.length - 1) * 7.5 + k * 15} fontSize="12.5" fontWeight="500" fill="var(--ink)">{line}</text>)}</>}
-              {n.kind && LINKED[n.kind] && <g opacity={ctx && !recordOf(ctx, n) ? 0.55 : 1}><circle cx={x + W - 2} cy={y + 2} r={12} fill={tone} stroke="#fff" strokeWidth="2" />
-                <svg x={x + W - 10} y={y - 6} width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: LINKED[n.kind].icon }} /></g>}
+              {n.kind && LINKED[n.kind] && <g opacity={ctx && !recordOf(ctx, n) ? 0.55 : 1}><circle cx={x + BW - 2} cy={y + 2} r={12} fill={tone} stroke="#fff" strokeWidth="2" />
+                <svg x={x + BW - 10} y={y - 6} width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: LINKED[n.kind].icon }} /></g>}
               {marks.map((a, j) => { const ax = mx0 + j * slot; const [l1, l2] = markText(a)
                 return <g key={a.id} className="fc-badge" {...open1(a)}><title>{(KIND[a.kind ?? ''] ?? '') + (a.ref ? ' · ' + a.ref : '') + ': ' + a.label}</title>
-                  <line x1={ax} x2={ax} y1={y + H} y2={my - 12} stroke={TONE[a.kind ?? '']} strokeWidth="1.2" strokeDasharray="2 3" />
+                  <line x1={ax} x2={ax} y1={y + BH} y2={my - 12} stroke={TONE[a.kind ?? '']} strokeWidth="1.2" strokeDasharray="2 3" />
                   {icon(a, ax, my, 11)}
                   <text x={ax} y={my + 25} textAnchor="middle" fontSize="11" fontWeight="700" fill={a.kind === 'risk' ? 'var(--bad-ink)' : 'var(--ink)'}>{cut(l1, 11)}</text>
                   {l2 && <text x={ax} y={my + 38} textAnchor="middle" fontSize="9.5" fill="var(--ink-3)">{cut(l2, 14)}</text>}</g> })}
@@ -284,6 +337,8 @@ export function FlowchartView ({ orgId, id, canEdit, demo }: { orgId: string, id
           onEdit={() => { if (model) return; setOpen(false); setTrace(false); setEditErr(''); setModel(toModel(chart.graph ?? { lanes: [], nodes: [], edges: [] })) }}
           onSubmit={note => run(() => api(`${base}/r/flowcharts/${id}/transition`, { method: 'POST', json: { action: 'submit', note: note || undefined } }), 'Sent for review, with the notes from the checks.')} />}
       </div>
+      {!model && g.nodes.some(n => n.who) && <StepTable g={g} />}
+      {!model && chart.changes?.length > 0 && <section className="fc-steps"><h2>What changed from the previous map</h2><ol className="fc-chg">{chart.changes.map((c: string, i: number) => <li key={i}>{c}</li>)}</ol></section>}
       <details className="fc-key">
         <summary><b>Key</b> Show what each mark means</summary>
         <div className="fc-key-g">
@@ -370,4 +425,31 @@ function wrap (s: string, n: number) {
   if (line) out.push(line)
   if (out.length > 2) out[1] = out[1].slice(0, n - 1) + '…'
   return out
+}
+
+// The drawn layout's marks: a control, a risk, a report, an AI agent, a risk assessment and a system.
+const DRAWN_ICONS = <>
+  <symbol id="fcd-control" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2f4a3f" /><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="none" stroke="#fff" strokeWidth="1.6" /><path d="M9 12.2l2 2 4-4.2" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></symbol>
+  <symbol id="fcd-risk" viewBox="0 0 26 24"><path d="M13 1L25 23H1z" fill="#b3261e" /><rect x="12" y="8" width="2.2" height="8" rx="1" fill="#fff" /><circle cx="13.1" cy="19" r="1.3" fill="#fff" /></symbol>
+  <symbol id="fcd-report" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#2f4a3f" /><path d="M7 5h7l3 3v11H7z" fill="none" stroke="#fff" strokeWidth="1.5" /><path d="M9.5 16v-3M12 16v-5M14.5 16v-2" stroke="#fff" strokeWidth="1.5" /></symbol>
+  <symbol id="fcd-ai" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#8a6a1f" /><rect x="6.5" y="8.5" width="11" height="8" rx="2" fill="none" stroke="#fff" strokeWidth="1.5" /><circle cx="10" cy="12.5" r="1.1" fill="#fff" /><circle cx="14" cy="12.5" r="1.1" fill="#fff" /><path d="M12 8.5V6" stroke="#fff" strokeWidth="1.5" /></symbol>
+  <symbol id="fcd-assessment" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1f5f8b" /><path d="M6 15a6 6 0 0 1 12 0" fill="none" stroke="#fff" strokeWidth="1.6" /><path d="M12 15l3-4" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" /><circle cx="12" cy="15" r="1.4" fill="#fff" /><path d="M6.5 18h11" stroke="#fff" strokeWidth="1.4" /></symbol>
+  <symbol id="fcd-db" viewBox="0 0 16 16"><ellipse cx="8" cy="4" rx="5" ry="2" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2" fill="none" stroke="currentColor" strokeWidth="1.3" /></symbol>
+</>
+
+const TAG: Record<string, string> = { control: '#1f7a4d', report: '#1f7a4d', risk: '#b3261e', assessment: '#1f5f8b', ai: '#8a6a1f' }
+/** Each step with its team, who does it and when, the system it runs in, and the controls, risks and links on it. */
+function StepTable ({ g }: { g: FlowGraph }) {
+  const { graph, on } = collapse(g)
+  const team = (n: FlowNode) => g.lanes.find(l => l.id === n.lane)?.team ?? ''
+  const rows = graph.nodes.flatMap(n => {
+    const att = on.get(n.id) ?? []; const sys = att.find(a => a.kind === 'system')?.label ?? n.system ?? ''
+    const links = att.filter(a => a.kind !== 'system')
+    const name = n.label + (n.kind === 'start' ? ' (start)' : n.kind === 'end' ? ' (end)' : '')
+    const link = (a?: FlowNode) => a ? <><span className="fc-tag" style={{ color: TAG[a.kind ?? ''] ?? 'var(--ink)' }}>{a.ref ?? a.label}</span><span className="muted">{a.note ?? a.label}</span></> : n.note ? <span className="muted">{n.note}</span> : null
+    return [<tr key={n.id}><td><b>{name}</b></td><td>{team(n)}</td><td>{n.who_full ?? n.who ?? ''}</td><td>{n.when ?? ''}</td><td>{sys}</td><td>{link(links[0])}</td></tr>,
+      ...links.slice(1).map(a => <tr key={a.id}><td /><td /><td /><td /><td /><td>{link(a)}</td></tr>)]
+  })
+  return <section className="fc-steps"><h2>Steps, owners and timing</h2>
+    <div className="table-wrap"><table><thead><tr><th>Step</th><th>Lane</th><th>Who</th><th>When</th><th>System</th><th>Controls, risks and links</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 }
