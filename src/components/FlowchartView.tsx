@@ -27,7 +27,7 @@ const LINKED: Record<string, { icon: string, label: string, list: string, path: 
   system: { icon: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>', label: 'IT system', list: 'systems', path: id => `/it-dependencies/systems/${id}` },
   interface: { icon: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', label: 'Interface', list: 'interfaces', path: id => `/it-systems/interfaces/${id}` },
   vendor: { icon: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>', label: 'Service org', list: 'service-orgs', path: id => `/it-dependencies/service-orgs/${id}` },
-  assessment: { icon: '<path d="M5 16a7 7 0 0 1 14 0"/><path d="M12 16l3.5-4.5"/><path d="M5 19h14"/>', label: 'Risk assessment', list: 'risk-assessments', path: () => '/scope_risk/risk-assessments' }
+  assessment: { icon: '<path d="M5 16a7 7 0 0 1 14 0"/><path d="M12 16l3.5-4.5"/><path d="M5 19h14"/>', label: 'Risk assessment', list: 'risk-assessments', path: () => '/risk-assessments' }
 }
 const TONE: Record<string, string> = { risk: 'var(--bad)', control: 'var(--brand)', system: 'var(--steel-2)', report: 'var(--steel-2)', interface: 'var(--steel-2)', ai: 'var(--ochre)', vendor: 'var(--slate)', decision: 'var(--brand-2)', assessment: '#1f5f8b' }
 const KIND: Record<string, string> = { risk: 'Risk', control: 'Control', system: 'IT system', report: 'Report (IPE)', interface: 'Interface', ai: 'AI', vendor: 'Service org', assessment: 'Risk assessment' }

@@ -19,6 +19,7 @@ import { Nav } from '@/components/Nav'
 import { Home } from './Home'
 import { Welcome } from './Welcome'
 import { DocumentationHome } from './Documentation'
+import { RiskAssessmentInventory } from './RiskAssessments'
 import { GovernanceHome } from './Governance'
 import { ExecutionHome } from './Execution'
 import { ExecutionCentre, ExecutionDash } from './ExecutionCentre'
@@ -74,6 +75,7 @@ function View ({ page }: { page: Page }) {
     case 'flowchart-guide': return <FlowchartGuide />
     case 'flowchart-builder': return <FlowchartBuilder />
     case 'documentation': return <DocumentationHome />
+    case 'risk-assessments': return <RiskAssessmentInventory />
     case 'governance': return <GovernanceHome />
     case 'analytics': return <AnalyticsCentre />
     case 'execution': return <ExecutionCentre />

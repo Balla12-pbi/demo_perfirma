@@ -98,7 +98,7 @@ export function FlowStepPopup ({ orgId, node, nodes, lane, ctx, before, after, p
     lists.push(['Controls that rely on it', r.controls.map((x: any) => ({ label: x.ref, sub: 'Control', status: onChart(x.ref) ? 'On this chart' : 'Elsewhere', tone: 'plain', to: onChart(x.ref), href: `/control/${x.id}` }))])
     actions.push({ label: 'Open the system', href: `/it-systems/${r.id}`, primary: true })
   }
-  if (kind === 'assessment' && r) { facts.push(['Why', r.desc], ['Owner', r.owner ?? '–'], ['Last reviewed', r.reviewed ?? '–']); actions.push({ label: 'Open the risk assessments', href: '/scope_risk/risk-assessments', primary: true }) }
+  if (kind === 'assessment' && r) { facts.push(['Why', r.desc], ['Owner', r.owner ?? '–'], ['Last reviewed', r.reviewed ?? '–']); actions.push({ label: 'Open the risk assessment inventory', href: '/risk-assessments', primary: true }) }
   if (!['control', 'risk', 'report', 'ai', 'system', 'assessment'].includes(kind)) {
     facts.push(['Team', lane])
     if (before.length) facts.push(['Before', before.map(x => x.label).join('; ')])
