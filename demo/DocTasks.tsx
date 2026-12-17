@@ -89,8 +89,8 @@ export function DocTasks () {
         <input id="search" style={{ maxWidth: 320 }} placeholder="Search" value={q} onChange={e => setQ(e.target.value)} />
         <select aria-label="Which tasks" style={{ maxWidth: 240 }} value={filter} onChange={e => setFilter(e.target.value)}>
           {[['all', 'Every task'], ['open', 'Not done yet'], ['mine', 'Raised by me or assigned to me'], ['late', 'Overdue'], ['waiting', 'Waiting for a reply'], ['unassigned', 'Not assigned yet'], ['done', 'Done']].map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
-        <div className="ci-views" role="group" aria-label="Team">{([['all', 'All teams'], ...SIDES.map(x => [x, x]), ['none', 'Not assigned']] as [string, string][]).map(([k, l]) =>
-          <button key={k} type="button" aria-pressed={team === k} onClick={() => setTeam(k)}>{l}</button>)}</div>
+        <select aria-label="Team" style={{ maxWidth: 200 }} value={team} onChange={e => setTeam(e.target.value)}>{([['all', 'All teams'], ...SIDES.map(x => [x, x]), ['none', 'Not assigned']] as [string, string][]).map(([k, l]) =>
+          <option key={k} value={k}>{l}</option>)}</select>
       </div>
       {adding && <NewComment onCancel={() => setAdding(false)} onAdd={x => { const id = 'T-0' + (23 + items.length - START.length); setItems(xs => [{ ...x, id }, ...xs]); setAdding(false); setOpen(id) }} />}
       <div className="fu-board">{STATUSES.map(s => { const rs = list.filter(i => i.status === s)
