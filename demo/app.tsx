@@ -20,6 +20,7 @@ import { Home } from './Home'
 import { Welcome } from './Welcome'
 import { DocumentationHome } from './Documentation'
 import { RiskAssessmentInventory } from './RiskAssessments'
+import { DocTasks } from './DocTasks'
 import { GovernanceHome } from './Governance'
 import { ExecutionHome } from './Execution'
 import { ExecutionCentre, ExecutionDash } from './ExecutionCentre'
@@ -76,6 +77,7 @@ function View ({ page }: { page: Page }) {
     case 'flowchart-builder': return <FlowchartBuilder />
     case 'documentation': return <DocumentationHome />
     case 'risk-assessments': return <RiskAssessmentInventory />
+    case 'doc-tasks': return <DocTasks />
     case 'governance': return <GovernanceHome />
     case 'analytics': return <AnalyticsCentre />
     case 'execution': return <ExecutionCentre />

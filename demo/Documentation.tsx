@@ -1,6 +1,7 @@
 // The Documentation Centre's home, from the design: its eight areas around the source of truth, each line what
 // two areas share. Choosing an area explains it, lists what it links to and opens it, where the demo has it.
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import { DOC_TASKS, isLate, teamOf } from './DocTasks'
 
 type A = 'fl' | 'so' | 'ct' | 'ra' | 'ai' | 'sy' | 'dp' | 'da'
 export type MapArea = { name: string, group: string, color: string, tint: string, desc: string, items: string[], href: string | null, icon: string, pt?: [number, number], figure?: string }
@@ -47,7 +48,8 @@ for (const a of ORDER) AREA[a].pt = PT[a]
 
 export type MapConfig = {
   eyebrow: string, title: string, lead: string, headIcon: string, core: string, coreIcon: string, coreColor: string, coreRing: string,
-  groups: string[], insideLabel: string, order: string[], areas: Record<string, MapArea>, links: MapLink[]
+  groups: string[], insideLabel: string, order: string[], areas: Record<string, MapArea>, links: MapLink[],
+  /** Shown under the areas, beside the map. */ aside?: ReactNode
 }
 
 // Where each area sits: its own point if it has one, otherwise evenly round the ellipse, clockwise from the top.
@@ -153,6 +155,7 @@ export function CentreMap ({ cfg }: { cfg: MapConfig }) {
               <span><strong style={{ fontWeight: 600 }}>{AR[a].name}</strong><span style={{ display: 'block', fontSize: 12, color: '#57544B', marginTop: 2 }}>{AR[a].group}{AR[a].figure ? ` · ${AR[a].figure}` : ''}</span></span></span>
             <span aria-hidden="true" style={{ color: '#847F72' }}>→</span></button>)}
         </>
+        {cfg.aside}
       </aside>
     </section>
   </div>
@@ -162,4 +165,15 @@ export const DocumentationHome = () => <CentreMap cfg={{
   eyebrow: 'SOURCE OF TRUTH', title: 'Documentation Centre', headIcon: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
   lead: 'Connected areas describe how processes run, which controls cover them and the technology and data behind them.',
   core: 'Source of truth', coreIcon: DOC, coreColor: '#4D6A61', coreRing: '#DFE6D8',
-  groups: ['Process', 'Controls', 'Technology'], insideLabel: 'What is documented here', order: ORDER, areas: AREA, links: LINKS }} />
+  groups: ['Process', 'Controls', 'Technology'], insideLabel: 'What is documented here', order: ORDER, areas: AREA, links: LINKS, aside: <TasksCard /> }} />
+
+// The Documentation Centre's tasks, beside its map: how many are open and overdue, for each team, and the way in.
+function TasksCard () {
+  const open = DOC_TASKS.filter(t => t.status !== 'Done'); const late = open.filter(isLate)
+  const teams = (['IT', 'Control owner', 'Compliance'] as const).map(t => [t, open.filter(x => teamOf(x) === t).length] as const)
+  return <a href="#doc-tasks" className="dc-tasks" aria-label={`Tasks: ${open.length} open, ${late.length} overdue. Open the board`}>
+    <span className="lbl">Tasks</span>
+    <span className="dc-tn"><b>{open.length}</b> open{late.length > 0 && <span className="dc-late"> · {late.length} overdue</span>}</span>
+    <span className="dc-tt">{teams.map(([t, n]) => <span key={t}><b>{n}</b> {t}</span>)}</span>
+    <span className="dc-go">Open the board →</span></a>
+}

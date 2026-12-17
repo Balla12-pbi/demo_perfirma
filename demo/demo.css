@@ -21,3 +21,20 @@ html{scrollbar-gutter:stable}
 
 /* Flowchart inventory: the whole row opens the flowchart. */
 .fc-row{cursor:pointer}.fc-row:hover td{background:#F7F2E8}
+
+/* Documentation Centre tasks: the board, and one task's thread in a drawer. */
+.fu-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.fu-col{background:var(--fill,#F1EBDF);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.fu-col h3{margin:0 0 2px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.fu-card{font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);color:var(--ink);cursor:pointer}
+.fu-card:hover,.fu-card.on{border-color:var(--brand)}
+.fu-card b{font-weight:600;font-size:14px;line-height:1.3}
+.fu-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:12.5px;color:var(--ink-2)}
+.fu-drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--card,#fff);z-index:61;box-shadow:-12px 0 40px rgba(28,40,38,.16);padding:22px 24px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.fu-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fu-fields label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.fu-posts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:14px}
+.fu-posts li{display:flex;gap:10px;align-items:flex-start}
+.fu-posts li.note{font-size:12.5px;color:var(--ink-3);padding-left:42px}
+.fu-av{flex:none;width:32px;height:32px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+@media (max-width:900px){.fu-board{grid-template-columns:repeat(2,minmax(0,1fr))}}

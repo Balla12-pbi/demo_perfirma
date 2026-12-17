@@ -137,3 +137,11 @@
 .dc .dc-sel .fl2{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 14px}
 .dc .dc-sel .flowrow{font-size:11.5px;line-height:1.3;padding:0}
 .dc .dc-sel .flowrow .arr{width:14px}
+
+/* The tasks card under the areas. */
+.dc .dc-tasks{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid #E6DECE;color:#243A34;text-decoration:none}
+.dc .dc-tasks:hover{border-color:#2F4A43;text-decoration:none}
+.dc .dc-tn{font-size:14px}.dc .dc-tn b{font-size:24px;font-weight:700;margin-right:4px}
+.dc .dc-late{color:#B4532A;font-weight:600}
+.dc .dc-tt{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#57544B}.dc .dc-tt b{color:#243A34}
+.dc .dc-go{font-size:13px;font-weight:600;color:#2F4A43}
